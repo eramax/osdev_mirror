@@ -171,8 +171,7 @@ d_lba:	dd	1			; put the lba to read in this spot
 	mov dl, 0x80		; drive number 0 (OR the drive # with 0x80)
 	int 0x13
 	jc short .error
-```
-
+```markdown
 * Checking presence of EDD extensions
 
 ```asm

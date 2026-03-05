@@ -18,15 +18,15 @@ This page is about the very essentials of how to implement video terminal functi
 
 ## History
 
-[![](../assets/images/200px-VT220_Irssi.jpg)](File/VT220_Irssi.jpg)
+![![](../assets/images/200px-VT220_Irssi.jpg)](File/VT220_Irssi.jpg)
 
 A real terminal
 
-[![](../assets/images/200px-PuTTY_Ubuntu.png)](File/PuTTY_Ubuntu.png)
+![![](../assets/images/200px-PuTTY_Ubuntu.png)](File/PuTTY_Ubuntu.png)
 
 PuTTY with serial port option
 
-[![](../assets/images/200px-Minicom_cs_xterm.png)](File/Minicom_cs_xterm.png)
+![![](../assets/images/200px-Minicom_cs_xterm.png)](File/Minicom_cs_xterm.png)
 
 Minicom running in xterm
 

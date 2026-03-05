@@ -5,7 +5,7 @@ date: "10 July 2023, at 23:34."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 This tutorial guides you through making a bootable CD .iso image with GRUB Legacy. We are going to create an [El-Torito](El-Torito.md "El-Torito") "no-emulation" bootable CD, which is different from a [bootable CD emulating a floppy disc](../Boot/Bootable_CD.md "Bootable CD").
 
@@ -55,8 +55,7 @@ You now created an isofiles directory in your home folder and a boot/grub sub-fo
 
 ```
 cp /usr/lib/grub/i386-pc/stage2_eltorito  ~/isofiles/boot/grub/
-```
-
+```markdown
 ### Windows
 
 Look at [this article about how to install and use mkisofs](../../Uncategorized/Mkisofs.md "Mkisofs"). We need a place to store the files on the CD image. Create a folder isofiles, which contains the sub-folder boot\grub needed by GRUB. We need the stage2 file. You can get it by [downloading a package](http://www.geocities.com/imulgrew/grub_files.tar.gz) and unpack it using your favourite unpacking application. Find the file stage2\_eltorito and copy it to isofiles\boot\grub.
@@ -74,8 +73,7 @@ default 0
 
 title My kernel
 kernel /boot/kernel-file    # Edit it to the filename of your kernel.
-```
-
+```markdown
 In GRUB there's a concept called root. It's the disk drive or partition where you access the files, like the kernel image and modules. When booting from CD using stage2\_eltorito you don't need to set the root as it is already set to "(cd)".
 
 ## Create the .iso image
@@ -140,8 +138,7 @@ genisoimage -graft-points # ...other arguments here...
             boot/grub/menu.lst=src/grub/menu.lst
             boot/grub/stage2_eltorito=thirdparty/grub/stage2_eltorito
             modules/=build/modules/
-```
-
+```markdown
 You can use both files and folders together with the -graft-points argument.
 
 ## Solving problems
@@ -154,8 +151,7 @@ The output of mkisofs looks like this:
 
 ```makefile
 mkisofs: Uh oh, I cant find the boot image 'isofiles/boot/grub/stage2_eltorito' !
-```
-
+```cpp
 This problem arises because mkisofs/genisoimage looks for its boot image as a subdirectory of the filesystem on the CD; make sure that the path you specify starts with 'boot/' rather than the name of your ISO directory ('isofiles/' in this example).
 
 Source: [this thread](http://forum.osdev.org/viewtopic.php?t=20102 "topic:20102")

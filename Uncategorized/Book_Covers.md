@@ -9,19 +9,19 @@ Books covers related to operating system development. These are used on the [Boo
 
 The following 4 files are in this category, out of 4 total.
 
-* [![](../assets/images/89px-ISBN_0131429388.jpg)](../File/ISBN_0131429388.jpg)
+* ![![](../assets/images/89px-ISBN_0131429388.jpg)](../File/ISBN_0131429388.jpg)
 
   [ISBN 0131429388.jpg](ISBN_0131429388.jpg.md "File:ISBN 0131429388.jpg")
   758 × 1,024; 1.07 MB
-* [![](../assets/images/96px-ISBN_0201479508.jpg)](../File/ISBN_0201479508.jpg)
+* ![![](../assets/images/96px-ISBN_0201479508.jpg)](../File/ISBN_0201479508.jpg)
 
   [ISBN 0201479508.jpg](ISBN_0201479508.jpg.md "File:ISBN 0201479508.jpg")
   379 × 475; 168 KB
-* [![](../assets/images/120px-ISBN_0201544288.jpg)](../File/ISBN_0201544288.jpg)
+* ![![](../assets/images/120px-ISBN_0201544288.jpg)](../File/ISBN_0201544288.jpg)
 
   [ISBN 0201544288.jpg](ISBN_0201544288.jpg.md "File:ISBN 0201544288.jpg")
   300 × 300; 21 KB
-* [![](../assets/images/96px-ISBN_0201596164_1.jpg)](../File/ISBN_0201596164.jpg)
+* ![![](../assets/images/96px-ISBN_0201596164_1.jpg)](../File/ISBN_0201596164.jpg)
 
   [ISBN 0201596164.jpg](ISBN_0201596164.jpg.md "File:ISBN 0201596164.jpg")
   380 × 475; 29 KB

@@ -46,7 +46,7 @@ Below will attempt to explain the various concepts and parts that make up a PE f
 The PE file consists of several parts. They are briefly sumarized below, then more detail is entered on each part.
 Here are the definitions for the field types. PE files are stored in little-endian order, the same byte order as an x86.
 
-[![](../../assets/images/PEFigure1.jpg)](File/PEFigure1.jpg)
+![![](../../assets/images/PEFigure1.jpg)](File/PEFigure1.jpg)
 
 An overview of the format
 
@@ -70,8 +70,7 @@ struct PeHeader {
 	uint16_t mSizeOfOptionalHeader;
 	uint16_t mCharacteristics;
 };
-```
-
+```markdown
 ### Optional header
 
 The optional PE header follows directly after the standard PE header. It's size is specified in the PE header which you can also use to tell if the optional header exists. The optional PE header begins with a 2-byte magic code representing the architecture (0x010B for PE32, 0x020B for PE64, 0x0107 ROM). This can be used in conjunction with the machine type to see in the PE header to detect if the PE file is running on a compatible system. There are a few other useful memory-related variables including the size and virtual base of the code and data, as well as the application's version number (completely user specified, some update utilities use this to detect if a newer version is available), entry point, and how many directories there are (see below).
@@ -149,8 +148,7 @@ struct Pe32PlusOptionalHeader {
 	uint32_t mLoaderFlags;
 	uint32_t mNumberOfRvaAndSizes;
 };
-```
-
+```markdown
 ### Data Directories
 
 While technically part of the optional header and follows directly after it is a list of entries pointing to data directories (only in executable images and DLLs). Because the optional header can vary in size, you only need to pay attention to the directories that exist and you expect, since it is likely that new data directories will be added to the PE specification in the future (.Net is an example of one that was recently added). Each data directory is referenced as an 8-byte entry in the optional header. The first 4 bytes is the Relative Virtual Address, or RVA (see Sections below), of the directory, and the last 4 bytes is the size of the directory.
@@ -204,8 +202,7 @@ struct IMAGE_SECTION_HEADER { // size 40 bytes
 	uint16_t mNumberOfLinenumbers;
 	uint32_t mCharacteristics;
 };
-```
-
+```cpp
 Sometimes, especially in early PE files (Windows NT 3.1 era), mVirtualSize is 0. In that case, the virtual size can be found heuristically as follows:
 
 1. sort sections by mVirtualAddress, then by mVirtualSize
@@ -225,8 +222,7 @@ mov BYTE[aData], 0
 ret
 segment .data
 aData: db 0xFF
-```
-
+```markdown
 The *segments* will apear as *sections*. Using this it is possible to keep C and Asm seperate, as a linker will not automatically merge *.code* and *.text*, which is the normal output by C compilers.
 
 ### Position Independent Code

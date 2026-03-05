@@ -91,8 +91,7 @@ dispatch_syscall:
 .badcode:
     mov eax, -ENOSYS
     ret
-```
-
+```markdown
 Note that this assumes the syscall table to be NULL free. If there is a hole in the table, fill it with a pointer to a function returning an error code!
 
 ### Sysenter/Sysexit (Intel)

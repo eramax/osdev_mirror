@@ -79,8 +79,7 @@ port60   dw 0
    times 510-($-$$) db 0  ; fill sector w/ 0's
    dw 0xAA55        ; req'd by some BIOSes
 ;==========================================
-```
-
+```markdown
 ### print.inc
 
 Just in case it wasn't clear, we have moved the printing routines from part 4 (*dochar*, *sprint*, *cprint*, and *printreg16*) into an include file, which we will name **print.inc**.

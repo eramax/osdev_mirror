@@ -161,7 +161,7 @@ The default for the ISA bus is edge-triggered active high.
 
 Here is a diagram of the interrupt types:
 
-[![Edge vs level.png](../../assets/images/Edge_vs_level.png)](File/Edge_vs_level.png)
+![![Edge vs level.png](../../assets/images/Edge_vs_level.png)](File/Edge_vs_level.png)
 
 ## See also
 

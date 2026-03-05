@@ -50,8 +50,7 @@ ssfn_putc('e');
 ssfn_putc('l');
 ssfn_putc('l');
 ssfn_putc('o');
-```
-
+```markdown
 ## Normal Renderer
 
 There's another for user space applications. This one can render all three types of fonts, supports gzip compressed fonts, it can scale, anti-alias and kern glyphs. Has minimal libc dependencies (memset, memcmp, realloc, free) and compiles to about 28 kilobytes of code. (Just for completeness, you can compile it in total dependency-free mode if you define SSFN\_MAXLINES, but then there'll be no internal glyph cache and you must provide inflated fonts only to ssfn\_load().)

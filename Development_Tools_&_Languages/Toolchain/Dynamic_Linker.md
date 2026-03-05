@@ -39,8 +39,7 @@ if(!kmemcmp(ehdr->e_ident, ELFMAG,SELFMAG) &&
 {
    // We have a valid image with sections
 }
-```
-
+```markdown
 First we check the magic bytes and the format of the ELF64. As an extra, we also check whether it's executable and has a non-empty section table (we'll going to need it).
 
 Now let's see what the GNU toolchain does for us to find printf.
@@ -79,8 +78,7 @@ $ objdump -d test
   200184:	90                   	nop
   200185:	5d                   	pop    %rbp
   200186:	c3                   	retq
-```
-
+```markdown
 That's trivial, a rip relative addressing is used at 20017f.
 
 ### Inter-segment Calls
@@ -116,8 +114,7 @@ Compile and see what's generated.
   200210:	ff 25 4a 0e 00 00    	jmpq   *0xe4a(%rip)        # 201060 <_GLOBAL_OFFSET_TABLE_+0x18>
   200216:	68 00 00 00 00       	pushq  $0x0
   20021b:	e9 e0 ff ff ff       	jmpq   200200 <main+0x91>
-```
-
+```markdown
 What? Two more local functions? What happened here? The GNU toolchain has a concept for lazy run-time linking. That means the address is not resolved until it's referenced. To achieve that, it needs helper functions (generated to the .plt section in the text segment).
 
 When the CPU executes this code, it will first call a normal local function at 20017f. That function is one of the helpers and it's purpose is to load an address from GOT+0x18 and jump to it. By default, the value points to the next instruction, which saves 0 to stack and calls the other helper function at 200200. That one is the reference resolver, and it's job is the replace the address in GOT with a relocated address.
@@ -131,8 +128,7 @@ All that disassembly teach us two things about the dynamic linker:
 ```
 1. it has to locate and write the GOT
 2. it has two parts: load time linker and a run time resolver.
-```
-
+```markdown
 The first part runs before the thread is started and saves the second part's address and argument into GOT. On the other hand, the second part runs when the thread is already running, and saves relocated addresses into GOT. As you can see, both parts require the address of GOT. To save resources, one should not locate the GOT twice: this is where the resolver's argument came in. While you can technically insert anything into this slot in the GOT, your best bet will be to store something that will easily identify the requesting program — for instance, the address of the start of the GOT.
 
 To proceed we'll have to locate the GOT in memory and figure out what entries it has.
@@ -152,8 +148,7 @@ Section Headers:
 Symbol table .symtab contains 23 entries:
    Num:    Value          Size Type    Bind   Vis      Ndx Name
     15: 0000000000201048     0 OBJECT  LOCAL  DEFAULT   10 _GLOBAL_OFFSET_TABLE_
-```
-
+```makefile
 Symbol table shows that the GOT is at 201048. We can also see the same value in the section headers at '.got.plt'. That means we don't have to resolve symbols in order to get GOT's address which simplifies the first part. We can also learn that the GOT is 32 (0x20) bytes long in our example.
 
 Note: the address of the GOT can also be found in the dynamic section for most executable files, under an entry tagged 'DT\_PLTGOT.'
@@ -181,8 +176,7 @@ Section Headers:
 Relocation section .rela.plt at offset 0x1e8 contains 1 entries:
   Offset          Info           Type           Sym. Value    Sym. Name + Addend
 000000201060  000100000007 R_X86_64_JUMP_SLO 0000000000000000 printf + 0
-```
-
+```markdown
 How convenient that another table is also recorded in the section headers. It's called '.rela.plt' and describes exactly that. When the resolver receives control, the second parameter on the stack will be an index into this section, which is the offset (in 16-byte entries on x86-64, or 8-byte entries on 32-bit x86) of an entry like this that points to the symbol being requested.
 
 ### Where are my libraries?
@@ -200,8 +194,7 @@ Section Headers:
 Dynamic section at offset 0x220 contains 12 entries:
   Tag        Type                         Name/Value
  0x0000000000000001 (NEEDED)             Shared library: [libc.so]
-```
-
+```markdown
 Not surprising that the answer lies in the section header again. There's a table pointer called '.dynamic'. That table has several records, but what we really are interested in is the ones marked by "NEEDED".
 
 ### Symbol look up
@@ -221,8 +214,7 @@ Section Headers:
 Symbol table .dynsym contains 40 entries:
    Num:    Value          Size Type    Bind   Vis      Ndx Name
      8: 0000000100000175    93 FUNC    GLOBAL DEFAULT    1 printf
-```
-
+```cpp
 Bingo! It is 100000175 in our example.
 
 ## Gimme code!
@@ -292,8 +284,7 @@ GOT 00198000 (88 bytes), Rela 0001f760 (192 bytes, one entry 24):
  21. 000b8e00 setuid
  22. 000a3d20 __wcscoll_l
 ... lot more lines to come ...
-```
-
+```markdown
 This time it has hell a lot of functions to export, and also it imports the dynamic linker of Linux with addend offsets in the GOT.
 
 ## Summary

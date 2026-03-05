@@ -5,7 +5,7 @@ date: "9 July 2023, at 17:24."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 In installment number three of the real mode assembly bare bones series, we're covering a bit of stuff on timing, it's uses, and doing a quick skim of INT 15h.
 
@@ -29,8 +29,7 @@ That little sprig of code grabs the timer ticks since midnight in CX:DX. It's a 
  ror dx,2
  shr cx,3
  xchg dl,dh
-```
-
+```markdown
 You could use them in conjunction with some other instructions (think multiplying, adding, subtracting, etc.) to really create a random number.
 
 **Quick rundown of ticks:** There are about 18.2 timer ticks per second, and every tick, interrupt 08h is fired. int 08h calls int 1Ch, which you can use for your own personal use. I'll describe using the [IVT](../../Uncategorized/IVT.md "IVT") to program software interrupts you can call for uses like system calls and such. To time approximately one second, you can use hlt 18 times. Tip: use loop to make the resulting code smaller and more readable.

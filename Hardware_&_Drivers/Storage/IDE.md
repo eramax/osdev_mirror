@@ -103,8 +103,7 @@ If you only want to support the parallel IDE, you can use these parameters:
 
 ```erlang
 ide_initialize(0x1F0, 0x3F6, 0x170, 0x376, 0x000);
-```
-
+```markdown
 We can assume that BAR4 is 0x0 because we are not going to use it yet.
 We will return to ide\_initialize, which searches for drives connected to the IDE. Before we go into this function, we should write some support functions and definitions which will help us a lot.
 
@@ -121,8 +120,7 @@ The Command/Status Port returns a bit mask referring to the status of a channel 
 #define ATA_SR_CORR    0x04    // Corrected data
 #define ATA_SR_IDX     0x02    // Index
 #define ATA_SR_ERR     0x01    // Error
-```
-
+```markdown
 ### Errors
 
 The Features/Error Port, which returns the most recent error upon read, has these possible bit masks
@@ -136,8 +134,7 @@ The Features/Error Port, which returns the most recent error upon read, has thes
 #define ATA_ER_ABRT     0x04    // Command aborted
 #define ATA_ER_TK0NF    0x02    // Track 0 not found
 #define ATA_ER_AMNF     0x01    // No address mark
-```
-
+```markdown
 ### Commands
 
 When you write to the Command/Status port, you are executing one of the commands below.
@@ -189,8 +186,7 @@ When you select a drive, you should specify the interface type and whether it is
 
 #define ATA_MASTER     0x00
 #define ATA_SLAVE      0x01
-```
-
+```markdown
 Task File is a range of 8 ports which are offsets from BAR0 (primary channel) and/or BAR2 (secondary channel). To exemplify:
 
 * BAR0 + 0 is first port.
@@ -215,8 +211,7 @@ Task File is a range of 8 ports which are offsets from BAR0 (primary channel) an
 #define ATA_REG_CONTROL    0x0C
 #define ATA_REG_ALTSTATUS  0x0C
 #define ATA_REG_DEVADDRESS 0x0D
-```
-
+```markdown
 The ALTSTATUS/CONTROL port returns the alternate status when read and controls a channel when written to.
 
 * For the primary channel, ALTSTATUS/CONTROL port is BAR1 + 2.
@@ -248,8 +243,7 @@ The map above is the same with the secondary channel, but it uses BAR2 and BAR3 
 // Directions:
 #define      ATA_READ      0x00
 #define      ATA_WRITE     0x01
-```
-
+```markdown
 We have defined everything needed by the driver, now lets move to an important part. We said that
 
 * BAR0 is the start of the I/O ports used by the primary channel.
@@ -545,8 +539,7 @@ Notice that if bit 4 in HDDEVSEL is set to 1, we are selecting the slave drive, 
             ide_devices[i].Model);
       }
 }
-```
-
+```markdown
 ## Read/Write From ATA Drive
 
 Now we're moving to a slightly more advanced part, it is to read and write from/to an ATA drive.
@@ -565,8 +558,7 @@ else if (the LBA Sector Address > 0x0FFFFFFF)
    Use LBA48.
 else
    Use LBA28.
-```
-
+```makefile
 Reading the buffer may be done by polling or DMA.
 PIO: After sending the command to read or write sectors, we read or write to the Data Port (as words). This is the same way of reading identification space.
 DMA: After sending the command, you should wait for an IRQ, while you are waiting, Buffer is written directly to memory automatically.
@@ -594,8 +586,7 @@ We can conclude also this table:
     *   - IRQs
     *   - Polling Status   (+) // Suitable for Singletasking   
     */
-```
-
+```markdown
 There is something needed to be expressed here, I have told before that Task-File is like that:
 
 * Register 0: [Word] Data Register. (Read-Write).
@@ -635,8 +626,7 @@ Lets go into the code:
 ```cpp
 unsigned char ide_ata_access(unsigned char direction, unsigned char drive, unsigned int lba, 
                              unsigned char numsects, unsigned short selector, unsigned int edi) {
-```
-
+```markdown
 This function reads/writes sectors from ATA-Drive. If direction is 0 we are reading, else we are writing.
 
 * drive is the drive number which can be from 0 to 3.
@@ -716,8 +706,7 @@ Lets poll the Status port while the channel is busy:
    while (ide_read(channel, ATA_REG_STATUS) & ATA_SR_BSY){   
    
    } // Wait if busy.
-```
-
+```markdown
 The HDDDEVSEL register now looks like this:
 
 * Bits 0 : 3: Head Number for CHS.
@@ -826,8 +815,7 @@ Notice that after writing, we should execute the CACHE FLUSH command, and we sho
 
    return 0; // Easy, isn't it?
 }
-```
-
+```markdown
 ## Reading from an ATAPI Drive
 
 Let's move to an easier part - reading from an ATAPI drive. I will not make the function that writes to an ATAPI drive, because writing to it is very complex and is outside of the scope of this tutorial.
@@ -857,8 +845,7 @@ ide\_wait\_irq will go into a while loop, which waits for the variable ide\_irq\
 ```cpp
 unsigned char ide_atapi_read(unsigned char drive, unsigned int lba, unsigned char numsects,
           unsigned short selector, unsigned int edi) {
-```
-
+```markdown
 * drive is the drive number, which is from 0 to 3.
 * lba is the LBA address.
 * numsects is the number of sectors. It should always be 1, and if you want to read more than one sector, re-execute this function with th updated LBA address.
@@ -981,8 +968,7 @@ Now we should wait for an IRQ and poll until the Busy and DRQ bits are clear:
 
    return 0; // Easy, ... Isn't it?
 }
-```
-
+```markdown
 ## Reading from an ATA/ATAPI Drive
 
 ```cpp
@@ -1011,8 +997,7 @@ void ide_read_sectors(unsigned char drive, unsigned char numsects, unsigned int 
    }
 }
 // package[0] is an entry of an array. It contains the Error Code.
-```
-
+```markdown
 ## Writing to an ATA drive
 
 ```cpp
@@ -1038,8 +1023,7 @@ void ide_write_sectors(unsigned char drive, unsigned char numsects, unsigned int
       package[0] = ide_print_error(drive, err);
    }
 }
-```
-
+```markdown
 ## Ejecting an ATAPI Drive
 
 ```cpp

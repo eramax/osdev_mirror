@@ -33,8 +33,7 @@ If you have a v2 prom a the prom type
 
 ```asm
 boot floppy
-```
-
+```asm
 or if you have a v0 prom
 
 ```asm

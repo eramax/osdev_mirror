@@ -94,8 +94,7 @@ This is just a set of definitions common to the rest of this section. For the ou
 #define PIC1_DATA	(PIC1+1)
 #define PIC2_COMMAND	PIC2
 #define PIC2_DATA	(PIC2+1)
-```
-
+```markdown
 ### End of Interrupt
 
 Perhaps the most common command issued to the PIC chips is the *end of interrupt* (EOI) command (code 0x20). This is issued to the PIC chips at the end of an IRQ-based interrupt routine. If the IRQ came from the Master PIC, it is sufficient to issue this command only to the Master PIC; however if the IRQ came from the Slave PIC, it is necessary to issue the command to both PIC chips.
@@ -110,8 +109,7 @@ void PIC_sendEOI(uint8_t irq)
 	
 	outb(PIC1_COMMAND,PIC_EOI);
 }
-```
-
+```markdown
 ### Initialisation
 
 When you enter protected mode (or even before hand, if you're not using [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB")) the first command you will need to give the two PICs is the initialise command (code 0x11). This command makes the PIC wait for 3 extra "initialisation words" on the data port. These bytes give the PIC:
@@ -168,8 +166,7 @@ void PIC_remap(int offset1, int offset2)
 	outb(PIC1_DATA, 0);
 	outb(PIC2_DATA, 0);
 }
-```
-
+```markdown
 *Note the presence of io\_wait() calls, on older machines its necessary to give the PIC some time to react to commands as they might not be processed quickly.*
 
 ## Disabling
@@ -181,8 +178,7 @@ void PIC_disable(void) {
     outb(PIC1_DATA, 0xff);
     outb(PIC2_DATA, 0xff);
 }
-```
-
+```markdown
 ## Masking
 
 The PIC has an internal register called the IMR, or the Interrupt Mask Register. It is 8 bits wide. This register is a bitmap of the request lines going into the PIC. When a bit is set, the PIC ignores the request and continues normal operation. Note that setting the mask on a higher request line will not affect a lower line. Masking IRQ2 will cause the Slave PIC to stop raising IRQs.
@@ -217,8 +213,7 @@ void IRQ_clear_mask(uint8_t IRQline) {
     value = inb(port) & ~(1 << IRQline);
     outb(port, value);        
 }
-```
-
+```markdown
 ## ISR and IRR
 
 The PIC chip has two interrupt status registers: the In-Service Register (ISR) and the Interrupt Request Register (IRR). The ISR tells us which interrupts are being serviced, meaning IRQs sent to the CPU. The IRR tells us which interrupts have been raised. Based on the interrupt mask (IMR), the PIC will send interrupts from the IRR to the CPU, at which point they are marked in the ISR.

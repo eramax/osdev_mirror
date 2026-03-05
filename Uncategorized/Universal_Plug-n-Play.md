@@ -27,8 +27,7 @@ HOST: 239.255.255.250:1900
 LOCATION: http://100.100.100.100/Device.xml
 NT: upnp:rootdevice
 NTS: ssdp:alive
-```
-
+```markdown
 ## Device Information
 
 Further information about the device can be retrieved by sending an HTTP GET request to the URL specified in the LOCATION header. The HTTP content that is returned will contain information about the device, and any services provided by the device. Each service has a unique Service Type that can be used to determine the exact functionality supported by the service, as well as a more generic Service ID that can be used as a fallback service classification for compatibility.
@@ -90,8 +89,7 @@ An example device definition document is shown below:
 		</serviceList>
 	</device>
 </root>
-```
-
+```markdown
 ## Service Information
 
 Further information concerning a service can be retrieved by sending an HTTP GET request to the URL specified in the SCPDURL field of the service listed in the device definition XML document. This URL may be a relative URL from the LOCATION field in the NOTIFY message sent by the device, or it may be a full URL if it starts with "http".
@@ -204,8 +202,7 @@ The Action List section lists all of the methods that can be invoked on the serv
 		</stateVariable>
 	</serviceStateTable>
 </scpd>
-```
-
+```markdown
 ## Invoking Actions
 
 Actions listed in the service definition XML document can be invoked by sending a HTTP POST request containing a SOAP envelope with the desired Action and any arguments defined in the service definition XML document. The device will perform the requested action and return a SOAP envelope containing any OUT parameter values defined in the service definition XML document.

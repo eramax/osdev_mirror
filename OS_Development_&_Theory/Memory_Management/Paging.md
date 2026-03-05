@@ -7,7 +7,7 @@ date: "21 October 2025, at 17:23."
 | --- | --- |
 | The factual accuracy of this article or section is [disputed](../../Uncategorized/Disputed_Pages.md "Category:Disputed Pages"). Please see the relevant discussion on the [talk page](Paging_1.md "Talk:Paging"). |  |
 
-[![](../../assets/images/467px-Paging_Structure.gif)](File/Paging_Structure.gif)
+![![](../../assets/images/467px-Paging_Structure.gif)](File/Paging_Structure.gif)
 
 x86 Paging Structure
 
@@ -58,7 +58,7 @@ Translation of a virtual address into a physical address first involves dividing
 
 The topmost paging structure is the page directory. It is essentially an array of page directory entries that take the following form.
 
-[![](../../assets/images/Page_directory_entry.png)](File/Page_directory_entry.png)
+![![](../../assets/images/Page_directory_entry.png)](File/Page_directory_entry.png)
 
 A Page Directory Entry
 
@@ -77,7 +77,7 @@ When PS=0, the page table address field represents the physical address of the p
 
 The remaining bits 9 through 11 (if PS=0, also bits 6 & 8) are not used by the processor, and are free for the OS to store some of its own accounting information. In addition, when P is not set, the processor ignores the rest of the entry and you can use all remaining 31 bits for extra information, like recording where the page has ended up in swap space. When changing the accessed or dirty bits from 1 to 0 while an entry is marked as present, it's recommended to invalidate the associated page. Otherwise, the processor may not set those bits upon subsequent read/writes due to TLB caching.
 
-[![](../../assets/images/Page_table_entry.png)](File/Page_table_entry.png)
+![![](../../assets/images/Page_table_entry.png)](File/Page_table_entry.png)
 
 A Page Table Entry
 
@@ -105,11 +105,10 @@ Say the kernel is loaded to 0x100000. However, it needed to be remapped to 0xC00
       inc eax
       cmp eax, 1024
       jne .fill_table
-```
-
+```markdown
 ## 64-Bit Paging
 
-[![](../../assets/images/300px-64-bit_page_tables1.png)](File/64-bit_page_tables1.png)
+![![](../../assets/images/300px-64-bit_page_tables1.png)](File/64-bit_page_tables1.png)
 
 Page map table entry structure (non-page-sized)
 
@@ -119,7 +118,7 @@ Virtual addresses in 64-bit mode must be **canonical**, that is, the upper bits 
 
 ### Page Map Table Entries
 
-[![](../../assets/images/300px-64-bit_page_tables2.png)](File/64-bit_page_tables2.png)
+![![](../../assets/images/300px-64-bit_page_tables2.png)](File/64-bit_page_tables2.png)
 
 Page map table entry structure (page-sized)
 
@@ -152,8 +151,7 @@ Enabling paging is actually very simple. All that is needed is to load CR3 with 
  mov eax, cr0
  or eax, 0x80000001
  mov cr0, eax
-```
-
+```makefile
 Note: setting the paging flag when the protection flag is clear causes a [general protection exception](../Interrupts/Exceptions.md "Exceptions"). Also, once paging has been enabled, any attempt to enable long mode by setting LME (bit 8) of the [EFER register](../../Architecture/x86/CPU_Registers_x86-64.md "CPU Registers x86-64") will trigger a [GPF](../Interrupts/Exceptions.md "Exceptions"). The CR0.PG must first be cleared before EFER.LME can be set.
 
 If you want to set pages as read-only for both userspace and supervisor, replace 0x80000001 above with 0x80010001, which also sets the WP bit.
@@ -164,8 +162,7 @@ To enable PSE (4 MiB pages) the following code is required.
  mov eax, cr4
  or eax, 0x00000010
  mov cr4, eax
-```
-
+```markdown
 ### 64-bit Paging
 
 Enabling paging in long mode requires a few more additional steps. Since it is not possible to enter long mode without paging with PAE active, the order in which one enables the bits are important. Firstly, paging must not be active (i.e. CR0.PG must be cleared.) Then, CR4.PAE (bit 5) and EFER.LME (bit 8 of MSR 0xC0000080) are set. If 57-bit virtual addresses are to be enabled, then CR4.LA57 (bit 12) is set. Finally, CR0.PG is set to enable paging.
@@ -211,8 +208,7 @@ Enabling paging in long mode requires a few more additional steps. Since it is n
 reloadCS:
   hlt   ; Done. Replace these lines with your own code
   jmp reloadCS
-```
-
+```markdown
 Once paging has been enabled, you cannot switch from 4-level paging to 5-level paging (and vice-versa) directly. The same is true for switching to legacy 32-bit paging. You must first disable paging by clearing CR0.PG before making changes. Failure to do so will result in a [general protection fault](../Interrupts/Exceptions.md "Exceptions").
 
 ## Physical Address Extension
@@ -233,7 +229,7 @@ Due to the simplicity in the design of paging, it has many uses.
 
 In a paged system, each process may execute in its own area of memory, without any chance of affecting any other process's memory, or the kernel's. Two or more processes may opt to share memory by mapping the same physical page(s) to addresses in their own address spaces. The virtual address of each mapping do not need to be the same. Consequently, a virtual address in one address space won't point to the same data in other address spaces, in general.
 
-[![](../../assets/images/Virtual_memory.png)](File/Virtual_memory.png)
+![![](../../assets/images/Virtual_memory.png)](File/Virtual_memory.png)
 
 paging illustrated: two process with different views of the same physical memory
 
@@ -287,8 +283,7 @@ void map_page(void *physaddr, void *virtualaddr, unsigned int flags) {
     // Now you need to flush the entry in the TLB
     // or you might not notice the change.
 }
-```
-
+```markdown
 Unmapping an entry is essentially the same as above, but instead of assigning the `pt[ptindex]` a value, you set it to 0x00000000 (i.e. not present). When the entire page table is empty, you may want to remove it and mark the page directory entry 'not present'. Of course you don't need the 'flags' or 'physaddr' for unmapping.
 
 ## Page Faults
@@ -322,8 +317,7 @@ US RW  P - Description
 1  0  1 - User process tried to read a page and caused a protection fault
 1  1  0 - User process tried to write to a non-present page entry
 1  1  1 - User process tried to write a page and caused a protection fault
-```
-
+```markdown
 When the CPU fires a page-not-present exception the CR2 register is populated with the linear address that caused the exception. The upper 10 bits specify the page directory entry (PDE) and the middle 10 bits specify the page table entry (PTE). First check the PDE and see if it's present bit is set, if not setup a page table and point the PDE to the base address of the page table, set the present bit and iretd. If the PDE is present then the present bit of the PTE will be cleared. You'll need to map some physical memory to the page table, set the present bit and then iretd to continue processing.
 
 ## INVLPG

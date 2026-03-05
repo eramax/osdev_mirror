@@ -87,8 +87,7 @@ checkCPUID:
     .supported:
         mov ax, 1
         ret
-```
-
+```markdown
 ### Checking for long mode support
 
 The presence of long mode can only be detected using the extended functions of CPUID, which aren't supported on every processor. Because of this, it's necessary to check if the extended function that checks long mode support is available:
@@ -119,8 +118,7 @@ CPUID_EDX_EXT_FEAT_LM equ 1 << 29   ; if this is set, the CPU supports long mode
     cpuid
     test edx, CPUID_EDX_EXT_FEAT_LM
     jz .NoLongMode
-```
-
+```markdown
 ## Entering Long Mode
 
 Entering long mode can be done from both real mode and protected mode, however only protected mode is covered in the Intel and AMD64 manuals; early AMD documentation explains how this process works from real mode as well.
@@ -140,8 +138,7 @@ disablePaging32:
     and eax, ~CR0_PAGING
     mov cr0, eax
     ret
-```
-
+```markdown
 64-bit paging uses PAE paging with an extra level, which includes (in order of distance from the root):
 
 * A Page Map Level 4 Table (PML4T), which replaces the PDPT as the root of PAE paging
@@ -218,8 +215,7 @@ CR4_PAE_ENABLE equ 1 << 5
     mov eax, cr4
     or eax, CR4_PAE_ENABLE
     mov cr4, eax
-```
-
+```cpp
 Now paging is set up, but it isn't enabled yet.
 
 ### Future of x86-64 - the PML5
@@ -246,8 +242,7 @@ BITS 32
 mov eax, cr4
 or eax, CR4_LA57
 mov cr4, eax
-```
-
+```markdown
 Note that attempting to set CR4.LA57 while EFER.LMA=1 causes a #GP general protection fault. You therefore need to drop into protected mode or set up 5 level paging before entering long mode in the first place.
 
 ### The Switch to compatibility mode
@@ -274,8 +269,7 @@ CR0_PG_ENABLE equ 1 << 31
     or eax, CR0_PG_ENABLE | CR0_PM_ENABLE   ; ensuring that PM is set will allow for jumping
                                             ; from real mode to compatibility mode directly
     mov cr0, eax
-```
-
+```markdown
 And compatibility mode is now enabled.
 
 ## Entering the 64-bit Submode
@@ -325,8 +319,7 @@ A 4GiB limit for code is needed because the processor will make a last limit che
 ```asm
     lgdt [GDT.Pointer]
     jmp GDT.Code:Realm64
-```
-
+```markdown
 ### Sample
 
 The next step would probably be to load kernel code written in C, or some simpler code to test everything out. Clearing the screen would look like:

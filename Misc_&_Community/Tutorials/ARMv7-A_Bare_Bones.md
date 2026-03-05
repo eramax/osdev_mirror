@@ -13,7 +13,7 @@ date: "10 September 2018, at 04:53."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -109,8 +109,7 @@ SECTIONS {
     . += 0x10000;
     STACK_TOP = .;
 }
-```
-
+```markdown
 ## Building and Running
 
 ```

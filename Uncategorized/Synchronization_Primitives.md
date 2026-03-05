@@ -51,8 +51,7 @@ Note that a general semaphore can do much more than just guaranteeing mutual exc
    queue[last_written]=m; last_written=(last_written+1)%N;
    messages.signal();
  }
-```
-
+```markdown
 ## Mutexes
 
 A variant on this, called a *binary semaphore* uses a boolean value instead of an integer. In that case, *p* tests the value of the semaphore, and if it is true, sets it to false, and if false, waits. The binary *v* function checks the waiting queue, and if it is empty, set the semaphore to true; otherwise, it indicates to the scheduler to wake the next queued process.

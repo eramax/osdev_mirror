@@ -5,7 +5,7 @@ date: "10 July 2023, at 18:00."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 This tutorial will discuss implementing your own Standard C Library (libc). While implementing a minimal subset for kernel use is easy, it is considerably more work to implement sufficient functionality to port third party programs. You may wish to save yourself the effort and port an [existing C library](C_Library.md "C Library"). Before going ahead, you may wish to create a [OS Specific Toolchain](../Toolchain/OS_Specific_Toolchain.md "OS Specific Toolchain"), which will allow us more control of the compiler. Note that this tutorial is somewhat ELF-specific, although the relevant details can be adapted to other platforms. This tutorial also contains information on how to adapt your GCC cross-toolchain to your operating system.
 
@@ -79,8 +79,7 @@ _start:
 	movl %eax, %edi
 	call exit
 .size _start, . - _start
-```
-
+```markdown
 This implementation is careful to set up the end of the stack frame linked list. If you compile your files without optimization or you use -fno-omit-frame-pointer, then each function adds itself to this linked list. This is very useful if you wish to add calltracing support. In that case, you'll need to know when you have reached the end, which is why we add an explicit zero in the above code..
 
 Next the \_start function calls initialize\_standard\_library. Note how the program loader register usage nicely fits the x86\_64 SysV calling convention, and how the initialize\_standard\_library(int argc, char\* argv[], int envc, char\* envp[]) function accepts the same arguments as \_start. We save the argc and argv variables, because we'll need them in a moment when we call main. How initialize\_standard\_library is implemented is up to you, but normally it sets environ to envp, sets up stdin, stdout, and stderr, the heap, and whatever needs to be done.
@@ -111,8 +110,7 @@ _fini:
    push %rbp
    movq %rsp, %rbp
    /* gcc will nicely put the contents of crtbegin.o's .fini section here. */
-```
-
+```asm
 and a simple implementation of crtn.s will be (x86\_64):
 
 ```asm
@@ -125,8 +123,7 @@ and a simple implementation of crtn.s will be (x86\_64):
    /* gcc will nicely put the contents of crtend.o's .fini section here. */
    popq %rbp
    ret
-```
-
+```markdown
 Finally, you simply need to assemble your crt0.o, crti.o, and crtn.o files and install them in your system library directory. Your \_start function is now able to set up the standard library, call the global constructors, and call exit(main(argc, argv)). Don't forget to call your \_fini function in your exit function, or the global destructors won't be run, leading to subtle bugs.
 
 ## Implementing
@@ -156,8 +153,7 @@ C library headers conventionally use include guards to prevent multiple declarat
 /* ... */
 
 #endif
-```
-
+```markdown
 ## Repeated Declarations
 
 The occasional poor design of the C standard library has lead to the requirement that some declarations must be repeated in multiple header files. Worse, if a header needs the FILE declaration from stdio.h, it is not allowed to include stdio.h because of namespace polution. This leads to a multiple maintaince problem and can be dangerous if you update the declaration in one place and forget to do it in another. If you have a look at GNU libc's stdio.h header, you will discover a maze of #ifdefs and #define \_\_need\_FILE preprocessor magic that allows you to #define \_\_need\_FILE #include <stdio.h> and then get *only* the declaration of FILE. While this works, it is very ugly and grows horribly in complexity.
@@ -174,8 +170,7 @@ Traditionally C++ programs can use the C headers, even though such headers are w
 /* Don't assume anything about the header files.  */
 #undef  NO_IMPLICIT_EXTERN_C
 #define NO_IMPLICIT_EXTERN_C	1
-```
-
+```cpp
 **For GCC versions >= 9**, [this patch](https://patchwork.ozlabs.org/patch/934478/) changed the behaviour; they have made NO\_IMPLICIT\_EXTERN\_C a so-called "poisoned identifier", so compiling your OS-specific toolchain will fail. If you read the linked patch above, you will realise that they decided to invert the behaviour, such that system headers are assumed to understand C++ by default. So, in theory, you do not need those two lines above at all, and it should Just Work (tm).
 
 If, instead, your system headers indeed *do not* support C++ (why?), you can #define SYSTEM\_IMPLICIT\_EXTERN\_C 1, as they have done for AIX.

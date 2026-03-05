@@ -48,8 +48,7 @@ struct css_ccw1 {
   uint16_t count;
   uint32_t addr;
 } __attribute__((packed));
-```
-
+```markdown
 ## Command types
 
 ### SEEK (0x07)
@@ -96,8 +95,7 @@ int css_start_channel(
         : "cc", "memory");
     return cc >> 28;
 }
-```
-
+```markdown
 ### Store Channel
 
 ```cpp
@@ -117,8 +115,7 @@ int css_store_channel(
         : "cc", "memory");
     return cc >> 28;
 }
-```
-
+```markdown
 ### Modify Channel
 
 Modify channel parameters.
@@ -140,8 +137,7 @@ int css_modify_channel(
         : "cc", "memory");
     return cc >> 28;
 }
-```
-
+```markdown
 ### Test Channel
 
 Usually used to obtain the status of a device after an execution/action.

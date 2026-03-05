@@ -34,7 +34,7 @@ date: "30 December 2024, at 14:15."
 
 ## Introduction
 
-[![](../../assets/images/Vfs_diagram.png)](File/Vfs_diagram.png)
+![![](../../assets/images/Vfs_diagram.png)](File/Vfs_diagram.png)
 
 VFS in relation to kernel
 

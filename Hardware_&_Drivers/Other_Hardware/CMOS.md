@@ -261,8 +261,7 @@ ReadFromCMOS (unsigned char array [])
        array[index] = tvalue;
    }
 }
-```
-
+```markdown
 ### Writing to the CMOS
 
 ```cpp
@@ -285,8 +284,7 @@ WriteTOCMOS(unsigned char array[])
       }
    }
 }
-```
-
+```markdown
 ### Reading All RTC Time and Date Registers
 
 ```cpp

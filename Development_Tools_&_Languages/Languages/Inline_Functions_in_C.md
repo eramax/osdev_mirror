@@ -24,8 +24,7 @@ inline long something(long i)
 ```cpp
 #include "example1.h"
 extern inline long something(long i);
-```
-
+```markdown
 This way, the compiler inlines the function if possible, but additionally allocates a name or reference that points to the specific implementation, in case a call is needed when inlining is not possible.
 
 ## Solution 2

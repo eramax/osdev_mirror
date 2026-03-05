@@ -51,8 +51,7 @@ struct SRAT
     
     uint8_t reserved[12];
 } __attribute__((packed));
-```
-
+```markdown
 This header structure (48 bytes) is then followed by a list of Static Resource Allocation Structures. There are 3 types of SRAS:
 
 | Type | Name |
@@ -77,8 +76,7 @@ struct SRAT_proc_lapic_struct
     uint8_t hi_DM[3];  // Bits [8:31] of the proximity domain
     uint32_t _CDM;     // The clock domain which the processor belongs to (more jargon)
 } __attribute__((packed));
-```
-
+```markdown
 And here's for (drumroll please) the utterly mind-blowing flags:
 
 | Field name | Field bit width | Bit offset | Description |
@@ -108,8 +106,7 @@ struct SRAT_mem_struct
     uint32_t flags;       // Flags
     uint8_t reserved3[8]; // Reserved
 } __attribute__ ((packed));
-```
-
+```yaml
 Flags:
 
 | Field name | Field bit width | Bit offset | Description |

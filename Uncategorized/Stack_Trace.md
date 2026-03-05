@@ -43,8 +43,7 @@ mov $stack_end, %esp ; Initialize %esp
 ...
 xor %ebp, %ebp       ; Set %ebp to NULL
 call kmain           ; According to calling convention, kmain will save %ebp (=NULL) to the stack
-```
-
+```markdown
 With this, stack tracers will see the NULL %ebp as the end of the trace.
 
 ### Assembly Implementation

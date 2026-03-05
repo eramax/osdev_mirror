@@ -148,8 +148,7 @@ get_a20_state:
 	
 	.BufferBelowMB:	db 0
 	.BufferOverMB	db 0
-```
-
+```markdown
 ### Testing The A20 Line From Protected Mode
 
 When in Protected Mode it's easier to test A20 because you can access A20's set memory addresses using any odd megabyte address and compare it to it's even megabyte neighbor.
@@ -176,8 +175,7 @@ ret               ;if equivalent , the A20 line is cleared.
 
 A20_on:
 ; *your code from here*
-```
-
+```markdown
 ## Enabling
 
 There are several sources that enable A20, commonly each of the inputs are or'ed together to form the A20 enable signal. This means that using one method (if supported by the chipset) is enough to enable A20. If you want to disable A20, you might have to disable all present sources. Always make sure that the A20 has the requested state by testing the line as described above.
@@ -213,8 +211,7 @@ void init_A20(void)
 
    enable_ints();
 }
-```
-
+```asm
 or in [assembly](../../Development_Tools_&_Languages/Languages/Assembly.md "Assembly")
 
 ```bash
@@ -267,8 +264,7 @@ a20wait2:                       ; wait until response byte has arrived
         test    al,1
         jz      a20wait2
         ret
-```
-
+```markdown
 ### Fast A20 Gate
 
 On most newer computers starting with the IBM PS/2, the chipset has a FAST A20 option that can quickly enable the A20 line. To enable A20 this way, there is no need for delay loops or polling, just 3 simple instructions.
@@ -277,8 +273,7 @@ On most newer computers starting with the IBM PS/2, the chipset has a FAST A20 o
 in al, 0x92
 or al, 2
 out 0x92, al
-```
-
+```cpp
 As mentioned at [the see also site](http://www.win.tue.nl/~aeb/linux/kbd/A20.html), it would be best to do the write only when necessary, and to make sure bit 0 is 0, as it is used for fast reset. An example follows:
 
 ```asm
@@ -289,8 +284,7 @@ or al, 2
 and al, 0xFE
 out 0x92, al
 after:
-```
-
+```markdown
 However, the Fast A20 method is not supported everywhere and there is no reliable way to tell if it will have some effect or not on a given system. Even worse, on some systems, it may actually do something else like blanking the screen, so it should be used only after the [BIOS](../../Booting_&_Firmware/Firmware/BIOS.md "BIOS") has reported that FAST A20 is available. Code for systems lacking FAST A20 support is also needed, so relying only on this method is discouraged. Also, on some chipsets you might have to enable Fast A20 support in the BIOS configuration screen.
 
 ### INT 15
@@ -322,8 +316,7 @@ cmp     ah,0
 jnz     a20_failed              ;couldn't activate the gate
 
 a20_activated:                  ;go on
-```
-
+```markdown
 If only one interrupt fails, you will have to use another method. (See below.)
 
 ### Access of 0xee
@@ -347,8 +340,7 @@ Disable A20:
 
 ```ada
 out 0xee,al
-```
-
+```markdown
 **NOTE** that it doesn't matter what AL contains when writing and AL is undefined while reading (to / from port 0xee)
 
 ### Recommended Method

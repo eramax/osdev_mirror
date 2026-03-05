@@ -101,8 +101,7 @@ This definition is not a type, it is a macro that specifies that a function must
 
 ```
 #define EfiApi __attribute__(ms_abi)
-```
-
+```markdown
 ## Using the Runtime Services
 
 Now that you have a pointer, you can now start calling UEFI functions.

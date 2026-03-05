@@ -13,7 +13,7 @@ date: "22 June 2025, at 03:28."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 |  |
 | --- |
@@ -76,8 +76,7 @@ An example might be as follows (for an x86\_64 platform):
     "ld.lld": ["--script=<your linker script>"]
   }
 }
-```
-
+```markdown
 Please note that you also need to provide a linker script. This is more or less analogous to what you could provide for a kernel built in a more conventional language like C. This is pretty dependent on which executable format and which bootloader you use (among other things), so this isn't listed here.
 
 ## A minimal executable

@@ -134,8 +134,7 @@ Produce ISO 9660 filesystem image ./bootable.iso :
 $prog -R -J -c boot/bootcat \
       -b boot/loader.sys -no-emul-boot -boot-load-size 4 \
       -o ./bootable.iso ./prepared_for_iso
-```
-
+```kotlin
 **-c boot/bootcat** - Makes the Boot Catalog accessible as
 data file.
 
@@ -220,8 +219,7 @@ xorriso -as mkisofs \
   ... \
   ./boot1 \
   ...
-```
-
+```swift
 Option -eltorito-alt-boot separates the settings
 for the BIOS boot image (-b) from those for the EFI
 boot image (-e).

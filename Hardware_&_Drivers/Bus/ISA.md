@@ -98,8 +98,7 @@ Key:
  DB     0xDF,0x6F,0x37,0x1B,0x0D,0x86,0xC3,0x61
  DB     0xB0,0x58,0x2C,0x16,0x8B,0x45,0xA2,0xD1
  DB     0xE8,0x74,0x3A,0x9D,0xCE,0xE7,0x73,0x39
-```
-
+```markdown
 AMD recommends (PCnet-ISA II 3) disabling interrupts while performing the IO operation to prevent anything else from interfering (as shown above). No other ports should be accessed. Although not mentioned in the original specification, it is also recommended by AMD to **send it twice** in case the key is not received the first time.
 
 ## Isolation and CSNs

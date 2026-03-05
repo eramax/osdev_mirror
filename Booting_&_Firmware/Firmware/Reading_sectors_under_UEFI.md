@@ -51,8 +51,7 @@ for (i = 0; i < handle_size / sizeof(EFI_HANDLE); i++) {
         continue;
     /* TODO: do something with that device. */
 }
-```
-
+```markdown
 ## Loading Raw Sectors
 
 The "bio" interface inside the iteration above refers to one particular device. You can use that interface to load sectors from that device quite easily:

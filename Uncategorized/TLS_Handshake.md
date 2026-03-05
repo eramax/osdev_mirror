@@ -35,8 +35,7 @@ typedef struct __attribute__((packed)) {
 	uint16_t version;
 	uint16_t length;
 } TLSRecord;
-```
-
+```markdown
 This header may be followed by another TLS header, such as a TLS Handshake header. Like for a TCP connection, a TLS connection starts with a handshake between the client and the server:
 
 * The client sends a Client Hello message, including a list of 32-byte list of random data and the list of its supported cipher suites. In our example we only send one supported cipher suite (code 0x0033)
@@ -76,8 +75,7 @@ Here is an example of a Client Hello message:
 ...
 01e0   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 01f0   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-```
-
+```markdown
 * 0x01: Client Hello handshake type
 * 0x0001FC: size=508 (512-4)
 * 0x0303: TLS 1.2
@@ -134,8 +132,7 @@ Here is a sample Server Hello message:
 0030   5d 4f ac 53 49 29 25 ec 29 a8 b7 23 fa ef 24 d4
 0040   47 2e 90 7b 99 36 2b 00 33 00 00 05 ff 01 00 01
 0050   00
-```
-
+```markdown
 * 0x02: Handshake type=Server Hello
 * 0x00004D: length=77
 * 0x0303: TLS version 1.2
@@ -197,8 +194,7 @@ server_write_key = keys[56:72]
 # The IVs are always 16 bytes because AES encrypts blocks of 16 bytes
 client_write_IV = keys[72:88]
 server_write_IV = keys[88:104]
-```
-
+```markdown
 Note how different secret keys are used for the client and for the server, as well as for encryption and to compute the MAC.
 
 ## Server Key Exchange Message
@@ -226,8 +222,7 @@ typedef struct __attribute__((packed)) {
 	uint8_t handshake_type;  // 0x0E
 	uint8_t length[3];  // 0x000000
 } TLSServerHelloDone;
-```
-
+```markdown
 ## Client Key Exchange Message
 
 The client then sends its key exchange parameters: pubKey=gx
@@ -250,8 +245,7 @@ typedef struct __attribute__((packed)) {
 	uint8_t length;  // 0x01
         uint8_t content;  // 0x01
 } TLSChangeCipherSpec;
-```
-
+```markdown
 ## Another Key Exchange: Elliptical Curve Diffie Hellman Ephemeral
 
 If Diffie-Hellman is a very powerful algorithm, it requires very large numbers to be considered secure (1024-bit at minimum). A variant is Elliptical Curve Diffie-Hellman, which is much harder to break even with 256-bit numbers. Numerous TLS cipher suites now rely on the ECDHE\_RSA key exchange instead of DHE\_RSA, like in the TLS\_ECDHE\_RSA\_WITH\_AES\_128\_CBC\_SHA cipher suite.
@@ -285,8 +279,7 @@ client_pubKey = curve.g * client_secret
 server_pubKey = ...
 
 premaster_secret = (server_pubKey * client_secret).x
-```
-
+```cpp
 ## Another Key Exchange: RSA
 
 The RSA key exchange is by today's standard an old key exchange protocol and does not provide forward secrecy. It is however simpler to implement than ECDHE and still supported by multiple sites (for example, Google supports the RSA key exchange but not the simple Diffie-Hellman key exchange).

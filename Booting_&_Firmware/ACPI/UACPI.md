@@ -118,8 +118,7 @@ int acpi_init(void) {
      */
     return 0;
 }
-```
-
+```markdown
 ## Code examples
 
 ### Namespace Enumeration & Finding Devices
@@ -174,8 +173,7 @@ void find_acpi_devices(void) {
     find_power_button();
     // ...and more
 }
-```
-
+```markdown
 As you can see it's a very simple approach, but it has lots of drawbacks:
 
 * Very slow: we have to enumerate the entire namespace every time
@@ -311,8 +309,7 @@ void acpi_bus_enumerate()
         UACPI_OBJECT_DEVICE_BIT, UACPI_MAX_DEPTH_ANY, UACPI_NULL
     );
 }
-```
-
+```markdown
 As you can see above, this approach is more scalable, faster, and involves way less code duplication.
 It does require a lot mode code and design to get going initially though.
 
@@ -358,8 +355,7 @@ int system_shutdown(void) {
      */
     return 0;
 }
-```
-
+```markdown
 ### Hooking Up the Power Button
 
 The example below hooks up the power button press using a fixed event callback.

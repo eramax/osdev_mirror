@@ -7,7 +7,7 @@ This brief tutorial is about how to create your own bootable CD. For information
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 ## Requirements
 

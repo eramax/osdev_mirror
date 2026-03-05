@@ -68,8 +68,7 @@ inode_addr root_dir;
 inode_addr indices;
 int32 pad[8];
 } disk_super_block;
-```
-
+```markdown
 * `name` The human-readable name (volume label) of the BeFS filesystem, limited to 32 characters.
 * `magic1` First magic number (0x42465331, ASCII "BFS1") used to identify a valid BeFS superblock.
 * `fs_byte_order` Indicates the byte order of the filesystem.

@@ -23,8 +23,7 @@ Most of the time you won't need to worry about returning from the interrupt, as 
 
 ```cpp
 void swi_handler () __attribute__((interrupt));
-```
-
+```markdown
 ## Creating System Calls
 
 ```asm

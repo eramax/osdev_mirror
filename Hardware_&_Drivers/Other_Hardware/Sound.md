@@ -7,7 +7,7 @@ date: "6 June 2024, at 17:17."
 | --- | --- |
 | [This page is under construction!](../../Uncategorized/Under_Construction.png.md "This page is under construction!") This page or section is a work in progress and may thus be incomplete. Its content may be changed in the near future. |  |
 
-[![](../../assets/images/Old_Sound_Card.jpg)](File/Old_Sound_Card.jpg)
+![![](../../assets/images/Old_Sound_Card.jpg)](File/Old_Sound_Card.jpg)
 
 An example of an older-style PCI sound card
 
@@ -57,7 +57,7 @@ Software mixing all sounds has several advantages for very little CPU overhead:
 
 #### The Simple Approach
 
-[![Really Simple Audio Architecture.png](../../assets/images/Really_Simple_Audio_Architecture.png)](File/Really_Simple_Audio_Architecture.png)
+![![Really Simple Audio Architecture.png](../../assets/images/Really_Simple_Audio_Architecture.png)](File/Really_Simple_Audio_Architecture.png)
 
 This is the simplest of all architectures: a single application dealing with a single device through a single device driver. This would work well with a UNIX-based philosophy: read(), write() and ioctl() all have immediate and obvious effects. The application can read a number of samples from the sound device, process them (perhaps recording them to disk, adding a reverb, etc), and then write the resulting sound samples back out onto the device's speaker port.
 

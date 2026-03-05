@@ -54,8 +54,7 @@ typedef struct {
 	udi_ubit8_t filter_list_length;
 	udi_ubit8_t parent_ID;
 } udi_enumerate_cb_t;
-```
-
+```markdown
 ### Device Instance Attributes
 
 When a UDI driver enumerates its child devices to the kernel, it does so using a series of named "instance attributes". The particular attributes returned by the driver for the child device depend on the type of device that the parent is: for example, if the parent is a PCI bus, then it would return attributes that describe a PCI device. If the parent device is an ISA root bus device, it would return attributes that best describe an ISA device.
@@ -137,8 +136,7 @@ device 201 2 \
    sysbus_io_addr_hi  0x0 \
    sysbus_io_size     0x8 \
    sysbus_intr0       16
-```
-
+```markdown
 The above is an example udiprops which has been constructed on the fly to meet the needs of this article. It is simplified to the extent of being non-compliant, so that the bare minimum information needed to enable a kernel to match a driver against instance attributes can be explained. That said, a few extra lines have been added (name, supplier, contact) to make it look more wholesome. It demonstrates declaration of a single driver that supports multiple different devices (model 1 and model 2), and shows how to declare a single device that can be found on multiple buses (Model 2 can be found on the PCI bus or the ISA bus, as is very common for VGA devices).
 
 #### "Device" lines in udiprops

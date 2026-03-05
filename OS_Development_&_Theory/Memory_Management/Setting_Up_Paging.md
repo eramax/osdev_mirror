@@ -5,7 +5,7 @@ date: "6 February 2023, at 17:38."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |  |
 | --- | --- |
@@ -59,8 +59,7 @@ for(i = 0; i < 1024; i++)
     //   Not Present: The page table is not present
     page_directory[i] = 0x00000002;
 }
-```
-
+```markdown
 A page is "not present" when it's not (intended to be) used. If the MMU finds one, it will Page Fault. Non-present pages are useful for techniques such as Lazy Loading. It's also used when a page has been swapped to disk, so the Page Fault is not interpreted as an error by the OS. To the OS, it means someone needs a page it swapped to disk, so it is restored. A page fault over a page that was never swapped is a error by which the OS has a reason to kill the process.
 
 ### Creating Your First Page Table
@@ -87,8 +86,7 @@ for(i = 0; i < 1024; i++)
     // Those bits are used by the attributes ;)
     first_page_table[i] = (i * 0x1000) | 3; // attributes: supervisor level, read/write, present.
 }
-```
-
+```markdown
 ### Put the Page Table in the Page Directory
 
 The third step is to put the newly created page table into our blank page directory. We do this by setting the first entry in the page directory to the address of our page table.
@@ -96,8 +94,7 @@ The third step is to put the newly created page table into our blank page direct
 ```cpp
 // attributes: supervisor level, read/write, present
 page_directory[0] = ((unsigned int)first_page_table) | 3;
-```
-
+```markdown
 ### Enable Paging
 
 The final step is to actually enable paging. First we tell the processor where to find our page directory by putting it's address into the CR3 register. Because C code cannot directly access the computer's registers, we will need to use assembly code to access CR3. The following assembly is written for GAS. If you use a different assembler then you will need to translate between this assembly format and the format supported by your assembler.

@@ -11,7 +11,7 @@ Since we got quite a few tutorials by now (and more in the making), how about ra
 
 | Difficulty level |
 | --- |
-| [Difficulty 4.png](../../Uncategorized/Difficulty_4.png.md) Master |
+| ![Difficulty 4.png](../../assets/images/Difficulty_4.png) Master |
 
 :   [Virtlink](https://wiki.osdev.org/User:Virtlink "User:Virtlink") 11:45, 22 October 2008 (UTC)
 

@@ -21,7 +21,7 @@ date: "27 October 2018, at 19:39."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 Here is some sample code for a kernel that is loaded by GRUB and is mapped in the upper half of memory. In this case, the kernel is loaded at 1MB in the physical address space (0x00100000), but is mapped at 3GB + 1MB in the virtual address space (0xC0100000). It is recommended that you have a firm grasp of the contents within the [Bare bones tutorial](Bare_bones.md "Bare bones") and [Paging](../../OS_Development_&_Theory/Memory_Management/Paging.md "Paging") before attempting this.
 
@@ -131,8 +131,7 @@ section .bss
 align 32
 stack:
     resb STACKSIZE      ; reserve 16k stack on a uint64_t boundary
-```
-
+```markdown
 ## linker.ld
 
 This is a little trickier than it was for the [C kernel tutorial](Bare_bones.md "Bare bones"), since you need to distinguish between virtual addresses (which will be in the higher half) and load addresses, which GRUB needs to decide where to put your kernel.
@@ -163,8 +162,7 @@ SECTIONS {
        _ebss = .;
    }
 }
-```
-
+```markdown
 Note that we use loader (and not \_loader) as our entry point. This is due to the fact that \_loader's address is approximately 0xC0100000, if we try to set our eip to that address it will not find our loader function.
 Also note our entry point is not being converted to physical address. GRUB does this conversion when calculating starting value of EIP, and if you attempt to do the translation, you may get your execution when you don't want it or get "entry point isn't in a segment" error.
 
@@ -174,14 +172,12 @@ Using the [kernel.c code](Bare_bones.md "Bare bones") from the original bare bon
 
 ```
 terminal_buffer = (uint16_t*) 0xB8000;
-```
-
+```kotlin
 to
 
 ```
 terminal_buffer = (uint16_t*) 0xC00B8000;
-```
-
+```markdown
 This accomodates for the kernel's new offset into higher-half space. Any direct memory access by the kernel at this point should take place with respect to this offset where necessary.
 
 ## Troubleshooting

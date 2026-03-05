@@ -57,8 +57,7 @@ int main(int argc, char* argv[])
 {
 	printf("%s: main is running with argc=%i\n", argv[0], argc);
 }
-```
-
+```markdown
 ### Using crti.o, crtbegin.o, crtend.o, and crtn.o in a Kernel
 
 In a kernel, you are not using a user-space C library. You may be using a special kernel "C library", or none at all. The compiler always supplies crtbegin.o and crtend.o, but normally the C library supplies crti.o and crtn.o, but not in this case. The kernel should supply its own crti.o and crtn.o implementation (even if it would be otherwise identical to the user-space libc version). A kernel is linked with -nostdlib (which is the same as passing -nodefaultlibs and -nostartfiles) which disables the "start files" crt\*.o that are normally automatically added to the link command line. By passing -nostartfiles, we promise to the compiler that we take on the responsibility ourselves to call the "program initialization tasks" in the crtbegin.o and crtend.o files. This means as we need to manually add crti.o, crtbegin.o, crtend.o, and crtn.o to the command line. Since we provide crti.o and crtn.o ourselves, that is trivial to add to the kernel command line. However, since crtbegin.o and crtend.o are installed inside a compiler-specific directory, we'll need to figure out the path. Luckily, gcc offers an option just to do this. If i686-elf-gcc is your cross-compiler and $CFLAGS is the flags you would normally provide to your compiler, then
@@ -92,8 +91,7 @@ myos.kernel: $(OBJ_LINK_LIST)
 
 clean:
 	rm -f myos.kernel $(INTERNAL_OBJS)
-```
-
+```markdown
 It is important to remember that the objects must be linked in this exact order, or you will experience strange bugs.
 
 Your kernel will then have an \_init and a \_fini function linked in, which can be called from your boot.o (or what your kernel entry point object is called) before passing control to kernel\_main (or what your kernel main routine is called). Please note that the kernel may not be initialized, at all, at this point in time and you can only do trivial things from your global constructors. In addition, \_fini may not ever get called because your operating system will remain running, and when it is time to shut down, there is little worth doing that a processor reset won't do. It may be worth setting up a kernel\_early\_main function that initializes the heap, the log, and other core kernel features. Then your boot.o can call kernel\_early\_main, then call \_init, and then finally pass control to the real kernel\_main. This is analogous to how things work in user-space, where crt0.o calls \_initialize\_c\_library (or what you call it), then \_init, and finally exit(main(argc, argv)).
@@ -138,8 +136,7 @@ _fini:
 	/* gcc will nicely put the contents of crtend.o's .fini section here. */
 	popl %ebp
 	ret
-```
-
+```markdown
 ### x86\_64 (64-bit)
 
 The system ABI on x86\_64 is similar to its 32-bit counterpart and we also just need to provide function headers and function footers and the compiler will insert the rest of the \_init and \_fini functions through crtbegin.o and crtend.o.
@@ -174,8 +171,7 @@ _fini:
 	/* gcc will nicely put the contents of crtend.o's .fini section here. */
 	popq %rbp
 	ret
-```
-
+```markdown
 ### ARM (BPABI)
 
 In this case things are slightly different. The system ABI mandates the use of special sections called .init\_array and .fini\_array, rather than the common .init and .fini sections. This means that crtbegin.o and crtend.o, as provided by your cross-compiler, does not insert instructions into the .init and .fini sections. The result is that if you follow the method from Intel/AMD systems, your \_init and \_fini functions will do nothing. Your cross-compiler may actually come with default crti.o and crtn.o objects, however they also suffer from this ABI decision, and their \_init and \_fini functions will also do nothing.
@@ -233,8 +229,7 @@ Additionally, if you use constructor/desctructor priorities, the compiler will a
     KEEP (*(EXCLUDE_FILE(crti.o crtn.o) .fini_array))
     crtn.o(.fini_array)
 }
-```
-
+```markdown
 ### CTOR/DTOR
 
 Another way to execute the global constructors / destructors is to execute the .ctors / .dtors symbols manually (assuming you have your own ELF loader, see [ELF\_Tutorial](../Misc_&_Community/Tutorials/ELF_Tutorial.md "ELF Tutorial")). Once you have loaded each ELF file into memory, and all of the symbols have been resolved and relocated you can use .ctors / .dtors to execute the global constructors / destructors manually (apparently, the same applies to .init\_array and .fini\_array). To do this, you must first locate the .ctors / .dtors section headers:
@@ -284,8 +279,7 @@ for(i = 0; i < ef->ctors->sh_size / sizeof(void *); i++)
     /* elf->file is the char * that stores the ELF file that your working with. Could be binary or shared library */
     /* elf->exec is the char * that stores the location in memory that the ELF file have been loaded to, and and reloacted */
 }
-```
-
+```markdown
 Don't be surprised if you only have one entry in .ctors / .dtors. At least on x86\_64, GCC appears to add a single entry to a set of functions called \_GLOBAL\_\_sub\_I\_XXX and \_GLOBAL\_\_sub\_D\_XXX which call \_Z41\_\_static\_initialization\_and\_destruction\_0ii that actually call each constructor for you. Adding more globally defined constructors / destructors will cause this function to grow, and not .ctors / .dtors.
 
 ### Stability Issues

@@ -41,8 +41,7 @@ When the CPU calls the interrupt handlers, the CPU pushes these values onto the 
 
 ```rust
 EFLAGS -> CS -> EIP
-```
-
+```markdown
 The CS value is padded with two bytes to form a doubleword.
 
 If the gate type is not a trap gate, the CPU will clear the interrupt flag. If the interrupt is an exception, the CPU will push an error code onto the stack, as a doubleword.
@@ -55,8 +54,7 @@ When the CPU calls the interrupt handlers, it changes the value in the RSP regis
 
 ```rust
 SS:RSP (original RSP) -> RFLAGS -> CS -> RIP
-```
-
+```markdown
 CS is padded to form a quadword.
 
 If the interrupt is called from a different ring, SS is set to 0, indicating a null selector. The CPU will modify the RFLAGS register, setting the TF, NT, and RF bits to 0. If the gate type is an interrupt gate, the CPU will clear the interrupt flag.
@@ -93,8 +91,7 @@ iret
 # 'leave' if you use local variables, 'pop %ebp' otherwise.
 leave
 ret
-```
-
+```markdown
 It should be obvious how this messes up the stack (ebp gets pushed but never popped). Don't do this. Instead, these are your options.
 
 ## Solutions
@@ -126,8 +123,7 @@ void interrupt_handler(void)
 {
     /* do something */
 }
-```
-
+```markdown
 ### Compiler Specific Interrupt Directives
 
 Some compilers for some processors have directives allowing you to declare a routine interrupt, offer a #pragma interrupt, or a dedicated macro. Clang 3.9, Borland C, Watcom C/C++, Microsoft C 6.0 and Free Pascal Compiler 1.9.\* upward and GCC offer this. Visual C++ offers an alternative shown under **Naked Functions**:
@@ -150,8 +146,7 @@ struct InterruptStackFrame {
 pub unsafe extern "x86-interrupt" fn interrupt_handler(stack_frame: InterruptStackFrame) {
     // do something
 }
-```
-
+```cpp
 #### Clang
 
 As of version 3.9 it supports [interrupt attribute](https://clang.llvm.org/docs/AttributeReference.html#interrupt-x86) for x86/x86-64 targets.
@@ -171,8 +166,7 @@ void interrupt_handler(struct interrupt_frame *frame)
 {
     /* do something */
 }
-```
-
+```markdown
 #### Borland C
 
 ```cpp
@@ -181,8 +175,7 @@ void interrupt interrupt_handler(void)
 {
     /* do something */
 }
-```
-
+```markdown
 #### Watcom C/C++
 
 ```cpp
@@ -191,8 +184,7 @@ void _interrupt interrupt_handler(void)
 {
     /* do something */
 }
-```
-
+```markdown
 #### Naked Functions
 
 Some compilers can be used to make interrupt routines, but require you to manually handle the stack and return operations. Doing so requires that the function is generated without an epilogue or prologue. This is called making the function *naked* — this is done in Visual C++ by adding the attribute *\_declspec(naked)* to the function. You need to verify that you do include a return operation (such as *iretd*) as that is part of the epilogue that the compiler has now been instructed to not include.
@@ -216,8 +208,7 @@ void _declspec(naked) interrupt_handler()
         iretd
     }
 }
-```
-
+```cpp
 #### GCC / G++
 
 [The online docs](https://gcc.gnu.org/onlinedocs/gcc/x86-Function-Attributes.html#x86-Function-Attributes) say that by using GCC's function attributes, they have added the ability to write interrupt handlers in C interface by using \_\_attribute\_\_((interrupt)). So instead of:
@@ -240,8 +231,7 @@ __attribute__((interrupt)) void interrupt_handler(struct interrupt_frame* frame)
 {
     /* do something */
 }
-```
-
+```markdown
 The documentation for GCC states that if the interrupt attribute is used, the iret instruction will be used instead of ret on x86 and x86-64 architectures. It also says, "Since GCC doesn’t preserve SSE, MMX nor x87 states, the GCC option -mgeneral-regs-only should be used to compile interrupt and exception handlers."
 
 ##### Black Magic

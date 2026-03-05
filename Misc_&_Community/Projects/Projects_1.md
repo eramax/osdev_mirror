@@ -67,8 +67,7 @@ This info is valuable for the people who still use floppies, maybe as the
 
 ```
  }}
-```
-
+```cpp
 If done correctly your entry will appear just like the others. You can also edit that page to see how each entry was made if you are still unsure.
 --[Kevin](https://wiki.osdev.org/User:Kmcguire "User:Kmcguire") 17:45, 27 May 2007 (CDT)
 

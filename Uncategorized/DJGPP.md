@@ -53,8 +53,7 @@ Near the top of the script are three lines that read
 remove
 hard_link
 symbolic_link
-```
-
+```sql
 alter these lines so they read
 
 ```clojure

@@ -26,8 +26,7 @@ int 0x10
 ;AL = 0x4F if function supported
 ;AH = status (0 is success, 1 is fail)
 ;ES:DI contains the EDID
-```
-
+```cpp
 Note that this code will only run in [Real Mode](../../Architecture/x86/Real_Mode.md "Real Mode") or [Virtual 8086 Mode](../../Architecture/x86/Virtual_8086_Mode.md "Virtual 8086 Mode").
 
 ## EDID Data

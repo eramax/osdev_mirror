@@ -195,8 +195,7 @@ Will step over the endless loop, and you can start single stepping, executing on
 
 ```
 (gdb) si
-```
-
+```markdown
 ### Use LLDB with QEMU
 
 LLDB supports GDB server that QEMU uses, so you can do the same thing with the previous section, but with some command modification as LLDB has some commands that are different than GDB
@@ -221,8 +220,7 @@ Process 1 stopped
     0xfff2: addb   %al, (%rax)
     0xfff4: addb   %al, (%rax)
     0xfff6: addb   %al, (%rax)
-```
-
+```clojure
 (Replace localhost with remote IP / URL if necessary.) Then start execution:
 
 ```
@@ -235,8 +233,7 @@ To set a breakpoint:
 ```
 (lldb) breakpoint set --name kmain
 Breakpoint 1: where = kernel.elf`kmain, address = 0xffffffff802025d0
-```
-
+```markdown
 ### Use bochs debugger
 
 The easiest way to trigger a breakpoint in bochs is to place "xchg bx, bx" into your code. For example
@@ -249,8 +246,7 @@ Then when you run the virtual machine, it will stop execution and drop you at de
 
 ```asm
 bochs:1> s
-```
-
+```markdown
 ### Use VirtualBox debugger
 
 Unfortunately VirtualBox developers have removed the "--start-dbg" command line option, so there's no way to set up breakpoints before your VM starts execution.
@@ -288,8 +284,7 @@ And you can start single stepping with
 
 ```
 VBoxDbg> p
-```
-
+```markdown
 ## GUI frontends
 
 While GDB provides a text-based user interface (available via the `-tui` command line option or by entering `wh` at the GDB prompt), you might want to use one of the available GUI frontents to GDB. These include but are not limited to:

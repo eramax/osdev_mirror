@@ -57,8 +57,7 @@ dhcp-boot=boot/grub/grub2pxe # tells machine to boot grub
 dhcp-no-override             # some kind of workaround that gpxe needs
 enable-tftp
 tftp-root=/tftp              # or wherever
-```
-
+```asm
 and there are other options to explore as well. Now make sure that you take grub2pxe,\*.lst,\*.mod from the GRUB source and put them in /tftp/boot/grub or equivalent. Also put your grub.cfg file there. The format of that is fairly simple. Here's the essence of what I use:
 
 ```bash

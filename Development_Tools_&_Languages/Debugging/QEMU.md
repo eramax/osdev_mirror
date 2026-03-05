@@ -231,8 +231,7 @@ target remote localhost:1234
 
 # Inspect page tables
 x /8wg &page_tables_start
-```
-
+```markdown
 This will automatically load the kernel binary's symbol file into the debugger and then open the remote connection to QEMU.  
 Ensure that the kernel was compiled with debugging symbols included. This can be accomplished via the use of the GCC option -g. If you find that the debugger can't find local variables, try using the -fno-omit-frame-pointer option during compilation, or disable optimizations.
 
@@ -250,8 +249,7 @@ You can enable tracing for this peripheral with the command line argument --trac
 ahci_mem_read_32_host ahci(0x5a1b5d4a6370): mem read [reg:CAP] @ 0x0: 0xc0141f05
 ahci_mem_read_32 ahci(0x5a1b5d4a6370): mem read @ 0x0: 0xc0141f05
 ahci_mem_read ahci(0x5a1b5d4a6370): read4 @ 0x0: 0x00000000c0141f05
-```
-
+```markdown
 ## Getting detailed logs
 
 It is possible to enable the output of additional debugging information to stdout by uncommenting certain preprocessor directives within the QEMU source files.

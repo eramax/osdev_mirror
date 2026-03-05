@@ -92,27 +92,27 @@ In all modes the first byte represents the top left of the screen. A formula to 
 
 In 4 BPP you have 16 colours. The pixel colour is used an index to the attribute controller, which again points to the DAC, which in turn gives an 18 bit colour (6 bits each for red, green and blue) that is shown. The memory is layout like this: The first byte is the colour bit 0 of pixels 0-7. The second byte is the colour bit 1 of pixels 0-7, and so forth. You can access 8 pixels at a time using longwords (32 bits).
 
-[![Linear video memory layout 4bpp.png](../../assets/images/Linear_video_memory_layout_4bpp.png)](File/Linear_video_memory_layout_4bpp.png)
+![![Linear video memory layout 4bpp.png](../../assets/images/Linear_video_memory_layout_4bpp.png)](File/Linear_video_memory_layout_4bpp.png)
 
 In 8 BPP you have 256 colours. The pixel colour is sent to the DAC, which gives an 18 bit colour that is shown. The memory layout is very simple. Each pixel is exactly one byte.
 
-[![Linear video memory layout 8bpp.png](../../assets/images/Linear_video_memory_layout_8bpp.png)](File/Linear_video_memory_layout_8bpp.png)
+![![Linear video memory layout 8bpp.png](../../assets/images/Linear_video_memory_layout_8bpp.png)](File/Linear_video_memory_layout_8bpp.png)
 
 In 15 BPP each pixel is easiest accessed as words (16 bits). There are 5 bits each colour component and the last bit is ignored.
 
-[![Linear video memory layout 15bpp.png](../../assets/images/Linear_video_memory_layout_15bpp.png)](File/Linear_video_memory_layout_15bpp.png)
+![![Linear video memory layout 15bpp.png](../../assets/images/Linear_video_memory_layout_15bpp.png)](File/Linear_video_memory_layout_15bpp.png)
 
 In 16 BPP each pixel is easiest accessed as words (16 bits). There are 5 bits for the red and blue components and 6 bits for green. This makes sense, because the human eye is more sensitive to green colours.
 
-[![Linear video memory layout 16bpp.png](../../assets/images/Linear_video_memory_layout_16bpp.png)](File/Linear_video_memory_layout_16bpp.png)
+![![Linear video memory layout 16bpp.png](../../assets/images/Linear_video_memory_layout_16bpp.png)](File/Linear_video_memory_layout_16bpp.png)
 
 In 24 BPP each pixel is 3 bytes. There is one byte for each component. The colour components is blue first, then green, then red.
 
-[![Linear video memory layout 24bpp.png](../../assets/images/Linear_video_memory_layout_24bpp.png)](File/Linear_video_memory_layout_24bpp.png)
+![![Linear video memory layout 24bpp.png](../../assets/images/Linear_video_memory_layout_24bpp.png)](File/Linear_video_memory_layout_24bpp.png)
 
 In 32 BPP each pixel is 4 bytes and easiest accessed as longwords (32 bits). The fourth byte is ignored. The colour components is layout like in 24 BPP. Accessing pixels as longwords the colour should be defined as 0x00RRGGBB.
 
-[![Linear video memory layout 32bpp.png](../../assets/images/Linear_video_memory_layout_32bpp.png)](File/Linear_video_memory_layout_32bpp.png)
+![![Linear video memory layout 32bpp.png](../../assets/images/Linear_video_memory_layout_32bpp.png)](File/Linear_video_memory_layout_32bpp.png)
 
 ### Using banked mode
 

@@ -9,7 +9,7 @@ date: "7 November 2025, at 11:46."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -187,8 +187,7 @@ void kmain(void) {
     // We're done, just hang...
     hcf();
 }
-```
-
+```markdown
 ### linker.lds
 
 This is going to be our linker script describing where our sections will end up in memory.
@@ -268,8 +267,7 @@ SECTIONS
         *(.note .note.*)
     }
 }
-```
-
+```markdown
 ## Building the kernel and creating an image
 
 ### GNUmakefile
@@ -416,8 +414,7 @@ obj/%.asm.o: %.asm GNUmakefile
 .PHONY: clean
 clean:
 	rm -rf bin obj
-```
-
+```cpp
 ### limine.conf
 
 This file is parsed by Limine and it describes boot entries and other bootloader configuration variables. Further information [here](https://codeberg.org/Limine/Limine/src/branch/trunk/CONFIG.md).
@@ -433,8 +430,7 @@ timeout: 5
 
     # Path to the kernel to boot. boot():/ represents the partition on which limine.conf is located.
     path: boot():/boot/myos
-```
-
+```markdown
 ### Compiling the kernel
 
 We can now build our example kernel by running `make`. This command, if successful, should generate, inside the `bin` directory, a file called `myos` (or the chosen kernel name). This is our Limine protocol-compliant kernel executable.
@@ -488,8 +484,7 @@ xorriso -as mkisofs -R -r -J -b boot/limine/limine-bios-cd.bin \
 
 # Install Limine stage 1 and 2 for legacy BIOS boot.
 ./limine/limine bios-install image.iso
-```
-
+```markdown
 #### Creating a hard disk/USB drive image
 
 In this example, we'll create an [MBR](../../Uncategorized/MBR.md "MBR") partition table using `sgdisk`, containing a single FAT partition, also known as the ESP in EFI terminology, which will store our kernel, configs, and bootloader.

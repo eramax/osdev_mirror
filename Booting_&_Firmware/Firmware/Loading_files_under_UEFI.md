@@ -54,8 +54,7 @@ Here [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI")'s libefi.a provides a *
 ```cpp
   /* get the volume handle */
   return LibOpenRoot(loaded_image->DeviceHandle);
-```
-
+```markdown
 ## Read Data from File
 
 Now that we have a **Volume** instance, it's rather easy to use it. It has the classic Open / Read / Close abstraction.
@@ -68,8 +67,7 @@ Now that we have a **Volume** instance, it's rather easy to use it. It has the c
 
   /* open the file */
   uefi_call_wrapper(Volume->Open, 5, Volume, &FileHandle, FileName, EFI_FILE_MODE_READ, EFI_FILE_READ_ONLY | EFI_FILE_HIDDEN | EFI_FILE_SYSTEM);
-```
-
+```rust
 Note that the file name passed to **Volume->Open** is a UNICODE16 string, meaning all characters are 2 bytes long. To get the L"" string literal correctly, you'll need to pass the "-fshort-wchar" command line option to gcc.
 
 ### Read
@@ -80,15 +78,13 @@ Note that the file name passed to **Volume->Open** is a UNICODE16 string, meanin
   UINT8               *Buffer = AllocatePool(ReadSize);
 
   uefi_call_wrapper(FileHandle->Read, 3, FileHandle, &ReadSize, Buffer);
-```
-
+```markdown
 ### Close
 
 ```cpp
   /* close the file */
   uefi_call_wrapper(FileHandle->Close, 1, FileHandle);
-```
-
+```cpp
 ### Get File Size
 
 In order to know how much to read (**ReadSize** variable above), you'll need to know the file's size. For that, you should use **FileHandle->GetInfo**. The problem is, there's no way of knowing how big buffer the information structure requires, so you'll have to grow the buffer dynamically if GetInfo fails. GNU-EFI provides a pretty handy wrapper for that, [LibFileInfo](https://sourceforge.net/p/gnu-efi/code/ci/master/tree/lib/hand.c).

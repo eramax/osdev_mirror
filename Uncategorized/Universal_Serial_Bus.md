@@ -154,7 +154,7 @@ Intel brought USB 1.0 to the market with its **Universal Host Controller Interfa
 
 :   *Main article:* [Enhanced Host Controller Interface](Enhanced_Host_Controller_Interface.md "Enhanced Host Controller Interface")
 
-[![](../assets/images/PortRoutingBlockDiagram.gif)](File/PortRoutingBlockDiagram.gif)
+![![](../assets/images/PortRoutingBlockDiagram.gif)](File/PortRoutingBlockDiagram.gif)
 
 Figure 1: Block Diagram of Port Routing Behavior
 
@@ -176,7 +176,7 @@ The USB is a polled bus, meaning the host controller must initiate all transfers
 
 ### USB System
 
-[![](../assets/images/USBSystem.gif)](File/USBSystem.gif)
+![![](../assets/images/USBSystem.gif)](File/USBSystem.gif)
 
 Figure 2: USB System Illustration
 
@@ -209,23 +209,23 @@ But what happens when a full- or low-speed device is connected to the high-speed
 
 Note that some newer chipsets like the Intel 5-series chipsets do not have companion controllers at all and instead have internal "rate matching" hubs that all USB devices go through.
 
-* [![Figure 3: Low- or Full-speed device connected to a high-speed capable USB port](../assets/images/91px-LFSpeedDevToHSPort.gif)](File/LFSpeedDevToHSPort.gif "Figure 3: Low- or Full-speed device connected to a high-speed capable USB port")
+* ![![Figure 3: Low- or Full-speed device connected to a high-speed capable USB port](../assets/images/91px-LFSpeedDevToHSPort.gif)](File/LFSpeedDevToHSPort.gif "Figure 3: Low- or Full-speed device connected to a high-speed capable USB port")
 
   Figure 3: Low- or Full-speed device connected to a high-speed capable USB port
-* [![Figure 4: High-speed hub connected to a high-speed capable USB port](../assets/images/91px-HSHubToHSPort.gif)](File/HSHubToHSPort.gif "Figure 4: High-speed hub connected to a high-speed capable USB port")
+* ![![Figure 4: High-speed hub connected to a high-speed capable USB port](../assets/images/91px-HSHubToHSPort.gif)](File/HSHubToHSPort.gif "Figure 4: High-speed hub connected to a high-speed capable USB port")
 
   Figure 4: High-speed hub connected to a high-speed capable USB port
-* [![Figure 5: High-speed devices connected to a high-speed hub which is connected to a high-speed USB port](../assets/images/95px-HSDevsToHSHubToHSPort.gif)](File/HSDevsToHSHubToHSPort.gif "Figure 5: High-speed devices connected to a high-speed hub which is connected to a high-speed USB port")
+* ![![Figure 5: High-speed devices connected to a high-speed hub which is connected to a high-speed USB port](../assets/images/95px-HSDevsToHSHubToHSPort.gif)](File/HSDevsToHSHubToHSPort.gif "Figure 5: High-speed devices connected to a high-speed hub which is connected to a high-speed USB port")
 
   Figure 5: High-speed devices connected to a high-speed hub which is connected to a high-speed USB port
-* [![Figure 6: Incorrect illustration of Low- and Full-speed devices on a high-speed bus](../assets/images/102px-LFHSDevsHSHubHSPortIncorrect.gif)](File/LFHSDevsHSHubHSPortIncorrect.gif "Figure 6: Incorrect illustration of Low- and Full-speed devices on a high-speed bus")
+* ![![Figure 6: Incorrect illustration of Low- and Full-speed devices on a high-speed bus](../assets/images/102px-LFHSDevsHSHubHSPortIncorrect.gif)](File/LFHSDevsHSHubHSPortIncorrect.gif "Figure 6: Incorrect illustration of Low- and Full-speed devices on a high-speed bus")
 
   Figure 6: Incorrect illustration of Low- and Full-speed devices on a high-speed bus
-* [![Figure 7: Correct illustration of split transactions allowing Low- and Full-speed devices on a high-speed bus](../assets/images/102px-LFHSDevsHSHubHSPortCorrect.gif)](File/LFHSDevsHSHubHSPortCorrect.gif "Figure 7: Correct illustration of split transactions allowing Low- and Full-speed devices on a high-speed bus")
+* ![![Figure 7: Correct illustration of split transactions allowing Low- and Full-speed devices on a high-speed bus](../assets/images/102px-LFHSDevsHSHubHSPortCorrect.gif)](File/LFHSDevsHSHubHSPortCorrect.gif "Figure 7: Correct illustration of split transactions allowing Low- and Full-speed devices on a high-speed bus")
 
   Figure 7: Correct illustration of split transactions allowing Low- and Full-speed devices on a high-speed bus
 
-[![](../assets/images/300px-USBTopology.gif)](File/USBTopology.gif)
+![![](../assets/images/300px-USBTopology.gif)](File/USBTopology.gif)
 
 Figure 8: USB Topology
 
@@ -239,7 +239,7 @@ A USB system contains only one **USB host**. The host interfaces with the USB in
 
 ### USB Communication Flow
 
-[![](../assets/images/USBDataFlow.gif)](File/USBDataFlow.gif)
+![![](../assets/images/USBDataFlow.gif)](File/USBDataFlow.gif)
 
 Figure 9: Illustration of USB Communication Flow
 
@@ -450,13 +450,13 @@ Note that frames and microframes do not coexist on one bus; low- and full-speed 
 
 Frames and microframes are mostly a physical-layer detail and should not be confused with any of the previous concepts. Frames and microframes do not correspond to any packet or transaction; in fact, several transactions usually take place during one (micro)frame. The host controller issues a **start-of-frame** (**SOF**) packet at the beginning of every (micro)frame. The remainder of the (micro)frame is available for the host controller to carry out transactions. A transaction may not take place if it cannot be completed in the same (micro)frame (because otherwise the next SOF packet would interrupt the transaction).
 
-[![](../assets/images/Usbframes.gif)](File/Usbframes.gif)
+![![](../assets/images/Usbframes.gif)](File/Usbframes.gif)
 
 Figure 10: Illustration of USB (micro)frames.
 
 It is important to realize that the host controller may rearrange transactions to make better use of the available bandwidth. Of course, two transactions through the same pipe must occur in the correct order, but the transactions of two separate transfers may be reordered at the host controller's discretion. Consider a pending bulk transfer and two pending control transfers. The host could potentially reorder the transfers on the bus as in Figure 11.
 
-[![](../assets/images/Usbtransactionreorder.gif)](File/Usbtransactionreorder.gif)
+![![](../assets/images/Usbtransactionreorder.gif)](File/Usbtransactionreorder.gif)
 
 Figure 11: Illustrates how a host controller may potentially reorder a bulk transfer and two control transfers on the USB.
 
@@ -772,7 +772,7 @@ The remainder of this section illustrates how the sending and receiving devices 
 
 #### Successful transmissions
 
-[![](../assets/images/300px-SuccessfulDataTx.gif)](File/SuccessfulDataTx.gif)
+![![](../assets/images/300px-SuccessfulDataTx.gif)](File/SuccessfulDataTx.gif)
 
 Figure 12: Illustration of how the sender and receiver manage their data toggle bits during a successful data transfer
 
@@ -780,7 +780,7 @@ Figure 12 illustrates a successful data transfer. Both devices have data toggle 
 
 Supposing that the next transfer occurs without error as well, the only difference is that the DATA1 PID is used rather than DATA0, and the sending and receiving devices toggle their data toggle bits from 1 to 0 in the same stages that the same bit toggled to a 1 in the previous transfer.
 
-[![](../assets/images/300px-FailedDataTx.gif)](File/FailedDataTx.gif)
+![![](../assets/images/300px-FailedDataTx.gif)](File/FailedDataTx.gif)
 
 Figure 13: Illustration of how the sender and receiver manage their data toggle bits during a failed or corrupt data transfer
 
@@ -792,7 +792,7 @@ At the beginning of the next transfer, both the sending and receiving device hav
 
 #### Failed or corrupted ACK handshake
 
-[![](../assets/images/300px-FailedACKTx.gif)](File/FailedACKTx.gif)
+![![](../assets/images/300px-FailedACKTx.gif)](File/FailedACKTx.gif)
 
 Figure 14: Illustration of how the sender and receiver manage their data toggle bits during a failed or corrupt ACK response
 
@@ -823,7 +823,7 @@ Then, under [Packets](#packets), a packet was described as "the atomic unit of d
 
 If a packet is an atom, then a transaction would be a molecule. That is, a transaction is made up of several packets in a specific order, and the packets which make up a transaction cannot be reordered or separated and still yield the same transaction. Transactions are normally named after their token packet (or their "special" packet, in the case of PING or SPLIT because these special packets play the same role as token packets), with the exception that IN or OUT transactions are often referred to, collectively, as DATA transactions. In examples, transactions that contain a data stage often indicate the type of DATA PID used by either appending 0, 1, 2, or M to the name, or adding it in parenthesis (e.g, SETUP(0) or SETUP0, OUT1 or OUT(1)).
 
-[![](../assets/images/SETUPTransaction.gif)](File/SETUPTransaction.gif)
+![![](../assets/images/SETUPTransaction.gif)](File/SETUPTransaction.gif)
 
 Figure 15: Illustrates a SETUP transaction, which consists of a SETUP packet, a DATA0 packet, and a handshake packet (in this case, an ACK handshake).
 
@@ -841,7 +841,7 @@ Control transfers are the only transfers that use the SETUP transaction. Control
 
 Figure 16 is taken from Figure 8-37 of the USB 2.0 specification and illustrates the transaction order, data sequence bit value, and DATA PID type for control read and write sequences.
 
-[![](../assets/images/ControlTx.gif)](File/ControlTx.gif)
+![![](../assets/images/ControlTx.gif)](File/ControlTx.gif)
 
 Figure 16: Control read and write sequences
 
@@ -851,7 +851,7 @@ In the context of the USB protocol, the only difference between bulk and interru
 
 All bulk and interrupt endpoints transfer in one direction. The data toggle bits for these endpoints are initialized to zero after any configuration event. Figure 17 is taken from Figure 8-35 of the USB 2.0 specification and illustrates the bulk and interrupt transactions for both IN and OUT endpoints. Note that, even though the figure only mentions bulk reads and bulk writes, the USB 2.0 specification references the same figure from section 8.5.4, on Interrupt Transactions.
 
-[![](../assets/images/BulkInterruptTx.gif)](File/BulkInterruptTx.gif)
+![![](../assets/images/BulkInterruptTx.gif)](File/BulkInterruptTx.gif)
 
 Figure 17: Bulk and interrupt transactions
 
@@ -867,13 +867,13 @@ USB 2.0 does implement a data sequencing mechanism for high-speed, high-bandwidt
 
 For IN high-speed, high-bandwidth isochronous endpoints, the data sequencing is depicted in figure 18, which has been taken from figure 5-11 of the USB 2.0 specifications. The last transaction in a microframe always uses the DATA0 PID. The second-to-last transaction in a microframe uses the DATA1 PID, and the third-to-last transaction in a microframe always uses the DATA2 PID.
 
-[![](../assets/images/HSHBIsoIN.gif)](File/HSHBIsoIN.gif)
+![![](../assets/images/HSHBIsoIN.gif)](File/HSHBIsoIN.gif)
 
 Figure 18: Data Phase Sequence for Isochronous IN High Bandwidth Endpoints
 
 For OUT high-speed, high-bandwidth isochronous endpoints, the data sequencing is depicted in figure 19, which has been taken from figure 5-12 of the USB 2.0 specifications. All transactions but the last transaction use the MDATA PID. The last transaction uses either the DATA0, DATA1, or DATA2 PID, depending on how many transactions were intended to take place during the microframe. If one transaction was meant to take place, it is also the last transaction and uses a DATA0 PID. If two transactions were meant to take place, the last transaction uses a DATA1 PID. If three transactions were meant to take place, the last transaction uses a DATA2 PID.
 
-[![](../assets/images/HSHBIsoOUT.gif)](File/HSHBIsoOUT.gif)
+![![](../assets/images/HSHBIsoOUT.gif)](File/HSHBIsoOUT.gif)
 
 Figure 19: Data Phase Sequence for Isochronous OUT High Bandwidth Endpoints
 
@@ -883,7 +883,7 @@ The USB device framework is the thing that makes USB support so appealing. The t
 
 ### Functions, Configurations, Interfaces, and Endpoints
 
-[![](../assets/images/FunctionConfigsIFacesEPs.gif)](File/FunctionConfigsIFacesEPs.gif)
+![![](../assets/images/FunctionConfigsIFacesEPs.gif)](File/FunctionConfigsIFacesEPs.gif)
 
 Figure 20: Illustration of the relationship between functions, configurations, interfaces, and endpoints.
 

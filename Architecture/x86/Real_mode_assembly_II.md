@@ -9,7 +9,7 @@ date: "9 July 2023, at 04:00."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |
 | --- |
@@ -69,8 +69,7 @@ Now we rotate and shift to do the conversion for the low nybble:
  
  mov ah,0Eh
  int 10h
-```
-
+```markdown
 ### The code
 
 Now put that all together:
@@ -99,8 +98,7 @@ Now put that all together:
    ret
  
  .temp db 0
-```
-
+```bash
 And that function is now callable! Using what you've learned, you can also write **your own** call to print all of ax and not just al. Try it, it's not that hard!
 
 ## NASM: Lord of Open-Source Assemblers
@@ -124,8 +122,7 @@ Even simpler macros are the single-line macros, or %define statements. They crea
  push D_SIGNATURE
  push D_INFO
  jmp 0x2000:0
-```
-
+```cpp
 Now, that's just example code, it could mean anything, but it depends on what's at 0x2000:0, of course. But the principle is the same, %define is used to create constants and the like.
 
 NASM's macro features are discussed in a lot more detail in the manual: <http://www.nasm.us/doc/nasmdoc4.html>

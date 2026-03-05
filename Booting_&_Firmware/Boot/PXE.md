@@ -76,8 +76,7 @@ The structure of the PXENV+ structure is as follows:
 
     // This is a far pointer to the "!PXE" structure, only present when the structure is present.
     uint32_t PXEPtr;
-```
-
+```markdown
 #### Recommended Usage
 
 First of all, the integrity of the PXENV+ structure should be checked. This can be done by:
@@ -116,8 +115,7 @@ The structure of the !PXE structure is as follows:
     uint32_t PMEntry;
 
     // The rest of the fields don't matter much (in the rest of the article), and the Specifications can be referred.
-```
-
+```markdown
 #### Recommended Usage
 
 If the PXENV+ lists the revision as greater than or equal to 0x0201, then only must the !PXE structure be relied upon. Then, the integrity of the !PXE structure should be checked. This can be done by:
@@ -153,8 +151,7 @@ UsePXEAPI:
     
     add sp, 6                         ; Clean up the stack.
     ret
-```
-
+```markdown
 The PXE API returns a status flag in AX and the beginning of the input buffer passed. It is recommended to test both of these, where a non zero value indicates failure.
 
 ## Files, via TFTP
@@ -179,8 +176,7 @@ t_PXENV_GET_CACHED:
        .BufferOff dw 0 
        .BufferSeg dw 0
     .BufferLimit  dw 0
-```
-
+```markdown
 * **.Status**. This should be zero, and returns the status after the function call.
 
 * **.PacketType**. This is the type of the packet, and 2 means "PXENV\_PACKET\_TYPE\_DHCP\_ACK", which is what we require. For further information, read the specifications.
@@ -200,8 +196,7 @@ To do a call, put the address of the above structure in ES:DI, put the opcode, 0
     or ax, [t_PXENV_GET_CACHED]       ; Get the status into AX.
     test ax, ax
     jnz .Error
-```
-
+```markdown
 Bootph has a little complex structure, and the Specification should be referenced to know more about it. For now, the following is what you may require:
 
 * uint8\_t CIP[4]. The Client IP address, at offset 12.
@@ -226,8 +221,7 @@ t_PXENV_TFTP_OPEN:
     .Filename     times 128 db 0
     .Port         dw 0
     .PacketSize   dw 0
-```
-
+```markdown
 * **.Status**. The status word.
 
 * **.SIP**. The Server IP, which we just obtained.
@@ -253,8 +247,7 @@ t_PXENV_TFTP_READ:
     .BufferSize   dw 0
     .BufferOff    dw 0
     .BufferSeg    dw 0
-```
-
+```markdown
 * **.Status**. This contains the status returned after the function call.
 
 * **.PacketNumber**. This contains the packet number sent by the TFTP server. This is used to read packets in a order. Think of it like a index into the packets of the file - used to track of the current index.
@@ -281,8 +274,7 @@ while (bytes_left > 0)
 
     bytes_left -= PACKET_SIZE;
 }
-```
-
+```markdown
 ### Closing
 
 The PXENV\_TFTP\_CLOSE, with opcode 0x0021, is perhaps the simplest function. It requires a input buffer, with the following format, to be passed to it:

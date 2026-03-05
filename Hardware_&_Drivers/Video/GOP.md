@@ -50,8 +50,7 @@ menuentry "Example OS" {
   multiboot2  /boot/kernel.bin
   boot
 }
-```
-
+```rust
 ### Get the Current Mode
 
 In order to get the mode code for the current video mode, you must set the mode as well to circumvent some buggy UEFI firmware. Otherwise this is done using the QueryMode function, and then gop->Mode->Mode will contain the code.
@@ -70,8 +69,7 @@ In order to get the mode code for the current video mode, you must set the mode 
     nativeMode = gop->Mode->Mode;
     numModes = gop->Mode->MaxMode;
   }
-```
-
+```markdown
 ### Query Available Video Modes
 
 Similarly to VESA, there's no standard mode codes, rather you have a function to query the available modes. Now you know how many modes there are (numModes above), and which one is currently set (nativeMode). You can iterate on the modes and query the information structure for each:
@@ -87,8 +85,7 @@ for (i = 0; i < numModes; i++) {
     i == nativeMode ? "(current)" : ""
   );
 }
-```
-
+```markdown
 ### Set Video Mode and Get the Framebuffer
 
 This is pretty easy. The mode argument is between 0 and numModes.
@@ -107,14 +104,12 @@ This is pretty easy. The mode argument is between 0 and numModes.
       gop->Mode->Info->PixelsPerScanLine
     );
   }
-```
-
+```rust
 To get the same value as scanline in VESA (also commonly called pitch in many graphics libraries), you have to multiply PixelsPerScanLine by the number of bytes per pixel. That can be detected by examining the gop->Mode->Info->PixelFormat field. For example with 32 bit packed pixel formats,
 
 ```rust
   pitch = 4 * gop->Mode->Info->PixelsPerScanLine;
-```
-
+```markdown
 ### Plotting Pixels
 
 :   *Main article:* [Drawing In Protected Mode](../../Architecture/x86/Drawing_In_Protected_Mode.md "Drawing In Protected Mode")
@@ -127,8 +122,7 @@ static inline void PlotPixel_32bpp(int x, int y, uint32_t pixel)
 {
    *((uint32_t*)(gop->Mode->FrameBufferBase + 4 * gop->Mode->Info->PixelsPerScanLine * y + 4 * x)) = pixel;
 }
-```
-
+```markdown
 For drawing characters, you can use the same method described in [VGA Fonts](VGA_Fonts.md "VGA Fonts").
 
 ### Don't Read From Video Memory

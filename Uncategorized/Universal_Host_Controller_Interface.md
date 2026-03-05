@@ -262,8 +262,7 @@ Type: Out
 Toggle: 1
 Length of transfer: 0 bytes
 Pointer: 0x00000001 (invalid pointer)
-```
-
+```markdown
 #### Interrupt transfers
 
 You need to create Queue Head that points to one Transfer Descriptor. Then you need to insert Queue Head to be executed every X millisecond as endpoint needs. It is okay to request transfer a bit earlier, e.g. endpoint require execution every 10ms, but you ask for it every 8ms. You will probably want interrupt fired after execution of this Transfer Descriptor. Unlike OHCI and EHCI, UHCI controller will not reverse toggle bit after transfer, so when you will reactivate Transfer Descriptor, you will need to do it by yourself.

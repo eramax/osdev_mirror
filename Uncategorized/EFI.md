@@ -79,8 +79,7 @@ Under Linux, you can also install these with your distro's package manager, for 
 
 ```markdown
 # yum install ovmf
-```
-
+```sql
 **MacOS**
 
 Use the OVMF-blobs repo.
@@ -215,8 +214,7 @@ Makefile looks like this:
 ```asm
 TARGET = main.efi
 include uefi/Makefile
-```
-
+```markdown
 Run make to build it. The result of this process is a PE executable file *main.efi*.
 
 ## Developing with GNU-EFI
@@ -250,8 +248,7 @@ efi_main (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
   Print(L"Hello, world!\n");
   return EFI_SUCCESS;
 }
-```
-
+```markdown
 A few notes:
 
 * efi.h is included so we can use types like EFI\_STATUS, EFI\_HANDLE, and EFI\_SYSTEM\_TABLE.
@@ -296,8 +293,7 @@ $ objcopy -j .text                \
           --target=efi-app-x86_64 \
           main.so                 \
           main.efi
-```
-
+```cpp
 The result of this process is a 44 kB PE executable file *main.efi*. On a real project you'll probably want to use make or another build tool, and may need to build a cross-compiler. The way GNU-EFI works is a bit contrived: you are wrapping an ELF file built by your normal compiler into PE.
 
 ## Emulation with QEMU and OVMF
@@ -311,13 +307,12 @@ $ qemu-system-x86_64 -cpu qemu64 \
   -drive if=pflash,format=raw,unit=0,file=path_to_OVMF_CODE.fd,readonly=on \
   -drive if=pflash,format=raw,unit=1,file=path_to_OVMF_VARS.fd \
   -net none
-```
-
+```cpp
 If you prefer to work on a terminal without a display, or via SSH/telnet, you will want to run QEMU without graphics support, using the `-nographic` flag.
 
 If OVMF does not find a boot disk with a properly named UEFI application (more on this later) it will drop into a UEFI shell.
 
-[![OVMF shell.png](../assets/images/OVMF_shell.png)](File/OVMF_shell.png)
+![![OVMF shell.png](../assets/images/OVMF_shell.png)](File/OVMF_shell.png)
 
 You can find a list of shell commands [here](https://web.archive.org/web/20170504062623/http://www.sysadminshare.com/2012/01/efi-shell-commands.html) or you can type *help* at the shell.
 
@@ -329,8 +324,7 @@ To launch a UEFI application you will need to create a disk image and present it
 
 ```bash
 $ dd if=/dev/zero of=/path/to/uefi.img bs=512 count=93750
-```
-
+```markdown
 #### Virtual FAT disk images
 
 QEMU can automatically create a virtual FAT disk image from a specified directory tree. To use this feature, simply create a directory and copy any UEFI applications you want to test into it.
@@ -348,16 +342,14 @@ $ qemu-system-x86_64 -cpu qemu64 \
   -drive if=pflash,format=raw,unit=1,file=path_to_OVMF_VARS.fd \
   -drive format=raw,file=fat:rw:esp \
   -net none
-```
-
+```markdown
 #### uefi-run helper application
 
 The uefi-run application is useful for quick testing. It creates a temporary FAT image containing your EFI application and starts qemu.
 
 ```bash
 $ uefi-run -b /path/to/OVMF.fd -q /path/to/qemu app.efi -- <extra_qemu_args>
-```
-
+```markdown
 uefi-run is not currently packaged for any distribution. You can install it using cargo (the Rust package manager) though ("cargo install uefi-run").
 
 #### Linux, root required
@@ -404,8 +396,7 @@ Now you have disk image with [GUID partition table](GPT.md "GPT") on it and an u
 
 ```
 losetup --offset 1048576 --sizelimit 46934528 /dev/loop0 /path/to/uefi.img
-```
-
+```clojure
 (If /dev/loop0 is already in use you will need to select a different loopback device.)
 
 Format the partition for FAT32 with mkdosfs.
@@ -432,8 +423,7 @@ Finally, unmount the partition and free the loopback device.
 ```bash
 $ umount /mnt
 $ losetup -d /dev/loop0
-```
-
+```markdown
 *uefi.img* is now a disk image containing primary and secondary GPT tables, containing a single partition of type EFI, containing a FAT32 file system, containing one or more UEFI applications.
 
 #### Linux, root not required
@@ -451,8 +441,7 @@ Now create a new temporary image file that will contain the EFI partition data a
 ```
 dd if=/dev/zero of=/tmp/part.img bs=512 count=91669
 mformat -i /tmp/part.img -h 32 -t 32 -n 64 -c 1
-```
-
+```sql
 Use mcopy to copy any UEFI applications you want to test to the file system.
 
 ```bash
@@ -464,8 +453,7 @@ Finally, write the partition image into the main disk image.
 
 ```bash
 $ dd if=/tmp/part.img of=/path/to/uefi.img bs=512 count=91669 seek=2048 conv=notrunc
-```
-
+```markdown
 *uefi.img* is now a disk image containing primary and secondary GPT tables, containing a single partition of type EFI, containing a FAT16 file system, containing one or more UEFI applications.
 
 #### FreeBSD, root required
@@ -498,8 +486,7 @@ $ newfs_msdos -F 16 md0p1
 newfs_msdos: trim 2 sectors to adjust to a multiple of 9
 /dev/md2p1: 93552 sectors in 11694 FAT16 clusters (4096 bytes/cluster)
 BytesPerSec=512 SecPerClust=8 ResSectors=1 FATs=2 RootDirEnts=512 Media=0xf0 FATsecs=46 SecPerTrack=9 Heads=16 HiddenSecs=0 HugeSectors=93681
-```
-
+```cpp
 The partition can now be mounted, so that we can copy files to it. In this example we use the */mnt* directory, but you could also create a local directory for temporary use.
 
 ```bash
@@ -518,8 +505,7 @@ Finally, unmount the partition and free the block device.
 ```bash
 $ umount /mnt
 $ mdconfig -d -u md0
-```
-
+```markdown
 *uefi.img* is now a disk image containing primary and secondary GPT tables, containing a single partition of type EFI, containing a FAT16 file system, containing one or more UEFI applications.
 
 #### Mac OS (root not required)
@@ -544,8 +530,7 @@ Finally, let's create a disk image partitioned with GPT, formatted with fat32 (-
 
 ```bash
 $ hdiutil create -fs fat32 -ov -size 48m -volname NEWOS -format UDTO -srcfolder diskImage uefi.cdr
-```
-
+```markdown
 uefi.cdr should be ready to be used by QEMU.
 
 ### Launching UEFI applications
@@ -558,11 +543,11 @@ $ qemu-system-x86_64 -cpu qemu64 -bios /path/to/OVMF.fd -drive file=uefi.disk,if
 
 When OVMF drops into the UEFI shell, you will see an additional entry in the "Mapping table", labeled "FS0". This indicates that the firmware detected the disk, discovered the partition, and was able to mount the file system. You can explore the file system by switching to it using the DOS-style syntax "FS0:", as illustrated below.
 
-[![OVMF browse fs.png](../assets/images/OVMF_browse_fs.png)](File/OVMF_browse_fs.png)
+![![OVMF browse fs.png](../assets/images/OVMF_browse_fs.png)](File/OVMF_browse_fs.png)
 
 You can launch a UEFI application by entering its name.
 
-[![OVMF run app.png](../assets/images/OVMF_run_app.png)](File/OVMF_run_app.png)
+![![OVMF run app.png](../assets/images/OVMF_run_app.png)](File/OVMF_run_app.png)
 
 Notice that the UEFI shell resumed once the application terminated. Of course if this was a proper bootloader it would never resume, but rather launch an OS.
 
@@ -664,8 +649,7 @@ One way to see a breakdown of a PE file containing a UEFI application is by
 
 ```bash
 $ objdump --all-headers /path/to/main.efi
-```
-
+```markdown
 Its output is quite long. Among other things, it shows the **subsystem**, that is the type of the UEFI image, mentioned earlier.
 
 ### Calling Conventions
@@ -702,8 +686,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
                                         L"Hello, World!\n");
   return status;
 }
-```
-
+```markdown
 ### Language binding
 
 UEFI applications are typically written in C, although bindings could be written for any other language that compiles to machine code. Assembly is also an option; a [uefi.inc](../Booting_&_Firmware/Firmware/Uefi.inc.md "Uefi.inc") is available for [FASM](FASM.md "FASM") that allows UEFI applications to be written as below.
@@ -732,8 +715,7 @@ section '.data' data readable writeable
 _hello                                  du 'Hello World',13,10,0
 
 section '.reloc' fixups data discardable
-```
-
+```markdown
 As a UEFI application contains normal x86 or x86-64 machine code, inline assembly is also an option in compilers that support it.
 
 ### EFI Byte Code

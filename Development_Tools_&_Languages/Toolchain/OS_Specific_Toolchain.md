@@ -5,7 +5,7 @@ date: "30 November 2025, at 21:46."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 This tutorial will guide you through creating a toolchain comprising Binutils and GCC that specifically targets your operating system. The instructions below teach Binutils and GCC how to create programs for a hypothetical OS named 'MyOS'.
 
@@ -131,8 +131,7 @@ x86_64-*-myos*)
 			targ_emul=elf_x86_64_myos
 			targ_extra_emuls="elf_i386_myos elf_x86_64 elf_i386"
 			;;
-```
-
+```markdown
 * **elf\_i386\_myos** is a 32-bit target for your OS.
 * **elf\_x86\_64\_myos** is a 64-bit target for your OS.
 * **elf\_i386** is a bare 32-bit target as you had with i686-elf.
@@ -147,8 +146,7 @@ Now we need to actually define our emulation. There is a generic file called ld/
 ```
 source_sh ${srcdir}/emulparams/elf_i386.sh
 TEXT_START_ADDR=0x08000000
-```
-
+```markdown
 This script is included by ld/genscripts.sh to customize its behavior through shell variables. We include the base elf\_i386.sh script as it sets reasonable defaults. Finally, we override the variables whose defaults we disagree with.
 
 There are a large number of variables that can be set here to customize your toolchain. Read the documentation and look at existing emulations for further information. These are some of the variables that can be set:
@@ -168,8 +166,7 @@ This file is just like the above ld/emulparams/elf\_i386\_myos.sh but for x86\_6
 
 ```
 source_sh ${srcdir}/emulparams/elf_x86_64.sh
-```
-
+```markdown
 ### ld/Makefile.am
 
 We now just need to tell make how to produce the emulation C file for our specific emulation. Putting the 'targ\_emul=elf\_i386\_myos' line into ld/configure.tgt above implies that your host linker will try to link your target ld executable with an object file called eelf\_i386\_myos.o. There is a default rule to generate this from eelf\_i386\_myos.c, so we just need to tell it how to make this eelf\_i386\_myos.c file. As stated above, we let the genscripts.sh file do the hard work. You need to add eelf\_i386\_myos.c to the ALL\_EMULATION\_SOURCES list; you also need to add eelf\_x86\_64\_myos.c to the ALL\_64\_EMULATION\_SOURCES list if applicable.
@@ -196,8 +193,7 @@ For the first part, find the 'case ${target} in' line just after '# Common parts
   default_use_cxa_atexit=yes
   use_gcc_stdint=provide
   ;;
-```
-
+```markdown
 * **extra\_options="$extra\_options gnu-user.opt"** our operating system has options such as -pthread
 * **gas=yes** our operating system by default uses the GNU assembler
 * **gnu\_ld=yes** out operating system by default uses the GNU linker
@@ -213,8 +209,7 @@ i[34567]86-*-myos*)
 x86_64-*-myos*)
     tm_file="${tm_file} i386/unix.h i386/att.h elfos.h glibc-stdint.h i386/i386elf.h i386/x86-64.h myos.h gnu-user.h"
     ;;
-```
-
+```markdown
 This defines which target configuration header files gets used. You can make i386/myos32.h and i386/myos64.h files if desired.
 
 ### gcc/config/myos.h
@@ -252,8 +247,7 @@ You can explore gcc/defaults.h for a full list of things you can modify, and mor
     builtin_assert ("system=unix");   \
     builtin_assert ("system=posix");   \
   } while(0);
-```
-
+```markdown
 ### libstdc++-v3/crossconfig.m4
 
 This file describes how the libstdc++ configure file will examine your operating system and adjust the provided features of libstdc++ accordingly. Add a case similar to
@@ -265,8 +259,7 @@ This file describes how the libstdc++ configure file will examine your operating
     GLIBCXX_CHECK_MATH_SUPPORT
     GLIBCXX_CHECK_STDLIB_SUPPORT
     ;;
-```
-
+```markdown
 **Note**: You need to run autoconf in the libstdc++-v3 directory.
 
 ### libgcc/config.host
@@ -282,8 +275,7 @@ x86_64-*-myos*)
 	extra_parts="$extra_parts crti.o crtbegin.o crtend.o crtn.o"
 	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic"
 	;;
-```
-
+```markdown
 ### fixincludes/mkfixinc.sh
 
 You should disable fixincludes for your operating system. Find the case statement and add a pattern for your operating system. For instance:
@@ -300,8 +292,7 @@ case $machine in
 	#  THEN create a no-op fixer and exit
 	(echo "#! /bin/sh" ; echo "exit 0" ) > ${target}
         ;;
-```
-
+```markdown
 A number of operating systems (especially older and obscure ones) provide troublesome systems headers that fail to strictly comply with various standards. The GCC developers consider it their job to fix these headers. GCC will look into your system root, apply a bunch of patterns to detect headers it doesn't like, then it copies that header into a private GCC system directory (that overrides your standard system directory) and attempts to fix the header. Sometimes fixincludes even break working headers (some people refer to it as breakincludes).
 
 This is rather inconvenient as your libc will likely happen to trigger these patterns (and false positives often happens). Any time you change your system headers, you have to rebuild your compiler so the fixed versions get updated. The first time you encounter this, it will show up as a system header that does nothing different even though you edit it.
@@ -324,8 +315,7 @@ If you wish to change the default library directory from /usr/lib, you can chang
 *-*-myos*)
   NATIVE_LIB_DIRS='/lib /local/lib'
   ;;
-```
-
+```markdown
 ### Start Files Directory
 
 You can modify which directory GCC looks for the crt0.o, crti.o and crtn.o in. The path to that directory is stored in STANDARD\_STARTFILE\_PREFIX. For instance, if you change the library directory to /lib in Binutils and want GCC to match, you can add the following to gcc/config/myos.h:
@@ -333,8 +323,7 @@ You can modify which directory GCC looks for the crt0.o, crti.o and crtn.o in. T
 ```
 #undef STANDARD_STARTFILE_PREFIX
 #define STANDARD_STARTFILE_PREFIX "/lib/"
-```
-
+```markdown
 Note that the trailing slash is important as the raw crt\*.o names are appended without first adding a slash.
 
 ### Dynamic linking
@@ -347,8 +336,7 @@ If you want to support dynamic linking with your toolchain, you need to...
 ```
 #undef LINK_SPEC
 #define LINK_SPEC "%{shared:-shared} %{static:-static} %{!shared: %{!static: %{rdynamic:-export-dynamic}}}"
-```
-
+```markdown
 ### Linker Options
 
 You can modify the arguments passed to the linker using LINK\_SPEC. This can be used to force 4KB alignment of sections on 64 bit systems, as ld defaults to 2MB alignment.

@@ -63,8 +63,7 @@ Open gcc/config.gcc in your favorite editor and search for case block like this:
  x86_64-*-elf*)
  	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h"
  	;;
-```
-
+```cpp
 This is the target configuration used when creating a [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") for x86\_64-elf.
 Modify it to include the new [multilib](https://wiki.osdev.org/index.php?title=Multilib&action=edit&redlink=1 "Multilib (page does not exist)") configuration:
 
@@ -73,8 +72,7 @@ Modify it to include the new [multilib](https://wiki.osdev.org/index.php?title=M
 	tmake_file="${tmake_file} i386/t-x86_64-elf" # include the new multilib configuration
 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h"
 	;;
-```
-
+```markdown
 ## Building libgcc
 
 Run configure and then invoke the all-target-libgcc and install-target-libgcc as usual and [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") will build [libgcc](Libgcc.md "Libgcc") in two versions - one with red-zone enabled and one without.
@@ -89,8 +87,7 @@ If all went well you should see an additional [libgcc](Libgcc.md "Libgcc") insta
 ```
 ./gcc/x86_64-pc-elf/4.9.1/libgcc.a
 ./gcc/x86_64-pc-elf/4.9.1/no-red-zone/libgcc.a
-```
-
+```markdown
 ## Linking against the correct multilib version
 
 Assuming you're using [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") to link your kernel you're probably fine. All that's needed is to make sure -mno-red-zone is in your LDFLAGS when doing the final linker call.

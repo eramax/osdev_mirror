@@ -41,7 +41,7 @@ The address of each available physical frame is stored in a [stack](../../Uncate
 
 You split each area of, say 16kb into (for example) chunks of 1 8kb, and 2 4kb's. Then you hand out each chunk. By doing this you can find closer fits to exact sizes. That means less waste. So say that you have an area of 32kb
 
-[![Sized Portion Scheme.png](../../assets/images/Sized_Portion_Scheme.png)](File/Sized_Portion_Scheme.png)
+![![Sized Portion Scheme.png](../../assets/images/Sized_Portion_Scheme.png)](File/Sized_Portion_Scheme.png)
 
 You can even have 1, 2, even 3 or 4 (or more!) types of layouts for each portion. This way you have even more sizes to choose from.
 
@@ -57,8 +57,7 @@ This is the physical memory allocator of Linux kernel. Note that linux has sever
    buddy[1]--->  # # # . # . x x . # . # # . # # # # x x  5  free 8K , 20-bits map
    buddy[2]--->  #   #   #   .   #   #   #   #   #   .    2  free 16K, 10-bits map
    buddy[3]--->  #       #       #       #       #        0  free 32K, 5-bits map
-```
-
+```rust
 A buddy for N pages is about twice the size of a bitmap for the same area, but it allows a faster location of collections of pages. The figure above shows a 4-buddy with free pages/blocks denoted as . and used pages/blocks denoted as #. When a block contains at least one used sub-block, it is itself marked as used and sub-blocks that are part of a larger block are also marked as used (x in the figure). Say we want to allocate a 12-K region on this buddy, we'll look up the bitmap of free 16K blocks (which says we have one such starting at page #12 and another starting at page #36). buddy[2]->bit[4] is then set to 'used'. Now we only want 3 pages out of the 4 we got, so the remaining page is returned to the appropriated buddy bitmap (e.g. the single pages map). The resulting buddy is
 
 ```asm
@@ -91,13 +90,13 @@ One straightforward way to manage big areas of addresses space is a linked-list 
 
 Note that with flat linked-lists, both "is memory at address XXX free" or "where can i get a block of size YYY" questions may require a complete traversal of the list to get answered. If virtual memory gets fragmented and the list gets longer, that may become an issue. "Is memory at address XXX free?" is mainly used to merge two free zone into a new (bigger) one when a block is released, and it is easier to deal with if the list is kept ordered by growing addresses.
 
-[![Flat list.png](../../assets/images/Flat_list.png)](File/Flat_list.png)
+![![Flat list.png](../../assets/images/Flat_list.png)](File/Flat_list.png)
 
 ### Tree-based approach
 
 Since it is frequent that the list is searched for a given address or a given size, it may be interesting to use more efficient data structures. One of them that still keeps the ability of traversing the whole list is the AVL Tree. Each "node" in the AVL tree will describe a memory region and has pointer to the subtree of lower nodes and to the subtree of higher nodes.
 
-[![Tree based.png](../../assets/images/Tree_based.png)](File/Tree_based.png)
+![![Tree based.png](../../assets/images/Tree_based.png)](File/Tree_based.png)
 
 While insertion/deletion in such a balanced tree requires more complex operations than linked list manipulation, searching the tree is usually achieved with O(log2(N)) rather than O(N) for linked lists -- that is, if you have 1000 entries, it requires 1000 iterations to scan the list against 10 iterations to find a given interval in the tree.
 

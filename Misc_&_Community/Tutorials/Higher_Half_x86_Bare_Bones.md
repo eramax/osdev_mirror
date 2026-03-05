@@ -5,7 +5,7 @@ date: "23 September 2025, at 03:39."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 ## Contents
 
@@ -168,8 +168,7 @@ _start:
 	cli
 1:	hlt
 	jmp 1b
-```
-
+```markdown
 ### linker.ld
 
 This is a little trickier than it was for the  [bare bones tutorial](Bare_Bones.md "Bare Bones"), since you need to distinguish between virtual addresses (which will be in the higher half) and physical addresses (which GRUB needs to decide where to put your kernel).
@@ -216,8 +215,7 @@ SECTIONS
 	/* Add a symbol that indicates the end address of the kernel. */
 	_kernel_end = .;
 }
-```
-
+```sql
 ### kernel.c
 
 Use [kernel.c from Bare Bones](Bare_Bones.md "Bare Bones") with the following change. In boot.s we reserved the 1024th page for the VGA text buffer. This corresponds to virtual address 0xC03FF000. Change the initialization of terminal\_buffer to:

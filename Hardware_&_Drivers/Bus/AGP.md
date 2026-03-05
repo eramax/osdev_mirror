@@ -5,7 +5,7 @@ date: "21 January 2026, at 03:34."
 
 |  |  |  |
 | --- | --- | --- |
-| [HistoricalCuriosity.png](../../Uncategorized/HistoricalCuriosity.png.md) | The content of this article or section is considered a historical curiosity and should not be considered for new designs. |  |
+| ![HistoricalCuriosity.png](../../assets/images/HistoricalCuriosity.png) | The content of this article or section is considered a historical curiosity and should not be considered for new designs. |  |
 
 AGP (Accelerated Graphics Port) is the name of a expansion slot and corresponding standard designed to improve upon the PCI standards. Since AGP is an extension on top of the [PCI](PCI.md "PCI") specification, AGP cards can be used as any other PCI cards. However in their normal state they will work without the improvements they were designed with. AGP is now obsolete and has been long superseded by [PCIe](PCI_Express.md "PCI Express").
 

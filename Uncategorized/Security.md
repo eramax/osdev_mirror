@@ -78,8 +78,7 @@ Also note that ELF parsers and network stack implementations can pose a large th
 int size = int_from_user();
 char *buf = malloc(size + 1);
 memcpy(buf, data_from_user, size);
-```
-
+```markdown
 As you can see, if the user sets size to ((unsigned) -1), the allocation will allocate 0 bytes, which on most usermode heaps will allocate space for the headers and no data, causing a full blown heap overflow controllable by the user.
 
 ### Stack-based Overflows

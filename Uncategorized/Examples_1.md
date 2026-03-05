@@ -48,8 +48,7 @@ static inline uint32_t farpeekl(uint16_t sel, void* off)
           : "=r"(ret) : "g"(sel), "r"(off) );
     return ret;
 }
-```
-
+```markdown
 ### FAR\_POKEx
 
 Write a 8/16/32-bit value to a segment:offset address too. Note that much like in farpeek, this version of farpoke saves and restore the segment register used for the access.
@@ -64,8 +63,7 @@ static inline void farpokeb(uint16_t sel, void* off, uint8_t v)
           : : "g"(sel), "r"(off), "r"(v) );
     /* TODO: Should "memory" be in the clobber list here? */
 }
-```
-
+```markdown
 ## I/O access
 
 ### OUTx
@@ -81,8 +79,7 @@ static inline void outb(uint16_t port, uint8_t val)
      * The  outb  %al, %dx  encoding is the only option for all other cases.
      * %1 expands to %dx because  port  is a uint16_t.  %w1 could be used if we had the port number a wider C type */
 }
-```
-
+```markdown
 ### INx
 
 Receives a 8/16/32-bit value from an I/O location. Traditional names are inb, inw and inl respectively.
@@ -97,8 +94,7 @@ static inline uint8_t inb(uint16_t port)
                    : "memory");
     return ret;
 }
-```
-
+```markdown
 ### IO\_WAIT
 
 Wait a very small amount of time (1 to 4 microseconds, generally). Useful for implementing a small delay for PIC remapping on old hardware or generally as a simple but imprecise wait.
@@ -110,8 +106,7 @@ static inline void io_wait(void)
 {
     outb(0x80, 0);
 }
-```
-
+```markdown
 ## Interrupt-related functions
 
 ### Are interrupts enabled?
@@ -127,8 +122,7 @@ static inline bool are_interrupts_enabled()
                    : "=g"(flags) );
     return flags & (1 << 9);
 }
-```
-
+```markdown
 ### Push/pop interrupt flag
 
 Sometimes it is helpful to disable interrupts and then only re-enable them if they were disabled before. While the above function can be used for that, the below functions do it the same way regardless of the setting of the state of the IF:
@@ -152,8 +146,7 @@ static void intended_usage(void)
     do_whatever_without_irqs();
     irqrestore(f);
 }
-```
-
+```markdown
 Memory clobber to force ordering, cc clobber because all condition codes are overwritten in the second example. No volatile in the second case since it has no outputs and is thus always volatile.
 
 ### LIDT
@@ -171,8 +164,7 @@ static inline void lidt(void* base, uint16_t size)
 
     asm ( "lidt %0" : : "m"(IDTR) );  // let the compiler choose an addressing mode
 }
-```
-
+```markdown
 ## CPU-related functions
 
 ### CPUID
@@ -186,8 +178,7 @@ static inline void cpuid(int code, uint32_t* a, uint32_t* d)
 {
     asm volatile ( "cpuid" : "=a"(*a), "=d"(*d) : "0"(code) : "ebx", "ecx" );
 }
-```
-
+```markdown
 ### RDTSC
 
 Read the current value of the CPU's time-stamp counter and store into EDX:EAX. The time-stamp counter contains the amount of clock ticks that have elapsed since the last CPU reset. The value is stored in a 64-bit MSR and is incremented after each clock cycle.
@@ -212,8 +203,7 @@ uint64_t rdtsc(void)
     asm volatile("rdtsc":"=a"(low),"=d"(high));
     return ((uint64_t)high << 32) | low;
 }
-```
-
+```cpp
 Read [GCC Inline Assembly Machine Constraints](https://gcc.gnu.org/onlinedocs/gcc/Machine-Constraints.html#Machine-Constraints) for more details.
 
 ### READ\_CRx
@@ -227,8 +217,7 @@ static inline unsigned long read_cr0(void)
     asm volatile ( "mov %%cr0, %0" : "=r"(val) );
     return val;
 }
-```
-
+```markdown
 ### INVLPG
 
 Invalidates the [TLB](../OS_Development_&_Theory/Memory_Management/TLB.md "TLB") (Translation Lookaside Buffer) for one specific virtual address. The next memory reference for the page will be forced to re-read PDE and PTE from main memory. Must be issued every time you update one of those tables. The m pointer points to a logical address, not a physical or virtual one: an offset for your ds segment.
@@ -239,8 +228,7 @@ static inline void invlpg(void* m)
     /* Clobber memory to avoid optimizer re-ordering access before invlpg, which may cause nasty bugs. */
     asm volatile ( "invlpg (%0)" : : "b"(m) : "memory" );
 }
-```
-
+```markdown
 ### WRMSR
 
 Write a 64-bit value to a MSR. The A constraint stands for concatenation of registers EAX and EDX.
@@ -265,8 +253,7 @@ static inline void wrmsr(uint64_t msr, uint64_t value)
         : "c"(msr), "a"(low), "d"(high)
     );
 }
-```
-
+```markdown
 ### RDMSR
 
 Read a 64-bit value from a MSR. The A constraint stands for concatenation of registers EAX and EDX.
@@ -293,8 +280,7 @@ static inline uint64_t rdmsr(uint64_t msr)
     );
 	return ((uint64_t)high << 32) | low;
 }
-```
-
+```markdown
 ### Memory Fence
 
 Compiler memory fences can be used to ensure that data is accessed in the specified order by the compiler. A compiler fence is done by specifying memory as a clobber to any inline assembly, telling GCC that memory was supposedly modified, therefore requiring it to stay where it is. This is usually not enough for SMP systems.

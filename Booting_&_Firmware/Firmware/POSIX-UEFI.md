@@ -34,8 +34,7 @@ Download [POSIX-UEFI](https://gitlab.com/bztsrc/posix-uefi) and copy the **uefi*
 $ git clone https://gitlab.com/bztsrc/posix-uefi.git
 $ cd (your project)
 $ ln -s ../posix-uefi/uefi
-```
-
+```markdown
 ### Libraries
 
 Normally this is completely hidden from the developer, not needed to know. When you first time run *USE\_GCC=1 make*, it will create the following files in the "uefi/" directory:
@@ -88,8 +87,7 @@ int main (int argc, char **argv)
   printf("Hello, world!\n");
   return 0;
 }
-```
-
+```sql
 As you can see, almost exactly the same as the standard POSIX version, except for the include. There's one notable difference, the UEFI environment uses wide characters, so you get the command line wchar\_t, and all the string literals must be prefixed like this: L"", but POSIX-UEFI does this conversion transparently for you. If you comment out USE\_UTF8 in uefi.h, then you'll get wchar\_t everywhere, and your string will be passed as-is to the UEFI interfaces.
 
 ### Compiling and Linking
@@ -102,8 +100,7 @@ Create a minimalistic Makefile for your project:
 TARGET = helloworld.efi
 
 include uefi/Makefile
-```
-
+```markdown
 That's all. Now you can compile your project for UEFI by running *make*. By default compiles using LLVM toolchain, for GNU gcc, add "USE\_GCC=1" before the include. For a full list of available Makefile variables, see the documentation.
 
 The point being, just don't care about the details. POSIX-UEFI takes care of everything, from figuring out whether you can use the host compiler or you need a cross one, or which flags has to be used for gcc and for CLang, etc. That's the point of POSIX-UEFI, to make your life easier.

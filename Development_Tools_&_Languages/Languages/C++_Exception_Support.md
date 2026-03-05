@@ -52,8 +52,7 @@ There is a generated file "gthr-default.h", most of the time it contains only on
 
 ```cpp
 #include "gthr-single.h"
-```
-
+```markdown
 Note that you should \*NOT\* rename any source files from .c to .cpp. You need to compile these files as C-files, while (most of) the rest of your kernel is C++
 
 Some of the compiler flags that affect code generation may cause stack unwinding to fail. In particular, flags like "-fomit-stack-pointer" and "-mregparms={n}" could break things. When debugging the ported code, try compiling without these flags first.
@@ -83,8 +82,7 @@ void* malloc(size_t size) {
 	freeMemoryBase += size;
 	return freeMemoryBase - size;
 }
-```
-
+```markdown
 ### pthread
 
 You may use the following stub for pthread, or you can just define LIBCXXRT\_WEAK\_LOCKS for libcxxrt, which will make libcxxrt treat all pthread functions as weak symbol, so you do not actually need to provide these functions, but only a single pthread.h with only declarations.
@@ -140,8 +138,7 @@ int pthread_cond_wait(pthread_cond_t*, pthread_mutex_t*) {
 int pthread_cond_signal(pthread_cond_t*) {
 	return 0;
 }
-```
-
+```markdown
 ### dladdr
 
 This function is used for debugging by libcxxrt, not a big problem to simply return an error.

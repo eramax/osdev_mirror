@@ -9,7 +9,7 @@ date: "15 July 2020, at 13:33."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |  |
 | --- | --- |
@@ -59,8 +59,7 @@ Try clearing the interrupts flag:
      times 510-($-$$) db 0
      db 0x55
      db 0xAA
-```
-
+```markdown
 You may notice that the motor doesn't turn off and you can't reboot with Ctrl-Alt-Del.
 
 Removing the loop and merely padding out the sector with zeroes will usually cause the BIOS to throw an error on boot. On most machines, it will say "Operating System Not Found".
@@ -80,8 +79,7 @@ OR
 debug boot.bin
 -W 100 0 0 1
 -Q
-```
-
+```markdown
 ### Unix
 
 ```
@@ -94,8 +92,7 @@ To write to a hard drive or USB-stick, use
 ```
 nasm boot.asm -f bin -o boot.bin
 dd if=boot.bin of=/dev/sda
-```
-
+```rust
 where replace "sda" with sdb, sdc etc. according to your configuration.
 
 ## Running the binary in QEMU
@@ -110,8 +107,7 @@ But it is advisable to forget about floppies altogether, and focus on USB-sticks
 
 ```
 qemu-system-i386 -hda boot.bin
-```
-
+```sql
 Use the QEMU monitor command to send Ctrl-Alt-Del to the VM:
 
 ```

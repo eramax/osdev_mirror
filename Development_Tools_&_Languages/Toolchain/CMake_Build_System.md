@@ -5,7 +5,7 @@ date: "10 July 2023, at 23:28."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 CMake is a cross-platform, multi-environment build system which can remove some of the headache from building your operating system. The aim of this page is to help the reader set up his or her build environment to use CMake.
 
@@ -121,8 +121,7 @@ $ mkdir build
 $ cd build/
 $ cmake ../
 $ make
-```
-
+```markdown
 Note that if you chance CMakeLists.txt, you will need to run CMake again. In cases like these, CMake may need to update CMakeCache.txt, for instance. Particularly in the case where you use file globbing find your source files, it is imperative that you do this when you add or delete source files; otherwise, CMake will not pick up the changes, and havoc will break loose.
 
 ### Sub-Project Isolation
@@ -134,8 +133,7 @@ A common approach involves generating custom build scripts for each sub-project 
 ```
 ADD_SUBDIRECTORY(src/kernel)
 ADD_SUBDIRECTORY(src/libc)
-```
-
+```markdown
 Using the `ADD_SUBDIRECTORY()` command is analagous to recursively calling make, and in many cases, this is precisely what happens. Other generators may interpret this command differently: for instance, the MSVC generator might decide to turn these directories into multiple projects within a solution. In either case, the child CMakeLists.txt inherits the environment of the parent so variables are propagated. You can use this to your advantage by doing dependency resolution and setting up critical shared variables in the root CMakeLists.txt file.
 
 Alternately, you can leverage the `INCLUDE()` command to directly insert CMake code into your CMakeLists.txt file at its point of invocation, which can be useful for important small snippets of code into your project. Note that there are some subtle differences between `INCLUDE()` and `ADD_SUBDIRECTORY()`:
@@ -154,8 +152,7 @@ Unless you intend to use somebody else's kernel and write your operating system 
 ENABLE_LANGUAGE(ASM-ATT)
 
 ADD_EXECUTABLE(foo bar.s baz.s)
-```
-
+```markdown
 ### Setting Appropriate Build Options
 
 Depending on your project the stock compiler options may be insufficient for your needs. You may need to supply switches to your toolchain that affect linking or object assembly. CMake provides a number of ways of doing this:
@@ -227,8 +224,7 @@ SET(CMAKE_ASM-ATT_COMPILE_OBJECT
 SET(CMAKE_C_FLAGS "${ISA_C_FLAGS} ${PLATFORM_C_FLAGS}")
 SET_TARGET_PROPERTIES(kernel PROPERTIES LINK_FLAGS 
   "-T ${PLATFORM_LAYOUT} -N ${ISA_LINKER_FLAGS} ${PLATFORM_LINKER_FLAGS}")
-```
-
+```asm
 Here, we make a reasonable attempt to control the build order, but the truth is, we don't really know exactly what that order should be; it might
 be dependent on the platform. For instance, for i386/pc, we might want a multiboot header, which must come within the first 8K of the kernel image. In that case, we must somehow control the ordering. We could have a place `FIRST_SRCS()` variable present in the platform flags, then use the following loop to extract it from the list:
 

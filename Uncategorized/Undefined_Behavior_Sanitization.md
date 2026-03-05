@@ -32,8 +32,7 @@ debug: all
 all:
     # Invoke GCC, GAS, etc.
     $(CC) -c myos.c -o myos.elf $(CFLAGS)
-```
-
+```markdown
 ## ubsan Data Structures
 
 ubsan defines a few data structures for determining the cause and location of the error. One of the most helpful of these is the structure which holds the source location of the original code. It has a pointer to a C string with the file name which caused the error, as well as the exact line and column where it happened. There is also a type descriptor for types which may have been involved in undefined behavior, which includes a C string representing the type name. Each specific type of behavior, such as type mismatches, overflows, or out of bounds errors, has its own structure type which always begins with an embedded source location structure.
@@ -63,8 +62,7 @@ struct out_of_bounds_info {
     struct type_descriptor left_type;
     struct type_descriptor right_type;
 };
-```
-
+```markdown
 ## Example Hook Implementation
 
 One particularly helpful hook is called \_\_ubsan\_handle\_type\_mismatch. As of this writing, this hook handles three different types of errors: NULL pointer access, unaligned memory access, or accessing memory from a pointer whose data is an insufficient size. This also catches non-canonical address dereferences on x86\_64. This function takes two arguments, a pointer to a type mismatch info structure, and a pointer to the original data. We can check the data to diagnose the error, and log it for the user, and kernel panic.

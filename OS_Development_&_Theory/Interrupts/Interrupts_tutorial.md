@@ -5,7 +5,7 @@ date: "8 June 2024, at 07:23."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 Every operating system that needs to work with the hardware (efficiently) must make use of interrupts. For example, you could use the entirety of an AP to poll the mouse, or you could use the mouse IRQs instead and save much more CPU time, and a lot of electrical load. Therefore, every reasonable operating system makes use of interrupts.
 
@@ -44,8 +44,7 @@ typedef struct {
 	uint8_t     attributes;   // Type and attributes; see the IDT page
 	uint16_t    isr_high;     // The higher 16 bits of the ISR's address
 } __attribute__((packed)) idt_entry_t;
-```
-
+```asm
 and this is the structure of a single (64-bit) IDT entry:
 
 ```cpp
@@ -58,8 +57,7 @@ typedef struct {
 	uint32_t    isr_high;     // The higher 32 bits of the ISR's address
 	uint32_t    reserved;     // Set to zero
 } __attribute__((packed)) idt_entry_t;
-```
-
+```markdown
 ### Table
 
 To create an IDT, simply create a 256-entry array of descriptors:
@@ -76,8 +74,7 @@ typedef struct {
 	uint16_t	limit;
 	uint32_t	base;
 } __attribute__((packed)) idtr_t;
-```
-
+```cpp
 for a 32-bit IDT, or like:
 
 ```makefile
@@ -85,16 +82,14 @@ typedef struct {
 	uint16_t	limit;
 	uint64_t	base;
 } __attribute__((packed)) idtr_t;
-```
-
+```cpp
 for a 64-bit IDT.
 
 Don't forget to define an IDTR:
 
 ```cpp
 static idtr_t idtr;
-```
-
+```markdown
 ### ISRs
 
 In a C source file, define a general exception handler:
@@ -175,8 +170,7 @@ isr_stub_table:
     dd isr_stub_%+i ; use DQ instead if targeting 64-bit
 %assign i i+1 
 %endrep
-```
-
+```markdown
 ### Assembling
 
 Finally, we can assemble the IDT:
@@ -199,8 +193,7 @@ void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
     descriptor->isr_high       = (uint32_t)isr >> 16;
     descriptor->reserved       = 0;
 }
-```
-
+```cpp
 for a 32-bit IDT, or like:
 
 ```rust
@@ -216,8 +209,7 @@ void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
     descriptor->isr_high       = ((uint64_t)isr >> 32) & 0xFFFFFFFF;
     descriptor->reserved       = 0;
 }
-```
-
+```cpp
 for a 64-bit IDT.
 
 Finally, to set the entries at last, this is what the function would look like:

@@ -45,8 +45,7 @@ void foo(const char* str)
 	if ( (canary = canary ^ __stack_chk_guard) != 0 )
 		__stack_chk_fail();
 }
-```
-
+```ruby
 Note how the secret value is stored in a global variable (initialized at program
 load time) and is copied into the stack frame, and how it is safely erased from
 the stack as part of the check. Since stacks grow downwards on many architectures,
@@ -116,8 +115,7 @@ void __attribute__ ((noinline)) foo( /* args */ )
 {
     // Code goes here
 }
-```
-
+```cpp
 Disabling inlining in GCC can be done with the -fno-inline compile flag, however, that will not inline functions with the inline attribute. The -fno-inline-functions will not inline functions optimised with -O<n>; but that has been proven ineffective for GCC versions 3.4.5 and over ([see bug report](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=28120)).
 
 If any tests do not work when trying to trip the protective mechanism, this may be the reason why it does not work!

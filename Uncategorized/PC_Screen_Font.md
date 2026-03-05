@@ -57,8 +57,7 @@ typedef struct {
     uint32_t height;        /* height in pixels */
     uint32_t width;         /* width in pixels */
 } PSF_font;
-```
-
+```markdown
 ### Glyphs
 
 Each glyph is a bitmap, encoded the same way as [VGA Fonts](../Hardware_&_Drivers/Video/VGA_Fonts.md "VGA Fonts"). For a 8x16 font, each glyph is 16 bytes long, and every byte encodes exactly one row of the glyph.
@@ -80,8 +79,7 @@ Each glyph is a bitmap, encoded the same way as [VGA Fonts](../Hardware_&_Driver
 00000000b  byte 13
 00000000b  byte 14
 00000000b  byte 15
-```
-
+```cpp
 For glyphs where the width isn't divisible by 8, there will be padding bits added to make the line divisible on a byte boundary. ￼ As an example inspired from [PC Screen Font - Wikipedia](https://wiki.osdev.org/index.php?title=/en.wikipedia.org/wiki/PC_Screen_Font&action=edit&redlink=1 "/en.wikipedia.org/wiki/PC Screen Font (page does not exist)"), the below psf glyph for O is 12x12. Since 12 isn't divisible by 8, 4 padding bits are added to make each line divisible by a byte.
 
 ```
@@ -99,8 +97,7 @@ For glyphs where the width isn't divisible by 8, there will be padding bits adde
 110000000011 0000
 111111111111 0000
 111111111111 0000
-```
-
+```markdown
 ### Unicode Table
 
 If the flags in the PSF header is 1, it indicates that the font has a Unicode table for glyph mapping. Without such a table, Unicode characters and glyphs are mapped identically, so first glyph is for Unicode character 0, second glyph for Unicode character 1 and so forth.
@@ -185,8 +182,7 @@ void psf_init()
         s++;
     }
 }
-```
-
+```markdown
 ## Displaying a character
 
 It is assumed that a linear frame buffer has been set up properly and plotting pixels is possible. This example uses 32 bit RGBA format, but can be adapted to other formats easily.

@@ -29,8 +29,7 @@ Text mode memory takes two bytes for every "character" on screen. One is the *AS
 0x000b8004: 'L', colour_for_L
 0x000b8006: 'l', colour_for_l
 0x000b8008: 'o', colour_for_o
-```
-
+```markdown
 The *attribute* byte carries the *foreground colour* in its lowest 4 bits and the *background color* in its highest 3 bits. The interpretation of bit #7 depends on how you (or the BIOS) configured the hardware (see [VGA Resources](../Hardware_&_Drivers/Video/VGA_Resources.md "VGA Resources") for additional info).
 
 For instance, using 0x00 as attribute byte means black-on-black (you'll see nothing). 0x07 is lightgrey-on-black (DOS default), 0x1F is white-on-blue (Win9x's blue-screen-of-death), 0x2a is for green-monochrome nostalgics.
@@ -76,8 +75,7 @@ void write_string( int colour, const char *string )
         *video++ = colour;
     }
 }
-```
-
+```markdown
 This simply cycles through each character in the string, and copies it to the appropriate place in video memory.
 
 For a more advanced print function, you need to store variables for x and y, as the display controller will not print a newline. This involves a switch statement or similar construct.
@@ -138,8 +136,7 @@ char * itoa( int value, char * str, int base )
     }
     return rc;
 }
-```
-
+```markdown
 [And here is a shorter one](http://www.strudel.org.uk/itoa/)
 
 ## Troubleshooting

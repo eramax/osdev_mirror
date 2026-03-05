@@ -141,13 +141,12 @@ That's for Exception Handler information, in case we should link against some C+
 080c0000-08103000 rwxp 00000000 00:00 0
 40000000-40014000 r-xp 00000000 03:06 27304      /lib/ld-2.3.2.so
 40014000-40015000 rw-p 00013000 03:06 27304      /lib/ld-2.3.2.so
-```
-
+```cpp
 We can recognize our 'code bits' and 'data bits', by stating that the second one should be loaded at 0x080bd\*120\* and that it starts in file at 0x00074\*120\*, we actually preserved page-to-disk blocks mapping (e.g. if page 0x80bc000 is missing, just fetch file blocks from 0x75000). That means, however, that a part of the code is mapped twice, but with different permissions. I suggest you do give them different physical pages too if you don't want to end up with modifiable code.
 
 ## Loading ELF Binaries
 
-[![](../../assets/images/Elfdiagram.png)](File/Elfdiagram.png)
+![![](../../assets/images/Elfdiagram.png)](File/Elfdiagram.png)
 
 Executable image and elf binary can being mapped onto each other
 

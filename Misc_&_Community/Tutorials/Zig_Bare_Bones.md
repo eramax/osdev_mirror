@@ -90,8 +90,7 @@ pub fn build(b: *std.Build) !void {
     const run_step = b.step("run", "Run kernel with qemu");
     run_step.dependOn(&run_cmd.step);
 }
-```
-
+```markdown
 ### src/main.zig
 
 ```cpp
@@ -154,8 +153,7 @@ noinline fn kmain() callconv(.c) noreturn {
         asm volatile ("hlt");
     }
 }
-```
-
+```markdown
 ### src/console.zig
 
 ```javascript
@@ -313,8 +311,7 @@ pub fn print(comptime fmt: []const u8, args: anytype) void {
     var w = writer(&.{});
     w.print(fmt, args) catch return;
 }
-```
-
+```markdown
 ### src/linker.ld
 
 ```cpp
@@ -367,8 +364,7 @@ SECTIONS {
     /* The compiler may produce other sections, by default it will put them
        in a segment with the same name. Simply add stuff here as needed. */
 }
-```
-
+```markdown
 ## Build
 
 Now that our kernel code is done, we'll now build our kernel by running
@@ -376,16 +372,14 @@ the command below:
 
 ```bash
 $ zig build
-```
-
+```markdown
 ## Verifying Multiboot
 
 If the header isn't valid, GRUB will give an error that it can't find a Multiboot header when you try to boot it. This code fragment will help you diagnose such cases:
 
 ```
 grub-file --is-x86-multiboot zig-out/bin/kernel.elf
-```
-
+```markdown
 `grub-file` is quiet but will exit 0 (successfully) if it is a valid multiboot kernel and exit 1 (unsuccessfully) otherwise. You can type `echo $?` in your shell immediately afterwards to see the exit status.
 
 ## Booting the Kernel
@@ -405,8 +399,7 @@ mkdir -p isodir/boot/grub
 cp zig-out/bin/kernel.elf isodir/boot/kernel.elf
 cp grub.cfg isodir/boot/grub/grub.cfg
 grub-mkrescue -o kernel.iso isodir
-```
-
+```markdown
 **Warning:** GNU GRUB, the bootloader used by `grub-mkrescue`, is licensed under the GNU General Public License. Your iso file contains copyrighted material under that license and redistributing it in violation of the GPL constitutes copyright infringement. The GPL requires you publish the source code corresponding to the bootloader. You need to get the exact source package corresponding to the GRUB package you have installed from your distribution, at the time `grub-mkrescue` is invoked (as distro packages are occasionally updated). You then need to publish that source code along with your ISO to satisfy the GPL. Alternative, you can build GRUB from source code yourself. Clone the latest GRUB git from savannah (do not use their last release from 2012, it's severely out of date). Run autogen.sh, ./configure and make dist. That makes a GRUB tarball. Extract it somewhere, then build GRUB from it, and install it in a isolated prefix. Add that to your PATH and ensure its `grub-mkrescue` program is used to produce your iso. Then publish the GRUB tarball of your own making along with your OS release. You're not required to publish the source code of your OS at all, only the code for the bootloader that's inside the iso.
 
 ### Testing your operating system (QEMU)

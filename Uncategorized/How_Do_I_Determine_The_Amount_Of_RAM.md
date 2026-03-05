@@ -79,8 +79,7 @@ Usage:
     jc .Error
 
     ; AX = amount of continuous memory in KB starting from 0.
-```
-
+```markdown
 Note: this function is supposed to be always present, and may not modify the carry flag. If an emulator doesn't support it, the carry flag will be set, indicating error.
 
 Alternately, you can just use INT 0x15, EAX = 0xE820 (see below).
@@ -146,8 +145,7 @@ Typical Output by a call to INT 15h, EAX=E820 in Bochs:
   0x00000000000E8000 | 0x0000000000018000 | Reserved Memory (2)
   0x0000000000100000 | 0x0000000001F00000 | Free Memory (1)
   0x00000000FFFC0000 | 0x0000000000040000 | Reserved Memory (2)
-```
-
+```markdown
 ### Other Methods
 
 #### PnP
@@ -206,8 +204,7 @@ Linux Usage:
 .USEAX:
 	; AX = number of contiguous Kb, 1M to 16M
 	; BX = contiguous 64Kb pages above 16M
-```
-
+```markdown
 #### BIOS Function: INT 0x15, AX = 0xDA88
 
 This function returns the number of contiguous KiB of usable RAM starting at 0x00100000 in CL:BX in KiB. This is very similar to "INT 0x15, AX=0x8A" - if this function says there's 14 MiB of RAM at 0x00100000 then you can't assume there isn't more RAM at 0x01000000, so you'd probe for any extra memory starting at 0x01000000.
@@ -229,8 +226,7 @@ Usage:
 	TEST AX, AX		; size = 0 is an error
 	JE SHORT .ERR
 	; AX = number of contiguous KB above 1M
-```
-
+```markdown
 #### BIOS Function: INT 0x15, AH = 0x8A
 
 This function returns the extended memory size in DX:AX in KiB, or to be more specific, it returns the number of contiguous KiB of usable RAM starting at 0x00100000. This is also where it starts getting tricky...
@@ -261,8 +257,7 @@ Size   Offset  Description
  4      1Eh     Number of 1KB blocks before start of nonsystem memory between 16MB and 4GB
  2      22h     Starting segment of largest block of free memory in 0C000h and 0D000h segments
  2      24h     Amount of free memory in the block defined by offset 22h
-```
-
+```markdown
 The minimum number which can be returned by the first uint16\_t is 66 bytes. Here's how the memory types are defined:
 
 * Local Memory on the system board or memory that is not accessible from the channel. It can be system or nonsystem memory.
@@ -288,8 +283,7 @@ Usage:
 
     total = lowmem | highmem << 8;
     return total;
-```
-
+```markdown
 #### E820h
 
 There are a few other BIOS functions that claim to give you memory information. However, they are so widely unsupported that it is impossible to even find machines to test the code on. **All** current machines support E820 (above). If some user should happen to dig up such a dinosaur of a machine that its BIOS does not support any standard memory detection function -- they will not complain that your modern OS fails to support that machine. Just give an error message.
@@ -348,8 +342,7 @@ To utilize the information that GRUB passes to you, first include the file [mult
 
 ```
 _main (multiboot_info_t* mbd, unsigned int magic) {...}
-```
-
+```rust
 The key for memory detection lies in the multiboot\_info struct. To determine the contiguous memory size, you may simply check mbd->flags to verify bit 0 is set, and then you can safely refer to mbd->mem\_lower for conventional memory (e.g. physical addresses ranging between 0 and 640KB) and mbd->mem\_upper for high memory (e.g. from 1MB). Both are given in kibibytes, i.e. blocks of 1024 bytes each.
 
 To get a complete memory map, check bit 6 of mbd->flags and use mbd->mmap\_addr to access the BIOS-provided memory map. Quoting [specifications](http://www.gnu.org/software/grub/manual/multiboot/html_node/Boot-information-format.html#Boot%20information%20format),
@@ -395,8 +388,7 @@ void _main(multiboot_info_t* mbd, uint32_t magic)
         }
     }
 }
-```
-
+```cpp
 **WARNING:** If you downloaded the multiboot header from gnu.org (linked above) you probably got a version which defines the base address and length fields as one 64-bit unsigned integer each, rather than two 32-bit unsigned integers each. [This may cause gcc to pack the structure incorrectly](https://forum.osdev.org/viewtopic.php?t=30318) which can lead to nonsensical values when you try to read it.
 
 * The linked forum post blames GCC for not properly packing the multiboot struct, however, the real error was the printf implementation/usage. When using the type uint64\_t, you must specify %lx (instead of %x) so that printf will read all 64-bits as one argument rather than reading the high-32 as one argument and the low-32 as the next argument.
@@ -458,8 +450,7 @@ typedef struct {
     UINT64                          NumberOfPages;  // Field size is 64 bits
     UINT64                          Attribute;      // Field size is 64 bits
 } EFI_MEMORY_DESCRIPTOR;
-```
-
+```cpp
 To traverse them, you can use the NEXT\_MEMORY\_DESCRIPTOR macro.
 
 Memory types are different to the E820 codes. For converting, see [CSM E820 compatibility](https://github.com/tianocore/edk2/blob/70d5086c3274b1a5b099d642d546581070374e6e/OvmfPkg/Csm/LegacyBiosDxe/LegacyBootSupport.c#L1601).
@@ -483,8 +474,7 @@ typedef enum {
   EfiPersistentMemory,
   EfiMaxMemoryType
 } EFI_MEMORY_TYPE;
-```
-
+```markdown
 ## Code Examples
 
 ### Getting a GRUB Memory Map
@@ -513,8 +503,7 @@ int main(multiboot_info* mbt, unsigned int magic) {
 	}
 	...
 }
-```
-
+```markdown
 ### Getting an E820 Memory Map
 
 ```asm
@@ -631,8 +620,7 @@ int __attribute__((noinline)) __attribute__((regparm(3))) detectMemory(SMAP_entr
 		[...]
 	}
 }
-```
-
+```markdown
 ### Getting an UEFI Memory Map
 
 ```cpp
@@ -681,8 +669,7 @@ int __attribute__((noinline)) __attribute__((regparm(3))) detectMemory(SMAP_entr
     // ... do something with EfiEntry ...
     EfiEntry    = NEXT_MEMORY_DESCRIPTOR (EfiEntry, EfiDescriptorSize);
   } while((UINT8*)EfiEntry < (UINT8*)EfiMemoryMap + EfiMemoryMapSize);
-```
-
+```markdown
 ### Manual Probing in C
 
 Notes:
@@ -765,8 +752,7 @@ void count_memory(void)
 	outb(0x21, irq1);
 	outb(0xA1, irq2);
 }
-```
-
+```markdown
 ### Manual Probing in ASM
 
 This is the "least unsafe" algorithm for memory probing. It is "non-destructive" of the contents of memory, and is just generally better than the above C code.

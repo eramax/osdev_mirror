@@ -80,8 +80,7 @@ Like me you are probably using a x86 PC as main machine and want to edit and com
 
 ```javascript
 export TARGET=arm-none-eabi
-```
-
+```cpp
 Now you are ready to start.
 
 ## Tutorials and examples
@@ -104,8 +103,7 @@ Now mount the first partition from the SD card and look at it:
 bootcode.bin  fixup.dat     kernel.img            start.elf
 cmdline.txt   fixup_cd.dat  kernel_cutdown.img    start_cd.elf
 config.txt    issue.txt     kernel_emergency.img
-```
-
+```makefile
 When the RPi powers up the ARM CPU is halted and the GPU runs. The GPU loads the bootloader from rom and executes it. That then finds the SD card and loads the bootcode.bin. The bootcode handles the config.txt and cmdline.txt (or does start.elf read that?) and then runs start.elf. start.elf loads the kernel.img at 0x00008000, puts a few opcodes at 0x00000000 and the ATAGS at 0x00000100 and at last the ARM CPU is started. The CPU starts executing at 0x00000000, where it will initialize r0, r1 and r2 and jump to 0x00008000 where the kernel image starts.
 
 So to boot your own kernel simply replace kernel.img with our own, umount, sync, stick the SD card into RPi and turn the power on.

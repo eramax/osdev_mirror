@@ -41,8 +41,7 @@ jc APM_error          ;if the carry flag is set there was an error
                           ;AL = Minor revision number (also BCD format)
                       ;BX = ASCII characters "P" (in BH) and "M" (in BL)
                       ;CX = APM flags (see the official documentation for more details)
-```
-
+```markdown
 ### Connecting to an interface
 
 This function connects to an APM interface based on the value of `interface_number` which should be one of the following:
@@ -81,8 +80,7 @@ jc APM_error             ;if the carry flag is set there was an error
                          ;ESI 0:15 = 32-Bit Code Segment Length
                          ;ESI 16:31 = 16-Bit Code Segment Length
                          ;DI = Data Segment Length
-```
-
+```makefile
 The APM driver or OS is responsible for setting up the proper environment for the 16-bit and 32-bit protected mode interface calls. This includes setting up the GDT (or LDT) with a 16-bit code segment and a 16-bit data segment for the 16-Bit protected mode interface, or setting up a 32-bit code segment **and** a 16-bit code segment, along with a data segment before using the 32-bit protected mode interface.
 
 Note: The 16-bit and 32-bit code segments returned from the function above are the real-mode segments containing the protected mode code. This means that the value returned must first be converted from the real-mode segment number to a linear address. This can be done by shifting the value to the left by 8 bits.
@@ -109,8 +107,7 @@ jne APM_error            ;the error code 03h means that no interface was connect
 .no_error:
                          ;the function was successful
                          ;Nothing is returned.
-```
-
+```markdown
 ### Setting APM Driver Version
 
 After an APM interface is connected, APM **always** runs as if it was version 1.0, to support legacy code. Unfortunately in that mode it isn't possible to do some things as setting the power state for all devices (as needed e.g. to shut the system down). So, if the APM installation check reports a version higher than 1.0, it might be useful to tell the APM that you support 1.1 or 1.2 version using INT 0x15 / AX=0x530E
@@ -130,8 +127,7 @@ jmp .no_error
 ;ah can hold: 03h if the interface wasn't connected, 09h if the device ID wasn't recognised (BX nonzero), 0Bh if APM v1.1 still isn't engaged
 .no_error:
 ;continue
-```
-
+```markdown
 ## Controlling Devices
 
 After the operating system has connected to an APM interface it can begin to control the power state of various devices in the computer. Before a given device can be controlled, however, power management for that device must be enabled. Only then can the actual power state of the device be set.
@@ -148,8 +144,7 @@ mov bx,0001h            ;...on all devices to...
 mov cx,0001h            ;...power management on.
 int 15h                 ;call the BIOS function through interrupt 15h
 jc APM_error            ;if the carry flag is set there was an error
-```
-
+```markdown
 To enable power management for a specific device, find the device number for the device in the APM documentation, and put the device number in bx instead of 0001h.
 
 ### Setting Power States

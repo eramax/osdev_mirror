@@ -29,8 +29,7 @@ struct Descr{
     // --- accessor methods
     uint8_t type_attr(){ return bytes[5]; };
 };
-```
-
+```markdown
 "type\_attr" has the following bit fields:
 
 * bit 7: "P" (Present) flag
@@ -73,8 +72,7 @@ struct SegDescr{
       //^ bits 4..7: additional data/code attributes
     uint8_t base_3;     // base, bits 24..31
 };
-```
-
+```markdown
 When concatenating all chunks, base has 32 bits and limit has 20 bits. To allow for a wide range of sizes, the G bit influences how the 20 bits of the limit field are converted to a 32-bit limit
 
 * when using G=0 (granularity: bytes), the amount of accessible bytes can be from 1b to 1Mb (bytes 0x0 to limit. byte 0 will always be writable)

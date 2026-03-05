@@ -73,8 +73,7 @@ I disagree with Virtlink's edit [[1]](https://wiki.osdev.org/index.php?title=Mak
 ```yaml
 todolist:
 -@for file in $(ALLFILES); do grep -Hn TODO $$file; done; true
-```
-
+```cpp
 This will print a list of all *TODO* comments from my files, complete with file name and line number. Nice to be remembered what's still missing before you do a release.
 
 :   'fgrep' seems simple enough, and has advantages, especially when you have a big project to build. On the other hand, '-Hn' (or '-H' for that matter) seems also a bit non-KISS to me, however it may be useful. And it is not that trivial to add another keyword, because you need the '-e' switch for that. To me (any possibly to you too), FIXME's are more urgent than TODO's (in the spirit of 'what's missing before you do a release') so maybe we should use those in the example instead. I suggest the following (or with 'fixme' replaced by 'todo'): [Virtlink](https://wiki.osdev.org/User:Virtlink "User:Virtlink") 16:03, 20 August 2008 (UTC)
@@ -82,8 +81,7 @@ This will print a list of all *TODO* comments from my files, complete with file 
 ```yaml
 fixmelist:
     -@for file in $(ALLFILES); do fgrep -Hn -e FIXME $$file; done; true
-```
-
+```markdown
 :   This will *grep* all those *FIXME* comments from the files and display them in the terminal. It's nice to be remembered of what's still missing before you do a release. To add another keyword, just add another `-e keyword`. Don't forget to add `fixmelist` to your `.PHONY` list.
 
 ## Bug in Dependencies, pt. 3?
@@ -93,15 +91,13 @@ Should
 ```
    %.o: %.c Makefile
            @$(CC) $(CFLAGS) -DNDEBUG -MMD -MP -MT "$*.d $*.t" -g -std=c99 -I./includes -I./internals -c $< -o $@
-```
-
+```asm
 not be
 
 ```
    %.o: %.c Makefile
            @$(CC) $(CFLAGS) -DNDEBUG -MMD -MP -MT "$*.o $*.t" -g -std=c99 -I./includes -I./internals -c $< -o $@
-```
-
+```cpp
 instead?
 --[Mikeroz](https://wiki.osdev.org/index.php?title=User:Mikeroz&action=edit&redlink=1 "User:Mikeroz (page does not exist)") 01:13, 1 August 2009 (UTC)
 
@@ -154,8 +150,7 @@ CPARAMS := "-m32 -DNEEDED_DEFINE -DOTHER_DEFINE -Wall -Wextra -fno-omit-frame-p
 (...)
 %.o: %.c
     $(CC) $(CFLAGS) $(CPARAMS) -c -o $@ $<
-```
-
+```cpp
 :   Which under many circumstances has exactly the intended effect, but it does little to prevent conflicting params/flagsets other than hoping they override in order. - [Combuster](https://wiki.osdev.org/User:Combuster "User:Combuster") 15:00, 25 May 2012 (CDT)
 
 :   Oops, somehow I made an earlier comment vanish O.o - [Combuster](https://wiki.osdev.org/User:Combuster "User:Combuster") 03:06, 26 May 2012 (CDT)

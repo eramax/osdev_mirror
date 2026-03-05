@@ -42,8 +42,7 @@ void GetCHRFromVTOC(void *buffer) {
     memcpy(&rec, buffer + 19, 1); /* 19-19 */
     return;
 }
-```
-
+```markdown
 ## Format 1 DSCB
 
 | Name | Size | Usage |

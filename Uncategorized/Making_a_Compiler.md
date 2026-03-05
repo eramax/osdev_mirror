@@ -53,7 +53,7 @@ Cons:
 
 Well, if you're still up to it, let's now look at how compilers work:
 
-[![Compilers1.png](../assets/images/Compilers1.png)](File/Compilers1.png)
+![![Compilers1.png](../assets/images/Compilers1.png)](File/Compilers1.png)
 
 Terminology:
 
@@ -69,7 +69,7 @@ If the compiler is capable of compiling itself, it's "self-hosting".
 
 ## Internals
 
-[![Compilers2.png](../assets/images/Compilers2.png)](File/Compilers2.png)
+![![Compilers2.png](../assets/images/Compilers2.png)](File/Compilers2.png)
 
 Compilers also have a peculiar internal structure. You do not have to replicate the one described here exactly, but it's a good road map for now. Generally, the task of compiling a program is subdivided into several individual tasks:
 

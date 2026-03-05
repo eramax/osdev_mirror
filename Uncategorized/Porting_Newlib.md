@@ -5,7 +5,7 @@ date: "10 July 2023, at 20:21."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../assets/images/Difficulty_3.png) Advanced |
 
 Newlib is a C library intended for use on embedded systems available under a free software license. It is known for being simple to port to new operating systems. Allegedly, it's coding practices are sometimes questionable. This tutorial follows [OS Specific Toolchain](../Development_Tools_&_Languages/Toolchain/OS_Specific_Toolchain.md "OS Specific Toolchain") and completes it using newlib rather than using another [C Library](../Development_Tools_&_Languages/Languages/C_Library.md "C Library") such as [your own](../Development_Tools_&_Languages/Languages/Creating_a_C_Library.md "Creating a C Library").
 
@@ -106,8 +106,7 @@ To add these binaries to your path temporarily
 
 ```javascript
 export PATH=~/bin:$PATH
-```
-
+```cpp
 ## System Calls
 
 First of all you need to support a set of 17 system calls that act as 'glue' between newlib and your OS. These calls are the typical "\_exit", "open", "read/write", "execve" (et al).
@@ -137,8 +136,7 @@ Tell newlib which system-specific directory to use for our particular target. In
 i[3-7]86-*-myos*)
     sys_dir=myos
     ;;
-```
-
+```markdown
 configure.host contains two switch clauses, make sure that your variables are not overwritten later!
 For example, for aarch64 platforms it sets the syscall\_dir variable after us, breaking the library.
 
@@ -148,8 +146,7 @@ Tell the newlib build system that it also needs to configure our myos-specific h
 
 ```
   myos) AC_CONFIG_SUBDIRS(myos) ;;
-```
-
+```markdown
 **Note:** After this, you need to run autoconf (precisely version 2.64) in the libc/sys directory.
 
 ### newlib/libc/sys/myos
@@ -170,8 +167,7 @@ void _start() {
     int ex = main();
     exit(ex);
 }
-```
-
+```markdown
 **Note:** add in argc and argv support based on how you handle them in your OS
 
 ### newlib/libc/sys/myos/syscalls.c
@@ -208,8 +204,7 @@ int unlink(char *name);
 int wait(int *status);
 int write(int file, char *ptr, int len);
 int gettimeofday(struct timeval *p, struct timezone *z);
-```
-
+```markdown
 **Note**: You may split this up into multiple files, just don't forget to link against all of them in Makefile.am.
 
 ### newlib/libc/sys/myos/configure.in
@@ -224,8 +219,7 @@ AC_CONFIG_AUX_DIR(../../../..)
 NEWLIB_CONFIGURE(../../..)
 AC_CONFIG_FILES([Makefile])
 AC_OUTPUT
-```
-
+```markdown
 ### newlib/libc/sys/myos/Makefile.am
 
 A Makefile template for this directory:
@@ -256,8 +250,7 @@ endif
 
 ACLOCAL_AMFLAGS = -I ../../..
 CONFIG_STATUS_DEPENDENCIES = $(newlib_basedir)/configure.host
-```
-
+```markdown
 **Note**: After this, you need to run autoconf in the newlib/libc/sys/ directory, and autoreconf in the newlib/libc/sys/myos directory.
 
 ### Signal handling
@@ -268,8 +261,7 @@ Alternatively, you can provide your own implementation. To do this, you need to 
 
 ```
 newlib_cflags="${newlib_cflags} -DSIGNAL_PROVIDED"
-```
-
+```cpp
 to your host's entry in configure.host. It would probably also make sense to provide sigaction(), and provide signal() as a wrapper for it. Note that [the Open Group's](http://pubs.opengroup.org/onlinepubs/9699919799/functions/sigaction.html) definition of sigaction states that 1) sigaction supersedes signal, and 2) an application designed shouldn't use both to manipulate the same signal.
 
 ## Compiling
@@ -323,8 +315,7 @@ After building all of this, your freshly built libc will be installed in your SY
 
 ```
 #define LIB_SPEC ...
-```
-
+```rust
 in gcc/config/myos.h,
 
 make sure you put

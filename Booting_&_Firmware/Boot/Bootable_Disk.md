@@ -7,7 +7,7 @@ This brief tutorial is about how to create your own bootable disk image. For inf
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 ## Contents
 
@@ -37,8 +37,7 @@ First of all, let's create an empty disk image file, let's say 128 megabytes in 
 
 ```bash
 $ dd if=/dev/zero of=diskimage.dd bs=1048576 count=128
-```
-
+```cpp
 ### Creating the Partitioning Table
 
 As the GPT is more complex thing than MBR partitioning tables, we'll use fdisk, which has an interactive interface (for macOS you will need to use the [gnu fdisk](https://www.gnu.org/software/fdisk/)). Inputs (that you're supposed to type) are after the ":" colons.
@@ -71,8 +70,7 @@ Changed type of partition 'Linux filesystem' to 'EFI System'.
 Command (m for help): w
 The partition table has been altered.Syncing disks.
 $
-```
-
+```markdown
 The commands used were:
 
 * g - create a new GPT partitioning table
@@ -88,8 +86,7 @@ Now this is not at simple as it seems, because we have to create the file system
 
 ```bash
 $ losetup -o $((2048*512)) --sizelimit $((8*1024*1024)) -f diskimage.dd
-```
-
+```markdown
 Here the arguments are:
 
 * -o $((2048\*512)) - tells losetup that our partition is starting at the 2048th sector (one sector is 512 bytes)
@@ -101,16 +98,14 @@ To see which device was used for your image, you can do
 
 ```bash
 $ losetup -a
-```
-
+```matlab
 which will list all loopback devices.
 
 Now that we have a device which points inside the image file exactly to the partition, we can create a FAT filesystem on it:
 
 ```bash
 $ mkfs.vfat -F 16 -n "EFI System" /dev/loop0
-```
-
+```markdown
 Here
 
 * -F 16 - tells to create a FAT16
@@ -136,8 +131,7 @@ Some boot loaders are so called two-stage loaders. This means they have two part
 
 ```bash
 $ cp 2NDSTAGE.BIN somedir/
-```
-
+```bash
 [UEFI](../Firmware/UEFI.md "UEFI") will need a special [PE](../../Development_Tools_&_Languages/Formats/PE.md "PE") executable named **EFI/BOOT/BOOT(arch).EFI**, which you can create with [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI"):
 
 ```bash
@@ -150,8 +144,7 @@ Once you're finished with the copy, it is important to dismount the partition:
 ```bash
 $ umount somedir
 $ rmdir somedir
-```
-
+```markdown
 ### Adding the BIOS Boot Loader
 
 If you're planning to create a hybrid image with the PMBR (that you can also boot on legacy BIOS machines), then you need to add the legacy BIOS boot loader code:

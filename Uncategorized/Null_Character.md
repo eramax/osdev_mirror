@@ -5,7 +5,7 @@ date: "12 January 2026, at 17:05."
 
 The null character, also known as the null terminator, is a character with the value of zero. Besides representing a NOP, nowadays it is known as the control character that indicates the end of an string in [C](../Development_Tools_&_Languages/Languages/C.md "C")-like data formats. In essence, the null terminator is a way to encode the end of a string using its own contents. The common alternative to null terminators is storing the length of the string explicitly; this is how languages other than C do it, which is safer and less error prone.
 
-[![](../assets/images/350px-NullTerminator.png)](File/NullTerminator.png)
+![![](../assets/images/350px-NullTerminator.png)](File/NullTerminator.png)
 
 How the string "osdev" would get encoded in a C-like data format
 
@@ -36,8 +36,7 @@ size_t strlen(const char *str)
     
     return n;
 }
-```
-
+```markdown
 This C code is a quick-and-easy implementation of the `strlen()` standard function. All it does is increment `n` while the n-th character of the string `str` is not a null terminator, and then returns it. If no null byte is found in the string, the loop will keep executing, until it finds a null byte somewhere in memory. If there is memory protection, it may end up reading from an invalid address, generating an exception. Keep in mind that detecting a null terminator is only useful in the context of strings, as memory in general can have arbitrary zeros that don't mean the end of its contents.
 
 ## In assembly

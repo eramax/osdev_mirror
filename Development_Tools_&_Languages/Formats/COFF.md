@@ -106,8 +106,7 @@ The structure of this header can be found in aouthdr.h, and is 28 bytes long.
 	unsigned long 	text_start;     /* Base of Text used for this file */
 	unsigned long 	data_start;     /* Base of Data used for this file */
 }
-```
-
+```markdown
 ### Section Header
 
 The Section table provides information about the individual section contained within the file.
@@ -173,8 +172,7 @@ The structure of this header can be found in reloc.h, and is 10 bytes long.
 	long		r_symndx;	/* Symbol index */
 	unsigned short	r_type;		/* Type of relocation */
 }
-```
-
+```markdown
 The Address field gives the offset within the Section's raw data where the address starts. The reference will almost always be a 32-bit value starting at the given address, but this is dependant on implementation and the r\_type field.
 
 The Symbol index gives the (zero based) index in the Symbol table to which the reference refers. Once you have loaded the COFF file into memory and know where each symbol is, you find the new updated address for the given symbol and update the reference accordingly.
@@ -202,8 +200,7 @@ The structure of this header can be found in linenum.h, and is 6 bytes long.
 	} l_addr;
 	unsigned short		l_lnno;		/* Line Number */
 }
-```
-
+```markdown
 In brief, The line number table will contain an entry with a line number of zero in which the l\_symndx field will indicate the function name Symbol in the Symbol table. This entry will be followed by additional entries with incrementing line numbers which indicate, through the l\_paddr field, the byte offset into the section where this line starts. Given this, an exception that occurs during processing of the COFF file can be traced back to a function and a line number within that function.
 
 ### Symbol Table
@@ -284,8 +281,7 @@ The Section Table name field and the Symbol Table name field are actually more c
 		}
 	}
 }
-```
-
+```makefile
 If the name is eight characters or fewer, then the field "zeroes" will be non-zero, and "name" should be interpreted as a character array. Note that this field is not null-terminated unless it is fewer than eight characters in length.
 
 If the name is more than eight characters, the "zeroes" field (the first four bytes of "name") will be zero. In this case the "offset" field should be used as an offset value into the String table to locate the Symbol or Section name.

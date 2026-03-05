@@ -9,7 +9,7 @@ date: "22 July 2024, at 16:04."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -130,8 +130,7 @@ You can then assemble boot.S using:
 
 ```
 arm-none-eabi-gcc -mcpu=arm1176jzf-s -fpic -ffreestanding -c boot.S -o boot.o
-```
-
+```cpp
 ### Pi 2
 
 With newer versions of the Pi, there's a bit more to be done. Raspberry Pis 2 and 3 (the first model that supports 64 bit) have 4 cores. On boot, all cores are running and executing the same boot code. Therefore you have to distinguish cores, and only allow one of them to run, putting the others in an infinite loop.
@@ -197,8 +196,7 @@ You can assemble boot.S using:
 
 ```
 arm-none-eabi-gcc -mcpu=cortex-a7 -fpic -ffreestanding -c boot.S -o boot.o
-```
-
+```cpp
 ### Pi 3, 4
 
 It worth mentioning that Pi 3 and 4 normally boots kernel8.img into 64 bit mode, but you can still use AArch32 with kernel7.img for backward compatibility. Note that in 64 bit mode, the boot code is loaded at 0x80000 and not 0x8000. The boot code in AArch64 is exactly the same for Pi 3 and 4, however Pi 4 has a different peripheral base address (see below the C example code).
@@ -248,8 +246,7 @@ Compile your code with:
 
 ```
 aarch64-elf-as -c boot.S -o boot.o
-```
-
+```markdown
 ## Implementing the Kernel
 
 So far we have written the bootstrap assembly stub that sets up the processor such that high level languages such as C can be used. It is also possible to use other languages such as C++.
@@ -438,8 +435,7 @@ void kernel_main(uint32_t r0, uint32_t r1, uint32_t atags)
 	while (1)
 		uart_putc(uart_getc());
 }
-```
-
+```cpp
 The GPU bootloader passes arguments to the AArch32 kernel via r0-r2 and the boot.S makes sure to preserve those 3 registers. They are the first 3 arguments in a C function call. The argument r0 contains a code for the device the RPi was booted from. This is generally 0 but its actual value depends on the firmware of the board. r1 contains the 'ARM Linux Machine Type' which for the RPi is 3138 (0xc42) identifying the BCM2708 CPU. A full list of ARM Machine Types is available from [here](http://www.arm.linux.org.uk/developer/machines/). r2 contains the address of the ATAGs.
 
 For AArch64, the registers are a little bit different, but also passed as arguments to the C function. The first, x0 is the 32 bit address of the DTB (that is, [Device Tree Blob](https://elinux.org/Device_Tree_Reference) in memory). Watch out, it is a 32 bit address, the upper bits may not be cleared. The other arguments, x1-x3 are cleared to zero for now, but reserved for future use. Your boot.S should preserve them.
@@ -452,14 +448,12 @@ Compile using:
 
 ```
 arm-none-eabi-gcc -mcpu=arm1176jzf-s -fpic -ffreestanding -std=gnu99 -c kernel.c -o kernel.o -O2 -Wall -Wextra
-```
-
+```asm
 or for 64 bit:
 
 ```
 aarch64-elf-gcc -ffreestanding -c kernel.c -o kernel.o -O2 -Wall -Wextra
-```
-
+```markdown
 Note that the above code uses a few extensions and hence we build as the GNU version of C99.
 
 ## Linking the Kernel
@@ -513,8 +507,7 @@ SECTIONS
     __bss_size = __bss_end - __bss_start;
     __end = .;
 }
-```
-
+```ld
 There is a lot of text here but don't despair. The script is rather simple if you look at it bit by bit.
 
 ENTRY(\_start) declares the entry point for the kernel image. That symbol was declared in the boot.S file. Since we are actually booting a binary image, the entry is completely irrelevant, but it has to be there in the elf file we build as intermediate file.
@@ -557,15 +550,13 @@ You can then link your kernel using:
 ```
 arm-none-eabi-gcc -T linker.ld -o myos.elf -ffreestanding -O2 -nostdlib boot.o kernel.o -lgcc
 arm-none-eabi-objcopy myos.elf -O binary kernel7.img
-```
-
+```asm
 or for 64 bit:
 
 ```
 aarch64-elf-gcc -T linker.ld -o myos.elf -ffreestanding -O2 -nostdlib boot.o kernel.o -lgcc 
 aarch64-elf-objcopy myos.elf -O binary kernel8.img
-```
-
+```markdown
 ## Booting the Kernel
 
 In a few moments, you will see your kernel in action.
@@ -580,8 +571,7 @@ Now mount the first partition from the SD card and look at it:
 bootcode.bin  fixup.dat     kernel.img            start.elf
 cmdline.txt   fixup_cd.dat  kernel_cutdown.img    start_cd.elf
 config.txt    issue.txt     kernel_emergency.img
-```
-
+```markdown
 If you don't have a raspbian image, you can create a FAT32 partition, and [download the firmware files](https://github.com/raspberrypi/firmware/tree/master/boot) from the official repository. You'll need only three files:
 
 * bootcode.bin: this is the one that's loaded first, executed on the GPU (not needed on RPi4 as that model has bootcode.bin in a ROM)
@@ -597,8 +587,7 @@ Your Minicom should then show the following:
 
 ```
 Hello, kernel World!
-```
-
+```cpp
 ### Testing your operating system (QEMU)
 
 QEMU supports emulating Raspberry Pi 2 with the machine type "raspi2". At the time of writing this feature is not available in most package managers but can be found in the latest QEMU source found here: <https://github.com/qemu/qemu>
@@ -609,8 +598,7 @@ With QEMU you do not need to objcopy the kernel into a plain binary; QEMU also s
 
 ```bash
 $YOURINSTALLLOCATION/bin/qemu-system-arm -m 256 -M raspi2 -serial stdio -kernel kernel.elf
-```
-
+```markdown
 #### Updated Support for AArch64 (raspi2, raspi3, raspi4)
 
 As of QEMU 2.12 (April 2018), emulation for 64-bit ARM, *qemu-system-aarch64*, now supports direct emulation of both Raspberry Pi 2 and 3 using the machine types **raspi2** and **raspi3**, respectively. This should allow for testing of 64-bit system code.

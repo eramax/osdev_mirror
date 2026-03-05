@@ -188,8 +188,7 @@ static void init_dram_controller()
 	U32_REG(0x01C630B8) = 0x0000021f;
 	U32_REG(0x01C620D0) = 0x80103040; // if you forget this, accessing DRAM will hang.
 }
-```
-
+```markdown
 ## Detecting memory size
 
 Memory address consists of concatenated rank, row, bank, column, and column width.
@@ -218,8 +217,7 @@ For example if we tell the controller there are 11 column bits, but actually the
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |XXXXXXX|R|          row          | bank|XXXXX|     column    |wid|
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-```
-
+```cpp
 If we write address 0x444 the memory controller will access rank 0, row 0, bank 0, column 0x111, however since there are only 8 column bits in the RAM chip, it will access column 0x11, the same as address 0x044. By detecting that 0x444 and 0x044 access the same byte of memory, we know the RAM chip has less than 11 column bits. Of course, if we correctly configure the controller for 8 column bits, the 0x400 bit will be one of the bank bits, and then we use the same procedure to detect the size of the bank address and then the row address.
 
 There's one other thing to note: each rank can have a different number of row+bank+column bits.

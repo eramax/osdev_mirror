@@ -58,7 +58,7 @@ the sequence that yields a valid token. For example, if you have a language
 in which there can be an 'a', followed by any number of 'b's, followed by 'ab',
 then you could describe the language in terms of the following state diagram:
 
-[![Abbbab.png](../assets/images/Abbbab.png)](File/Abbbab.png)
+![![Abbbab.png](../assets/images/Abbbab.png)](File/Abbbab.png)
 
 The trick now becomes applying this diagram form to a program. The simplest way
 is to write it as a case analysis, with each possible case testing whether the

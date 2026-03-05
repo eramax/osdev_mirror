@@ -5,7 +5,7 @@ date: "6 June 2024, at 17:18."
 
 | Difficulty level |
 | --- |
-| [Difficulty 0.png](Difficulty_0.png.md) Not rated |
+| ![Difficulty 0.png](../assets/images/Difficulty_0.png) Not rated |
 
 Usage:
 

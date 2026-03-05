@@ -79,8 +79,7 @@ Now, *eps* contains the address of the Entry Point Structure. Some systems may n
         /* Error, SMBIOS could not be located */
         return -1;
     }
-```
-
+```markdown
 #### UEFI systems
 
 On UEFI systems, the search-for-a-string method is not used to obtain the EPS. Instead, it is located by looking in the EFI Configuration Table for the SMBIOS Version 3 GUID (SMBIOS3\_TABLE\_GUID), which will contain a pointer to the structure.
@@ -100,8 +99,7 @@ This C code shows how that could get implemented using [GNU-EFI](../../Uncategor
         return -1;
 
     }
-```
-
+```markdown
 ## Structure Table
 
 Once the EPS is located in memory, information about the SMBIOS table can already be obtained. The most important one is the **Structure Table Adress**, which is the address of the table that contains all the SMBIOS structures. The structures are located directly adjacent to each other in memory, with a new structure beginning as soon as another one ends. Each structure is composed of a header, a structure specific table, and a string table of variable length.

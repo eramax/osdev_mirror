@@ -5,7 +5,7 @@ date: "6 August 2020, at 01:47."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 In this tutorial we upgrade your system [GCC](GCC.md "GCC") to the most recent version. This helps you build a [GCC Cross-Compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler"), as it is recommended that you build the cross-compiler with the same compiler version. With some care, you don't have to bootstrap a new system compiler, but it is risky and can potentially create trouble. You should use the same major compiler release for your system compiler and your cross-compiler.
 
@@ -77,7 +77,7 @@ You probably need at least Binutils 2.22, or preferably the latest 2.25 release.
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 The GNU Compiler Collection is an advanced piece of software with dependencies. You need the following in order to build GCC:
 
@@ -171,8 +171,7 @@ pkgs.mkShell {
         pkgsCross.i686-embedded.buildPackages.gcc
     ];
 }
-```
-
+```cpp
 Read more at [the official Nix documentation page for cross-compilation](https://nix.dev/tutorials/cross-compilation.html).
 
 ### macOS Users
@@ -189,8 +188,7 @@ export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
 export CPP=/usr/bin/cpp-4.2
 export LD=/usr/bin/gcc-4.2
-```
-
+```cpp
 You will want to unset these exports once you compiled and installed the cross compiler.
 
 **Note for Lion users:** If you're on Lion (or above) chances are that you don't have the "real" GCC since Apple removed it from the Xcode package, but you can still install it. You can do it via Homebrew or by compiling from source, both are perfectly described on [a StackExchange answer](https://apple.stackexchange.com/a/38247).
@@ -216,8 +214,7 @@ sudo port install gmp mpfr libmpc
 --enable-languages=c,c++ --without-headers \
 --enable-interwork --enable-multilib \
 --with-gmp=/usr --with-mpc=/opt/local --with-mpfr=/opt/local
-```
-
+```markdown
 **Note:** There is an issue with port's GMP, so the version from OS X from /usr is used instead.
 **Note2:** If you still have some errors, try making a case-sensitive APFS disk image using disk utility app and build from there
 
@@ -249,14 +246,12 @@ As the build can take a long time, it is recommended to make use of make's "-jN"
 
 ```go
 make -j5
-```
-
+```markdown
 ### Preparation
 
 ```javascript
 export PREFIX="$HOME/opt/gcc-x.y.z"
-```
-
+```markdown
 ### Binutils
 
 ```go
@@ -266,8 +261,7 @@ cd build-binutils
 ../binutils-x.y.z/configure --prefix="$PREFIX" --disable-nls --disable-werror
 make
 make install
-```
-
+```cpp
 **--disable-nls** tells Binutils not not include native language support. This is basically optional, but reduces dependencies and compile time. It will also result in English-language diagnostics, which the people on the [Forum](http://forum.osdev.org/) understand when you ask your questions.
 
 ### GCC
@@ -293,8 +287,7 @@ cd build-gcc
 ../gcc-x.y.z/configure --prefix="$PREFIX" --disable-nls --enable-languages=c,c++
 make
 make install
-```
-
+```cpp
 **--disable-nls** is the same as for Binutils above.
 
 **--enable-languages** tells GCC to not to compile all the other language frontends it supports, but only C and C++. Even if you aren't going to use C++ to make your OS, you'll need it later on to port GCC.

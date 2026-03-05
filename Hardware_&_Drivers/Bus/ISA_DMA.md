@@ -356,8 +356,7 @@ initialize_floppy_DMA:
     out 0x81, 0         ; external page register to 0 for total address of 00 10 00
     out 0x0a, 0x02      ; unmask DMA channel 2
     ret
-```
-
+```python
 Once you have set up your start address and transfer length you do not need to touch it again, if you are using autoinit. Once reading or writing
 is selected, you don't need to change that, either. To *change* selecting reading or writing you use the mode register.
 

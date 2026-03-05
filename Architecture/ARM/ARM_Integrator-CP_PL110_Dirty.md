@@ -110,8 +110,7 @@ system is ARM.
     ./gcc-arm test.c -nostdlib -o test.o
     ./objcopy-arm -j .text -O binary test.o test.bin
      qemu-system-arm -m 8 -kernel test.bin
-```
-
+```markdown
 If all goes well QEMU will display a light blue screen.
 
 ## Assembly
@@ -163,8 +162,7 @@ system is ARM.
      ./as-arm test.asm -o test.o
      ./objcopy-arm -j .text -O binary test.o test.bin
      qemu-system-arm -m 8 -kernel test.bin
-```
-
+```markdown
 If all goes well QEMU will display a bright red screen.
 
 ## More Flexible Compile/Link
@@ -182,8 +180,7 @@ SECTIONS
     .text : { *(.text*) *(.rodata*) *(.data*) *(.bss*) *(COMMON) }
      _EOI = .;
 }
-```
-
+```asm
 ### script
 
 You can notice now we are supporting the compile of multiple sources, and a seperate linking step which uses our linker

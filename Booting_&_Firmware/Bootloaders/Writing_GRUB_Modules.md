@@ -5,7 +5,7 @@ date: "10 July 2023, at 02:59."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 The whole architecture of [GRUB](GRUB.md "GRUB") changed as of version 2. The big new feature is modules. This lead to the elimination of Stage 1.5. It also means it is easier for you to put lot of cool functionality into your bootloader. You can now add support for new executable formats, filesystems, video drivers, kernel boot protocols, and so on.
 
@@ -44,8 +44,7 @@ char modname[] __attribute__((section(".modname"))) = "mymodule";
 char moddeps[] __attribute__((section(".moddeps"))) = "relocator\0video\0vbe\0multiboot\0gfxterm";
 
 GRUB_MOD_LICENSE("GPLv3+");
-```
-
+```markdown
 ### Initialization
 
 You need to provide initialization and finalization functions for your module. These are called when the module is loaded/unloaded, and should register the commands that the module provides along with any other resources it requires. A short example is:
@@ -67,8 +66,7 @@ GRUB_MOD_FINI(mymodule)
 {
     grub_unregister_extcmd(cmd);
 }
-```
-
+```markdown
 See the GRUB source/example modules for more information about the other options here.
 
 ### Functions
@@ -87,8 +85,7 @@ grub_fs_register (struct grub_fs* fs);       //Registers a filesystem with GRUB 
 grub_err_t grub_video_set_mode(const char *modestring, unsigned modemask, unsigned modevalue);
                                              // Attempt to set a video mode.
                                              //  e.g. grub_video_set_mode("1024x768x32,auto", 0, 0);
-```
-
+```markdown
 ### Building
 
 Modules are object files. You therefore need to use GCC (i686-elf recommended) to build your C files, then use ld's -r option to combine your object files (if necessary). the final output needs to be named .mod.

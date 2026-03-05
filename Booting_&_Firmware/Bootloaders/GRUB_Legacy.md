@@ -80,8 +80,7 @@ GRUB will boot into its command shell. (If your system does boot from hard drive
 
 ```erlang
 install (fd0)/boot/stage1 (fd0) (fd0)/boot/stage2 (fd0)/boot/menu.cfg
-```
-
+```markdown
 The parameters tell GRUB:
 
 * where to find the stage1 file;
@@ -103,8 +102,7 @@ Add an entry like this to the configuration file:
 title   MyOS
 root    (fd0)
 kernel  /boot/kernel.bin
-```
-
+```markdown
 Now all we have to do is to compile a kernel image and save it as `/boot/kernel.bin`. GRUB will find, load, and start it. For more details, menu options etc., refer to the GRUB manuals.
 
 ### Installing to USB
@@ -118,8 +116,7 @@ If you need to mount your USB device: (Exchange `sdb1` with your device name.)
 ```
 mkdir /mnt/sdb1
 mount /dev/sdb1 /mnt/sdb1
-```
-
+```sql
 Create required directories:
 
 ```
@@ -164,8 +161,7 @@ Enter the following commands:
 root (hd1,1)
 setup (hd1)
 quit
-```
-
+```cpp
 if you don't know where your kernel is, you can use the command "find /boot/grub/e2fs\_stage\_1\_5" to get the parameters which would be used in the command root (sdb1,1) and setup (sdb1).
 
 ### Installing to hard disk
@@ -192,16 +188,14 @@ Run
 
 ```
 ./configure --help
-```
-
+```kotlin
 to see a list of options. In my case, I use Netgear tulip cards, so I execute:
 
 ```go
 ./configure --enable-tulip
 make
 make install
-```
-
+```cpp
 You may want to consider using the `--prefix` option if you don't want to overwrite your existing GRUB install or do not have root access.
 
 NOTE: this was done on a Linux box, I assume using Cygwin under Windows would work as well.

@@ -28,8 +28,7 @@ typedef struct {
 	udi_ubit8_t filter_list_length;
 	udi_ubit8_t parent_ID;
 } udi_enumerate_cb_t;
-```
-
+```markdown
 ## Key Service Calls
 
 ```cpp
@@ -54,8 +53,7 @@ void udi_enumerate_ack (udi_enumerate_cb_t *cb, udi_ubit8_t enumeration_result, 
 #define UDI_ENUMERATE_REMOVED_SELF 5
 #define UDI_ENUMERATE_RELEASED 6
 #define UDI_ENUMERATE_FAILED 255
-```
-
+```cpp
 ## Overview
 
 After a [UDI](Uniform_Driver_Interface.md "Uniform Driver Interface") driver is loaded by the  [Management Agent](UDI_Environment.md "UDI Environment") (the operating system kernel), the MA proceeds to establish a specific IPC channel to the driver's [primary region](https://wiki.osdev.org/index.php?title=Primary_region&action=edit&redlink=1 "Primary region (page does not exist)") which will be used for driver control, called the "Management Metalanguage Channel". This particular UDI channel is unique, in that it is not strictly a two-way dialogue channel. Almost every other UDI channel specified by the core specification or by any metalanguage enables the driver to send messages over the channel, and enables the kernel to send messages to the driver. The Management Metalanguage only allows the MA to call into the driver, and forbids the driver to send messages to the MA unless first asked to do so.

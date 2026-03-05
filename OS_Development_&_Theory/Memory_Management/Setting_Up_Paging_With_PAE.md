@@ -5,7 +5,7 @@ date: "10 July 2023, at 20:25."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |  |
 | --- | --- |
@@ -43,8 +43,7 @@ Now we need our Page-Directory. For the sake of easiness, we'll use PSE. (2 MIB 
 ```cpp
 // 512 entries
 uint64_t page_dir[512] __attribute__((aligned(0x1000)));  // must be aligned to page boundary
-```
-
+```markdown
 ### Making it run
 
 Ok, now we have our structures. Let's map the first 2 MIB.

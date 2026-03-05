@@ -17,42 +17,42 @@ To do so in organized order, we must divide system into layers, each having its 
 
 ## Managing the complexity of electronic systems
 
-[![](../../assets/images/300px-Abstraction_Layers.png)](File/Abstraction_Layers.png)
+![![](../../assets/images/300px-Abstraction_Layers.png)](File/Abstraction_Layers.png)
 
 Levels of abstraction
 
 The system you are using to read this article *(let me guess it's a personal computer)* is one of most complex systems ever created by the mankind. Just imagine hundreds of billions transistors on several separate integrated circuits joint together and operating at gigahertz rates, running hundreds of millions lines of code in a blink of an eye - hundreds of thousands of computer scientists, engineers and programmers united their efforts to make this miracle come true in less than 80 years...
 
 However, I bet you are not experiencing any kind of trouble with using such a "miracle". The main reason of it is that, despite you don't realize it really, you are **managing complexity of your system**. It have let you to open this article in few mouse clicks without having to keep in mind details of, for example, the HTML protocol your browser used to obtain this article from the website.
-Instead, you delegate this task to your *web-browser* - this is an **application software**[![Application Software.png](../../assets/images/20px-Application_Software.png)](File/Application_Software.png), which uses abilities of **operating system**[![Operating System.png](../../assets/images/20px-Operating_System.png)](File/Operating_System.png) to run, which uses definitions and rules of **architecture** [![Architecture.png](../../assets/images/20px-Architecture.png)](File/Architecture.png) layers, and so on
+Instead, you delegate this task to your *web-browser* - this is an **application software**![![Application Software.png](../../assets/images/20px-Application_Software.png)](File/Application_Software.png), which uses abilities of **operating system**![![Operating System.png](../../assets/images/20px-Operating_System.png)](File/Operating_System.png) to run, which uses definitions and rules of **architecture** ![![Architecture.png](../../assets/images/20px-Architecture.png)](File/Architecture.png) layers, and so on
 
 Usually developers define 9 layers of abstraction for an average electronic computing system:
 
-1. **Application Software** [![Application Software.png](../../assets/images/20px-Application_Software.png)](File/Application_Software.png)
+1. **Application Software** ![![Application Software.png](../../assets/images/20px-Application_Software.png)](File/Application_Software.png)
 
    :   Programs, which use operating system features to solve user problems
-2. **Operating System** [![Operating System.png](../../assets/images/20px-Operating_System.png)](File/Operating_System.png)
+2. **Operating System** ![![Operating System.png](../../assets/images/20px-Operating_System.png)](File/Operating_System.png)
 
    :   Operates computer hardware, manage system resources and provide API and drivers for application software
-3. **Architecture** [![Architecture.png](../../assets/images/20px-Architecture.png)](File/Architecture.png) (also known as [ISA](../../Uncategorized/Instruction_Set_Architecture.md "Instruction Set Architecture"))
+3. **Architecture** ![![Architecture.png](../../assets/images/20px-Architecture.png)](File/Architecture.png) (also known as [ISA](../../Uncategorized/Instruction_Set_Architecture.md "Instruction Set Architecture"))
 
    :   Describes electronic system from programmer's perspective. Defines instruction set, visible registers. Is implemented by microarchitecture
-4. **Microarchitecture** [![Microarchitecture.png](../../assets/images/20px-Microarchitecture.png)](File/Microarchitecture.png)
+4. **Microarchitecture** ![![Microarchitecture.png](../../assets/images/20px-Microarchitecture.png)](File/Microarchitecture.png)
 
    :   Implements an architecture using logic elements
-5. **Logic** [![Logic.png](../../assets/images/20px-Logic.png)](File/Logic.png)
+5. **Logic** ![![Logic.png](../../assets/images/20px-Logic.png)](File/Logic.png)
 
    :   Combines digital circuits to create functional blocks, such as adders, multiplexers and so on.
-6. **Digital Circuits** [![Digital Circuits.png](../../assets/images/20px-Digital_Circuits.png)](File/Digital_Circuits.png)
+6. **Digital Circuits** ![![Digital Circuits.png](../../assets/images/20px-Digital_Circuits.png)](File/Digital_Circuits.png)
 
    :   Uses analog circuits to create models of the digital circuits, which can be used in digital design
-7. **Analog Circuits** [![Analog Circuits.png](../../assets/images/20px-Analog_Circuits.png)](File/Analog_Circuits.png)
+7. **Analog Circuits** ![![Analog Circuits.png](../../assets/images/20px-Analog_Circuits.png)](File/Analog_Circuits.png)
 
    :   Combines devices to create circuits with desired properties
-8. **Devices** [![Devices.png](../../assets/images/20px-Devices.png)](File/Devices.png)
+8. **Devices** ![![Devices.png](../../assets/images/20px-Devices.png)](File/Devices.png)
 
    :   Uses physical models to create devices, such as transistors and diodes, usable in circuits
-9. **[Physics](Basic_Theory_Of_Computer_Science.md)** [![Physics.png](../../assets/images/20px-Physics.png)](File/Physics.png)
+9. **[Physics](Basic_Theory_Of_Computer_Science.md)** ![![Physics.png](../../assets/images/20px-Physics.png)](File/Physics.png)
 
    :   Explores the world and systematizes obtained knowledge to laws and theories which can be relatively easily studied by other persons
 
@@ -74,7 +74,7 @@ And it means, that each layer accomplishes two tasks:
 
 ### Digital Circuits
 
-[![](../../assets/images/300px-Analog_Digital_Compare.png)](File/Analog_Digital_Compare.png)
+![![](../../assets/images/300px-Analog_Digital_Compare.png)](File/Analog_Digital_Compare.png)
 
 Difference between analog and digital signals being interfered. While analog signal turns out to be totally messed up, digital one still remains understandable
 

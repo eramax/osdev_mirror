@@ -222,8 +222,7 @@ ALIGN(4)
 VesaModeInfoBlockBuffer:	istruc VesaModeInfoBlock
 		times VesaModeInfoBlock_size db 0
 	iend
-```
-
+```cpp
 **INT 0x10, AX=0x4F02, BX=mode, ES:DI=CRTCInfoBlock**
 
 :   Set Video Mode. Call this with the mode number you decide to use. If you choose a mode that makes use of a linear framebuffer, you should OR the mode number with 0x4000. This sets the "Use LFB" bit in the mode number. Set the bit 11 of BX to instruct the BIOS to use the passed CRTCInfoBlock structure, see the specification for more information.

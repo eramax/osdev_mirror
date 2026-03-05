@@ -34,8 +34,7 @@ In the example, shouldn't:
 
 ```cpp
 if (escaped) new_scan_code += 256;
-```
-
+```asm
 be more something like this ?
 
 ```cpp

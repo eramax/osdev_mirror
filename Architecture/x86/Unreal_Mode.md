@@ -90,8 +90,7 @@ gdt_end:
 
    times 510-($-$$) db 0  ; fill sector w/ 0's
    dw 0xAA55              ; Required by some BIOSes
-```
-
+```markdown
 ### Huge Unreal Mode
 
 Huge Unreal Mode enables code over 64KiB. However, it is more difficult to implement as real mode interrupts do not automatically save the high 16 bits of EIP. Initialization is simple though, you just load a code segment with a 4GiB limit:

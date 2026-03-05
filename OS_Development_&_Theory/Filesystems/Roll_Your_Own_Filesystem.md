@@ -9,7 +9,7 @@ date: "3 June 2022, at 10:30."
 
 | Difficulty level |
 | --- |
-| [Difficulty 4.png](../../Uncategorized/Difficulty_4.png.md) Master |
+| ![Difficulty 4.png](../../assets/images/Difficulty_4.png) Master |
 
 |  |  |
 | --- | --- |

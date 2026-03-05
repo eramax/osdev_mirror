@@ -17,8 +17,7 @@ typedef const struct {
   udi_devmgmt_req_op_t *devmgmt_req_op;
   udi_final_cleanup_req_op_t *final_cleanup_req_op;
 } udi_mgmt_ops_t;
-```
-
+```markdown
 Metalanguage APIs form the basis of device-class APIs in UDI.
 
 ## Metalanguage Operations Vectors

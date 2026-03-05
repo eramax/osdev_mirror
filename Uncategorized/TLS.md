@@ -73,8 +73,7 @@ typedef struct __attribute__((packed)) {
 	uint16_t version;
 	uint16_t length;
 } TLSRecordHeader;
-```
-
+```markdown
 This header may be followed by another TLS header, such as a TLS Handshake header or a TLS Application Data header.
 
 ### Record Types

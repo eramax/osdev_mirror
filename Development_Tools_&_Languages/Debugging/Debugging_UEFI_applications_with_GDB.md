@@ -35,8 +35,7 @@ If you're using libvirt, the following can be added to the <domain> section of a
     <qemu:arg value='-s'/>
     <qemu:arg value='-S'/>
   </qemu:commandline>
-```
-
+```markdown
 ## Sample application using POSIX UEFI library
 
 Debugging UEFI binaries can be challenging because you typically don't know the address where your image will be loaded at runtime, complicating both getting an initial breakpoint and symbol loading.

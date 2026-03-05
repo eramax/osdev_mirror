@@ -90,8 +90,7 @@ void nvme_write_reg(uint32_t offset, uint32_t value) {
 	map_page((uint64_t)nvme_reg);
 	*nvme_reg = value;
 }
-```
-
+```markdown
 ## Data structures
 
 ### NVMe Queue
@@ -182,8 +181,7 @@ bool create_admin_completion_queue(nvme_queue *cq) {
 	nvme_write_reg(0x30, cq->address);
 	return true;
 }
-```
-
+```markdown
 ### Sending commands
 
 This example shows how you can read and write sectors from an NVMe disk. This assumes you have already used your admin completion queues to create **two** IO completion queues.

@@ -5,7 +5,7 @@ date: "15 December 2024, at 13:16."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 **Note that this article is meant to be included into the [GCC Cross-Compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler") and [Building GCC](Building_GCC.md "Building GCC") as they share this common section.**
 
@@ -112,8 +112,7 @@ pkgs.mkShell {
         pkgsCross.i686-embedded.buildPackages.gcc
     ];
 }
-```
-
+```cpp
 Read more at [the official Nix documentation page for cross-compilation](https://nix.dev/tutorials/cross-compilation.html).
 
 ### macOS Users
@@ -130,8 +129,7 @@ export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
 export CPP=/usr/bin/cpp-4.2
 export LD=/usr/bin/gcc-4.2
-```
-
+```cpp
 You will want to unset these exports once you compiled and installed the cross compiler.
 
 **Note for Lion users:** If you're on Lion (or above) chances are that you don't have the "real" GCC since Apple removed it from the Xcode package, but you can still install it. You can do it via Homebrew or by compiling from source, both are perfectly described on [a StackExchange answer](https://apple.stackexchange.com/a/38247).

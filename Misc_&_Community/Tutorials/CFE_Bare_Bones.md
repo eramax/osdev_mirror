@@ -43,8 +43,7 @@ Assemble this code using:
 
 ```
 mipsel-elf-as -o Entry.o Entry.S
-```
-
+```markdown
 # Main.c
 
 The C part of the kernel contains a simple putchar function that outputs a character to the serial console, a printk function for printing a string, and the main function. Note that putchar directly accesses some hardware registers, which may be at a different address on other CPUs. This example prints the output to UART0 (16550A compatible) of the BCM7405, which is connected to the serial port of the ET9000.
@@ -81,8 +80,7 @@ Compile this code using:
 ```makefile
 mipsel-elf-gcc -o Main.o -c Main.c -Wall -Wextra -Werror \
 	-nostdlib -fno-builtin -nostartfiles -nodefaultlibs -O2
-```
-
+```markdown
 # ldscript
 
 Finally, we need to link our kernel. In this case we link the kernel to virtual address 0x80001000, which is the start of available RAM on the ET9000, accessed through the cached kseg0 window of the MIPS architecture.
@@ -137,8 +135,7 @@ Finally, link the kernel:
 
 ```
 mipsel-elf-ld -T ldscript -o Kernel.elf Entry.o Main.o
-```
-
+```markdown
 # Booting the kernel
 
 These instructions are again hardware dependent. I have tested them on an ET9000 DVB-S receiver, but booting other devices may be very different.

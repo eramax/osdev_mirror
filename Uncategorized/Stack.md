@@ -5,7 +5,7 @@ date: "4 October 2021, at 21:23."
 
 :   *Stack can also refer to the TCP/IP stack in [Networking](../Hardware_&_Drivers/Network/Networking_1.md "Category:Networking"). This article discuss the datastructure and stacks used in architectures.*
 
-[![](../assets/images/Stack.png)](File/Stack.png)
+![![](../assets/images/Stack.png)](File/Stack.png)
 
 A normal stack, that grows upwards.
 
@@ -174,8 +174,7 @@ MOV  EAX, [[EBP + 4 * EBX + 12]]  ; Load parameter EBX (0-indexed)
 MOV  EAX, [[EBP]]       ; Load local variable 1
 
 MOV  EAX, [[EBP - 4]]   ; Load local variable 2
-```
-
+```markdown
 There are other calling conventions for X86. To name a few: Pascal calling convention, fastcall convention, stdcall. Read more on Wikipedia, see the links below.
 
 ### Set up the stack

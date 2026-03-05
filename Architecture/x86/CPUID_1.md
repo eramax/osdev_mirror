@@ -66,8 +66,7 @@ enum {
     CPUID_FEAT_EDX_TM           = 1 << 29, // thermal monitor
     CPUID_FEAT_EDX_PBE          = 1 << 31, // Pend. Brk. EN. (wtf?)
 };
-```
-
+```cpp
 --[OrOS](https://wiki.osdev.org/User:Oros "User:Oros") 19:22, 9 May 2009 (UTC)
 
 No real objection here, but your code is still missing several of the newer flags as well. --[quok](https://wiki.osdev.org/User:Quok "User:Quok") 16:11, 10 May 2009 (UTC)

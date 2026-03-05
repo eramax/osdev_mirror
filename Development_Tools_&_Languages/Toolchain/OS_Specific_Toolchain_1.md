@@ -62,8 +62,7 @@ The following quokos targets now exist as patches in the QuokOS svn repo:
  x86_64-pc-quokos - Based on the above target, with the same additions plus x86_64 specific bits.
    emulations: elf64_x86_64, efi_app_x86_64
    32-bit emulations: elf32_i386, efi_app_ia32
-```
-
+```cpp
 The quokos target patchset was initially based on GCC 4.2.4 and Binutils 2.18, but has been applied
 to different versions and configurations of GCC from 4.0+ and Binutils 2.16, 2.17, and 2.18. For the
 GCC 4.2.4 / Binutils 2.18 combination specifically, the build succeeds on openSUSE 10.3, 11.0, Debian Etch,

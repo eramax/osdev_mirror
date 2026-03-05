@@ -127,8 +127,7 @@ Once you have the transfer size (bytecount = LBA High << 8 | LBA Mid), do the PI
 
 ```
 wordcount = bytecount/2;
-```
-
+```asm
 loop on inw(0x1F0) or outw(0x1f0) wordcount times.
 
 If the transfer is complete, BSY and DRQ will clear. Otherwise, wait for the next IRQ, and read or write the same number of words again.

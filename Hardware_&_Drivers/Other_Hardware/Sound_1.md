@@ -37,11 +37,11 @@ The following 7 pages are in this category, out of 7 total.
 
 The following 2 files are in this category, out of 2 total.
 
-* [![](../../assets/images/120px-Old_Sound_Card.jpg)](../File/Old_Sound_Card.jpg)
+* ![![](../../assets/images/120px-Old_Sound_Card.jpg)](../File/Old_Sound_Card.jpg)
 
   [Old Sound Card.jpg](Old_Sound_Card.jpg.md "File:Old Sound Card.jpg")
   240 × 180; 19 KB
-* [![](../../assets/images/120px-Really_Simple_Audio_Architecture.png)](../File/Really_Simple_Audio_Architecture.png)
+* ![![](../../assets/images/120px-Really_Simple_Audio_Architecture.png)](../File/Really_Simple_Audio_Architecture.png)
 
   [Really Simple Audio Architecture.png](Really_Simple_Audio_Architecture.png.md "File:Really Simple Audio Architecture.png")
   400 × 217; 6 KB

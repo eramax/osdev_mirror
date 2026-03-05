@@ -99,8 +99,7 @@ ML.EXE will allow the following.
 ```asm
    mov eax, [eax+ebx]
    mov eax, [eax][ebx]
-```
-
+```markdown
 In this context the second pair of square brackets perform the **ADDITION** function within the complex addressing notation. It is a useful technique to use when writing procedures that do not have a stack frame as the second pair of brackets can be used to contain the stack displacement that changes with PUSH and POP mnemonics.
 
 ### Notation Abreviation
@@ -110,8 +109,7 @@ Over a long period a form of shorthand notation developed as the parsers in earl
 ```asm
    movzx eax, [esi]            ; generates an error - data SIZE cannot be determined by the assembler
    movzx eax, BYTE PTR [esi]   ; zero extend a BYTE into the 32 bit EAX register
-```
-
+```markdown
 ### Limited Type Checking
 
 From at least version 6.0, ML.EXE has supported a pseudo high level notation for creating procedures that perform argument size and count checking. It is part of a system using the **PROC ENDP PROTO** and **INVOKE** operators. The **PROTO** operator is used to define a function prototype that has a matching **PROC** that is terminated with the **ENDP** operator. The prototyped procedure can then be called with the **INVOKE** operator which is protected by the limited size and argument count checking. There is additional notation at a more advanced level for turning off the automatically generated stack frame for the procedure where stack overhead in the procedure call may have an effect with very small procedures. ML.EXE is also capable of being written completely free of the pseudo high level notation using only bare Intel mnemonics.
@@ -137,8 +135,7 @@ Which is translated exactly to,
    push WM_COMMAND
    push hWin
    call SendMessage
-```
-
+```markdown
 The advantage of the **INVOKE** method is that it tests the size of the data types and the argument count and generates an assembly time error if the arguments do not match the prototype.
 
 Note that ML64.EXE does not currently support the **INVOKE** notation and may not in the future. Based off Microsoft's history of updating earlier versions of ML.EXE on a needs basis for their own internal usage, this feature set may not be developed unless they have a need to add it for their own usage.
@@ -176,8 +173,7 @@ And the **.REPEAT** loop structure.
  .repeat
    sub eax, 1
  .until eax < 1
-```
-
+```markdown
 The high level emulation also supports C runtime comparison operators that work according to the same rules as Intel mnemonic comparisons. For the .IF block notation the distinction between SIGNED and UNSIGNED data is handles with a minor data type notation variation where the storage size **DWORD** which is by default UNSIGNED can also be specified as **SDWORD** for SIGNED comparison. This data type distinction is only appropriate for the pseudo high level notation as it is unused at the mnemonic level of code where the distinction is determined by the range of conditional evaluation techniques available in the Intel mnemonics.
 
 The combined pseudo high level emulation allows MASM to more easily interface with the later current operating systems that use a C style application programming interface. Generally the pseudo high level interface is used for non-speed critical code where clarity and readability are the most important factors, speed critical code is usually written directly in mnemonics.

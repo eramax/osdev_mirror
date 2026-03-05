@@ -9,7 +9,7 @@ date: "17 January 2026, at 15:04."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -214,8 +214,7 @@ You can then assemble boot.s using:
 
 ```
 i686-elf-as boot.s -o boot.o
-```
-
+```markdown
 ## Implementing the Kernel
 
 So far you have written the bootstrap assembly stub that sets up the processor such that high level languages such as C can be used. It is also possible to use other languages such as C++.
@@ -354,8 +353,7 @@ Compile using:
 
 ```
 i686-elf-gcc -c kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-```
-
+```markdown
 Note that the above code uses a few extensions and hence you build as the GNU version of C99.
 
 ### Writing a kernel in C++
@@ -366,8 +364,7 @@ You can compile the file kernel.c++ using:
 
 ```
 i686-elf-g++ -c kernel.c++ -o kernel.o -ffreestanding -O2 -Wall -Wextra -fno-exceptions -fno-rtti
-```
-
+```markdown
 Note that you must have also built a cross C++ compiler for this work.
 
 ## Linking the Kernel
@@ -435,8 +432,7 @@ You can then link your kernel using:
 
 ```
 i686-elf-gcc -T linker.ld -o myos -ffreestanding -O2 -nostdlib boot.o kernel.o -lgcc
-```
-
+```makefile
 Note: Some tutorials suggest linking with i686-elf-ld rather than the compiler, however this prevents the compiler from performing various tasks during linking.
 
 The file myos is now your kernel (all other files are no longer needed). Note that we are linking against [libgcc](Libgcc.md "Libgcc"), which implements various runtime routines that your cross-compiler depends on. Leaving it out will give you problems in the future. If you did not build and install [libgcc](Libgcc.md "Libgcc") as part of your cross-compiler, you should go back now and build a cross-compiler with [libgcc](Libgcc.md "Libgcc"). The compiler depends on this library and will use it regardless of whether you provide it or not.
@@ -457,8 +453,7 @@ if grub-file --is-x86-multiboot myos; then
 else
   echo the file is not multiboot
 fi
-```
-
+```markdown
 ## Booting the Kernel
 
 In a few moments, you will see your kernel in action.
@@ -480,8 +475,7 @@ mkdir -p isodir/boot/grub
 cp myos isodir/boot/myos
 cp grub.cfg isodir/boot/grub/grub.cfg
 grub-mkrescue -o myos.iso isodir
-```
-
+```markdown
 Congratulations! You have now created a file called myos.iso that contains your Hello World operating system. If you don't have the program grub-mkrescue installed, now is a good time to install GRUB. It should already be installed on Linux systems. Windows users will likely want to use a Cygwin variant if no native grub-mkrescue program is available.
 
 **Warning:** GNU GRUB, the bootloader used by grub-mkrescue, is licensed under the GNU General Public License. Your iso file contains copyrighted material under that license and redistributing it in violation of the GPL constitutes copyright infringement. The GPL requires you publish the source code corresponding to the bootloader. You need to get the exact source package corresponding to the GRUB package you have installed from your distribution, at the time grub-mkrescue is invoked (as distro packages are occasionally updated). You then need to publish that source code along with your ISO to satisfy the GPL. Alternative, you can build GRUB from source code yourself. Extract it somewhere, then build GRUB from it, and install it in a isolated prefix in your PATH to ensure its grub-mkrescue program is used to produce your iso. You can then publish the official GRUB tarball along with your OS release. You're not required to publish the source code of your OS at all, only the code for the bootloader that's inside the iso.
@@ -504,8 +498,7 @@ Additionally, QEMU supports booting multiboot kernels directly without bootable 
 
 ```
 qemu-system-i386 -kernel myos
-```
-
+```markdown
 ### Testing your operating system (Real Hardware)
 
 The program grub-mkrescue is nice because it makes a bootable ISO that works on both real computers and virtual machines. You can then build an ISO and use it everywhere. To boot your kernel on your local computer you can install myos to your /boot directory and configure your bootloader appropriately.

@@ -15,8 +15,7 @@ date: "10 July 2023, at 14:40."
 #include <stdio.h>
 int answer = 42;
 printf("The answer is %d!\n", answer);
-```
-
+```markdown
 We all know this construct from our userspace programming experiences. We never really thought about how it worked, at least for some time. You *#include*, you get to use "the system".
 
 For some, when starting their own OS project, there are some surprises. This page is meant to lessen the confusion, or to avoid it outright: How does a library call actually work, and what is different from kernel space?
@@ -45,8 +44,7 @@ Let us have a look at the above code fragment, again. You could just as well wri
 int printf(const char * format, ...);
 char * msg = "World";
 printf("Hello %s!\n", msg);
-```
-
+```markdown
 The header *<stdio.h>*, in this case, does serve no other purpose than to tell the compiler that there is a function *printf()* that takes a parameter list consisting of at least a *const char* pointer, and returns *int*. Nothing else is necessary, and mere convenience so you don't have to write your own declarations or *#include* each function individually.
 
 ### Linker

@@ -60,8 +60,7 @@ JNE .nofpu                              ; jump if the FPU hasn't written anythin
 JMP .hasfpu
 
 .testword: DW 0x55AA                    ; store garbage to be able to detect a change
-```
-
+```markdown
 To distinguish a 287 and a 387 FPU, you can try if it can see the difference between +infinity and -infinity.
 
 ## FPU control
@@ -119,8 +118,7 @@ When the FPU is configured, the only thing left to do is to initialize its regis
 FLDCW [value_37F]   ; writes 0x37f into the control word: the value written by F(N)INIT
 FLDCW [value_37E]   ; writes 0x37e, the default with invalid operand exceptions enabled
 FLDCW [value_37A]   ; writes 0x37a, both division by zero and invalid operands cause exceptions.
-```
-
+```markdown
 Using the MMX aliases for the FPU registers will cause those registers to be invalidated for floating point use. The EMMS instruction will reset the registers to non-vector use. The x86 calling convention assumes that the stack is usable for either floating point or vector use, so you will need to call EMMS before calling or returning to regular compiler-generated code. Both MMX instructions and EMMS preserves the control word you set with FLDCW so you don't need to adjust it manually afterwards.
 
 SSE operates mostly independent of the FPU registers. It has a separate MXCSR register which deals with control and exceptions, which should be written separately.

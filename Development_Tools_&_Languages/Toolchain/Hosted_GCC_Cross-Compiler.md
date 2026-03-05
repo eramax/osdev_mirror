@@ -5,7 +5,7 @@ date: "1 December 2024, at 21:10."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 In this tutorial we create a cross-compiler that provides a hosted environment (user-space, libc, all that good stuff) as opposed to the initial [GCC Cross-Compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler") that only provides a freestanding environment. This is an advanced topic meant for established developers, newcomers should start with a [freestanding cross-compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler"). The -elf targets are incapable of having a user-space, so you need to make a [OS Specific Toolchain](OS_Specific_Toolchain.md "OS Specific Toolchain") before following this tutorial. You also need a [C Library](../Languages/C_Library.md "C Library"), perhaps a [homemade one](../Languages/Creating_a_C_Library.md "Creating a C Library").
 
@@ -65,8 +65,7 @@ mkdir -p sysroot
 mkdir -p sysroot/usr/include
 cp -RT libc/include sysroot/usr/include
 cp -RT kernel/include sysroot/usr/include
-```
-
+```markdown
 **Note**: Not all cp(1) implementations support the -RT combination that conveniently merges the contents of one directory into another.
 
 ## Binutils
@@ -78,8 +77,7 @@ cd build-binutils
 ../myos-binutils/configure --target=i686-myos --prefix="$PREFIX" --with-sysroot=$HOME/myos/sysroot --disable-werror
 make
 make install
-```
-
+```markdown
 **--with-sysroot=** This option tells the compiler where your sysroot is. It is not used during the compilation process, but it is remembered and used when the linker searches for libraries.
 
 ## GCC
@@ -91,8 +89,7 @@ cd build-gcc
 ../myos-gcc/configure --target=i686-myos --prefix="$PREFIX" --with-sysroot=$HOME/myos/sysroot --enable-languages=c,c++
 make all-gcc all-target-libgcc
 make install-gcc install-target-libgcc
-```
-
+```markdown
 **--with-sysroot=** This option tells the compiler where your sysroot is. It is used during the libgcc build and is remembered and used when the compiler searches for headers and libraries.
 
 ## libc
@@ -107,8 +104,7 @@ The libstdc++ library was still not built above as it depends on libc as it need
 cd $HOME/src/build-gcc
 make all-target-libstdc++-v3
 make install-target-libstdc++-v3
-```
-
+```markdown
 ### Troubleshooting
 
 In case you get an this error (occurs when using newlib):

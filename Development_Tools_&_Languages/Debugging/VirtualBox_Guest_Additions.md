@@ -53,8 +53,7 @@ void outports(port, value);
 pci_device_t pci_find(vendor,device);
 // Read a field from the given PCI device
 uint32_t pci_read_field(pci_device_t device, field, size);
-```
-
+```markdown
 ## Initializing the Device
 
 Before we can do anything with the guest device, we need to tell it about ourselves. There are two protocols that current versions of VirtualBox support: 1.03 and 1.04. We will use 1.03, the so-called "Legacy Protocol", as it is slightly simpler.
@@ -117,8 +116,7 @@ static void vbox_guest_init(void) {
 
     /* (We could check the return value here as well) */
 }
-```
-
+```markdown
 ## Auto-resize Guest Display
 
 The first feature of the Guest Additions we'll look at is "Auto-resize Guest Display", which will allow your OS to be informed of the best resolution to use on the display adapter. The VirtualBox display adapter is itself based on the Bochs/Qemu display adapter, though it uses a different PCI vendor and device ID. It allows for any resolution to be set (in older versions, it required widths to be multiples of 4). With this capability enabled, we can receive interrupts when the host window size changes, and querying the guest device will tell us what resolution we should set the display to.
@@ -223,8 +221,7 @@ static void vbox_guest_init(void) {
     /* Finally, we need to enable interrupts for the capabilities we've advertised. We're just going to enable all of them. */
     vbox_vmmdev[3] = 0xFFFFFFFF;
 }
-```
-
+```markdown
 ## Mouse Integration
 
 Mouse Integration provides mouse position information using an absolute coordinate system. It does not provide information on mouse buttons, though, and that continues to go through the standard PS/2 (or USB) mouse devices. If your OS supports USB devices, mouse integration can implemented through a USB tablet devices instead of the mechanism described in this article.
@@ -281,8 +278,7 @@ static void vbox_guest_init(void) {
 
     ...
 }
-```
-
+```markdown
 ## Seamless Desktop
 
 The seamless desktop mode in VirtualBox works by sending the virtual machine a list of rectangles representing the non-background visible regions of the desktop. The host creates a borderless, maximized window and shapes it based on the rectangles provided by the guest, yielding the appearance of a seamless desktop. You can tie this into a driver that receives window bounds information from your GUI. Note that seamless works best with (and maybe requires?) Auto-Resize Guest Display support.

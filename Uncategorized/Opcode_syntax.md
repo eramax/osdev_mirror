@@ -54,8 +54,7 @@ The AT&T syntax format for macros:
 .macro <name> <args>
 <operations>
 .endm
-```
-
+```yaml
 Example:
 
 ```asm
@@ -72,8 +71,7 @@ This would be equivalent to the NASM macro:
    mov si, %1
    call printstr
 %endmacro
-```
-
+```cpp
 Additionally, the cpp and [M4](https://wiki.osdev.org/index.php?title=M4&action=edit&redlink=1 "M4 (page does not exist)") macro preprocessors are often used for macro handling.
 
 ## Converting small snippets of code from Intel syntax to AT&T

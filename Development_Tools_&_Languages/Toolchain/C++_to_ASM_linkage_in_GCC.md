@@ -90,8 +90,7 @@ extern mysymbol, mycodesymbol
 ;; This one won't work.
 extern mylocalsymbol
 ;--------------------------------------
-```
-
+```markdown
 This file will assemble, but when passed through the linker, you will receive a message to the effect that no such symbol has been defined for 'mylocalsymbol'.
 
 ### Local Symbols

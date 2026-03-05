@@ -63,8 +63,7 @@ Do a far JMP to set it to your preferred value. For example:
 ORG 0x7C00
 start: JMP 0:skip
 skip: ... your code here ...
-```
-
+```markdown
 ### There's no BITS 16 statement
 
 There are several execution modes. Don't let your assembler guess one.

@@ -9,7 +9,7 @@ date: "7 June 2024, at 13:39."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -93,8 +93,7 @@ Now move into the source directory:
 
 ```asm
 pushd gdb-${GDB_VERSION}/
-```
-
+```sql
 Create a build directory and move into it:
 
 ```asm
@@ -108,8 +107,7 @@ Now export a few variables as with building a cross-GCC or cross-binutils:
 export PREFIX="$HOME/opt/cross"
 export TARGET=riscv64-elf
 export PATH="$PREFIX/bin:$PATH"
-```
-
+```markdown
 Configuration options are mostly the same as with building cross-GCC or cross-binutils. In particular, you may wish to enable the following features:
 
 * `--enable-tui=yes`: Enables TUI mode for debugging. Requires development headers for Ncurses to be installed on the build host
@@ -161,8 +159,7 @@ Move up one more level:
 
 ```asm
 popd
-```
-
+```kotlin
 Double check our cross-debugger is properly installed:
 
 ```matlab
@@ -181,8 +178,7 @@ If `$PREFIX/bin` is not in your path already, you may wish to persist it by writ
 ```bash
 echo "export PATH=\"\$HOME/opt/cross/bin:\$PATH\"" >> $HOME/.profile
 source $HOME/.profile
-```
-
+```markdown
 ## Dependencies
 
 You will need these dependencies in order to complete the tutorial:
@@ -203,8 +199,7 @@ Fetch the source code from the `v0.0.1` release of <https://github.com/DonaldKel
 
 ```cpp
 git clone --branch v0.0.1 https://github.com/DonaldKellett/marvelos.git
-```
-
+```markdown
 Operating systems development is about being an expert. Take the time to read the code carefully through and understand it. Please seek further information and help if you don't understand aspects of it. This code is minimal and almost everything is done deliberately, often to pre-emptively solve future problems.
 
 ### Project Structure
@@ -283,8 +278,7 @@ debug: all
 clean:
 	rm -vf *.o
 	rm -vf $(KERNEL_IMAGE)
-```
-
+```markdown
 ### Kernel source
 
 #### src/common/common.h
@@ -297,8 +291,7 @@ int toupper(int);
 void panic(const char *, ...);
 
 #endif
-```
-
+```markdown
 #### src/common/common.c
 
 ```cpp
@@ -319,8 +312,7 @@ void panic(const char *format, ...) {
   va_end(arg);
   asm volatile ("wfi");
 }
-```
-
+```markdown
 #### src/syscon/syscon.h
 
 ```cpp
@@ -335,8 +327,7 @@ void poweroff(void);
 void reboot(void);
 
 #endif
-```
-
+```markdown
 #### src/syscon/syscon.c
 
 ```cpp
@@ -353,8 +344,7 @@ void reboot(void) {
   kputs("Reboot requested");
   *(uint32_t *)SYSCON_ADDR = 0x7777;
 }
-```
-
+```markdown
 #### src/uart/uart.h
 
 ```cpp
@@ -374,8 +364,7 @@ void kvprintf(const char *, va_list);
 void kprintf(const char *, ...);
 
 #endif
-```
-
+```markdown
 #### src/uart/uart.c
 
 ```cpp
@@ -600,8 +589,7 @@ void kprintf(const char *format, ...) {
   kvprintf(format, arg);
   va_end(arg);
 }
-```
-
+```markdown
 #### src/kmain.c
 
 ```cpp
@@ -620,8 +608,7 @@ void kmain(void) {
 
   poweroff();
 }
-```
-
+```markdown
 ## Running the project
 
 Invoke `make run` in the project root. You should see the following output:

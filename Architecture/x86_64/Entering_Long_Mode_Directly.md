@@ -156,8 +156,7 @@ LongMode:
     mov [edi + 16], rax
     
     jmp Main.Long                     ; You should replace this jump to wherever you want to jump to.
-```
-
+```markdown
 ### Notes about the above code
 
 1. The above code assumes that the caller has checked whether the CPU supports x86\_64 or not.

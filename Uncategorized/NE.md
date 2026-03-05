@@ -194,8 +194,7 @@ typedef struct {
     uint16_t    SegFlags;   // see SEGFLAGS_*
     uint16_t    MinAlloc;   // minimum number of bytes to allocate
 } NE_SegEnt;
-```
-
+```markdown
 ### Resource Table
 
 The resource table contains structures such as icons and version information.
@@ -232,8 +231,7 @@ typedef struct {
     uint16_t    ResourceID;
     uint32_t    Reserved;
 } NE_Resource;
-```
-
+```markdown
 These have to be decoded in a loop:
 
 1. Read a uint16\_t TypeID;.
@@ -265,8 +263,7 @@ typedef struct {
     char     Name[NameLength];
     uint16_t OrdinalNumber;
 } NE_ResidentNameEntry;
-```
-
+```markdown
 As is often the case with NE structures, the resident-name table must be read in a loop:
 
 1. Read uint8\_t NameLength.
@@ -293,8 +290,7 @@ typedef struct {
     uint8_t  NameLength;
     char     Name[NameLength];
 } NE_ImportedNameTableEntry;
-```
-
+```markdown
 i.e. one uint8\_t of length followed by that many bytes of characters. (Make sure to add the NUL terminator at the end of the string if you are using Pascal strings with C string functions!)
 
 The usage of the imported name table is described below, in the section concerning relocations.
@@ -320,8 +316,7 @@ typedef struct {
   uint8_t  SegmentNumber;    // number of the movable segment
   uint16_t EntryPointOffset; // entry point offset within segment
 } NE_MovableSegmentEntry;
-```
-
+```markdown
 The entry table can be decoded bundle for bundle in a loop as follows:
 
 1. Read uint8\_t EntryCount.

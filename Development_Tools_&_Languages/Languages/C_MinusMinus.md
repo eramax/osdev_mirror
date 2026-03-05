@@ -49,8 +49,7 @@ Early versions of [panaLiX](https://wiki.osdev.org/index.php?title=User:Adek336&
     word y;
     dword z;
     #define THIS_A_DEFINITION 123
-```
-
+```markdown
 ### Take over interrupt
 
 ```bash
@@ -99,8 +98,7 @@ int registerInterrupt0x21()
     $ STI
     //
     ESBYTE[0x1b8005]= 127;
-```
-
+```markdown
 ### read, write
 
 ```bash
@@ -160,8 +158,7 @@ byte b1; word ln;
    BH = dly;  // 0 - 3
    $ INT 0x16
   }
-```
-
+```markdown
 ### Disk IO
 
 ```bash
@@ -270,8 +267,7 @@ byte f[11];
  $ POP AX
  AX = w5;
 }
-```
-
+```markdown
 ### Enable Protected Mode
 
 ```cpp

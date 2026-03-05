@@ -132,8 +132,7 @@ void igfx_gmbus_read(igfx_dev_state_t *driver, uint32_t disp_idx, uint8_t offset
 
    print_hexdump(buf, sz);
 }
-```
-
+```markdown
 ### Getting the EDID from a [DisplayPort](DisplayPort.md "DisplayPort") device
 
 To communicate with a [DisplayPort](DisplayPort.md "DisplayPort") device you'll need to use the following registers:
@@ -255,8 +254,7 @@ PRI_CTL_[A-C]: Enable/Disable the panel, gamma mode, pixel format, tiling, rotat
 PRI_STRIDE_[A-C]: Configure the pixel stride when reading the framebuffer (in multiples of 64-bytes)
 PRI_SURF_[A-C]: Configure the physical address of the framebuffer, this must be mapped via the global GTT
 PRI_OFFSET_[A-C]: Configure the pixel offset from which to start reading
-```
-
+```markdown
 Thus, provided that the display has already been initialized, very dirty mode setting can be performed by directly updating the primary panel registers, then the horizontal and vertical TOTAL/BLANK/SYNC registers, followed by the M/N timings and then finally the WM timings. It may be possible to make the process cleaner by disabling and then re-enabling the pipe, but it is unconfirmed if that would restore the display without having to recallibrate. However, display callibration seems to be handled by the graphics chipset itself, so it may be relatively simple to just do modesetting properly (updates upcoming).
 
 ## Full mode set sequence

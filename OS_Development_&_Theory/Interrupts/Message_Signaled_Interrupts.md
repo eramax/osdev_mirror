@@ -102,8 +102,7 @@ uint16_t pciCheckVendor(uint8_t bus, uint8_t slot) {
        . . .
     } return (vendor);
 }
-```
-
+```markdown
 ### Configuration Space Access Mechanism #2
 
 This configuration space access mechanism was deprecated in PCI version 2.0. This means it's only likely to exist on hardware from around 1992 (when PCI 1.0 was introduced) to 1993 (when PCI 2.0 was introduced), which limits it to 80486 and early Pentium motherboards.
@@ -562,8 +561,7 @@ For all 3 methods, you need to be able to check if a specific device on a specif
 
  void checkFunction(uint8_t bus, uint8_t device, uint8_t function) {
  }
-```
-
+```markdown
 Please note that if you don't check bit 7 of the header type and scan all functions, then some single-function devices will report details for "function 0" for every function.
 
 ### "Brute Force" Scan
@@ -581,8 +579,7 @@ For the brute force method, the remaining code is relatively simple. Pseudo-code
          }
      }
  }
-```
-
+```markdown
 For this method, there are 32 devices per bus and 256 buses, so you call "checkDevice()" 8192 times.
 
 ### Recursive Scan

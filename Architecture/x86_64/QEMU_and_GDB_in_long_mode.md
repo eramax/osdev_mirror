@@ -39,8 +39,7 @@ When the break point is hit and the "packet reply is too long" happens, run the 
 (gdb) disconnect
 (gdb) set arch i386:x86-64
 (gdb) target remote localhost:1234
-```
-
+```cpp
 Note that you must use different architecture names in those two "set arch" commands.
 
 ## Workaround 2: Patching GDB
@@ -82,8 +81,7 @@ This is a slightly modified version of the patch posted in [this thread](http://
  
    /* Save the size of the packet sent to us by the target.  It is used
       as a heuristic when determining the max size of packets that the
-```
-
+```cpp
 The patched GDB emits the error as a warning but continues to function across the mode change. This patch has been tested with gdb 7.11 and 7.12.
 
 Alternatively, you can patch QEMU so that you can use gdb unpatched. Be warned, this probably breaks support for debugging 32-bit code (also, compiling QEMU is hour-long task). In order to do this, replace each occurence of `if (TARGET_LONG_BITS == 64 && env->hflags & HF_CS64_MASK) {` in the file gdbstub.c with `if (TARGET_LONG_BITS == 64) {`. However, this method originates from [a thread back in 2011](http://forum.osdev.org/viewtopic.php?t=21836 "topic:21836"), and is untested since.
@@ -99,8 +97,7 @@ This is an easy solution if you don't care to loose a few seconds of computation
     setsid qemu-system-x86_64 -s -boot d -cdrom kernel.iso &
     sleep 5
     gdb kernel.bin -x qemudbg
-```
-
+```rust
 where your qemudbg should have something like this:
 
 ```fortran

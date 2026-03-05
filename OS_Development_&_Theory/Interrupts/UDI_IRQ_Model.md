@@ -38,8 +38,7 @@ void udi_intr_event_ind(
 
 /* Provided by bus drivers; called when by the child driver to signal that it can handle more IRQs. */
 void udi_intr_event_rdy(udi_intr_event_cb_t *intr_event_cb);
-```
-
+```markdown
 ## Control block messages
 
 ```cpp

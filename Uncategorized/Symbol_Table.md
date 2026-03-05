@@ -11,8 +11,7 @@ If you want for example to get ALL the global symbols in the Kernel for debuggin
 
 ```bash
 $ nm mykernel.bin > mykernel.map
-```
-
+```markdown
 Important to note here that I'm assuming you are using ELF as the binary format with the symbol table section not stripped out. The resulting file contains three columns. The first is the address of the symbol, the second is what kind of symbol it is and the third is the name of the symbol.
 
 ## The Modulation Problem
@@ -29,8 +28,7 @@ For the dynamic-loading problem, use this solution:
 
 ```
  uint32_t KRNLSYMTABLE[123];
-```
-
+```rust
 where you must replace 123 with your function amount.
 
 * On setup, fill the table like this:

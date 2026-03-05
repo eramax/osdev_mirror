@@ -52,8 +52,7 @@ void kmain(void) {
 	}
 	return;
 }
-```
-
+```markdown
 This will print a simple "Hello world!" and a newline following, after that it will echo any input given to the serial port.
 
 ## entry.S
@@ -98,8 +97,7 @@ bss_clear:
 	.cfi_endproc
 
 .end
-```
-
+```markdown
 Take in account that you need to implement a type of locking if you want to support SMP, and implement a trampoline or a jail for the CPUs. Be wary that we haven't enabled interrupts just yet and any return from kmain will result in invalid opcodes being executed.
 
 ## linker.ld
@@ -133,8 +131,7 @@ SECTIONS {
 		*(.data);
 	}
 }
-```
-
+```markdown
 ## Final
 
 The process is pretty straightforward:

@@ -108,8 +108,7 @@ struct FADT
     GenericAddressStructure X_GPE0Block;
     GenericAddressStructure X_GPE1Block;
 };
-```
-
+```markdown
 ## GenericAddressStructure
 
 Before going to far, keep in mind that the GAS is a structure used by ACPI to describe the position of registers. Its structure is:

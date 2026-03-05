@@ -3,7 +3,7 @@ title: "Template:Ratingicon"
 date: "3 November 2008, at 16:24."
 ---
 
-[![Difficulty 0.png](../assets/images/Difficulty_0.png)](../File/Difficulty_0.png)
+![![Difficulty 0.png](../assets/images/Difficulty_0.png)](../File/Difficulty_0.png)
 
 Usage:
 

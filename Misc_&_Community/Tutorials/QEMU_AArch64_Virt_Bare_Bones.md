@@ -38,8 +38,7 @@ _start:
     mov sp, x30
     bl kmain
     b .
-```
-
+```markdown
 ### kernel.c
 
 ```cpp
@@ -61,8 +60,7 @@ void print(const char *s) {
 void kmain(void) {
      print("Hello world!\n");
 }
-```
-
+```markdown
 ### linker.ld
 
 ```ld
@@ -77,8 +75,7 @@ SECTIONS {
     . += 0x1000; /* 4kB of stack memory */
     stack_top = .;
 }
-```
-
+```markdown
 ## Compiling the kernel
 
 Now, we'll need to compile our kernel so we can boot it.
@@ -87,8 +84,7 @@ Now, we'll need to compile our kernel so we can boot it.
 $ aarch64-elf-as boot.s -o boot.o
 $ aarch64-elf-gcc -ffreestanding -c kernel.c -o kernel.o
 $ aarch64-elf-ld -nostdlib -Tlinker.ld boot.o kernel.o -o kernel.elf
-```
-
+```markdown
 ## Booting our kernel
 
 Since our kernel is now compiled, we'll boot it with QEMU

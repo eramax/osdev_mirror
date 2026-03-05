@@ -59,8 +59,7 @@ cpuid
 test edx, 1<<25
 jz .noSSE
 ;SSE is available
-```
-
+```markdown
 ### Adding support
 
 In order to allow SSE instructions to be executed without generating a #UD, we need to alter the CR0 and CR4 registers.
@@ -84,8 +83,7 @@ mov eax, cr4
 or ax, 3 << 9		;set CR4.OSFXSR and CR4.OSXMMEXCPT at the same time
 mov cr4, eax
 ret
-```
-
+```markdown
 ### FXSAVE and FXRSTOR
 
 FXSAVE and FXRSTOR are used to save and load the complete SSE, x87 FPU, and MMX states from memory. The host needs to allocate 512 bytes for the storage and use that memory pointer as an operand to either FXSAVE or FXRSTOR. Before using either of those instructions, make sure to check the CPUID features for the FXSR bit. Also, like most SSE instructions, the memory operand needs to be 16-byte aligned or a #GP exception will occur. Remember to execute FXSAVE \*before\* any MXCSR modifications happen, or else it the register will most likely get overwritten or set to 0 based on the unknown state of the MXCSR\_MASK.
@@ -95,8 +93,7 @@ Example usage:
 ```cpp
 char fxsave_region[512] __attribute__((aligned(16)));
 asm volatile(" fxsave %0 "::"m"(fxsave_region));
-```
-
+```asm
 or in asm:
 
 ```yaml
@@ -106,8 +103,7 @@ fxsave [SavedFloats]
 segment .data
 align 16
 SavedFloats: TIMES 512 db 0
-```
-
+```markdown
 Pitfalls: only one level of saving supported.
 
 ### MXCSR and its helpers LDMXCSR and STMXCSR

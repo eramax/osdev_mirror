@@ -65,8 +65,7 @@ Note that this is the latest non-stable source. If you want the stable source th
 
 ```cpp
 git clone https://github.com/tianocore/edk2.git -b"stable/202011"
-```
-
+```asm
 or whatever is appropriate at the time you are reading this. After that, we now must clone the submodules
 
 ```tcl
@@ -99,8 +98,7 @@ And lastly, we must actually build EDK2 using its Python build script.
 
 ```asm
 build -a YOUR_ARCH -t GCC5 -p YOUR_PACKAGE
-```
-
+```markdown
 YOUR\_ARCH can be IA32, X64, AARCH64, ARM, or RISCV64. Note that not all packages compile for all architectures. YOUR\_PACKAGE must point to a package in the source tree. Further guides in this article will tell you what -p option to pass to EDK2's build script
 
 ### Building with edk2-platforms
@@ -136,8 +134,7 @@ We now must setup the environment now
 ```go
 . edk2/edksetup.sh
 make -C edk2/BaseTools
-```
-
+```markdown
 After that, building is exactly like before. To build for a certain platform in edk2-platforms, simply find the relevant .dsc file.
 
 ## Building an EDK2 UEFI application
@@ -181,8 +178,7 @@ Now, create a file named MyEfiApp.inf in the MyEfiApp directory. Give it the fol
 [FeaturePcd]
 
 [Pcd]
-```
-
+```sql
 Create a file called UefiMain.c in the same directory MyEfiApp.inf, and give it the following contents
 
 ```cpp
@@ -222,8 +218,7 @@ After that, call EDK2's build system like this to build MyEfiApp
 
 ```asm
 build -a YOUR_ARCH -t GCC5 -p MdeModulePkg/MdeModulePkg.dsc
-```
-
+```markdown
 Finally, in the folder Build/MdeModule/DEBUG\_GCC5/YOUR\_ARCH, there should be a file named MyEfiApp.efi.
 
 ## Building OVMF and ArmVirt

@@ -5,7 +5,7 @@ date: "14 December 2020, at 00:38."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 This article focuses on creating a [cross-compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler") suitable for cross-compiling Ada code for operating system development.
 
@@ -101,8 +101,7 @@ The below variables define the version of each dependency to build. These corres
 # The versions of each dependency to build.
 binutils_version="2.32"
 gcc_version="8.3.0"
-```
-
+```cpp
 ### Binutils
 
 The following code details the process for building [GNU binutils](https://www.gnu.org/software/binutils/), which is a required component in the cross-compiler build. Binutils provides utilities such as as, ld, and objdump built for the target architecture.
@@ -224,8 +223,7 @@ make -j${concurrency} all-gcc || exit 1
 make -j${concurrency} all-target-libgcc || exit 1
 make -j${concurrency} -C gcc cross-gnattools ada.all.cross || exit 1
 make -j${concurrency} install-strip-gcc install-target-libgcc || exit 1
-```
-
+```markdown
 Detailed explanations for the configuration options specific to this step be seen below:
 
 | Option | Explanation |
@@ -240,8 +238,7 @@ In order to use the newly built cross-compiler its binaries must be visible on t
 ```javascript
 # Adjust the following to reflect the location of the installed cross-compiler build.
 export PATH="${HOME}/opt/cross/i686-elf:$PATH"
-```
-
+```cpp
 ## GPRbuild Integration
 
 [GPRbuild](https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug.html) is a build tool designed for instrumenting the compilation of GNAT projects. It is written and maintained by AdaCore and is installed alongside their GNAT compiler or can be built from source. Its source code is publicly available on [AdaCore's Github profile](https://github.com/AdaCore/gprbuild). Its function is analogous to that of GNU Make. It is capable of compiling projects featuring a variety of source languages such as Ada, C and Assembly, among others. Modern versions of GNAT do not natively feature the capability to compile GNAT project files, and will require the use of GPRbuild.

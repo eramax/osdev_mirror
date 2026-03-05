@@ -73,8 +73,7 @@ That means you'll have to pass those paths to GCC, by doing something like this:
 
 ```
    gcc -I /home/taylor/.local/include -L /home/taylor/.local/lib
-```
-
+```markdown
 You can also install it to /usr/local, to avoid having to do that.
 
 ### Initializing the File System
@@ -133,8 +132,7 @@ Now that the disk is initialized, you can initialize the file system structure a
            return -1;
        }
    }
-```
-
+```markdown
 ### Opening a File
 
 With the disk and the file system initialized, you can open the file.
@@ -175,8 +173,7 @@ With the disk and the file system initialized, you can open the file.
            my_print_function(buf, read_count);
        }
    }
-```
-
+```markdown
 ### Opening a Directory
 
 Opening a directory is similar to opening a file.
@@ -212,8 +209,7 @@ You'll have to initialize the file system the same as you did for the file.
            kprintf("Entry: %s\n", entry->Name);
        }
    }
-```
-
+```markdown
 ### Creating a File System on the Development Machine
 
 Sometimes, in creating an operating system, a file system has to be made in the development machine to transfer system files (such as programs or shared libraries).
@@ -227,8 +223,7 @@ To build the utility program, just use the standard 'make' and 'make install' co
    cd BMFS
    make
    sudo make install
-```
-
+```sql
 Create a disk image called 'bmfs.img' using the 'init' command.
 
 ```asm

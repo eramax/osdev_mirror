@@ -53,7 +53,7 @@ Segmentation is not commonly available in mainstream systems except for the x86.
 
 Having an individual virtual-to-physical mapping for each address is of course ineffective. The traditional approach to virtual memory is to split up the available physical memory into chunks (pages), and to map virtual to physical addresses *page-wise*. This task is largely handled by the [MMU](MMU.md "MMU"), so the performance impact is low, and generally accepted as an appropriate price to pay for memory protection.
 
-[![](../../assets/images/Virtual_memory.png)](File/Virtual_memory.png)
+![![](../../assets/images/Virtual_memory.png)](File/Virtual_memory.png)
 
 paging illustrated: two process with different views of the same physical memory
 

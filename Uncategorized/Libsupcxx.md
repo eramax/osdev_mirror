@@ -13,7 +13,7 @@ date: "28 January 2015, at 12:50."
 
 | Difficulty level |
 | --- |
-| [Difficulty 0.png](Difficulty_0.png.md) Not rated |
+| ![Difficulty 0.png](../assets/images/Difficulty_0.png) Not rated |
 
 Libsupc++ is a support library for g++ that contains functions dealing with run-time type information (RTTI) and exception handling. If you attempt to use either exceptions or RTTI in a C++ kernel you have compiled with a [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") you will also need the libsupc++ library. In general, you should be able to use the one provided as part of a Linux distribution. If, however, you run into problems and need to compile your own, you can follow these steps.
 
@@ -44,8 +44,7 @@ Enter the gcc source directory, run
    ./configure --target=i686-elf --prefix=/usr/local/cross --enable-languages=c,c++ \
        --without-headers --disable-nls
    cd libstdc++-v3
-```
-
+```markdown
 ### Edit the libstdc++ configure script
 
 Now you need to edit the configure file in the libstdc++-v3 directory. Open it up in the editor of your choice (which preserves unix style line endings) and find a section similar to (it is around line 108,000 in gcc 4.2.1, searching for 'combination' is probably the easiest way to find it):
@@ -55,8 +54,7 @@ Now you need to edit the configure file in the libstdc++-v3 directory. Open it u
    echo "$as_me: error: No support for this host/target combination." >&2;}
    { (exit 1); exit 1; }; }
    ;;
-```
-
+```asm
 and alter the third line so that it reads:
 
 ```bash
@@ -64,8 +62,7 @@ and alter the third line so that it reads:
    echo "$as_me: error: No support for this host/target combination." >&2;}
    }
    ;;
-```
-
+```markdown
 ### Configure and make libsupc++
 
 ```go
@@ -77,16 +74,14 @@ and alter the third line so that it reads:
    cd ../libsupc++
    make
    make install
-```
-
+```markdown
 ### Usage
 
 Libsupc++ should now be installed into /usr/local/cross/lib. To use it, you will need to add
 
 ```
    -L/usr/local/cross/lib -lsupc++
-```
-
+```markdown
 to your linker command line.
 
 ### Additional requirements

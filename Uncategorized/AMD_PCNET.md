@@ -45,8 +45,7 @@ uint32_t conf = pciConfigReadDWord(bus, slot, func, offset);
 conf &= 0xffff0000; // preserve status register, clear config register
 conf |= 0x5;        // set bits 0 and 2
 pciConfigWriteDWord(bus, slot, func, offset, conf);
-```
-
+```markdown
 You will then want to read the IO base address of the first BAR from configuration space. We will assume this has the value io\_base.
 
 ### Card register access
@@ -100,8 +99,7 @@ void writeCSR16(uint16_t csr_no, uint16_t val)
     writeRAP16(csr_no);
     outw(io_base + 0x10, val);
 }
-```
-
+```asm
 and similar functions for BCRs.
 
 Unfortunately it is difficult to determine the current state of DWIO (and therefore know which state the card is in when the driver initializes) as the only way of reporting it is to read BCR18 bit 7, which in turn requires knowledge of the BDP, which requires knowledge of DWIO etc. Fortunately, following a reset (either hard or soft), the card is in a known state with DWIO=0 (16-bit access). Normally, therefore, when your driver takes control of the card, it would expect to assume it is in 16-bit mode. However, it may be the case that firmware or a boot-loader has already initialized the card into 32-bit mode, which you didn't know about. You should, therefore, reset the card when your driver takes control. This is accomplished by a read of the reset register:
@@ -119,8 +117,7 @@ Then, if desired, you can program the card into 32-bit mode (the rest of this ar
 
 ```erlang
 outd(io_base + 0x10, 0);
-```
-
+```markdown
 ### Interrupt handling
 
 The next section will enable some interrupts on the card. We will flesh out the interrupt handler later, but you should install the interrupt handler here as otherwise you will get crashes due to unhandled interrupts. You need to parse [ACPI](../Booting_&_Firmware/ACPI/ACPI.md "ACPI") tables etc. to determine the proper interrupt routing for your device.
@@ -134,8 +131,7 @@ uint32_t csr58 = readCSR32(58);
 csr58 &= 0xFF00;  // SWSTYLE is 8 bits (7:0)
 csr58 |= 2;
 writeCSR32(58, csr58);
-```
-
+```markdown
 ### ASEL
 
 The card has both 10/100baseT and coaxial outputs. It has functionality to automatically select whichever is attached which is normally enabled by default. This snippet simply ensures this functionality is enabled by setting the ASEL bit in BCR2 just in case firmware has altered this for some reason.
@@ -144,8 +140,7 @@ The card has both 10/100baseT and coaxial outputs. It has functionality to autom
 uint32_t bcr2 = readBCR32(2);
 bcr2 |= 0x2;
 writeBCR32(2, bcr2);
-```
-
+```markdown
 ### Ring buffers
 
 The card uses two ring buffers to store packets: one for packets received and one for packets to be transmitted. The actual ring buffers themselves are regions of physical memory containing a set number of descriptor entries (DEs) which are fixed 16 bytes in length (for SWSTYLE=2). Each of these then contains a pointer to the actual physical address of the memory used for the packet.
@@ -220,8 +215,7 @@ void initDE(uint8_t *des, int idx, int is_tx)
     if(!is_tx)
         des[idx * de_size + 7] = 0x80;
 }
-```
-
+```markdown
 ### Card registers setup
 
 Finally, once all our ring buffers are set up, we need to give their addresses to the card. There are two ways of setting up the card registers: we can either program them all directly, or set up a special initialization structure and then pass that to the card. In this article we will use the latter.
@@ -310,8 +304,7 @@ int sendPacket(void *packet, size_t len, uint8_t *dest)
     // update the next transmit pointer
     tx_buffer_ptr = nextTxIdx(tx_buffer_ptr);
 }
-```
-
+```markdown
 ## Handling interrupts and receiving packets
 
 Receiving packets is normally done in your interrupt handler - the card will signal an interrupt whenever it receives a packet and has written it to the receive buffer.

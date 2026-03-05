@@ -17,7 +17,7 @@ date: "29 March 2019, at 14:34."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 If you are looking to get a [RISC-V](../../Architecture/RISC-V/RISC-V.md "RISC-V") board, the HiFive1 is a relatively easy (albeit slightly expensive at US$69) way to get a RISC-V board. This Bare Bones tutorial is an attempt at bringing up the HiFive-1 board and getting ready to start some OS development as you would on most other platforms.
 
@@ -45,8 +45,7 @@ First, in order to compile for the HiFive-1 Board, you need to download and buil
 $ git clone --recursive https://github.com/sifive/freedom-e-sdk.git
 $ cd freedom-e-sdk
 $ make tools
-```
-
+```markdown
 The SDK builds a bunch of stuff we do not really need (including a [Newlib](../../Development_Tools_&_Languages/Languages/C_Library.md "C Library") port that lets the developer write basic C programs and run it bare-metal). Unfortunately, I did not yet invest the time to turn off those unneeded features, so for now we will need to wait for a full build which does take some time. Grab a tea or coffee.
 
 ## The Bare Bones
@@ -341,8 +340,7 @@ $ ${CROSS}gcc main.c \
   -o main.img \
   -T linker.lds \
   -nostartfiles
-```
-
+```markdown
 Before you execute that command, you might be wondering what those options are.
 
 * "-g" turns on debug symbols and additional debugging information. This can be useful for your kernel and (I believe) you can also the on-chip debugger to jump to functions, inspect variables, as you would in GDB.

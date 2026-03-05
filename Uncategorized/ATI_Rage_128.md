@@ -100,8 +100,7 @@ const VideoMode videoMode640x480 = {
     10, 2, 33, 0,
     25175000, 32
 };
-```
-
+```markdown
 ### CRTC Setup
 
 First we determine a number of intermediate variables. For the Rage 128, most horizontal measurements are done in 'characters', blocks of 8 pixels.
@@ -147,8 +146,7 @@ regs[ATIRAGE128_REGOFFSET_CRTC_V_SYNC_STRT_WID] = (vSyncStart) | (vSyncWidth << 
 
 // Number of characters the screen is wide.
 regs[ATIRAGE128_REGOFFSET_CRTC_PITCH] = (mode.hRes) / 8;
-```
-
+```markdown
 ### Setting the Pixel Clock
 
 TODO. The pixel clock is completely ignored by QEMU, only used by real hardware.

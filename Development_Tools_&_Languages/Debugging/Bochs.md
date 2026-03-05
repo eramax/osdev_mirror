@@ -51,8 +51,7 @@ The CPU didn't manage to invoke an exception handler and would normally [triple 
  push 0xf001
  pop ds                   ; 0xf001 is no valid segment,
  mov ax, ~[ds:0x12345678] ; let's see if we get the GPF
-```
-
+```markdown
 In several cases, there are other error messages prior to this one which can provide more details in the error. Some common messages that might be displayed:
 
 * interrupt(): gate descriptor is not valid sys seg
@@ -115,8 +114,7 @@ Newer versions of Bochs allow you to specify the vendor string in the CPU tag:
 ```makefile
 cpu: vendor_string="test        "
 # must be a twelve-character ASCII string!
-```
-
+```markdown
 ## Bochs image files in a nutshell
 
 To use Bochs to boot your custom kernel, search for the "floppya" and "boot" lines in the bochsrc configuration file. The following configuration allows you to use, and boot from, the "real" floppy drive of your computer:
@@ -131,8 +129,7 @@ For Windows users, that should read:
 ```makefile
 floppya: 1_44=a:, status=inserted
 boot: floppy
-```
-
+```markdown
 But this is awfully slow, and puts lots of stress on the floppy when you are in a tight patch - make - boot cycle. Bochs offers the use of image files, including an interactive tool to create an image file (bximage.exe). Note that Bochs will emulate the floppy's internals even when the image is a device rather than a regular file ...
 
 ## Bochs debugging facilities
@@ -151,8 +148,7 @@ In a Windows environment, add this line to your bochsrc.bxrc
 
 ```makefile
  display_library: win32, options="gui_debug"
-```
-
+```markdown
 It seems that on Windows, the "option" flag (what the above line used to read) will be accepted, but the GUI window will not appear.
 
 ### I/O debugger macros
@@ -164,8 +160,7 @@ Some useful macros when Bochs is compiled with the I/O debug ports enabled (port
  #define BochsConsolePrintChar(c) outportb(0xe9, c)
  //stops simulation and breaks into the debug console
  #define BochsBreak() outportw(0x8A00,0x8A00); outportw(0x8A00,0x08AE0);
-```
-
+```cpp
 ### Magic Breakpoint
 
 When you're using Bochs with the [internal debugger](http://bochs.sourceforge.net/doc/docbook/user/internal-debugger.html), you can trigger the debugger via a facility called [magic breakpoints](http://bochs.sourceforge.net/doc/docbook/user/bochsrc.html#AEN2324). To trigger a breakpoint, you can insert xchg bx, bx (in GAS syntax, xchgw %bx, %bx) anywhere in the code and Bochs will trap into the debugger as soon as it executes it. On real hardware this has no effect as it merely replaces the BX register with itself.
@@ -174,8 +169,7 @@ You should put the following line in your Bochs configuration file to have it li
 
 ```makefile
 magic_break: enabled=1
-```
-
+```markdown
 On older versions, enabling the debugger alone doesn't compile in magic breakpoint support, you will also need to specify --enable-magic-breakpoint when configuring the build on those versions.
 
 ### Debugging SMP
@@ -184,8 +178,7 @@ When using the internal debugger, you may use the following command to switch CP
 
 ```bash
  set $cpu = <n>
-```
-
+```markdown
 I also found this was necessary on occasion in the GUI debugger, even though it has buttons for each CPU.
 
 ### Internal debugger commands
@@ -200,8 +193,7 @@ When using the internal debugger, you may change this line in your Bochs configu
 
 ```
 reset_on_triple_fault 0
-```
-
+```markdown
 This line disables the emulator reset on a Triple fault, enabling you to debug the code after a Triple fault occured (Very useful while implementing paging).
 
 ## Compiling Bochs from Source
@@ -210,8 +202,7 @@ Bochs has many compile-time configuration options, some of which conflict, and t
 
 ```
   sudo apt-get install libgtk2.0-dev
-```
-
+```asm
 and enter your password. On other linux distros, try the equivalent.
 
 The array of Bochs configuration options can be confusing, and you cannot assume the defaults are going to be sensible. These are the options I use, this can get you started:
@@ -236,8 +227,7 @@ The array of Bochs configuration options can be confusing, and you cannot assume
               --disable-plugins \
               --disable-docbook \
               --with-x --with-x11 --with-term --with-sdl2
-```
-
+```markdown
 A few notes:
 
 * If you are on Windows, that last line should probably read "--with-win32".

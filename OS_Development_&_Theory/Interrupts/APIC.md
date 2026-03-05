@@ -109,8 +109,7 @@ void enable_apic() {
     /* Set the Spurious Interrupt Vector Register bit 8 to start receiving interrupts */
     write_reg(0xF0, ReadRegister(0xF0) | 0x100);
 }
-```
-
+```cpp
 ## Local APIC and x86 SMM Attacks
 
 The APIC was introduced to the core Intel processor architecture skeleton in [Intel's 82489DX discrete chip](https://4donline.ihs.com/images/VipMasterIC/IC/INTL/INTLD047/INTLD047-2-1259.pdf?hkey=EF798316E3902B6ED9A73243A3159BB0) in a similar time period as [System Management Mode](../../Uncategorized/System_Management_Mode.md "System Management Mode") was introduced to operating systems. In original architecture, the APIC could not be mapped to memory, and it wasn't until later changes that it became mappable.

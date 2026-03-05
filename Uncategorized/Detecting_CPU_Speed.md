@@ -65,8 +65,7 @@ while (timer has not fired) {
    inc iterations_counter;
 }
 cpuspeed_mhz = (iteration_counter * clock_cycles_per_iteration)/1000;
-```
-
+```markdown
 Note that except for very special cases, using a busy-loop (even calibrated) to introduce delays is a bad idea and that it should be kept for very small delays
 (nano or micro seconds) that must be complied with when programming hardware only.
 
@@ -105,8 +104,7 @@ xor edx,eax
 xor eax,edx
 xor edx,eax
 ...
-```
-
+```cpp
 A simple xor instruction takes one cycle, which guarantees that the processor cannot pipeline this code as the current instructions operands depend on the results from the last calculation. One can check that, for a small count (tested from 16 to 64), RDTSC will show the instruction count is almost exactly (sometimes off by one) the cycles count. Unfortunately, when making the chain longer, code cache misses will occur, ruining the whole process.
 
 E.g. [looping on a chain of 1550 XORs](http://www.sylvain-ulg.be.tf/resources/speed.c) may require a hundred of iterations before it stabilizes around 1575 clock cycles on a AMDx86-64 and will take an exceedingly long time to stabilize on a Pentium3.
@@ -171,8 +169,7 @@ Some notes:
    div ebx
    ; ax contains measured speed in MHz
    mov ~[mhz], ax
-```
-
+```cpp
 See the Intel manual (see links) for more information.
 
 :   - bugs report are welcome. IM to [DennisCGC](http://www.mega-tokyo.com/forum/index.php?action=viewprofile;user=DennisCGc)

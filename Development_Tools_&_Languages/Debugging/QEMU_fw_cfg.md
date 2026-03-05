@@ -84,8 +84,7 @@ Following the count, there is a sequence of entries with the following structure
       uint16_t reserved;
       char name[56];		/* fw_cfg item name, NUL-terminated ascii */
   };
-```
-
+```markdown
 These can be read one at a time by reading *sizeof(FWCfgFile)* bytes into a single variable of type *FWCfgFile* and examined one by one until you find a structure with the desired name. There is no requirement to read one entry at a time, you may read multiple entries, or even all entries, in a single operation.
 
 ### Reading files
@@ -117,8 +116,7 @@ typedef struct FWCfgDmaAccess {
     uint32_t length;
     uint64_t address;
 } FWCfgDmaAccess;
-```
-
+```markdown
 #### Commands
 
 Commands are specified in the *control* field. Some commands use the upper 16 bits of the *control* field to hold a file selector. Some or all of the other fields may be unused depending upon which command is being issued, and should be initialized to zeros unless they hold usable information.

@@ -5,7 +5,7 @@ date: "3 June 2017, at 09:33."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 |  |  |
 | --- | --- |

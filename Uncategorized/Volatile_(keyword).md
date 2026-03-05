@@ -35,8 +35,7 @@ int * volatile ptr;
    the data it points to are always performed */
 volatile int * volatile ptr;
 int volatile * volatile ptr;
-```
-
+```markdown
 ## Examples
 
 ### Loops
@@ -85,8 +84,7 @@ static void poll_spinlock(spin_lock lock)
         /* Do nothing, just poll... */
     }
 }
-```
-
+```markdown
 ### Dereferencing memory
 
 This is an example of code that is supposed to touch a piece of memory (e.g. to make it become resident or to check if it's valid and doesn't raise a page fault):
@@ -101,8 +99,7 @@ static void touch_mem(void *ptr)
     /* It is assumed that the memory is not used by other threads at the same time */
     *data = *data;
 }
-```
-
+```markdown
 Also see the [APIC example code](../OS_Development_&_Theory/Interrupts/APIC.md "APIC") where the `volatile` keyword is crucial (reading/writing to hardware registers).
 
 ### Memory shared by multiple threads

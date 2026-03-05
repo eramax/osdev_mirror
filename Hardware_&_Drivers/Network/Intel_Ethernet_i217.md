@@ -323,8 +323,7 @@ uint32_t Ports::inportl( uint16_t p_port)
     asm volatile ("inl %1, %0" : "=a" (l_ret) : "dN" (p_port));
     return l_ret;
 }
-```
-
+```markdown
 ## The Driver Class Header (Class Definition)
 
 ```cpp
@@ -364,8 +363,7 @@ class E1000 : public NetworkDriver
         int sendPacket(const void * p_data, uint16_t p_len);  // Send a packet
         ~E1000();                                             // Default Destructor
 };
-```
-
+```markdown
 ## How the Gears Move (Class methods implementation)
 
 First of all we need to be able to send commands and read results from the NIC. It is important to detect the type of BAR0 and based on that the correct communication mechanism should be adopted. The following two methods encapsulate the read/write commands and uses MMIO or IO ports based on the value in BAR0 which is reflected in bar\_type data member flag.

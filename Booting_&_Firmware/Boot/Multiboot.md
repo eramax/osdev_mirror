@@ -34,8 +34,7 @@ You can boot a multiboot v1 kernel with the following command in your menuentry:
 
 ```asm
 multiboot /boot/kernel-file
-```
-
+```markdown
 ## Multiboot 2
 
 The newer Multiboot specification was created to solve some of the problems that the original specification had. It is not backwards compatible, uses different structures and different magic numbers.
@@ -46,8 +45,7 @@ You can check whether a program has a valid Multiboot 2 header by running grub-f
 
 ```
 grub-file --is-x86-multiboot2 myos.bin
-```
-
+```makefile
 Note: GNU LD has default page size of 0x00200000 for elf64, which will fail multiboot2 test. You can use "-z max-page-size=SIZE" to get around this.
 
 GNU GRUB is compatible with the Multiboot2 specification as of version 2.02.
@@ -56,8 +54,7 @@ You can boot a multiboot v2 kernel with the following command in your menuentry:
 
 ```asm
 multiboot2 /boot/kernel-file
-```
-
+```markdown
 ### Header Format
 
 The first part of the Multiboot2 header is a struct aligned on an 8-byte boundary containing four "magic" 32-bit integers. These fields contain the magic number 0xE85250D6, flags describing the architecture, the total length of the header including the subsequent tags, and the checksum of the magic fields respectively.
@@ -81,8 +78,7 @@ struct multiboot_info {
     uint32_t reserved;
     struct multiboot_tag tags[0];
 };
-```
-
+```markdown
 ## Multiboot 2 modules
 
 (Note that this section may or may not be 100% accurate, has yet to be tested.)

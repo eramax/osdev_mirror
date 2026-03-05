@@ -5,7 +5,7 @@ date: "28 November 2025, at 01:04."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 Some people prefer to use their own software for everything, or wish to try their hand at coding a bootloader. This page attempts to describe what steps to take when you write your own bootloader. Before you start writing one, it is best that you know the background [theory](Bootloader.md "Bootloader").
 
@@ -105,8 +105,7 @@ DOS_sector_num = BIOS_sector_num - 1 + Head_num*Sectors_per_track
 BIOS_sector_num = 1 + (DOS_sector_num MOD Sectors_per_track)
 BIOS_Head_num   = (DOS_sector_num DIV Sectors_per_track) MOD Total_heads
 BIOS_Track_num  = (DOS_sector_num DIV Sectors_per_track) DIV Total_heads
-```
-
+```markdown
 If you're loading above 1MB, you should proceed in 2 steps: first using BIOS to load in the "conventional" area, and then performing a rep movsd to place the data where they ultimately should go.
 
 ## Loaded. Gathering Information
@@ -126,8 +125,7 @@ A very simple solution here is to organize your information as a flat table (ala
   +------+------+          jne .loop
                            mov eax,[esi]
                            ret
-```
-
+```markdown
 ## Ready. Entering [Protected Mode](../../Architecture/x86/Protected_Mode.md "Protected Mode") ...
 
 To enter protected mode you should first disable interrupts and set global descriptor table. After it set PE bit of CR0:

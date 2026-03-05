@@ -5,7 +5,7 @@ date: "5 February 2025, at 22:41."
 
 | Difficulty level |
 | --- |
-| [Difficulty 4.png](Difficulty_4.png.md) Master |
+| ![Difficulty 4.png](../assets/images/Difficulty_4.png) Master |
 
 Welcome to operating systems development! This tutorial will document the process of creating a new operating system from the baby steps to creating a self-hosting operating system. The path is long and hard, but also fun and rewarding. As you progress through the stages, you will slowly begin to diverge from the tutorial as you make your own decisions about the design of your operating system and you no longer need this guide. If you create a non-Unix-like operating system, you will diverge earlier and will have to fill in the missing gaps yourself.
 

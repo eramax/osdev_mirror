@@ -44,8 +44,7 @@ kvm_hc_clock_pairing:
     mov rcx, rsi
     vmcall
     ret
-```
-
+```markdown
 ## pvclock
 
 pvclock is a simple protocol and the fastest way to properly track system time in a VM.
@@ -80,8 +79,7 @@ else
     time >>= -tsc_shift;
 time = (time * tsc_to_system_mul) >> 32
 time = time + system_time
-```
-
+```markdown
 The version field is used to detect when the structure has been / is being updated.
 If the version is odd an update is in progress and the guest must not read the other fields yet.
 

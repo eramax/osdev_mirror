@@ -134,8 +134,7 @@ struct VirtualQueue
     uint16_t AvailEvent;       // Only used if VIRTIO_F_EVENT_IDX was negotiated
   }
 }
-```
-
+```markdown
 ## Communication
 
 To send data to a VirtIO device, the guest fills a buffer in memory, and adds that buffer to the Buffers array in the Virtual Queue descriptor. Then, the index of the buffer is written to the next available position in the Available ring buffer, and the Available index field is incremented. Finally, the guest writes the index of the Virtual Queue to the Queue Notify I/O register, in order to notify the device that the queue has been updated. Once the buffer has been processed, the device will add the buffer index to the Used ring, and will increment the Used index field. If interrupts are enabled, the device will also set the low bit of the ISR Status I/O register, and will trigger an interrupt.
@@ -163,8 +162,7 @@ struct PacketHeader
   uint16_t ChecksumOffset;      // The position after ChecksumStart to store the checksum.
   uint16_t BufferCount;         // Used when merging buffers.
 }
-```
-
+```makefile
 Note: Since the PacketHeader structure is Read-Only, and the incoming Network Packet is Write-Only (for incoming packets), you may need to separate these two areas into separate buffers, linked by the Next field.
 
 ### Block Device Packets

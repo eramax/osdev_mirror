@@ -182,8 +182,7 @@ You must write type of sound data after write transfer mode.
   OUTB 0x22C, 0x0F ;COUNT HIGH BIT - COUNT LENGTH-1 (EXAMPLE 0x0FFF SO 0x0FFE) - SET THIS VALUE FOR YOU
 
   ;now transfer start - don't forget to handle irq
-```
-
+```javascript
 ## QEMU support
 
 QEMU is one of the few hypervisors/emulators that support this sound card.

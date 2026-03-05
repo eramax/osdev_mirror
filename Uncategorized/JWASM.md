@@ -46,8 +46,7 @@ This allows for clearer code that is easier to read. However, there are some con
 ```asm
     movzx eax, [esi]            ; generates an error - data SIZE cannot be determined by the assembler
     movzx eax, BYTE PTR [esi]   ; zero extend a BYTE into the 32 bit EAX register
-```
-
+```markdown
 ### OFFSET Operator
 
 JWasm's syntax makes a distinction between fixed and transient addressing using the **OFFSET** operator. Data written in either the initialised or uninitialised data sections is a known ADDRESS at assembly time, as are code labels, all of which are referenced by the **OFFSET** operator. Transient addressing is performed with the normal Intel mnemonics for reading the stack within a procedure.
@@ -62,8 +61,7 @@ This data entry can be addressed in the following manner.
 
 ```asm
     mov eax, OFFSET textitem
-```
-
+```markdown
 ### Transient Stack Addressing
 
 Operating systems provide memory for the area of memory referred to as the stack. Under x86 hardware, the stack is the main method of transferring arguments to procedures. Arguments are normally placed on the stack by the PUSH mnemonic in the following form. This example assumes the **STDCALL** calling convention and 32 bit data size.
@@ -81,8 +79,7 @@ The programmer can use the **name** of the argument in the place of the direct [
 
 ```asm
     lea eax, named_local_variable
-```
-
+```markdown
 ### Square Brackets
 
 JWasm, like MASM, uses named variables to represent both fixed and transient addresses. Square brackets are used around expressions to denote that the contents are a memory operand. Programmers coming from a different background where square brackets are used as general ADDRESS indicators have at time had problems with this notation difference but JWasm tolerates the use of square brackets around named variables by simply ignoring them.
@@ -92,8 +89,7 @@ There is some flexibility in how square brackets can be used in historical Intel
 ```asm
     mov eax, [ecx+edx]
     mov eax, [ecx][edx]
-```
-
+```markdown
 Both notations are correct here and in the second example the extra pair of square brackets function as an ADDITION operator.
 
 ### Limited Type Checking
@@ -121,8 +117,7 @@ Which is translated exactly to,
     push WM_COMMAND
     push hWin
     call SendMessage
-```
-
+```markdown
 The advantage of the **INVOKE** method is that it tests the size of the data types and the argument count and generates an assembly time error if the arguments do not match the prototype.
 
 ### Pseudo High Level Emulation
@@ -154,8 +149,7 @@ And the **.REPEAT** loop structure.
   .repeat
     sub eax, 1
   .until eax < 1
-```
-
+```markdown
 The high level emulation also supports C runtime comparison operators that work according to the same rules as Intel mnemonic comparisons. For the .IF block notation the distinction between SIGNED and UNSIGNED data is handles with a minor data type notation variation where the storage size **DWORD** which is by default UNSIGNED can also be specified as **SDWORD** for SIGNED comparison. This data type distinction is only appropriate for the pseudo high level notation as it is unused at the mnemonic level of code where the distinction is determined by the range of conditional evaluation techniques available in the Intel mnemonics.
 
 The combined pseudo high level emulation allows JWasm to more easily interface with the later current operating systems that use a C style application programming interface. Generally the pseudo high level interface is used for non-speed critical code where clarity and readability are the most important factors, speed critical code is usually written in directly in mnemonics.

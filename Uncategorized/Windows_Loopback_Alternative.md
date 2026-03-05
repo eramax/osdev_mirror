@@ -5,7 +5,7 @@ date: "10 July 2023, at 19:05."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 It is a well known fact that Windows doesn't support [loopback devices](Loopback_Device.md "Loopback Device") but there is an alternative available for Windows 7 users.
 Windows 7 has a support for so called Virtual Hard Disks which are just plain bin files with data.
@@ -15,11 +15,11 @@ Windows 7 also includes the interface for creation and management of those VHD f
 
 To create a VHD you must first open the Computer Management window, which is most easily accessed by right clicking My Computer and selecting Manage.
   
-[![Windows-Computer-Management.png](../assets/images/Windows-Computer-Management.png)](File/Windows-Computer-Management.png)
+![![Windows-Computer-Management.png](../assets/images/Windows-Computer-Management.png)](File/Windows-Computer-Management.png)
 
 Then go to Storage - Disk Management. Right click Disk Management and select Create VHD. It will guide you through the creation of a VHD file.
   
-[![Windows-Create-VHD.png](../assets/images/Windows-Create-VHD.png)](File/Windows-Create-VHD.png)
+![![Windows-Create-VHD.png](../assets/images/Windows-Create-VHD.png)](File/Windows-Create-VHD.png)
 
 ## Attaching a VHD
 

@@ -45,8 +45,7 @@ typedef struct {
 	void *initiator_context;
 	udi_origin_t origin;
 } udi_cb_t;
-```
-
+```markdown
 ## Key service calls
 
 ```cpp

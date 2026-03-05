@@ -5,7 +5,7 @@ date: "11 October 2025, at 20:17."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 On the [IA-32](../../Uncategorized/IA32_Architecture_Family.md "IA32 Architecture Family") and [x86-64](../../Architecture/x86/X86-64.md "X86-64") architectures, and more precisely in **[Protected Mode](../../Architecture/x86/Protected_Mode.md "Protected Mode")** or **[Long Mode](../../Architecture/x86_64/Long_Mode.md "Long Mode")**, [Interrupt Service Routines](../../OS_Development_&_Theory/Interrupts/Interrupt_Service_Routines.md "Interrupt Service Routines") and a good deal of [memory management](../../OS_Development_&_Theory/Memory_Management/Memory_management.md "Memory management") are controlled through tables of descriptors. Each descriptor stores information about a single object (e.g. a service routine, a task, a chunk of code or data) the CPU might need at some time. If you try, for instance, to load a new value into a **[Segment Register](../../Architecture/x86/Segmentation.md "Segmentation")**, the CPU needs to perform safety and access control checks to see whether you're actually entitled to access that specific memory area. Once the checks are performed, useful values (such as the lowest and highest addresses) are cached in invisible CPU registers.
 
@@ -163,8 +163,7 @@ void encodeGdtEntry(uint8_t *target, struct GDT source)
     // Encode the flags
     target[6] |= (source.flags << 4);
 }
-```
-
+```markdown
 In order to fill your table, you will want to use this function once for each entry, with \*target pointing to the logical address of the **Segment Descriptor** and source being a struct of your design containing the necessary information.
 
 You can hard-code values in the **GDT** rather than converting them at runtime, of course.
@@ -192,8 +191,7 @@ setGdt:
    MOV   [gdtr], AX
    LGDT  [gdtr]
    RET
-```
-
+```markdown
 #### Protected Mode, Flat Model
 
 "Flat" meaning the base of your Data Segment is 0 (regardless of whether **[Paging](../../OS_Development_&_Theory/Memory_Management/Paging.md "Paging")** is enabled). This is the case if your code has just been booted by [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB"), for instance. In the **[System V ABI](../../Uncategorized/System_V_ABI.md "System V ABI")**, arguments are passed on reverse order in the stack, so a function that can be called as setGdt(limit, base) might look like the following example code.
@@ -209,8 +207,7 @@ setGdt:
    MOV   [gdtr + 2], EAX
    LGDT  [gdtr]
    RET
-```
-
+```markdown
 #### Protected Mode, Non-Flat Model
 
 If your data segment has a non-zero base, you'll have to adjust the instructions of the sequence above to include the ability to add the base offset of your data segment, which should be a known value to you. You can pass it in as an argument and call this function as setGdt(limit, base, offset).
@@ -227,8 +224,7 @@ setGdt:
    MOV   [gdtr + 2], EAX
    LGDT  [gdtr]
    RET
-```
-
+```markdown
 #### Long Mode
 
 In **[Long Mode](../../Architecture/x86_64/Long_Mode.md "Long Mode")**, the length of the **Base** field is 8 bytes, rather than 4. As well, the **[System V ABI](../../Uncategorized/System_V_ABI.md "System V ABI")** passes the first two arguments via the **RDI** and **RSI** registers. Thus, this example code can be called as setGdt(limit, base). As well, only a flat model is possible in long mode, so no considerations have to be made otherwise.
@@ -242,8 +238,7 @@ setGdt:
    MOV   [gdtr+2], RSI
    LGDT  [gdtr]
    RET
-```
-
+```markdown
 ### Reload Segment Registers
 
 Whatever you do with the **GDT** has no effect on the CPU until you load new **Segment Selectors** into **Segment Registers**. For most of these registers, the process is as simple as using **MOV** instructions, but changing the **CS** register requires code resembling a jump or call to elsewhere, as this is the only way its value is meant to be changed.
@@ -265,8 +260,7 @@ reloadSegments:
    MOV   GS, AX
    MOV   SS, AX
    RET
-```
-
+```cpp
 An explanation of the above code can be found [here](http://stackoverflow.com/questions/23978486/far-jump-in-gdt-in-bootloader).
 
 #### Long Mode
@@ -289,8 +283,7 @@ reloadSegments:
    MOV   GS, AX
    MOV   SS, AX
    RET
-```
-
+```markdown
 ## The LDT
 
 Much like the GDT (global descriptor table), the LDT (*local* descriptor table) contains descriptors for memory segments description, call gates, etc. The good thing with the LDT is that each task can have its own LDT and that the processor will automatically switch to the right LDT when you use hardware task switching.
@@ -306,8 +299,7 @@ SELECTOR ---> [LDT descriptor     ]----> LDTR (base + limit)
               |                   |     |                   |
              ...                 ...   ...                 ...
               +-------------------+     +-------------------+
-```
-
+```markdown
 Note that with 386+ processors, the paging has made LDT almost obsolete, and there's no longer need for multiple LDT descriptors, so you can almost safely ignore the LDT for OS developing, unless you have by design many different segments to store.
 
 ## The IDT and why it's needed

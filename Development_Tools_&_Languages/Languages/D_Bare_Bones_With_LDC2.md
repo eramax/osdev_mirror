@@ -17,7 +17,7 @@ date: "2 November 2021, at 00:27."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 ## Contents
 
@@ -216,8 +216,7 @@ pml1_base:
 	dq (i << 12) | 0x087
 	%assign i i+1
 	%endrep
-```
-
+```markdown
 ## load.s
 
 ```asm
@@ -317,8 +316,7 @@ stack:
 	%rep STACK_SIZE
 	dd 0
 	%endrep
-```
-
+```markdown
 ## defines.mac
 
 ```
@@ -337,8 +335,7 @@ stack:
 ; other definitions
 
 %define STACK_SIZE				0x4000
-```
-
+```markdown
 ## kmain.d
 
 ```cpp

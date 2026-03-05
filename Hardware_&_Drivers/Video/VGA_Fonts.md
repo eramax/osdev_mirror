@@ -187,8 +187,7 @@ void gfx_draw_glyph8x8(
 	    fill_bkg
 	);
 }
-```
-
+```markdown
 ## How to get fonts?
 
 There're several ways. You can have it in a file on your filesystem. You can hardcode it in an array. But sometimes 4k is so much that you cannot afford, and reading a file is not an option (like in a boot loader), in which case you'll have to read the one used by the card (to display text mode characters) from VGA RAM.
@@ -257,8 +256,7 @@ glyph8x8_t GFX_GLYPHS8X8[] = {
 };
 
 const size_t GFX_NUM_GLYPHS8X8 = sizeof(GFX_GLYPHS8X8) / sizeof(GFX_GLYPHS8X8[0]);
-```
-
+```markdown
 ### Store it in a file
 
 Most modular way. You can use different fonts if you like. Downside you'll need a working filesystem implementation. As for the file format, I'd suggest the aforementioned [PC Screen Font](../../Uncategorized/PC_Screen_Font.md "PC Screen Font") (.psf/.psfu) or [Scalable Screen Font](../../Uncategorized/Scalable_Screen_Font.md "Scalable Screen Font") (.sfn).
@@ -284,8 +282,7 @@ It's a standard BIOS call (no need to check it's persistence). If you're still i
 		mov			cx, 256*16/4
 		rep			movsd
 		pop			ds
-```
-
+```markdown
 ### Get from VGA RAM directly
 
 Maybe you're already in protected mode, so cannot access BIOS functions. In this case you can still get the bitmap by programming VGA registers. Be careful that the VGA always reserves space for 8x32 fonts so you will need to trim off the bottom 16 bytes of each character during the copy:
@@ -328,8 +325,7 @@ Maybe you're already in protected mode, so cannot access BIOS functions. In this
 		out			dx, ax
 		mov			ax, 0E06h
 		out			dx, ax
-```
-
+```markdown
 It worth mentioning that it has to be done **before** you switch to VBE graphics mode, because VGA registers are usually not accessible afterwards. This means you won't be able to map the VGA card's font memory to screen memory, and you will read only garbage.
 
 ## Set VGA fonts
@@ -446,8 +442,7 @@ void drawchar_transparent_8BPP(unsigned char c, int x, int y, int fgcolor)
 		dest += bytes_per_line;
 	}
 }
-```
-
+```markdown
 In this case the address in display memory is only calculated once (rather than up to 128 times) and 8 pixels are done in parallel (which removes the inner loop completely).
 
 The main downside for this approach is that you need a different function for each "bits per pixel", except that 15-bpp and 16-bpp can use the same code. For worst case (32-bpp) the lookup table costs 8 KiB. The lookup table for 32-bpp can be re-used for 24-bpp, and for 4-bpp no lookup table is needed at all. To support all standard bit depths that VBE is capable of; this gives a total of 5 versions of each "draw character" function (4-bpp, 8-bpp, 15-bpp and 16-bpp, 24-bpp, 32-bpp) and 3 lookup tables (8-bpp, 15-bpp and 16-bpp, 24-bpp and 32-bpp) which cost a combined total of 14 KiB of data if you use static tables (rather than dynamically generating the desired lookup table if/when needed).

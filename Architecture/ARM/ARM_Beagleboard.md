@@ -88,8 +88,7 @@ Append:
 
 ```cpp
 deb http://www.emdebian.org/debian/ squeeze main
-```
-
+```kotlin
 to your /etc/apt/sources.list, changing 'squeeze' for your version of Debian - I'm running wheezy, for example.
 
 now run:
@@ -97,8 +96,7 @@ now run:
 ```
 sudo aptitude update
 sudo aptitude install gcc-4.4-arm-linux-gnueabi # check this! it might be an older version for non-wheezy...
-```
-
+```markdown
 That will install a C compiler, and also install Binutils, which for this tutorial is really all we need, but you may later wish to write your code in C.
 
 ## Writing some CODE!
@@ -124,8 +122,7 @@ SECTIONS
 {
     .text : { *(.text*) } > ram
 }
-```
-
+```markdown
 ### Makefile
 
 This is the basic makefile I use. It's similar to the one on the stackoverflow link.
@@ -142,8 +139,7 @@ boot.bin: boot.asm
 	$(ARMGNU)-objdump -D boot.elf > boot.list
 	$(ARMGNU)-objcopy boot.elf -O srec boot.srec
 	$(ARMGNU)-objcopy boot.elf -O binary boot.bin
-```
-
+```markdown
 ### Assembly!
 
 YAY! We can write some code now!
@@ -179,8 +175,7 @@ _start:
 _hang:
    # (branch (jump, JMP) to _hang)
    # b _hang
-```
-
+```markdown
 ### 'Compiling' it
 
 Since it's ASM we technically don't 'compile' it, we 'assemble' (and 'link' it). But anyway, go to where you saved your files and type 'make'. This should progress without any errors.
@@ -219,8 +214,7 @@ Hit a key. Before Linux loads.
 
 ```
 OMAP3 beagleboard.org #
-```
-
+```markdown
 Whee, a u-boot prompt.
 
 ### Loading code
@@ -232,8 +226,7 @@ Just type 'loady'. Don't worry about being fast on your first go, you'll miss it
 ```markdown
 OMAP3 beagleboard.org # loady                                                   
 ## Ready for binary (ymodem) download to 0x80200000 at 115200 bps...
-```
-
+```sql
 Now hit Ctrl+A. A bar will appear at the bottom.
 
 Press 'S'.
@@ -256,16 +249,14 @@ After the file is loaded into RAM,
 
 ```makefile
 READY: Press any key.
-```
-
+```asm
 and
 
 ```markdown
 Cm - CRC mode, 9(SOH)/0(STX)/0(CAN) packets, 3 retries                          
 ## Total Size      = 0x00000350 = 848 Bytes                                     
 OMAP3 beagleboard.org #
-```
-
+```python
 is printed (my file is bigger... don't worry about that), we just have to execute the code in memory!
 
 ### Executing Code
@@ -274,15 +265,13 @@ Execution is started from an address with 'go'. Our \_start address is 0x8020000
 
 ```
 OMAP3 beagleboard.org # go 0x80200000
-```
-
+```asm
 and we should get:
 
 ```markdown
 ## Starting application at 0x80200000 ...                                       
 !
-```
-
+```markdown
 If you get that, congratulations! You've just written an 'Operating' System (;)) for the BeagleBoard! The process will seem long winded at first, but it's not really at all.
 
 ## What to do now

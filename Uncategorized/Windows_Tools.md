@@ -69,8 +69,7 @@ In order to create a VHD image that is 10 MiB in size, you can use the following
 
 ```sql
 create vdisk file="C:\foo.vhd" maximum=10 type=expandable
-```
-
+```markdown
 There are a few things worth noting:
 
 * The utility expects you to specify full paths.
@@ -100,8 +99,7 @@ The following attaches the selected VHD (similarly to plugging a HDD in):
 
 ```
 attach vdisk
-```
-
+```markdown
 * The **readonly** argument can be used; its purpose is obvious.
 
 After attaching a virtual disk, you need to create a partition for it and then mount it (i.e., assign it a letter):
@@ -116,8 +114,7 @@ Finally, the following unmounts and then detaches the selected VHD:
 ```clojure
 remove letter=E
 detach vdisk
-```
-
+```markdown
 ## fsutil
 
 The **fsutil** utility can be used to perform all sorts of [NTFS](../OS_Development_&_Theory/Filesystems/NTFS.md "NTFS") and [FAT](../OS_Development_&_Theory/Filesystems/FAT.md "FAT") operations, including file manipulation. Of these, the following are useful for OS developers:

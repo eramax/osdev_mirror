@@ -5,7 +5,7 @@ date: "26 January 2024, at 16:31."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 Double-buffering is a term that is well known throughout the graphics industry. Most applications (primarily games) seldom work without it as it has many advantages over single-buffering (but also has a few disadvantages).
 
@@ -76,8 +76,7 @@ Now imagine if each of these functions drew to a secondary buffer the size of th
 
 ```erlang
 memcpy(framebuffer, backbuffer, width * height * bytesperpixel);
-```
-
+```markdown
 so the final image in its entirety is sent to the frame buffer, not just parts of it.
 
 ## Advantages
@@ -144,8 +143,7 @@ void vga_sync()
     /* stick in a loop until the interrupt is fired */
     while(vga_framerendered);
 }
-```
-
+```cpp
 There is no reason you HAVE to synchronize, another method could be you place a spinlock on the buffer, if you fail to acquire the lock simply skip that frame until you do. This may work fine in a video game where you redraw the frame over and over again so if you miss drawing something to the screen it will be redrawn on the following frame, but in a modern multitasking GUI environment, this is unacceptable.
 
 In a GUI environment synchronization becomes somewhat more complex. For example see below.
@@ -181,8 +179,7 @@ Articles with all theory are boring, so here are some examples of how to use dou
 ```cpp
 /* Supposing the display is 800x600 with 32 bpp (meaning 32/8 = 4 bytes per pixel). */
 uint8_t *BackBuffer = ((uint8_t *) (malloc(800 * 600 * 4)));
-```
-
+```markdown
 This implementation absorbs the same amount of memory the real video memory does, in this case, 800 \* 600 \* 4 = 1920000 bytes = about 1,83 MB. While using single-buffering needs 1,83 MB of RAM with our video resolution (only the display itself), double-buffering would require 2 \* 1,83 MB = about 3,66 MB. The higher the resolution, the more memory is required. There are of course implementations that can use up less than that with special techniques, but for some OS developers, high resolutions, and especially with double-buffering, are expensive features.
 
 If 3,66MB does not seem like much then if you imagine a video playing program that implements triple buffering running on a modern 1920x1080@32bpp LCD display, then the total amount of video memory to store the 3 buffers would be 24,47MB. Fortunately, as display resolution increased so does memory, so using 25MB of memory on a modern computer to play a video may be acceptable.

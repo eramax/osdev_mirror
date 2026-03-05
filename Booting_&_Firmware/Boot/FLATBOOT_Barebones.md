@@ -99,8 +99,7 @@ void _start(struct stivale2_struct *stivale2_struct) {
     term_write("Hello World\n", 13);
     for (;;);
 }
-```
-
+```markdown
 ### linker.ld
 
 The kernel needs to be loaded above 0x20000 due to Flatboot's strict no-low-64K rule for kernels.
@@ -132,8 +131,7 @@ SECTIONS {
         *(.bss.*);
     }
 }
-```
-
+```markdown
 ### hercules.cnf
 
 The configuration file for Hercules, enables diagnostic messages, sets the architecture mode to ESA S/390 and uses the IBM-1047 codepage (EBCDIC)
@@ -151,8 +149,7 @@ CODEPAGE             819/1047
 
 # This is the IPL disk and can be any address
 01b9      3390       flat00.cckd
-```
-
+```sql
 ### dasd.txt
 
 Describe the files in the DASD disk, this is needed since [ZDSFS](../../Uncategorized/ZDSFS.md "ZDSFS") has an unique way to order datasets (files) - which includes support for text-files (70-columns) or binaries.
@@ -162,8 +159,7 @@ FLAT00       3390-1 * stage1.txt
 STAGE2.BIN   SEQ stage2.bin          TRK 10 1 0 PS FB 1 18452
 SYSVTOC      VTOC                    CYL  2
 KERNEL.ELF   SEQ kernel              CYL  1 1 0 PS FB 1 18452
-```
-
+```markdown
 ## Running the mainframe
 
 ```cpp

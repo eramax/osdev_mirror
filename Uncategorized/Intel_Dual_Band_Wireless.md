@@ -95,8 +95,7 @@ Lots of work seems to be handled by the firmware
 
 ```yaml
 - 0x0A8 : CSR_MAC_SHADOW_REG_CTRL
-```
-
+```markdown
 ## Initialization Steps
 
 1. Start by making the NIC prepare for use by setting the PREPARE and NIC\_READY bits in CSR\_HW\_IF\_CONFIG\_REG, wait for NIC\_READY to read as set.
@@ -193,8 +192,7 @@ Lots of work seems to be handled by the firmware
 
 ```yaml
    - Parse nvm data to determine the supported channels and wifi bands supported by the device
-```
-
+```markdown
 7. Attach the radiotap and register to the wifi stack (WIP, iwm\_radiotap\_attach)
 
 ## Scan Steps
@@ -209,8 +207,7 @@ Lots of work seems to be handled by the firmware
 
 ```
    Setup a scan command with the desired scan channels and send to the device
-```
-
+```markdown
 ## Transmit Steps
 
 Fill a tx command to send to the firmware, encrypting the frame if necessary
@@ -238,8 +235,7 @@ struct tx_scheduler_entry {
        uint16_t station_idx : 4;
    } tfd_queue[256 + 64];
 }
-```
-
+```markdown
 There are as many tx\_scheduler\_entry structures as queues (MAX\_QUEUES = 31).
 
 Each TFD queue has a max size of 256 entries, freebsd driver adds 64 'BC\_DUP' entries too, reason unknown right now.
@@ -278,8 +274,7 @@ struct tx_cmd_wide {
    struct cmd_hdr_wide hdr;
    uint8_t data[316];
 }
-```
-
+```markdown
 ### Command Headers
 
 ```asm
@@ -301,8 +296,7 @@ struct cmd_hdr_wide {
    uint8_t rsv;
    uint8_t ver;
 }
-```
-
+```markdown
 ## RX Ring (256-byte aligned)
 
 There are up to 4096 RX rings (only power of two sizes supported), represented by an array of 32-bit addresses, each ring entry has a byte aligned 32-bit address pointing to an RX buffer. (RX\_BUFFER\_SIZE = 4096 or 8192 or 16384)
@@ -326,8 +320,7 @@ closed_rb_num [0:11] : the index of the reserve buffer that was last closed
 closed_frame_num [0:11] : the index of the frame that was last closed
 finished_rb_num [0:11] : the index of the current reserve buffer, to which the previous frame was written
 finished_frame_num [0:11] : the index of the frame which was last transferred
-```
-
+```markdown
 ## RF Hardware switch kill functionality
 
 Read CSR\_GP\_CNTRL, bit HW\_RF\_KILL\_SW to get the switch status,
@@ -335,8 +328,7 @@ Read CSR\_GP\_CNTRL, bit HW\_RF\_KILL\_SW to get the switch status,
 ```
    0 = RF kill is on, turn off radio
    1 = RF kill is off, can turn on radio
-```
-
+```markdown
 ## Notification Mechanism
 
 Firmware related communications are all done via queues, the device responds by sending response commands via the rx ring. The freebsd driver queues these into a notification queue.

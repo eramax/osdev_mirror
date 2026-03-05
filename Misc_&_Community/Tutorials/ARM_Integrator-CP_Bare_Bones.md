@@ -9,7 +9,7 @@ date: "10 September 2018, at 03:27."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -66,8 +66,7 @@ Assemble with:
 
 ```
  arm-elf-as -o start.o start.s
-```
-
+```markdown
 ## main.c
 
 Now we get to the interesting part. We're going to display some characters via the serial port, those characters being "hello, world!" of course.
@@ -108,8 +107,7 @@ Compile this with:
 
 ```
 arm-elf-gcc -Wall -Wextra -Werror -nostdlib -nostartfiles -ffreestanding -std=gnu99 -c main.c
-```
-
+```markdown
 ## link.ld
 
 ```ld
@@ -128,8 +126,7 @@ Now we link everything using:
 
 ```
 arm-elf-ld -T link.ld -o kernel start.o main.o
-```
-
+```markdown
 ## Booting
 
 Boot everything using:
@@ -139,7 +136,7 @@ qemu-system-arm -m 128 -kernel kernel -serial stdio
 ```
 
 Here is the output:
-[![Qemuarmhello.png](../../assets/images/Qemuarmhello.png)](File/Qemuarmhello.png)
+![![Qemuarmhello.png](../../assets/images/Qemuarmhello.png)](File/Qemuarmhello.png)
 
 ## Links
 

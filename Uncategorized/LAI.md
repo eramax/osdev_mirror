@@ -78,33 +78,28 @@ These functions are 100% required for the proper functioning of the interpreter,
 /* Logs a message. level can either be LAI_DEBUG_LOG for debugging info,
    or LAI_WARN_LOG for warnings */
 void laihost_log(int level, const char *msg);
-```
-
+```markdown
 #### laihost\_panic
 
 ```cpp
 /* Reports a fatal error, and halts. */
 __attribute__((noreturn)) void laihost_panic(const char *msg);
-```
-
+```markdown
 #### laihost\_malloc
 
 ```cpp
 void *laihost_malloc(size_t);
-```
-
+```markdown
 #### laihost\_realloc
 
 ```cpp
 void *laihost_realloc(void *, size_t);
-```
-
+```markdown
 #### laihost\_free
 
 ```cpp
 void *laihost_free(void *);
-```
-
+```markdown
 ### Integral
 
 These functions, while not required to link with LAI, are practically integral to its operation
@@ -115,24 +110,21 @@ These functions, while not required to link with LAI, are practically integral t
 /* Maps count bytes from the given physical address and returns
    a virtual address that can be used to access the memory. */
 void *laihost_map(size_t address, size_t count);
-```
-
+```markdown
 #### laihost\_unmap
 
 ```cpp
 /* Unmaps count bytes from the given virtual address.
    LAI only calls this on memory that was previously mapped by laihost_map(). */
 void laihost_unmap(void *pointer, size_t count);
-```
-
+```markdown
 #### laihost\_scan
 
 ```cpp
 /* Returns the (virtual) address of the n-th table that has the given signature,
    or NULL when no such table was found. */
 void *laihost_scan(char *sig, size_t index);
-```
-
+```markdown
 #### laihost\_out
 
 ```cpp
@@ -140,8 +132,7 @@ void *laihost_scan(char *sig, size_t index);
 void laihost_outb(uint16_t port, uint8_t val);
 void laihost_outw(uint16_t port, uint16_t val);
 void laihost_outd(uint16_t port, uint32_t val);
-```
-
+```markdown
 #### laihost\_in
 
 ```cpp
@@ -149,8 +140,7 @@ void laihost_outd(uint16_t port, uint32_t val);
 uint8_t laihost_inb(uint16_t port);
 uint16_t laihost_inw(uint16_t port);
 uint32_t laihost_ind(uint16_t port);
-```
-
+```markdown
 #### laihost\_pci\_read
 
 ```cpp
@@ -159,8 +149,7 @@ uint32_t laihost_ind(uint16_t port);
 uint8_t laihost_pci_readb(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset);
 uint16_t laihost_pci_readw(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset);
 uint32_t laihost_pci_readd(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset);
-```
-
+```markdown
 #### laihost\_pci\_write
 
 ```cpp
@@ -169,15 +158,13 @@ uint32_t laihost_pci_readd(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun,
 void laihost_pci_writeb(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset, uint8_t val);
 void laihost_pci_writew(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset, uint16_t val);
 void laihost_pci_writed(uint16_t seg, uint8_t bus, uint8_t slot, uint8_t fun, uint16_t offset, uint32_t val);
-```
-
+```markdown
 #### laihost\_sleep
 
 ```cpp
 /* Sleeps for the given amount of milliseconds. Can be stubbed on emulators */
 void laihost_sleep(uint64_t ms);
-```
-
+```markdown
 ### Optional
 
 These functions are optional and LAI will not use them unless you try to use certain features. For example the sync functions will only be called when a lock is contended, this should not happen if you do not call LAI from 2 threads at once. (However it has been observed on 1 machine with buggy AML)
@@ -191,8 +178,7 @@ These functions are optional and LAI will not use them unless you try to use cer
    Before blocking, sync->val is compared against val. If these two values are non-equal, the function returns immediately.
    Returns a non-zero value if the timeout was exhausted and zero otherwise. */
 int laihost_sync_wait(struct lai_sync_state *sync, unsigned int val, int64_t timeout);
-```
-
+```markdown
 #### laihost\_sync\_wake
 
 ```cpp
@@ -200,8 +186,7 @@ int laihost_sync_wait(struct lai_sync_state *sync, unsigned int val, int64_t tim
    The host ensures that calls to laihost_sync_wait() and laihost_sync_wake()
    on the same lai_sync_state are totally ordered. */
 void laihost_sync_wake(struct lai_sync_state *sync);
-```
-
+```markdown
 ### Unnecessary
 
 #### laihost\_handle\_amldebug
@@ -210,8 +195,7 @@ void laihost_sync_wake(struct lai_sync_state *sync);
 /* Reports information about a variable.
    This function does not need to be implemented, lai has a default implementation that will print all the info needed for debugging */
 void laihost_handle_amldebug(lai_variable_t *var);
-```
-
+```markdown
 ## Initialization
 
 Before you start using LAI's functions, you need to tell it the ACPI's revision and to let it enumerate the AML namespace.
@@ -219,8 +203,7 @@ Before you start using LAI's functions, you need to tell it the ACPI's revision 
 ```erlang
 lai_set_acpi_revision(rsdp->revision);
 lai_create_namespace();
-```
-
+```markdown
 ## API
 
 LAI's full API documentation can be found [on GitHub](https://github.com/managarm/lai/wiki), however here are some simple examples for using some helpers
@@ -233,16 +216,14 @@ This is how you enter full ACPI mode in LAI, do not forget to install an SCI han
 // From <lai/helpers/sci.h>
 lai_enable_acpi(0); // if you use legacy 8259 PIC
 lai_enable_acpi(1); // if you use the IOAPIC
-```
-
+```markdown
 ### Shutdown
 
 This is how you shutdown in LAI:
 
 ```cpp
 lai_enter_sleep(5); // From <lai/helpers/pm.h>, requires you have enumerated the namespace and are in ACPI mode
-```
-
+```markdown
 ### Reboot
 
 This is how you reboot in LAI:

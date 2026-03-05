@@ -37,8 +37,7 @@ Download and compile [GNU-EFI](https://github.com/ncroxon/gnu-efi).
 $ git clone https://github.com/ncroxon/gnu-efi.git
 $ cd gnu-efi
 $ make
-```
-
+```markdown
 ### Libraries
 
 This "make" should create the following three object files:
@@ -75,16 +74,14 @@ efi_main (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
   Print(L"Hello, world!\n");
   return EFI_SUCCESS;
 }
-```
-
+```markdown
 ### Compilation
 
 To compile the main.c above, you'll have to use some environment specific command line options. These are:
 
 ```bash
 $ gcc -Ignu-efi-dir/inc -fpic -ffreestanding -fno-stack-protector -fno-stack-check -fshort-wchar -mno-red-zone -maccumulate-outgoing-args -c main.c -o main.o
-```
-
+```markdown
 * **-I**: set this to the efi headers directory (see above)
 * **-fpic**: the UEFI PE executables must be relocatable
 * **-ffreestanding**: there's no hosted gcc environment, we don't have libc
@@ -100,8 +97,7 @@ It is very simple, but there is a trick to it. To generate properly relocatable 
 
 ```bash
 $ ld -shared -Bsymbolic -Lgnu-efi-dir/x86_64/lib -Lgnu-efi-dir/x86_64/gnuefi -Tgnu-efi-dir/gnuefi/elf_x86_64_efi.lds gnu-efi-dir/x86_64/gnuefi/crt0-efi-x86_64.o main.o -o main.so -lgnuefi -lefi
-```
-
+```markdown
 * **-shared -Bsymbolic**: tell GNU ld to create so
 * **-L** and **-T**: where to find the static GNU-EFI libraries (.a) and the linker script
 * **.o**: it is important to specify crt0 as the first. Should work as the last too, but I had problems
@@ -115,8 +111,7 @@ The last step is to convert our ELF shared object into an UEFI PE.
 
 ```bash
 $ objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym  -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc --target efi-app-x86_64 --subsystem=10 main.so main.efi
-```
-
+```markdown
 * **-j**: these specify which sections to keep during convertion
 * **--target efi-app-x86\_64**: this tells objcopy to generate a PE32+ format, with architecture code 0x8664
 * **--subsystem=10**: this is the most important. It sets the file's type to UEFI executable in the PE header.

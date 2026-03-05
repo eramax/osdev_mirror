@@ -25,23 +25,23 @@ A **kernel panic** is an unrecoverable system error.
 
 ## Overview
 
-[![](../../assets/images/200px-Bsod_xp.png)](File/Bsod_xp.png)
+![![](../../assets/images/200px-Bsod_xp.png)](File/Bsod_xp.png)
 
 Windows XP
 
-[![](../../assets/images/200px-Bsod_mac.jpg)](File/Bsod_mac.jpg)
+![![](../../assets/images/200px-Bsod_mac.jpg)](File/Bsod_mac.jpg)
 
 Mac OS X
 
-[![](../../assets/images/200px-Bsod_bsd.jpg)](File/Bsod_bsd.jpg)
+![![](../../assets/images/200px-Bsod_bsd.jpg)](File/Bsod_bsd.jpg)
 
 FreeBSD
 
-[![](../../assets/images/200px-Bsod_linux.jpg)](File/Bsod_linux.jpg)
+![![](../../assets/images/200px-Bsod_linux.jpg)](File/Bsod_linux.jpg)
 
 Linux
 
-[![](../../assets/images/200px-Bsod_osz.png)](File/Bsod_osz.png)
+![![](../../assets/images/200px-Bsod_osz.png)](File/Bsod_osz.png)
 
 Hobby OS example
 
@@ -69,7 +69,7 @@ Because a crash screen by its nature is a sad to see, developers started to put 
 
 The reason why Microsoft picked the blue background is that according to shrinks, blue makes people calm.
 
-[![Shows an error code for the Amiga Guru Meditation saying "Software Failure. Press left mouse button to continue"](../../assets/images/196px-Amiga_Guru_Meditation.gif)](File/Amiga_Guru_Meditation.gif)
+![![Shows an error code for the Amiga Guru Meditation saying "Software Failure. Press left mouse button to continue"](../../assets/images/196px-Amiga_Guru_Meditation.gif)](File/Amiga_Guru_Meditation.gif)
 
 Guru Meditation
 

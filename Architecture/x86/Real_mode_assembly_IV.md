@@ -5,7 +5,7 @@ date: "9 July 2023, at 04:26."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 *In this fourth chapter of the [Real mode assembly bare bones](../../Misc_&_Community/Tutorials/Real_mode_assembly_bare_bones.md "Real mode assembly bare bones") series, we're going to program the [Interrupt Vector Table](../../OS_Development_&_Theory/Interrupts/Interrupt_Vector_Table.md "Interrupt Vector Table") to create a system call interrupt for our use.*
 
@@ -38,8 +38,7 @@ My style of handler goes like this:
  .ahzero:
    ; Do whatever needed here
    iret
-```
-
+```markdown
 But that's just an outline, you'd need to do it up however you need to use your calls. The FLAGS register is restored in an iret so you need to set it on the stack again depending on how it's set before the iret is done!
 
 ## Adding the Handler to the IVT

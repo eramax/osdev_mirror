@@ -17,7 +17,7 @@ date: "1 July 2023, at 20:02."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -117,8 +117,7 @@ Assemble that with:
 
 ```
 nasm -f elf -o start.o start.asm
-```
-
+```markdown
 ## kernel.main.d
 
 ```cpp
@@ -146,8 +145,7 @@ You then compile that with:
 
 ```
 gdc -fno-druntime -m32 -c kernel.main.d -o kernel.main.o -g
-```
-
+```markdown
 ## linker.ld
 
 ```ld

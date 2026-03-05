@@ -35,8 +35,7 @@ void supervisor_memory_protection_init(void) {
         log(Log_Info, "SMAP Enabled");
     }
 }
-```
-
+```markdown
 ## Reading and Writing User Memory with SMAP Enabled
 
 Sometimes it may be necessary to modify user space accessible memory from ring 0, such as when setting up the stack for user space code, or performing certain syscalls. In these cases, SMAP protections can be disabled by setting the AC flag. This flag can be set and cleared with the STAC and CLAC instructions. A version of memcpy which allows copying data from ring 3 to ring 0, or vice versa, may look like this:

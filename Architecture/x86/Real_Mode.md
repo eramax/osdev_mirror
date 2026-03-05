@@ -71,8 +71,7 @@ Segments and Offsets are related to physical addresses by the equation:
 
 ```
  PhysicalAddress = Segment * 16 + Offset
-```
-
+```markdown
 Thus, 12F3:4B27 corresponds to the physical address 0x17A57. Any physical address can be represented in multiple ways, with different segments and offsets. For example, physical address 0x210 can be 0020:0010, 0000:0210, or 0021:0000.
 
 ### The Stack

@@ -47,8 +47,7 @@ SECTIONS
   }
   end = .;
 }
-```
-
+```markdown
 If you still have problems, you may need to change the output format of the nasm command in the build.bat to make an [ELF](../../Development_Tools_&_Languages/Formats/ELF.md "ELF") file instead of [a.out](../../Architecture/x86/A.out.md "A.out").
 
 ### timer\_wait never returns
@@ -68,8 +67,7 @@ void timer_wait(int ticks)
         __asm__ __volatile__ ("sti//hlt//cli");
     }
 }
-```
-
+```markdown
 ### Does not properly set up PIT
 
 The tutorial says the PIT setup code snippet it provides is "optional", when in reality it isn't.
@@ -91,8 +89,7 @@ The fault handler on this exception, however, will not be raised and nothing hap
 
 ```
 __asm__  ("div %0" :: "r"(0));
-```
-
+```markdown
 ### Compiler error: unknown type name ‘size\_t'
 
 GCC produces the following errors: *unknown type name 'X'*. The tutorial source code doesn't include any standard definitions for types like *size\_t* or *uint32\_t*. Including the following headers in each source file:

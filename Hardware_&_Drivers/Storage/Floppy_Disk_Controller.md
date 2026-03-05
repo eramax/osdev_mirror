@@ -154,8 +154,7 @@ void lba_2_chs(uint32_t lba, uint16_t* cyl, uint16_t* head, uint16_t* sector)
     *head   = ((lba % (2 * FLOPPY_144_SECTORS_PER_TRACK)) / FLOPPY_144_SECTORS_PER_TRACK);
     *sector = ((lba % (2 * FLOPPY_144_SECTORS_PER_TRACK)) % FLOPPY_144_SECTORS_PER_TRACK + 1);
 }
-```
-
+```kotlin
 You would then send this data to the floppy controller.
 
 ### DMA Data Transfers
@@ -253,8 +252,7 @@ enum FloppyRegisters
    DIGITAL_INPUT_REGISTER           = 0x3F7, // read-only
    CONFIGURATION_CONTROL_REGISTER   = 0x3F7  // write-only
 };
-```
-
+```makefile
 All commands, parameter information, result codes, and disk data transfers go through the FIFO port.
 MSR contains the "busy" bitflags, that must be checked before reading/writing each byte through the FIFO.
 DOR controls the floppy drive motors, floppy drive "selection", and resets.
@@ -339,8 +337,7 @@ Datarates used for setting either DSR or CCR:
 Datarate   value   Drive Type
 1Mbps        3       2.88M
 500Kbps      0       1.44M, 1.2M
-```
-
+```makefile
 Note: There is also a 300Kbps (value = 1), and a 250Kbps setting (value = 2) but they are only for utterly obsolete drives/media.
 
 ### DIR register, Disk Change bit
@@ -564,8 +561,7 @@ enum FloppyCommands
    SCAN_LOW_OR_EQUAL =          25,
    SCAN_HIGH_OR_EQUAL =         29
 };
-```
-
+```markdown
 #### "Deleted sectors"
 
 Deleted sectors is a legacy feature, dating back to the 1970s, when IBM data entry terminals stored a single database record in each (128 byte) floppy sector, and a record could be marked as deleted by writing a different address mark before the sector. This feature was almost never used with IBM PC and compatibles – exceptions were occasional abuse by copy protection schemes, and (possibly) hiding bad sectors. Few (if any) emulators emulate this functionality, and many late model FDCs didn't implement it.
@@ -879,8 +875,7 @@ void ResetFloppy()
 
     WaitForIRQ();
 }
-```
-
+```bash
 Sure this code *looks* OK, but some emulators or floppy drives might manage to be faster than your code. What if you've just returned from
 *EnableController()* and the floppy already issued the IRQ6? Then *ReceivedIRQ* will be set to true, your driver will enter *WaitForIRQ()*,
 set it to false again and then infinitely loop, waiting for an IRQ that has already been received. It's usually better to do something like:

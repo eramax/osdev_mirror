@@ -5,7 +5,7 @@ date: "7 January 2017, at 19:29."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../assets/images/Difficulty_2.png) Medium |
 
 This tutorial will show you how to set up an automated build environment using [CircleCI](https://circleci.com/), which will automatically build your project on every push to a repository, and make the resulting files available on the web. In the tutorial it is assumed that your kernel / operating system project is hosted at [GitHub](https://github.com/), from where it can be cloned and built using a freestanding [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") toolchain.
 
@@ -110,8 +110,7 @@ fi
 
 # Also if the cross compiler has not been freshly build, link it so that it will be found.
 sudo ln -s -f $prefix/bin/* /usr/local/bin/
-```
-
+```markdown
 Note that this is only an example script. You will most likely have to modify it according to your needs. Also you should test locally whether it actually works and generates the compiler you will use later. Once you have done this, add it to your source repository. Here we will assume that you have created a directory called **ci** in the root of your repository, and placed your script as a file named **toolchain.sh** in this folder.
 
 ## Set up the build
@@ -154,8 +153,7 @@ test:
         # You must place something here, even it it's just testing whether the output exists.
         - test -f $CIRCLE_ARTIFACTS/my_kernel
         - test -f $CIRCLE_ARTIFACTS/my_image.iso
-```
-
+```markdown
 Ones you have created a custom file of this type, save it as **circle.yml** in the root of your repository, commit and push. Now CircleCI should start building your cross compiler, go on with building your project, collect the output files, check for success and inform you whether the build succeeded. The next time you push, all cached directories (and thus your cross compiler) will be restored before the build starts (and so your cross compiler will not be built again on every push).
 
 ## Publish outputs on the web

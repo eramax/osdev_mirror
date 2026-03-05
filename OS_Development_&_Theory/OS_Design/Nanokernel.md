@@ -29,7 +29,7 @@ Exokernels are often compared to (or conflated with) hypervisors, and the implem
 
 ## Exokernel Concept
 
-[![Exokernel.png](../../assets/images/Exokernel.png)](File/Exokernel.png)
+![![Exokernel.png](../../assets/images/Exokernel.png)](File/Exokernel.png)
 
 The concept of an exokernel is orthogonal to that of micro- vs. monolithic kernels. It is not important whether the secure multiplexing is performed in privileged kernel code or usermode servers, just that there are no forced abstractions.
 

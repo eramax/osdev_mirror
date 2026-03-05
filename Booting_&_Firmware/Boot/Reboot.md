@@ -26,16 +26,14 @@ After that, software can reset the system by writing the value in ResetValue int
 
 ```rust
 outportb(FADT->ResetReg.Address, FADT->ResetValue);
-```
-
+```rust
 If it is memory-mapped, simply map the memory pointed by ResetReg->Address somewhere in the virtual address space, and write ResetValue there as an 8-bit operation. Like:
 
 ```rust
 vmm_map(FADT->ResetReg.Address, 1); // Map 1 byte
 uint8_t *reg = (uint8_t *)((uintptr_t)FADT->ResetReg.Address);
 *reg = FADT->ResetValue;
-```
-
+```markdown
 But if it is on the PCI Configuration Space, you need to write ResetValue as a byte on:
 
 * Segment: 0
@@ -48,8 +46,7 @@ That operation in C looks like:
 
 ```rust
 pci_writeb(0, 0, (FADT->ResetReg.Address >> 32) & 0xFFFF, (FADT->ResetReg.Address >> 16) & 0xFFFF, FADT->ResetReg.Address & 0xFFFF, FADT->ResetValue);
-```
-
+```markdown
 ## Short code to do a 8042 reset
 
 ```erlang
@@ -61,8 +58,7 @@ void reboot()
     outb(0x64, 0xFE);
     halt();
 }
-```
-
+```markdown
 ## Annotated code for reboot()
 
 ```cpp
@@ -102,8 +98,7 @@ loop:
     asm volatile ("hlt"); /* if that didn't work, halt the CPU */
     goto loop; /* if a NMI is received, halt again */
 }
-```
-
+```markdown
 ## Far jump to the reset vector/Triple fault
 
 Probably the easiest way.

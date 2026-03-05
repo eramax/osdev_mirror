@@ -137,8 +137,7 @@ void* uefi_find_rsdp(EFI_SYSTEM_TABLE* ST)
 	}
 	return bestacpi;
 }
-```
-
+```markdown
 ##### Multiboot 2
 
 The [Multiboot 2](../Boot/Multiboot.md "Multiboot") specification allows for the ACPI RSDP to be passed as a tag.
@@ -155,8 +154,7 @@ ACPI_PHYSICAL_ADDRESS AcpiOsGetRootPointer() {
     AcpiFindRootPointer(&Ret); 
     return Ret;
 }
-```
-
+```markdown
 ##### Other Systems
 
 The x86 and UEFI mechanisms are specified in the ACPI specification. There is no standard for standalone providing of ACPI information in other architectures - in all likelihood, such a system will use UEFI anyway.
@@ -165,16 +163,14 @@ The x86 and UEFI mechanisms are specified in the ACPI specification. There is no
 
 ```
 ACPI_STATUS AcpiOsPredefinedOverride(const ACPI_PREDEFINED_NAMES *PredefinedObject, ACPI_STRING *NewValue)
-```
-
+```markdown
 This function allows the host to override the predefined objects in the ACPI namespace. It is called when a new object is found in the ACPI namespace. However you can just put NULL in \*NewValue and return.
 
 #### AcpiOsTableOverride
 
 ```
 ACPI_STATUS AcpiOsTableOverride(ACPI_TABLE_HEADER *ExistingTable, ACPI_TABLE_HEADER **NewTable)
-```
-
+```markdown
 The same of AcpiOsPredefinedOverride but for entire ACPI tables. You can replace them. Just put NULL in \*NewTable and return.
 
 ### Memory Management
@@ -183,8 +179,7 @@ The same of AcpiOsPredefinedOverride but for entire ACPI tables. You can replace
 
 ```cpp
 void *AcpiOsMapMemory(ACPI_PHYSICAL_ADDRESS PhysicalAddress, ACPI_SIZE Length)
-```
-
+```markdown
 This is not really easy. ACPICA is asking you to map a physical address in the virtual address space. If you don't use paging, just return PhysicalAddress. You need:
 
 1. To round Length up to the size of a page (Length can be 2, 1024 for example)
@@ -196,8 +191,7 @@ This is not really easy. ACPICA is asking you to map a physical address in the v
 
 ```cpp
 void AcpiOsUnmapMemory(void *where, ACPI_SIZE length)
-```
-
+```markdown
 Unmap pages mapped using AcpiOsMapMemory. Where is the Virtual address returned in AcpiOsMapMemory and length is equal to the length of the same function. Just remove the virtual address form the page directory and set that virtual address as reusable.
 **Note:** for the last two functions you might need a separated heap.
 
@@ -205,8 +199,7 @@ Unmap pages mapped using AcpiOsMapMemory. Where is the Virtual address returned 
 
 ```
 ACPI_STATUS AcpiOsGetPhysicalAddress(void *LogicalAddress, ACPI_PHYSICAL_ADDRESS *PhysicalAddress)
-```
-
+```markdown
 Get the physical address pointed by LogicalAddress and put it in \*PhysicalAddress. If you do not use paging just put LogicalAddress in \*PhysicalAddress
 
 #### AcpiOsAllocate
@@ -219,30 +212,26 @@ Dynamically allocate memory in the heap. Return NULL on error or end of memory. 
 
 ```asm
 return malloc(size)
-```
-
+```markdown
 #### AcpiOsFree
 
 ```cpp
 void AcpiOsFree(void *Memory);
-```
-
+```markdown
 Free previously dynamically allocated memory.
 
 #### AcpiOsReadable
 
 ```
 BOOLEAN AcpiOsReadable(void *Memory, ACPI_SIZE Length)
-```
-
+```markdown
 Check that the memory from Memory to (Memory + Length) is readable. This is never used (at least i did never see it used). However it should (on x86(\_64)) check that a the locations of memory are present in the paging structure.
 
 #### AcpiOsWritable
 
 ```
 BOOLEAN AcpiOsWritable(void *Memory, ACPI_SIZE Length)
-```
-
+```markdown
 Check that the memory from Memory to (Memory + Length) is writable. This is never used (at least i did never see it used). However it should (on x86(\_64)) check that a the locations of memory are present in the paging structure and that they have the Write flag set.
 
 #### Caches
@@ -252,8 +241,7 @@ ACPICA uses caches to make things faster. You can use your kernel's cache or jus
 ```
 #define ACPI_CACHE_T                ACPI_MEMORY_LIST
 #define ACPI_USE_LOCAL_CACHE        1
-```
-
+```markdown
 ### Multithreading and Scheduling Services
 
 To use all the features of ACPICA you need Scheduling support too. ACPICA specifies Threads but if you have only processes, that should work too. If you don't have and don't plan to have a scheduler, you can only use the Table features of ACPICA.
@@ -268,34 +256,29 @@ Return the unique ID of the running thread. In the Linux implementation:
 
 ```asm
 return pthread_self();
-```
-
+```markdown
 #### AcpiOsExecute
 
 ```
 ACPI_STATUS AcpiOsExecute(ACPI_EXECUTE_TYPE Type, ACPI_OSD_EXEC_CALLBACK Function, void *Context)
-```
-
+```sql
 Create a new thread (or process) with entry point at *Function* using parameter *Context*. *Type* is not really useful. When the scheduler chooses this thread it has to pass in *Context* to the first argument (RDI for x86-64, stack for x86-32 (using System V ABI) to have something like:
 
 ```sql
 Function(Context);
-```
-
+```markdown
 #### AcpiOsSleep
 
 ```cpp
 void AcpiOsSleep(UINT64 Milliseconds)
-```
-
+```markdown
 Put the current thread to sleep for *n* milliseconds.
 
 #### AcpiOsStall
 
 ```cpp
 void AcpiOsStall(UINT32 Microseconds)
-```
-
+```markdown
 Stall the thread for *n* microseconds. Note: this should not put the thread in the sleep queue. The thread should keep on running. Just looping.
 
 ### Mutual Exclusion and Synchronization
@@ -306,24 +289,21 @@ Yes, you need Spinlocks, Mutexes and Semaphores too. Nobody said it was easy. :
 
 ```
 ACPI_STATUS AcpiOsCreateMutex(ACPI_MUTEX *OutHandle)
-```
-
+```sql
 Create space for a new Mutex using malloc (or eventually new) and put the address of the Mutex in \*OutHandle, return AE\_NO\_MEMORY if malloc or new return NULL. Else return AE\_OK like in most other functions.
 
 #### AcpiOsDeleteMutex
 
 ```cpp
 void AcpiOsDeleteMutex(ACPI_MUTEX Handle)
-```
-
+```markdown
 This is far too complex to be explained here, so I'll leave this to your imagination.
 
 #### AcpiOsAcquireMutex
 
 ```
 ACPI_STATUS AcpiOsAcquireMutex(ACPI_MUTEX Handle, UINT16 Timeout)
-```
-
+```markdown
 This would be silly too if not for the Timeout parameter. Timeout can be one of:
 
 * 0: acquire the Mutex if it is free, but do not wait if it is not
@@ -334,16 +314,14 @@ This would be silly too if not for the Timeout parameter. Timeout can be one of:
 
 ```cpp
 void AcpiOsReleaseMutex(ACPI_MUTEX Handle)
-```
-
+```markdown
 Do you need explaination?
 
 #### AcpiOsCreateSemaphore
 
 ```
 ACPI_STATUS AcpiOsCreateSemaphore(UINT32 MaxUnits, UINT32 InitialUnits, ACPI_SEMAPHORE *OutHandle)
-```
-
+```sql
 Create a new Semaphore with the counter initialized to *InitialUnits* and put its address in \*OutHandle. I don't know how tu use MaxUnits. The spec says: The maximum number of units this Semaphore will be required to accept.  
  However you should be ok if you ignore this.
 
@@ -351,54 +329,47 @@ Create a new Semaphore with the counter initialized to *InitialUnits* and put it
 
 ```
 ACPI_STATUS AcpiOsDeleteSemaphore(ACPI_SEMAPHORE Handle)
-```
-
+```markdown
 -\_-
 
 #### AcpiOsWaitSemaphore
 
 ```
 ACPI_STATUS AcpiOsWaitSemaphore(ACPI_SEMAPHORE Handle, UINT32 Units, UINT16 Timeout)
-```
-
+```markdown
 Just like AcpiOsAcquireMutex, same logic for *Timeout*. Units isn't used in the linux implementation. However it *should* be the number of times you have to call sem\_wait. I'm not sure about this. Someone should check
 
 #### AcpiOsSignalSemaphore
 
 ```
 ACPI_STATUS AcpiOsSignalSemaphore(ACPI_SEMAPHORE Handle, UINT32 Units)
-```
-
+```markdown
 Opposite of Wait. *Units*: number of times you *should* call sem\_post.
 
 #### AcpiOsCreateLock
 
 ```
 ACPI_STATUS AcpiOsCreateLock(ACPI_SPINLOCK *OutHandle)
-```
-
+```sql
 Create a new spinlock and put its address in \*OutHandle. Spinlock should disable interrupts on the current CPU to avoid scheduling and make sure that no other CPU will access the reserved area.
 
 #### AcpiOsDeleteLock
 
 ```cpp
 void AcpiOsDeleteLock(ACPI_HANDLE Handle)
-```
-
+```markdown
 #### AcpiOsAcquireLock
 
 ```
 ACPI_CPU_FLAGS AcpiOsAcquireLock(ACPI_SPINLOCK Handle)
-```
-
+```markdown
 Lock the spinlock and return a value that will be used as parameter for ReleaseLock. It is mainly used for the status of interrupts before the lock was acquired.
 
 #### AcpiOsReleaseLock
 
 ```cpp
 void AcpiOsReleaseLock(ACPI_SPINLOCK Handle, ACPI_CPU_FLAGS Flags)
-```
-
+```markdown
 Release the lock. *Flags* is the return value of AcquireLock. If you used this to store the interrupt state, now is the moment to use it.
 
 ### Interrupt Handling
@@ -435,14 +406,12 @@ UINT32 AcpiOsInstallInterruptHandler(UINT32 InterruptNumber, ACPI_OSD_HANDLER Se
 	RegisterIrq(InterruptNumber, AcpiInt, Contex);
 	return AE_OK;
 }
-```
-
+```markdown
 #### AcpiOsRemoveInterruptHandler
 
 ```
 ACPI_STATUS AcpiOsRemoveInterruptHandler(UINT32 InterruptNumber, ACPI_OSD_HANDLER Handler)
-```
-
+```markdown
 Just UnregisterIrq (InterruptNumber). Handler is provided in case you have an IRQ manager which can have many handlers for one IRQ. This would let you know which handler on that IRQ you have to remove.
 
 ## Using ACPICA in your OS

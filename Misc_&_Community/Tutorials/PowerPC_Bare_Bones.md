@@ -41,8 +41,7 @@ MacRISC MacRISC3 MacRISC4
 ." test string" cr
 </BOOT-SCRIPT>
 </CHRP-BOOT>
-```
-
+```markdown
 This bootinfo.txt should output "test string" to your console.
 
 ### A Simple Infinite Loop
@@ -69,8 +68,7 @@ Trying hd:,\\:tbxi...
 Trying hd:,\ppc\bootinfo.txt...
 test string
 >> switching to new context:
-```
-
+```markdown
 ### State Upon Entry
 
 If you attach a debugger to QEMU and place a breakpoint on \_start, you can see the state of the registers. In particular, only 2 have values:
@@ -98,8 +96,7 @@ We can then make a simple C file like this:
 int entry(int (*ofw)(void*)) {
 	while (1) ;
 }
-```
-
+```markdown
 We now have another infinite loop, but in C this time.
 
 ## Interacting with OpenFirmware

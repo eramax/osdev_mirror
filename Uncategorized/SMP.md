@@ -106,8 +106,7 @@ struct entry_io_apic {
     uint8_t flags; // If bit 0 is set then the entry should be ignored
     uint32_t address; // The memory mapped address of the IO APIC is memory
 }
-```
-
+```markdown
 For more information, see <http://www.intel.com/design/pentium/datashts/24201606.pdf>, chapter 4.
 
 ## Finding information using ACPI
@@ -178,8 +177,7 @@ for(i = 0; i < numcores; i++) {
 // release the AP spinlocks
 bspdone = 1;
 // now you'll have the number of running APs in 'aprunning'
-```
-
+```markdown
 ### AP Initialization Code
 
 As the application processors start up in real mode, a little Assembly is needed to enter protected mode. Modify this example to your kernel's needs.

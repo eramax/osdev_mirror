@@ -262,8 +262,7 @@ A discussion about this section, and also at the end an example of libgcc's vers
 The source for libgcc and source of the division emulation function:
     https://github.com/mirrors/gcc/blob/master/libgcc/udivmodsi4.c
     https://github.com/mirrors/gcc/blob/master/libgcc/
-```
-
+```cpp
 ##### Unaligned Memory Access And Byte Order
 
 |  |
@@ -299,8 +298,7 @@ b = (uint16*)0;
 
 a[0] = 0x12345678;
 printf("%#04x --> %#04x\n", b[0], b[1]);
-```
-
+```rust
 This gives *0x5678 --> 0x1234*, while in big endian mode you would get *0x1234 --> 0x5678*.
 
 | Little Endian Word Size (32-bit) | | | | | | | |
@@ -372,8 +370,7 @@ void arm4_xrqinstall(uint32 ndx, void *addr)
     v = (uint32*)0x0;
     v[ndx] = 0xEA000000 | (((uintptr)addr - 8 - (4 * ndx)) >> 2);
 }
-```
-
+```markdown
 *It can be a wise idea to populate all entries of the table. If the table is populated with zeros each vector will hold the instruction "andeq r0, r0, r0" which does nothing. Meaning if the CPU jumps to an unpopulated vector it will effectively execute a NOP and move to the next vector which can cause a confusing bug in your code. At least point any unused vectors to a dummy function that will notify you an unhandled exception has occured!*
 
 ##### Specifying CPSR using AS (Binutils/GCC) Syntax
@@ -404,8 +401,7 @@ void arm4_xrqenable_irq()
 {
     arm4_cpsrset(arm4_cpsrget() & ~(1 << 7));
 }
-```
-
+```markdown
 ##### GCC (Chars Not Signed)
 
 In some cases GCC when targeting ARM architecture may not handle signed values as you may expected.
@@ -428,8 +424,7 @@ void bar()
 
     x = x + z;
 }
-```
-
+```ruby
 The expected value for *x* would be *-1* or *0xFFFF* in a twos complement system, but instead you may
 end up surprised and spend quite a many hours when you get *255* or *0xFF* as the result. And, here is
 the explanation.

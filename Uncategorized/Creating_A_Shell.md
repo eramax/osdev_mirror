@@ -83,8 +83,7 @@ standard I/O streams
         }
     }
 }
-```
-
+```markdown
 # Implementation
 
 The implementation of the functions referred to in the above code snippet depends heavily on the design of your operating system, but here are some typical examples:

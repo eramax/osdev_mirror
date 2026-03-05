@@ -13,7 +13,7 @@ date: "10 September 2018, at 03:54."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 Sparc comes with a few oddities of its own, including a non-trivial bootsector implementation. The following code will provide you a running start on SPARC, but it is one big hack, it has not been written with extension in mind, and neither has it been tested on real hardware.
 
@@ -97,8 +97,7 @@ SECTIONS
 	_boot_end = .;
     }
 }
-```
-
+```markdown
 # Building
 
 The bootsector can then be made with the following commands:

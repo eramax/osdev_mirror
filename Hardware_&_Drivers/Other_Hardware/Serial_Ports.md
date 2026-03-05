@@ -345,8 +345,7 @@ static int init_serial() {
    outb(PORT + 4, 0x0F);
    return 0;
 }
-```
-
+```markdown
 Notice that the initialization code above writes to [PORT + 1] twice with different values. This is once to write to the Divisor register along with [PORT + 0] and once to write to the Interrupt register as detailed in the previous section. The second write to the Line Control register [PORT + 3] clears the DLAB again as well as setting various other bits.
 
 ### Receiving data
@@ -361,8 +360,7 @@ char read_serial() {
 
    return inb(PORT);
 }
-```
-
+```markdown
 ### Sending data
 
 ```cpp

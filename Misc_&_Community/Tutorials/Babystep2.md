@@ -77,8 +77,7 @@ msg   db 'Hello World', 13, 10, 0
    times 510-($-$$) db 0
    db 0x55
    db 0xAA
-```
-
+```markdown
 ### Procedures
 
 To save on writing space, the typical 'procedures' are often separated from the code using CALL/RET like the following:

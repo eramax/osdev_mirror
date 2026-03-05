@@ -241,8 +241,7 @@ Here's a possible way to initialize APIC timer in fasm syntax assembly:
 		;setting divide value register again not needed by the manuals
 		;although I have found buggy hardware that required it
 		mov			dword [apic+APIC_TMRDIV], 03h
-```
-
+```markdown
 ### Example code in C
 
 This code is an example of how to initialize the APIC timer so that it ticks every 10 milliseconds. This is done by letting the APIC timer run, waiting for 10ms using the PIT and then getting the number of ticks that were done from the APIC timer. It assumes that you have functions to "write"/"read" the APIC's registers and "pit\_prepare\_sleep"/"pit\_perform\_sleep" to perform an as accurate as possible measurement of the timer's frequency.

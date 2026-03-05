@@ -9,7 +9,7 @@ date: "10 September 2018, at 03:45."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 While the forum has several flamewars about BASIC, it is a turing-complete language. FreeBasic adds functionality that makes it suitable for OS development. This tutorial provides a working kernel in Basic, together with the pitfalls associated with it.
 
@@ -93,8 +93,7 @@ You can access pointers with an index:
  Dim pointer as Long Pointer
  pointer = @value
  ' value = pointer[0]
-```
-
+```ruby
 when we want to know what is behind the pointer, we ask for the memory at its location with the [ ], and then we add a number which tells us how many locations further to look. When we use [0] it simply means that we do not want to do anything with the address stored in the pointer. The result is the value stored in the memory locations pointed to by the pointer. For byte pointers, this will look at the address stored and return the result. For other pointers, it will look at a series of locations and return what those values represent.
 
 Strings are useful, but tedious. A string is stored as a series of bytes in consecutive addresses. You can build a pointer to a string as well:
@@ -138,8 +137,7 @@ Basic uses an borrowed trick to tell us the end of the string. After the last ch
         counter = counter + 1
     wend
  End Sub
-```
-
+```markdown
 To conclude, this function prints a string (a converted Byte Ptr string). It creates a pointer that is aimed at the [video card](../../Uncategorized/Text_UI.md "Text UI") (it occupies among others a range starting from address B8000 hex), and we pick a location in there. Next we take a character from the string, check if its 0, and if it isn't, copy it to the video card and go to the next character. Due to the way the video card works, we add a color (15) as well.
 
 ## Tuning FreeBasic for OS Development
@@ -217,8 +215,7 @@ Sub PrintString(src As Byte Ptr, x As Long, y As Long)
         counter = counter + 1
     wend
 End Sub
-```
-
+```markdown
 ### link.ld
 
 ```ld
@@ -254,8 +251,7 @@ SECTIONS{
         KERNEL_END = .;
     }
 }
-```
-
+```markdown
 ### Build instructions
 
 ```

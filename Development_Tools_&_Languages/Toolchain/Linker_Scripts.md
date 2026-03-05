@@ -31,8 +31,7 @@ Listed below are a selection of significant keywords used within linker scripts.
 ```ld
 ENTRY(main)
 ENTRY(MultibootEntry)
-```
-
+```markdown
 The ENTRY keyword is used for defining the entry point of an application, that being specifically the first executable instruction in the output file. This keyword accepts the symbol name for the entry point of the linked program/kernel as a single argument. The code pointed to by the symbol name provided will be the first byte of the .text section in [ELF](../Formats/ELF.md "ELF") and [PE](../Formats/PE.md "PE") binaries.
 
 #### OUTPUT\_FORMAT
@@ -58,16 +57,14 @@ Some commonly used formats are detailed below:
 ```
 STARTUP(Boot.o)
 STARTUP(crt0.o)
-```
-
+```markdown
 STARTUP takes one argument. It is which file you want to be linked to the very beginning of the executable. For userland programs, this is usually crt0.o or crtbegin.o. For kernels, it is usually the file that contains your assembly boilerplate that initiates the stack and in some cases GDT and such and then calls your kmain().
 
 #### SEARCH\_DIR
 
 ```
 SEARCH_DIR(Directory)
-```
-
+```markdown
 This will add a path to your library search directory. The -nostdlib flag will cause any library found in this path to be effectively ignored. I'm not sure why, it just seems to be how ld works. It treats linker script specified search directories as standard directories, and therefore ignores them with -no-default-libs and such flags
 
 #### INPUT
@@ -81,16 +78,14 @@ INPUT
 	File3.o
 	...
 )
-```
-
+```markdown
 INPUT is a 'in-linker script' replacement for adding object files to the command line. Where you would usually specify something like *ld File1.o File2.o*, the INPUT section can be used to do this inside the linker script instead.
 
 #### OUTPUT
 
 ```
 OUTPUT(Kernel.bin)
-```
-
+```markdown
 The OUTPUT command specifies the file to be generated as the output of the linking process. This is the name of the final binary created. The effect of this command is identical to the effect of the `-o filename` command line flag, which overrides it.
 
 #### MEMORY
@@ -101,8 +96,7 @@ MEMORY
     ROM (rx) : ORIGIN = 0, LENGTH = 256k
     RAM (wx) : org = 0x00100000, len = 1M
 }
-```
-
+```asm
 MEMORY declares one or more memory regions with attributes specifying whether the region can be written to, read from or executed. This is mostly used in embedded systems where different regions of address space may contain different access permissions.
 
 The example script above tells the linker that there are two memory regions:  
@@ -136,8 +130,7 @@ _BSS_START_ = .;
 _BSS_END_ = .;
   }
 }
-```
-
+```markdown
 This script tells the linker to place code from the ".text" section in startup.o at the beginning, starting at logical address \_KERNEL\_BASE\_.
 This is then followed by page-aligned sections for all ".text", ".data" and ".bss" sections of all the other input files. If your sections are not properly page aligned and separated, GNU ld will generate a "LOAD segment with RWX permissions" warning.
 
@@ -163,8 +156,7 @@ SECTIONS
 
 	/** ... **/
 }
-```
-
+```markdown
 ## Symbols
 
 It is possible to define arbitrary symbols within a linker script. These symbols are added into the program's symbol table. Each symbol in the table has a name and an associated address. Symbols within a linker script that have been assigned a value will be given external linkage, and are accessible within the program's code as pointers.

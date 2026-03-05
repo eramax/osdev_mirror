@@ -49,7 +49,7 @@ CRTs have improved a lot since then, and are now being superseded by the highly 
 
 All frames of a video signal have a specific layout, and video cards have a semi-standard way of thinking about these signals. Basically, you will have to provide the video card with enough information to be able to derive all sizes present in the following diagram. [VGA Hardware](../Other_Hardware/VGA_Hardware.md "VGA Hardware") explains how you can give these sizes to a VGA compatible. For other hardware, you should check your card's documentation on how these values are stored within them.
 
-[![VGA crtc.gif](../../assets/images/VGA_crtc.gif)](File/VGA_crtc.gif)
+![![VGA crtc.gif](../../assets/images/VGA_crtc.gif)](File/VGA_crtc.gif)
 
 Both horizontally and vertically, there are 6 states, and hence, 6 sizes. Each size is in pixels. Most of the emitted data is part of the active display, the area of x resolution \* y resolution pixels. Each of the cuts are where:
 

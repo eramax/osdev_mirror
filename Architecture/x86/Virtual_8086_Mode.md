@@ -25,7 +25,7 @@ A way of modifying the EFLAGS register is to use the *PUSHF* and *POPF* instruct
 
 A task gate can also be used to enter V86. This allows setting the segment registers. It is probably not necessary to do it this way unless the OS is using hardware multitasking.
 
-[![Fig15-3.gif](../../assets/images/Fig15-3.gif)](File/Fig15-3.gif)
+![![Fig15-3.gif](../../assets/images/Fig15-3.gif)](File/Fig15-3.gif)
 
 ## V86 Problem
 

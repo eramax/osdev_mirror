@@ -310,8 +310,7 @@ unsigned read_pit_count(void) {
 	
 	return count;
 }
-```
-
+```markdown
 ## Setting The Reload Value
 
 To set the reload value, just send the value/s to the corresponding data port. For the "lobyte only" or "hibyte only" access modes this only takes a single "out 0x40,al" (for PIT channel 0).
@@ -328,8 +327,7 @@ void set_pit_count(unsigned count) {
 	outb(0x40,(count&0xFF00)>>8);	// High byte
 	return;
 }
-```
-
+```markdown
 It should be noted that a reload value of zero can be used to specify a divisor of 65536. This is how the BIOS gets an IRQ 0 frequency as low as 18.2065 Hz.
 
 ## PIT Channel 0 Example Code
@@ -476,8 +474,7 @@ For some extra accuracy, I also use "3579545 / 3" instead of 1193182 Hz. This is
  
     popad
     ret
-```
-
+```markdown
 Note: you also need to install an IDT entry for IRQ 0, and unmask it in the PIC chip (or I/O APIC).
 
 Of course it's easier to configure the PIT to a fixed value, but where's the fun in that? :-)

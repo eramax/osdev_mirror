@@ -60,8 +60,7 @@ Then, in kernel code somewhere:
 get_cpu_struct:
     mov %gs:0, %rax
     ret
-```
-
+```markdown
 (Note: LEA does not work with segments, so I use the snippet above, and have the first field of the structure be a pointer to itself (SysV ABI mandates this of the FS pointer to TLS as well)
 
 ## Complications

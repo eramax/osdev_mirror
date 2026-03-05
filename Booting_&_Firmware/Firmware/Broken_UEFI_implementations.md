@@ -29,8 +29,7 @@ UEFI boot from CD is controlled using [El Torito](../../Uncategorized/El_Torito.
 1.
 2.
 Select CD-ROM boot type:
-```
-
+```markdown
 Which represents the boot catalog entries (cleverly unlabeled). On some platforms (including some Apple laptops, among others) this happens without setting up any keyboard controller, and you are now stuck.
 
 # BGRT Table
@@ -46,8 +45,7 @@ Here are some sample entries. These are from real machines, but the problems are
 > 00000010  54 50 2d 47 36 20 20 20  00 27 00 00 50 54 4c 20  |TP-G6   .'..PTL |
 > 00000020  02 00 00 00 00 00 01 00  18 b0 7e d3 00 00 00 00  |..........~.....|
 > 00000030  0f 02 00 00 b4 00 00 00                           |........|
-> ```
-
+> ```markdown
 This helpfully has version=0x0000 and status=0x01 i.e. some version that doesn't exist but the table claims its information is valid.
 
 ### Intel strawberry mountain (DQ67SW)
@@ -57,8 +55,7 @@ This helpfully has version=0x0000 and status=0x01 i.e. some version that doesn't
 > 00000010  4d 48 42 20 43 52 42 20  01 00 00 00 41 43 50 49  |MHB CRB ....ACPI|
 > 00000020  00 00 04 00 01 00 00 00  00 d0 fd a7 00 00 00 00  |................|
 > 00000030  fa 00 00 00 4f 00 00 00                           |....O...|
-> ```
-
+> ```markdown
 This particular firmware says it's version 1 but that the data is invalid; this implementation /always/ says the data is invalid, whether it displays the logo or not.
 
 # The Lenovo ThinkCentre M92p and maybe some related products

@@ -56,8 +56,7 @@ struct thread_control_block
     thread_control_block* next;
     uint8_t state;
 };
-```
-
+```markdown
 It might also contain other/optional fields, like:
 
 * the scheduling policy of the task
@@ -74,8 +73,7 @@ Once you've created an initial data structure for keeping track of a task's info
 
 ```cpp
 void initialize_multitasking();
-```
-
+```markdown
 #### Switching Tasks
 
 Next; write a low-level function to switch from one task (that is assumed to be running kernel code) to another task (that is also assumed to be running kernel code).
@@ -135,8 +133,7 @@ switch_to_task:
     pop ebx
 
     ret                           ;Load next task's EIP from its kernel stack
-```
-
+```markdown
 #### Creating New Tasks
 
 Next; write a function to create a new kernel task. This is a little bit like the code you already wrote for "initialise\_multitasking()" (because it would allocate some memory for the structure used to keep track of the task's information and fill it in); except that you will need to allocate a new kernel stack for the new task and put values on the new kernel stack to match the values that your "switch\_to\_task(task)" function expects to pop off the stack after switching to the task. Don't forget that the values on the new kernel stack will include a "return EIP" (the address that the "switch\_to\_task(task)" function will return to), which should come from an input parameter of the "create\_kernel\_task()" function (e.g. like "create\_kernel\_task(void \* startingEIP)" except probably with a function pointer instead of a void pointer if you can remember the correct syntax for that).
@@ -180,8 +177,7 @@ void update_time_used(void) {
     last_count = current_count;
     current_task_TCB->time_used += elapsed;
 }
-```
-
+```rust
 The first place this needs to be called is during task switches, to update the amount of time that the previously running task consumed before switching to the next task. For extra goodness "update\_time\_used()" can also be called when someone asks the kernel how much time a task has consumed, so that (e.g.) if a task has been running for 10 ms already then that 10 ms is included in the time a task has consumed.
 
 The other place you might want to update the amount of time a task has consumed is immediately after the CPU changes from user-space code to kernel code and immediately before the CPU changes from kernel code to user-space code; so that you can keep track of "amount of time task spent running kernel code" and "amount of time task spent running user-space code" separately.
@@ -214,8 +210,7 @@ void schedule(void) {
         switch_to_task(task);
     }
 }
-```
-
+```markdown
 Note that if there's only one task you don't really want to do any task switches (because there's no other tasks to switch to), and in this case the task will be "running" and the list of "ready to run" tasks will be empty. The previous version of "schedule()" was a little less efficient (it would've done a task switch from one task to the same task).
 
 ## Step 5: Race Conditions and Locking Version 1
@@ -266,8 +261,7 @@ void test_kernel_task(void) {
         unlock_scheduler();
     }
 }
-```
-
+```markdown
 This can be a little confusing depending on your perspective. From the perspective of one task, it locks the scheduler, does a task switch, and then when it gets CPU time again it unlocks the scheduler; and this is fine (the scheduler is always unlocked after its locked). From the perspective of the CPU, one task locks the scheduler then the scheduler does a task switch and a completely different task unlocks the scheduler; and this is also fine (the scheduler is still unlocked after its locked).
 
 Note that "one task locks the scheduler then the scheduler does a task switch and a completely different task unlocks the scheduler" means that one of the first things that a new task will need to do (when it gets CPU time) is unlock the scheduler's lock. If you decided to use a "task start up function" in Step 1, then the "task start up function" can unlock the schedulers lock before returning to the task's code, and if you decided not to do that then you'll need to have an "unlock\_scheduler();" at the start of every kernel task.
@@ -315,8 +309,7 @@ void unblock_task(thread_control_block * task) {
     }
     unlock_scheduler();
 }
-```
-
+```markdown
 The other thing we'll need is a reason to block a task. For this, we can add the ability for a task to voluntarily pause itself until some other task un-pauses it, which is something that might be useful later. To implement this we only need to define a new task state (PAUSED).
 
 Finally, you can test the blocking and unblocking by having one of the kernel tasks pause itself (e.g. "block\_task(PAUSED);"), and then get the next kernel task that will be given CPU time to unpause the task that paused itself. Note that you will need to be a little careful here because you don't want to unpause the task before it pauses itself, but we're still using a cooperative round robin scheduler so it's easy to determine which order tasks will be given CPU time and avoid that problem.
@@ -431,8 +424,7 @@ You'd need to make the same little change at the start of the "switch\_to\_task(
     ret
 
 .continue:
-```
-
+```markdown
 Of course if you wanted to you could have a high level language wrapper that does this before calling the low level assembly function - either way is fine (I don't like wrappers much, but if you care about portability a wrapper would mean there's a little less code to change when porting).
 
 Finally, test the code to make sure it still works!
@@ -519,8 +511,7 @@ void PIT_IRQ_handler(void) {
 
     unlock_stuff();
 }
-```
-
+```markdown
 Finally, test the code to make sure tasks block and unblock correctly when they call "sleep()" or "nano\_sleep()" or "nano\_sleep\_until()". Please note that currently there's a minor problem with the scheduler - if all tasks are blocked waiting for something (either paused or sleeping) there won't be any tasks that the scheduler can give CPU time to so the scheduler will give CPU time to a task that is supposed to be blocked (which is bad!). For now, just make sure that at least one task is running.
 
 ## Step 10: Idle Time
@@ -598,8 +589,7 @@ void schedule(void) {
         switch_to_task(task);
     }
 }
-```
-
+```markdown
 Note that this is a relatively crude hack; but that's fine for now - later we're going to replace the scheduler with something less awful anyway.
 
 ### Idle Time Without Idle Task
@@ -675,8 +665,7 @@ void schedule(void) {
         }
     }
 }
-```
-
+```markdown
 ## Step 11: Time Slices
 
 Most schedulers have some kind of limit on the amount of time that a task can consume CPU time; which can mean terminating a task (if the kernel assumes that the task locked up) or switching to a different task as part of a time sharing scheme.
@@ -785,8 +774,7 @@ switch_to_task_wrapper(thread_control_block *task) {
     }
     switch_to_task(task);
 }
-```
-
+```markdown
 If you're not using a wrapper, it shouldn't be too hard to convert the changes above into assembly and add them to your low-level task switch code (for both cases; it's just some comparisons, branches and moves).
 
 ## Step 12: Task Termination
@@ -853,8 +841,7 @@ void cleanup_terminated_task(thread_control_block * task) {
         kfree(task->kernel_stack_top - KERNEL_STACK_SIZE);
         kfree(task);
 }
-```
-
+```markdown
 ## Step 13: Mutexes and Semaphores
 
 There are a lot of similarities between mutexes and semaphores - the both cause tasks to block when they can't acquire them and unblock a task when they can be acquired later, and they both are used for similar purpose (to restrict the number of tasks accessing a piece of data at the same time). The only real difference is the number of tasks that are allowed to access a piece of data at the same time - for mutexes this number is always one, and for semaphores the number is may be higher than 1.

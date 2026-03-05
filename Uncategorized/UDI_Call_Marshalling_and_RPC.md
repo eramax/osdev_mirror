@@ -47,8 +47,7 @@ typedef const struct {
 	udi_layout_t *visible_layout;
 	udi_layout_t *marshal_layout;
 } udi_mei_op_template_t;
-```
-
+```cpp
 * [udi\_mei\_op\_template\_t Online reference page](http://uw714doc.sco.com/en/man/html.3udi/udi_mei_op_template_t.3udi.html).
 * [udi\_layout\_t Online reference page](http://uw714doc.sco.com/en/man/html.3udi/udi_layout_t.3udi.html).
 * [udi\_mei\_call() Online reference page](http://osr600doc.sco.com/en/man/html.UDI/udi_mei_call.UDI.html).
@@ -145,16 +144,14 @@ struct
 	// End of "attr_list" array.
 	<COPY HERE THE ARRAY FOR "filter_list">
 } marshalled_udi_enumerate_ack_call;
-```
-
+```cpp
 # UDI Layout Descriptors
 
 The key UDI data type that will be discussed in this section is [udi\_layout\_t](http://uw714doc.sco.com/en/man/html.3udi/udi_layout_t.3udi.html):
 
 ```cpp
 typedef udi_ubit8_t udi_layout_t;
-```
-
+```markdown
 The most obvious question that will be asked is, "How could the environment know how many arguments are in a function call? Or how large the data pointed to by it is?"
 
 Because of the strictly defined interfaces in UDI, known as [Metalanguages](UDI_Metalanguages.md "UDI Metalanguages"), all communications across UDI channels are well defined. And the Metalanguage libraries for each Metalanguage protocol also describe the function calls that are sent across them.

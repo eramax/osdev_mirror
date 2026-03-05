@@ -60,8 +60,7 @@ asm ("movl %1, %%eax;
      :"r"(a)         /* input */
      :"%eax"         /* clobbered register */
      );
-```
-
+```bash
 then you've managed to copy the value of "a" into "b" using assembly code, effectively using some C variables in your assembly code. Congratulations!
 
 The last "clobbered register" section is used in order to tell GCC that your code is using some of the processor's registers, and that it should move any active data from the running program out of this register before executing the asm snippet. In the example above, we move a to eax in the first instruction, effectively erasing its content, so we need to ask GCC to clear this register from unsaved data before operation.
@@ -74,8 +73,7 @@ As an example, to halt the CPU, you just have to use the following command:
 
 ```erlang
 asm( "hlt" );
-```
-
+```markdown
 ### Output Operands
 
 The Output Operands section is used in order to tell the compiler / assembler how it should handle C variables used to store some output from the ASM code. The Output Operands are a list of pairs, each operand consisting of a string literal, known as "constraint", stating where the C variable should be mapped (registers are generally used for optimal performance), and a C variable to map to (in parentheses).
@@ -98,8 +96,7 @@ int current_task;
 asm( "str %[output]"
    : [output] "=r" (current_task)
     );
-```
-
+```markdown
 These labels are in a namespace of their own, and will not collide with any C identifiers. The same can be done for input operands, too.
 
 ### Input Operands
@@ -121,8 +118,7 @@ Note that GCC will always assume that input operands are read-only (unchanged). 
 
 ```cpp
 asm("mov %%eax,%%ebx": : "a" (amount)); // useless but it gets the idea
-```
-
+```markdown
 Eax will contain "amount" and be moved into ebx.
 
 ### Clobbered Registers List
@@ -132,8 +128,7 @@ It is important to remember one thing: *The C/C++ compiler knows nothing about A
 ```cpp
 __asm__("cli": : :"memory"); // Will cause the statement not to be moved, but it may be optimized away.
 __asm__ __volatile__("cli": : :"memory"); // Will cause the statement not to be moved nor optimized away.
-```
-
+```markdown
 Since the compiler uses CPU registers for internal optimization of your C/C++ variables, and doesn't know about ASM opcodes, you have to warn it about any registers that might get clobbered as a side effect, so the compiler can save their contents before making your ASM call.
 
 The Clobbered Registers List is a comma-separated list of register names, as string literals.
@@ -180,8 +175,7 @@ void foo()
 {
    asm("mov some_obscure_name, %%eax");
 }
-```
-
+```markdown
 Note that you might also be obliged to use **\_some\_obscure\_name** (with a leading underscore), depending on your linkage options.
 
 ## asm goto
@@ -196,8 +190,7 @@ asm goto's are not well documented, but their syntax is as follows:
 
 ```cpp
  asm goto( "jmp %l[labelname]" : /* no outputs */ : /* inputs */ : "memory" /* clobbers */ : labelname /* any labels used */ );
-```
-
+```cpp
 One example where this can be useful, is the CMPXCHG instruction (see [Compare and Swap](https://en.wikipedia.org/wiki/Compare-and-swap)), which the Linux kernel source code defines as follows:
 
 ```cpp
@@ -213,8 +206,7 @@ One example where this can be useful, is the CMPXCHG instruction (see [Compare a
   );                                             \
   __ret;                                         \
 }
-```
-
+```javascript
 In addition to returning the current value in EAX, CMPXCHG sets the zero flag (Z) when successful. Without asm gotos, your code will have to check the returned value;
 this CMP instruction can be avoided as follows:
 
@@ -249,8 +241,7 @@ again:
   i->next = oldHead;
   cmpxchg( &head, oldHead, i, again );
 }
-```
-
+```markdown
 ## Intel Syntax
 
 You can let GCC use intel syntax by enabling it in inline Assembly, like so:

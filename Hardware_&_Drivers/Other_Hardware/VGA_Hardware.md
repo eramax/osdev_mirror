@@ -76,7 +76,7 @@ The VGA can be divided in several parts. Historically, the predecessor of the VG
 
 The following diagram shows which units are responsible for which parts:
 
-[![Overview of VGA Hardware](../../assets/images/325px-VGA_overview.gif)](File/VGA_overview.gif "Overview of VGA Hardware")
+![![Overview of VGA Hardware](../../assets/images/325px-VGA_overview.gif)](File/VGA_overview.gif "Overview of VGA Hardware")
 
 This diagram is, however, a simplification for the ease of programming, and should not be considered correct.
 
@@ -187,7 +187,7 @@ The Addressing logic controls the address in video memory to be accessed, and to
 
 The Read/Write logic controls which planes of the memory are actually read or written, and how these values relate to the value being sent by the CPU.
 
-[![Datapaths in the Graphics Controller](../../assets/images/VGA_gc_addressdecode.gif)](File/VGA_gc_addressdecode.gif "Datapaths in the Graphics Controller")
+![![Datapaths in the Graphics Controller](../../assets/images/VGA_gc_addressdecode.gif)](File/VGA_gc_addressdecode.gif "Datapaths in the Graphics Controller")
 
 ### Addressing Logic
 
@@ -220,8 +220,7 @@ In qemu writes go here:
 ```cpp
 plane  = addr & 0x0003; // lower bits
 offset = addr >> 2;     // only the first 16k of each page gets written.
-```
-
+```markdown
 Note the fact that in Bochs, Chain-4 alters the physical display of the screen (equivalent to what doubleword mode normally does). This makes Bochs possibly troublesome since you only need to toggle this bit to enter Mode-X, while real hardware also requires that you change doubleword mode into byte mode.
 
 #### Odd/Even Disable Bit
@@ -242,8 +241,7 @@ This matches the NVidia card, however my ATI card (and somewhat older, my V2x00 
 
 ```cpp
 offset = addr & 0xffff; // generate the offset
-```
-
+```markdown
 **There are probably some more things involved here, todo**
 
 ### Read/Write logic
@@ -275,7 +273,7 @@ The latches are written to whenever a load from video memory occurs. An address 
 
 Write mode 0 is the standard write mode.
 
-[![Write Mode 0 Logic](../../assets/images/VGA_gc_write0.gif)](File/VGA_gc_write0.gif "Write Mode 0 Logic")
+![![Write Mode 0 Logic](../../assets/images/VGA_gc_write0.gif)](File/VGA_gc_write0.gif "Write Mode 0 Logic")
 
 When a byte is written, it follows the following steps
 
@@ -299,7 +297,7 @@ When a byte is written, it follows the following steps
 
 Write mode 3 can, among others, be used for transparent writes with a constant color
 
-[![Write mode 3 logic](../../assets/images/VGA_gc_write3.gif)](File/VGA_gc_write3.gif "Write mode 3 logic")
+![![Write mode 3 logic](../../assets/images/VGA_gc_write3.gif)](File/VGA_gc_write3.gif "Write mode 3 logic")
 
 **Todo: thorough testing. This is currently an unverified interpretation of existing docs**
 
@@ -383,7 +381,7 @@ The following diagram gives a quick overview of how the CRTC is generally config
 
 ### Resolution and Timing
 
-[![CRTC output diagram](../../assets/images/VGA_crtc.gif)](File/VGA_crtc.gif "CRTC output diagram")
+![![CRTC output diagram](../../assets/images/VGA_crtc.gif)](File/VGA_crtc.gif "CRTC output diagram")
 
 Horizontal timings are based on character clocks (multiples of 8 or 9 pixels), Vertical timings are per-scanline. Since these easily exceed the 255 limit of one byte, the Overflow Register is used to store the high-order bits.
 

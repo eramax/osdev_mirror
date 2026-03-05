@@ -98,8 +98,7 @@ If it is not started try to check:
  - try the two previous options together:
  ./gujin --mbr /dev/sdg --disk=EBIOS:0x00,auto
  - try to use another (smaller) USB stick, some BIOS will only accept to boot from a FAT16 superfloppy
-```
-
+```sql
 By now you should know a lot more about your BIOS, and have a bootable USB stick.
 
 ---
@@ -137,14 +136,12 @@ Then compile it like (you may need to add "-fno-stack-protector" too, distributi
 
 ```
 gcc -m32 -Wall -O2 -s -static -nostartfiles -nodefaultlibs -Wl,-Ttext=0x110000 hello.c -o hello.elf
-```
-
+```asm
 and compress it by:
 
 ```
 gzip -9 hello.elf -c > hello.kgz
-```
-
+```cpp
 You just need to copy that hello.kgz file into the USB stick, and reboot with this USB stick, you will get a menu with "hello.kgz" displayed.
 
 If you click on this filename, you will have "Hello protected-mode text world! please reboot ..." displayed (Because this hello-world do not manage graphic modes, you have to "force start kernel in text mode" in Gujin configuration).
@@ -266,8 +263,7 @@ And then compile it by:
 
 ```
 gcc -m32 -Wall -Os -s -static -nostartfiles -nodefaultlibs -Wa,-R -Wl,--section-start,.init=0 hello_bios.c -o hello_bios.elf
-```
-
+```asm
 and compress it:
 
 ```

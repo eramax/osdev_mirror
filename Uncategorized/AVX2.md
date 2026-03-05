@@ -51,8 +51,7 @@ Result on MSVC with intrinsics:
 
 ```
 Mul 134217728 values, normal : 261.955000ms , AVX : 34.871000ms
-```
-
+```markdown
 # AVX2
 
 AVX2 expands the AVX instruction set, it includes an expansion of the SSE Vector integer instructions to 256 Bits, Gather support, vector shifts and more.

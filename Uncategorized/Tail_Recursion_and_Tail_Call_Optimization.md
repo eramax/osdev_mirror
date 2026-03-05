@@ -46,8 +46,7 @@ In assembly:
     SHL EAX, 1
     CALL bar
     RET
-```
-
+```markdown
 As you can see, there is no operation between `CALL` and `RET` this time.
 
 ## Optimizing a tail call

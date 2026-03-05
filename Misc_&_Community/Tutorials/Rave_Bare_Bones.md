@@ -17,7 +17,7 @@ date: "9 September 2025, at 14:38."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -90,8 +90,7 @@ Assemble that with:
 
 ```
 nasm -felf32 boot.asm -o boot.o
-```
-
+```markdown
 ## kernel.rave
 
 ```cpp
@@ -146,8 +145,7 @@ namespace terminal {
 
 ```
 rave kernel.rave -o kernel.o -c --noStd --noEntry --noChecks -ffreestanding -t i686-linux
-```
-
+```markdown
 ## linker.ld
 
 ```cpp

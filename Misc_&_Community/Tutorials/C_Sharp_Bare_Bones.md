@@ -9,7 +9,7 @@ date: "6 June 2024, at 17:18."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 This tutorial is intended to help you write a simple 'Hello World' OS in  [C#](../../Development_Tools_&_Languages/Languages/C_Sharp.md "C Sharp") which you can then compile to machine code for the IA32 architecture and boot via [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB"). There are a number of tools for compiling C# to [CIL](../../Uncategorized/CIL.md "CIL"), including Microsoft's csc (distributed with [Microsoft.NET](http://www.microsoft.com/net)) and mcs/gmcs/dmcs (distributed with [Mono](http://www.mono-project.com)). In addition there are a number of tools for compiling [CIL](../../Uncategorized/CIL.md "CIL") to native machine code in an ahead-of-time manner, including Microsoft's ngen, mono (with the --aot option), [Cosmos'](http://gocosmos.org) IL2CPU, mosacl from the [MOSA project](http://www.mosa-project.org/projects/mosa) and tysila from the [tysos](http://www.tysos.org/redmine/projects/tysos/) project. Given the author's familiarity with tysos, that is what we will focus on here.
 
@@ -38,8 +38,7 @@ This is only required if you have not downloaded the pre-compiled binaries above
 cd tybuild && make && cd ..
 cd mono/corlib && make mscorlib.dll && cd ../..
 cd tysila2 && make && cd ..
-```
-
+```markdown
 You will need to put the mono/corlib/mscorlib.dll, tysila2/bin/Release/tysila2.exe, tysila2/bin/Release/libsupcs.dll, tysila2/bin/Release/libtysila.dll, tysila2/bin/Release/tydbfile.dll, tysila2/bin/Release/tydisasm.dll and tybuild/bin/Release/tybuild.exe files somewhere in your path.
 
 You may need to enable binfmt\_misc support for mono (if trying this on linux). How to do this is outside the scope of this document but the answer is easily obtained via Google.
@@ -73,8 +72,7 @@ dd CHECKSUM
 sthrow:
     hlt
     jmp sthrow
-```
-
+```markdown
 ### kernel.cs
 
 This is the actual simple kernel - it just prints a message to the screen.
@@ -110,8 +108,7 @@ namespace BareBones
         }
     }
 }
-```
-
+```markdown
 ### linker.ld
 
 The linker script
@@ -144,8 +141,7 @@ SECTIONS
         *(.bss)
     }
 }
-```
-
+```markdown
 ### iso/boot/grub/grub.cfg
 
 This is a short file to tell grub where to find our kernel
@@ -153,8 +149,7 @@ This is a short file to tell grub where to find our kernel
 ```asm
 multiboot /kernel.bin
 boot
-```
-
+```markdown
 ## Building it all
 
 The following commands should build your new C# kernel. First, assemble the multiboot stub:

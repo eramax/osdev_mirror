@@ -5,7 +5,7 @@ date: "13 November 2025, at 22:25."
 
 The Intel 8254x series is comprised of: 82546GB/EB, 82545GM/EM, 82544GC/EI, 82541(PI/GI/EI), 82541ER, 82547GI/EI, and 82540EP/EM Gigabit Ethernet Controllers.
 
-[![](../../assets/images/Intel-82540EM.jpg)](File/Intel-82540EM.jpg)
+![![](../../assets/images/Intel-82540EM.jpg)](File/Intel-82540EM.jpg)
 
 Intel 82540EM-based card
 
@@ -90,8 +90,7 @@ uint32_t read_register(uint16_t register){
     outl(ioaddr + 0x00, register); // set the IOADDR window
     return inl(ioaddr + 0x04); // read the value
 }
-```
-
+```cpp
 ## Device Registers
 
 The 8254x cards have a handful of registers. There is a complete list of the registers and their offsets at the Table 13-2 (Page 219) of the [Intel 8254x Family of Gigabit Ethernet Controllers Software Developer's Manual](https://www.intel.com/content/dam/doc/manual/pci-pci-x-family-gbe-controllers-software-dev-manual.pdf#G15.1220466).
@@ -410,8 +409,7 @@ static uint16_t eeprom_read(uint8_t addr) {
     mmio_write_dword(dev_info.mmio.addr, I8254X_EERD, cpu_to_le32(tmp));
     return data;
 }
-```
-
+```markdown
 When all data is finally read the kernel should unlock the EEPROM to let hardware access it.
 
 ## Initialization
@@ -458,8 +456,7 @@ void reset_nic(){
     write_register(E1000_REG_RAL0, writeL);
     write_register(E1000_REG_RAH0, writeH);
 }
-```
-
+```markdown
 ## Ring setup
 
 #### Theory of operation:
@@ -470,7 +467,7 @@ The next step is to setup the rings. Without setting up the rings, you will not 
 
 In the image bellow, you can see the structure of the transmit ring. The shaded boxes represent descriptors that have been transmitted but not yet reclamed. (If you dynamically allocate the descriptor buffers, reclaiming would simply involve freeing those buffers).
 
-[![Transmit Ring Structure.png](../../assets/images/Transmit_Ring_Structure.png)](File/Transmit_Ring_Structure.png)
+![![Transmit Ring Structure.png](../../assets/images/Transmit_Ring_Structure.png)](File/Transmit_Ring_Structure.png)
 
 Anything between the Head and the Tail is owned by the controller and consists the transmit queue (the descriptors that have been queued for transmission). At reset, both TDT and TDH are set to 0. (If TDT = TDH that means that the queue is empty, there is nothing to transmit).
 
@@ -478,7 +475,7 @@ Anything between the Head and the Tail is owned by the controller and consists t
 
 The image bellow depicts the structure of the receive ring. The shaded boxes represent descriptors that have stored incoming packets but have not yet been recognized by the driver. You can detect which descriptors have incoming data written in them by checking whether the status field is non-zero.
 
-[![Receive Ring Structure.png](../../assets/images/Receive_Ring_Structure.png)](File/Receive_Ring_Structure.png)
+![![Receive Ring Structure.png](../../assets/images/Receive_Ring_Structure.png)](File/Receive_Ring_Structure.png)
 
 Any descriptors between RDH and RDT are owned by the hardware and should not be modified!
 
@@ -524,8 +521,7 @@ void setup_transmit_ring(){
     uint32_t tctl = E1000_TCTL_EN | E1000_TCTL_PSP;
     write_register(REG_TCTL, tctl);
 }
-```
-
+```markdown
 ##### Receive Ring
 
 * Firstly allocate a region for the descriptor ring
@@ -559,8 +555,7 @@ void setup_receive_ring(){
     uint32_t rctl = RCTL_EN | RCTL_LPE | RCTL_BAM | RCTL_BSEX | (0b11 << RCTL_BSIZE);
     write_register(REG_RCTL, rctl); 
 }
-```
-
+```markdown
 ## Interrupt Handling
 
 Well, If you want to receive packets, you need a way of knowing when to read them. Thats where interrupts come into play.
@@ -595,8 +590,7 @@ void _handle_interrupt(){
             }
         }
     }
-```
-
+```markdown
 ## Packet Transmittion
 
 To transmit a packet, all you have to do is load the data in a free descriptor (or split it if it doesn't fit in one descriptor) and set the **EOP** bit on the last descriptor.
@@ -627,8 +621,7 @@ size_t send(void* data, size_t length){
     }
     return sent;
 }
-```
-
+```markdown
 ## Packet Reception
 
 To receive packets after an interrupt, all you have to do is loop, from the first non-received (by the driver) packet, to the last one. To do that, its a good idea to keep track of the last descriptor the driver read. (You should do this, to reconstruct the packets in the correct order)

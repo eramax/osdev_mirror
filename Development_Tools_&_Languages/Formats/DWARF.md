@@ -9,7 +9,7 @@ date: "18 June 2025, at 04:03."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 | [Executable Formats](Executable_Formats.md "Executable Formats") |
 | --- |
@@ -27,8 +27,7 @@ When debugging, chances are you will need debugging information. For instance, y
 [0x001077F3] process_char (utils/shell.c at line 477)
 [0x001079ED] shell (utils/shell.c at line 526)
 [0x00100DD6] main (kernel/kernel.c at line 84)
-```
-
+```markdown
 DWARF is a debugging data format designed along with ELF, and allows you to find information like shown above.
 
 ## Contents
@@ -118,8 +117,7 @@ followed by a list of directories, a list of files (referencing what directory t
   [0x00000167]  Special opcode 48: advance Address by 3 to 0x100ad4 and Line by 1 to 17
   [0x00000168]  Special opcode 50: advance Address by 3 to 0x100ad7 and Line by 3 to 20
   ...
-```
-
+```markdown
 In order to decode the information from **.debug\_line**, you will need to implement a small state machine with a few registers. The most important registers are:
 
 * Address: the address in memory
@@ -135,8 +133,7 @@ Each line number statement starts with a 1-byte opcode, optionally followed by a
 ```
 Address += ((Opcode - Opcode base) / Line range) * Min instruction length
 Line += Line base + (Opcode - Opcode base) % Line range
-```
-
+```markdown
 In the example above, Special opcode 48 (stored in the file as 48 + 13 = 0x3D) tells to increase the Address by 48 / 14 = 3 bytes (thus moving from 0x100ad1 to 0x100ad4) and the Line by -5 + 48 % 14 = 1 (thus moving from 16 to 17)
 
 ### Binary representation
@@ -149,8 +146,7 @@ The above CU is store as follows in a 32-bit ELF binary:
 6C 00 2E 2F   6C 69 62 00   00 68 65 61   70 2E 63 00
 01 00 00 6C   69 62 63 2E   68 00 02 00   00 00 00 05
 02 D1 0A 10   00 03 0F 01   3D3F...
-```
-
+```markdown
 * 0x67000000: the size of the CU (after this)
 * 0x0200: DWARF version
 * 0x34000000: Header Length, which indicates how many bytes after this number does the first opcode start
@@ -209,8 +205,7 @@ Contents of the .debug_info section:
     <31>   DW_AT_byte_size   : 4
     <32>   DW_AT_encoding    : 7	(unsigned)
     <33>   DW_AT_name        : (indirect string, offset: 0x23a): unsigned int
-```
-
+```markdown
 So the first thing when reading the **.debug\_info** section is to look at the compilation unit header which contains the following fields:
 
 * unit\_length: the size of the unit
@@ -260,8 +255,7 @@ Contents of the .debug_abbrev section:
     DW_AT_name         DW_FORM_strp
     DW_AT value: 0     DW_FORM value: 0
     ...
-```
-
+```markdown
 The first byte is the type number followed by its tag. The next byte is whether the type has children or not. Then are stored all the attributes for this type as name / type two-bytes pairs followed by 0x0000. See Figure 21 from the [The DWARF Debugging Information Format](http://dwarfstd.org/doc/DWARF4.pdf) for the list of attribute names and their hex codes and Figure 20 for attribute types. The attribute type tells how many bytes will it occupy in the **.debug\_info** section.
 
 If most attributes have a fixed size, a few attributes need to have some special handling:
@@ -281,8 +275,7 @@ The above is encoded as follows:
 17 00 00 02   16 00 03 0E   3A 0B 3B 0B   49 13 00 00
 03 24 00 0B   0B 3E 0B 03   0E 00 00 04   24 00 0B 0B
 ...
-```
-
+```markdown
 * 0x01 0x11: Type number 1 / DW\_TAG\_compile\_unit
 * 0x01: has children
 * 0x25 0x0E: DW\_AT\_producer / DW\_FORM\_strp

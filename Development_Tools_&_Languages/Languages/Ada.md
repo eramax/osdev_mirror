@@ -50,8 +50,7 @@ The following example demonstrates the creation of a custom enumerated type. It 
      Wednesday, Thursday, Friday, Saturday, Sunday);
 
    subtype Work_Day is Day_Of_Week range Monday .. Friday;
-```
-
+```markdown
 A variable with the type of Work\_Day is restricted to its constrained range. Any attempt to assign a value outside of this range to a variable of this type will raise a Constraint\_Error exception at runtime.
 
 ### Representation clauses
@@ -99,8 +98,7 @@ The following example demonstrates defining the in-memory representation of an e
       Ring_2 => 2,
       Ring_3 => 3
    );
-```
-
+```cpp
 The Size *aspect specifier* instructs the compiler that the Descriptor\_Privilege\_Level type must be 2 bits in size. The *representation clause* instructs the compiler as to required representation of each possible value of the enumerated type in memory. In this example the value of Ring\_0 will be represented by a value of 0x0 in memory, the value of Ring\_1 will be represented by 0x1, and so on.
 
 ## Example

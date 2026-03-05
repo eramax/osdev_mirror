@@ -69,8 +69,7 @@ Use the mask feature of the PIC to enable/disable some handlers.
    outb(0x21,0xfd);
    outb(0xa1,0xff);
    enable(); // asm("sti");
-```
-
+```markdown
 ### I'm receiving a General Protection Fault interrupt immediately after returning from my first interrupt
 
 After initializing the gdt with the lgdt command, make sure that you are performing a long jump. For example:
@@ -81,8 +80,7 @@ init_gdt:
     jmp 0x08:longjmp_after_gdt
 longjmp_after_gdt:
     ; Do something like repoint segment registers next
-```
-
+```markdown
 ### I'm receiving EXC9 instead of IRQ1 when striking a key?!
 
 You missed the PIC vector reprogramming step. Check [Can I remap the PIC?](PIC.md "PIC") page. Note that if you remap the PIC vectors out of the IDT you'll get a GPF exception instead of any interrupt.
@@ -123,8 +121,7 @@ Also, if you are following the barebones tutorial, be sure that your main functi
  for(;;) {
     asm("hlt");
  }
-```
-
+```markdown
 to the end of your main kernel function. The *for* loop is necessary because execution continues after the CPU receives an interrupt.
 
 ### When I try to enable the PIT, the keyboard doesn't work anymore
@@ -137,14 +134,12 @@ This is a known problem that cannot be prevented from happening, although there 
 
 ```erlang
  outb(0x20, 0x0B); unsigned char irr = inb(0x20);
-```
-
+```asm
 and check if bit 7
 
 ```
 irr & 0x80
-```
-
+```cpp
 is set. If it isn't, then return from the interrupt without sending an EOI.
 
 For more information, including a more detailed explanation, see Brendan's post in [this thread](http://forum.osdev.org/viewtopic.php?t=11379 "topic:11379").
@@ -160,8 +155,7 @@ You're trying to load a 16-bits field (a part of the IDT descriptor) with a refe
            dw 0xdead
            dw 0xbeef
            dw isr_label >> 16
-```
-
+```asm
 by something that extracts a 'pure value' from the address (e.g. the difference of two addresses are a pure value and $$ means to NASM the start of the section)
 
 ```yaml
@@ -178,8 +172,7 @@ The role of
 
 ```
 BASE_OF_SECTION
-```
-
+```markdown
 is to adjust the pure offset to the real situation (usually as defined in your linker script), e.g. if your kernel get loaded at 1MB, you'll set it to 0x100000 to keep the CPU happy.
 
 ## Assembly Examples
@@ -211,8 +204,7 @@ This example is made for x86 CPUs running in IA32 mode (32-bit).
     shr eax,16
     mov [idt+49*8+6],ax
     int 49
-```
-
+```markdown
 should display a smiley on the top-left corner ... then the CPU is halted indefinitely.
 
 ### GNU Assembler
@@ -245,8 +237,7 @@ do_test:
     shr $16, %rax
     mov %rax, idt+49*16+8
     int $49
-```
-
+```markdown
 This example differs from the previous one: it will not touch the screen, but will write the value "0x123abc" to 0x0 memory address and halt. It may be useful when there's no screen or BIOS available.
 
 ## Problems with IDTs

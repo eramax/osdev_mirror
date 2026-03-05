@@ -34,8 +34,7 @@ In assembly, every instruction (or operation/operator/opcode) is followed by a c
 
 ```asm
 mov eax, 123
-```
-
+```markdown
 The instruction is mov, the operands are eax and 123. Here eax is a register and 123 is an immediate value.
 
 There are two main syntaxes for assembly: the Intel syntax, and the AT&T syntax.
@@ -46,8 +45,7 @@ Generally speaking, the first operand of an operation is the destination operand
 
 ```asm
 mov eax, 123
-```
-
+```markdown
 The mov instruction takes a value from the source operand, and places it in the destination operand, so the value 123 would be placed into the register eax. The original Intel syntax is that of the Intel ASM386 assembler (later licensed out to RadiSys but which eventually died off). Since then, many assemblers invented many variations of it. Also, it is used in most online assembly tutorials because the majority of those tutorials were written when [TASM](../../Uncategorized/TASM.md "TASM") (which uses the Intel syntax) was the dominant assembler.
 
 ### AT&T Syntax

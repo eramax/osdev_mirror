@@ -9,7 +9,7 @@ A page for all the banner and buttons graphics that can be used on any site to p
 
 This category contains only the following file.
 
-* [![](../assets/images/Os-projects.png)](../File/Os-projects.png)
+* ![![](../assets/images/Os-projects.png)](../File/Os-projects.png)
 
   [Os-projects.png](../Misc_&_Community/Projects/Os-projects.png.md "File:Os-projects.png")
   80 × 15; 290 bytes

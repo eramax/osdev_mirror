@@ -72,8 +72,7 @@ static void vmware_get_hb(vmware_cmd * cmd) {
 	cmd->port = VMWARE_PORTHB;
 	asm volatile("cld; rep; insb" : "+a"(cmd->ax), "+b"(cmd->bx), "+c"(cmd->cx), "+d"(cmd->dx), "+S"(cmd->si), "+D"(cmd->di));
 }
-```
-
+```markdown
 ## Detecting the VMware Backdoor
 
 *Note: Blindly reading from IO ports is probably not the best approach to detecting some special VM hardware.*
@@ -94,8 +93,7 @@ int is_vmware_backdoor(void) {
 	
 	return 1;
 }
-```
-
+```markdown
 ## Absolute Mouse Coordinates
 
 The backdoor allows us to disable the PS/2 mouse and instead receive absolute mouse coordinates. This means we don't need to "capture" the mouse pointer in the VM. As an extra bonus, QEMU implements this functionality as well.
@@ -192,8 +190,7 @@ void vmware_handle_mouse(void) {
 	
 	/* TODO: Do something useful here with these values, such as providing them to userspace! */
 }
-```
-
+```markdown
 ## Message Channels
 
 Advanced functionality of the backdoor employs message channels. We'll be using two different message channels: RPCI channels and TCLO channels. We'll use RPCI channels to send capability strings to VMware, and the TCLO channel to receive events.
@@ -316,8 +313,7 @@ int recv_msg(int channel, char * buf, size_t bufsize) {
 	
 	return size;
 }
-```
-
+```markdown
 With these primitives, we can implement the RPCI and TCLO channels.
 
 ### RPCI
@@ -343,8 +339,7 @@ int rpci_string(char * request) {
 	
 	return 0; /* 0 for success */
 }
-```
-
+```markdown
 ### TCLO
 
 The TCLO channel is used to receive and acknowledge events. We'll use it later to receive display resolution information. There is only one TCLO channel available, and we'll keep it open through multiple operations.
@@ -402,8 +397,7 @@ if (startswith(buf, "reset")) {
 } else {
 	if (TCLO_REPLY("ERROR Unknown command") < 0) return -1; /* Failed to send */
 }
-```
-
+```markdown
 ## Automatically Setting the Display Resolution
 
 There are some esoteric RPCI strings we need to send to indicate we are capable of receiving display resolution data. I have not tested whether some of these may be omitted, but the sample code from VMware sends all of them:

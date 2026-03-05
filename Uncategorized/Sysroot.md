@@ -13,7 +13,7 @@ date: "2 November 2023, at 12:52."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 | [Kernel Designs](../OS_Development_&_Theory/OS_Design/Kernels.md "Kernels") |
 | --- |
@@ -221,8 +221,7 @@ CFLAGS?=-O2 -g
 
 # Add mandatory options to CFLAGS:
 CFLAGS:=$(CFLAGS) -Wall -Wextra
-```
-
+```asm
 ## Architecture Directories
 
 The projects in this example (libc and kernel) store all the architecture
@@ -309,8 +308,7 @@ Check for differences between the git revision used in this article and what you
 
 ```
 git diff 084d1624bedaa9f9e395f055c6bd99299bd97f58..master
-```
-
+```markdown
 Operating systems development is about being an expert. Take the time to read the code carefully through and understand it. Please seek further information and help if you don't understand aspects of it. This code is minimal and almost everything is done deliberately, often to pre-emptively solve future problems.
 
 ### kernel
@@ -329,8 +327,7 @@ void terminal_write(const char* data, size_t size);
 void terminal_writestring(const char* data);
 
 #endif
-```
-
+```markdown
 #### kernel/Makefile
 
 ```
@@ -417,8 +414,7 @@ install-kernel: myos.kernel
 	cp myos.kernel $(DESTDIR)$(BOOTDIR)
 
 -include $(OBJS:.o=.d)
-```
-
+```markdown
 #### kernel/kernel/kernel.c
 
 ```cpp
@@ -430,8 +426,7 @@ void kernel_main(void) {
 	terminal_initialize();
 	printf("Hello, kernel World!\n");
 }
-```
-
+```markdown
 #### kernel/arch/i386/tty.c
 
 ```cpp
@@ -521,8 +516,7 @@ void terminal_write(const char* data, size_t size) {
 void terminal_writestring(const char* data) {
 	terminal_write(data, strlen(data));
 }
-```
-
+```markdown
 #### kernel/arch/i386/crtn.S
 
 ```asm
@@ -535,8 +529,7 @@ void terminal_writestring(const char* data) {
 	/* gcc will nicely put the contents of crtend.o's .fini section here. */
 	popl %ebp
 	ret
-```
-
+```markdown
 #### kernel/arch/i386/vga.h
 
 ```makefile
@@ -573,8 +566,7 @@ static inline uint16_t vga_entry(unsigned char uc, uint8_t color) {
 }
 
 #endif
-```
-
+```markdown
 #### kernel/arch/i386/make.config
 
 ```bash
@@ -586,8 +578,7 @@ KERNEL_ARCH_LIBS=
 KERNEL_ARCH_OBJS=\
 $(ARCHDIR)/boot.o \
 $(ARCHDIR)/tty.o \
-```
-
+```markdown
 #### kernel/arch/i386/crti.S
 
 ```asm
@@ -606,8 +597,7 @@ _fini:
 	push %ebp
 	movl %esp, %ebp
 	/* gcc will nicely put the contents of crtbegin.o's .fini section here. */
-```
-
+```markdown
 #### kernel/arch/i386/linker.ld
 
 ```cpp
@@ -654,8 +644,7 @@ SECTIONS
 	/* The compiler may produce other sections, put them in the proper place in
 	   in this file, if you'd like to include them in the final kernel. */
 }
-```
-
+```markdown
 #### kernel/arch/i386/boot.S
 
 ```bash
@@ -698,16 +687,14 @@ _start:
 1:	hlt
 	jmp 1b
 .size _start, . - _start
-```
-
+```markdown
 #### kernel/.gitignore
 
 ```
 *.d
 *.kernel
 *.o
-```
-
+```markdown
 ### libc and libk
 
 #### libc/include/string.h
@@ -735,8 +722,7 @@ size_t strlen(const char*);
 #endif
 
 #endif
-```
-
+```markdown
 #### libc/include/stdio.h
 
 ```cpp
@@ -760,8 +746,7 @@ int puts(const char*);
 #endif
 
 #endif
-```
-
+```markdown
 #### libc/include/sys/cdefs.h
 
 ```
@@ -771,8 +756,7 @@ int puts(const char*);
 #define __myos_libc 1
 
 #endif
-```
-
+```markdown
 #### libc/include/stdlib.h
 
 ```cpp
@@ -793,8 +777,7 @@ void abort(void);
 #endif
 
 #endif
-```
-
+```markdown
 #### libc/Makefile
 
 ```
@@ -891,8 +874,7 @@ install-libs: $(BINARIES)
 
 -include $(OBJS:.o=.d)
 -include $(LIBK_OBJS:.o=.d)
-```
-
+```markdown
 #### libc/stdlib/abort.c
 
 ```cpp
@@ -912,8 +894,7 @@ void abort(void) {
 	while (1) { }
 	__builtin_unreachable();
 }
-```
-
+```markdown
 #### libc/string/memmove.c
 
 ```cpp
@@ -931,8 +912,7 @@ void* memmove(void* dstptr, const void* srcptr, size_t size) {
 	}
 	return dstptr;
 }
-```
-
+```markdown
 #### libc/string/strlen.c
 
 ```makefile
@@ -944,8 +924,7 @@ size_t strlen(const char* str) {
 		len++;
 	return len;
 }
-```
-
+```markdown
 #### libc/string/memcmp.c
 
 ```cpp
@@ -962,8 +941,7 @@ int memcmp(const void* aptr, const void* bptr, size_t size) {
 	}
 	return 0;
 }
-```
-
+```markdown
 #### libc/string/memset.c
 
 ```cpp
@@ -975,8 +953,7 @@ void* memset(void* bufptr, int value, size_t size) {
 		buf[i] = (unsigned char) value;
 	return bufptr;
 }
-```
-
+```markdown
 #### libc/string/memcpy.c
 
 ```cpp
@@ -989,8 +966,7 @@ void* memcpy(void* restrict dstptr, const void* restrict srcptr, size_t size) {
 		dst[i] = src[i];
 	return dstptr;
 }
-```
-
+```markdown
 #### libc/stdio/puts.c
 
 ```cpp
@@ -999,8 +975,7 @@ void* memcpy(void* restrict dstptr, const void* restrict srcptr, size_t size) {
 int puts(const char* string) {
 	return printf("%s\n", string);
 }
-```
-
+```markdown
 #### libc/stdio/putchar.c
 
 ```cpp
@@ -1019,8 +994,7 @@ int putchar(int ic) {
 #endif
 	return ic;
 }
-```
-
+```markdown
 #### libc/stdio/printf.c
 
 ```cpp
@@ -1104,8 +1078,7 @@ int printf(const char* restrict format, ...) {
 	va_end(parameters);
 	return written;
 }
-```
-
+```markdown
 #### libc/arch/i386/make.config
 
 ```
@@ -1117,16 +1090,14 @@ KERNEL_ARCH_CPPFLAGS=
 ARCH_FREEOBJS=\
 
 ARCH_HOSTEDOBJS=\
-```
-
+```markdown
 #### libc/.gitignore
 
 ```
 *.a
 *.d
 *.o
-```
-
+```markdown
 ### Miscellaneous
 
 These files go into the root source directory.
@@ -1147,8 +1118,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x build.sh
-```
-
+```markdown
 #### clean.sh
 
 ```bash
@@ -1169,8 +1139,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x clean.sh
-```
-
+```markdown
 #### config.sh
 
 ```javascript
@@ -1202,8 +1171,7 @@ export CC="$CC --sysroot=$SYSROOT"
 if echo "$HOST" | grep -Eq -- '-elf($|-)'; then
   export CC="$CC -isystem=$INCLUDEDIR"
 fi
-```
-
+```markdown
 #### default-host.sh
 
 ```bash
@@ -1215,8 +1183,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x default-host.sh
-```
-
+```markdown
 #### headers.sh
 
 ```bash
@@ -1235,8 +1202,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x headers.sh
-```
-
+```markdown
 #### iso.sh
 
 ```bash
@@ -1261,8 +1227,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x iso.sh
-```
-
+```markdown
 #### qemu.sh
 
 ```bash
@@ -1277,8 +1242,7 @@ You should make this executable script executable by running:
 
 ```
 chmod +x qemu.sh
-```
-
+```markdown
 #### target-triplet-to-arch.sh
 
 ```bash
@@ -1294,16 +1258,14 @@ You should make this executable script executable by running:
 
 ```
 chmod +x target-triplet-to-arch.sh
-```
-
+```markdown
 #### .gitignore
 
 ```
 *.iso
 isodir
 sysroot
-```
-
+```markdown
 ## Cross-Compiling the Operating System
 
 The system is cross-compiled in the same manner as [Bare Bones](../Misc_&_Community/Tutorials/Bare_Bones.md "Bare Bones"), though with
@@ -1315,8 +1277,7 @@ the source tree by invoking:
 
 ```
 ./clean.sh
-```
-
+```bash
 You can install all the system headers into the system root without relying on
 the compiler at all, which will be useful later on when switching to a
 [Hosted GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/Hosted_GCC_Cross-Compiler.md "Hosted GCC Cross-Compiler"), by invoking:

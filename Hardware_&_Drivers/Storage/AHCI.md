@@ -251,8 +251,7 @@ fis.fis_type = FIS_TYPE_REG_H2D;
 fis.command = ATA_CMD_IDENTIFY;	// 0xEC
 fis.device = 0;			// Master device
 fis.c = 1;				// Write command register
-```
-
+```markdown
 After the device receives this FIS and successfully read the 256 words data into its internal buffer, it sends a PIO Setup FIS – Device to Host to tell the host that it’s ready to transfer data and the data size (FIS\_PIO\_SETUP.tc).
 
 After the PIO Setup FIS – Device to Host has been sent correctly, the device sends a DATA FIS to the host which contains the received data payload (FIS\_DATA.data).
@@ -278,7 +277,7 @@ As mentioned above, host communicates with the AHCI controller through system me
 
 An AHCI controller can support up to 32 ports. HBA memory registers can be divided into two parts: Generic Host Control registers and Port Control registers. Generic Host Control registers controls the behavior of the whole controller, while each port owns its own set of Port Control registers. The actual ports an AHCI controller supported and implemented can be calculated from the Capacity register (HBA\_MEM.cap) and the Port Implemented register (HBA\_MEM.pi).
 
-[![HBA registers.jpg](../../assets/images/HBA_registers.jpg)](File/HBA_registers.jpg)
+![![HBA registers.jpg](../../assets/images/HBA_registers.jpg)](File/HBA_registers.jpg)
 
 ```cpp
 typedef volatile struct tagHBA_MEM
@@ -336,7 +335,7 @@ This memory area should be configured as uncacheable as they are memory mapped h
 
 Each port can attach a single SATA device. Host sends commands to the device using Command List and device delivers information to the host using Received FIS structure. They are located at HBA\_PORT.clb/clbu, and HBA\_PORT.fb/fbu. The most important part of AHCI initialization is to set correctly these two pointers and the data structures they point to.
 
-[![Port memory.jpg](../../assets/images/Port_memory.jpg)](File/Port_memory.jpg)
+![![Port memory.jpg](../../assets/images/Port_memory.jpg)](File/Port_memory.jpg)
 
 **3) Received FIS**
 
@@ -378,7 +377,7 @@ To send a command, the host constructs a command header, and set the according b
 
 How many slots a Command List holds can be got from the Host capability register (HBA\_MEM.cap). It must be within 1 and 32. SATA supports queued commands to increase throughput. Unlike traditional parallel ATA drive; a SATA drive can process a new command when an old one is still running. With AHCI, a host can send up to 32 commands to device simultaneously.
 
-[![Command list.jpg](../../assets/images/Command_list.jpg)](File/Command_list.jpg)
+![![Command list.jpg](../../assets/images/Command_list.jpg)](File/Command_list.jpg)
 
 ```cpp
 typedef struct tagHBA_CMD_HEADER
@@ -418,7 +417,7 @@ A command table may have 0 to 65535 PRDT entries. The actual PRDT entries count 
 
 An AHCI controller acts as a PCI bus master to transfer data payload directly between device and system memory.
 
-[![Command table.jpg](../../assets/images/Command_table.jpg)](File/Command_table.jpg)
+![![Command table.jpg](../../assets/images/Command_table.jpg)](File/Command_table.jpg)
 
 ```cpp
 typedef struct tagHBA_CMD_TBL
@@ -447,8 +446,7 @@ typedef struct tagHBA_PRDT_ENTRY
 	uint32_t rsv1:9;		// Reserved
 	uint32_t i:1;		// Interrupt on completion
 } HBA_PRDT_ENTRY;
-```
-
+```markdown
 ## Detect attached SATA devices
 
 **1) Which port has a device attached**
@@ -538,8 +536,7 @@ static int check_type(HBA_PORT *port)
 		return AHCI_DEV_SATA;
 	}
 }
-```
-
+```markdown
 ## AHCI port memory space initialization
 
 BIOS may have already configured all the necessary AHCI memory spaces. But the OS usually needs to reconfigure them to make them fit its requirements. It should be noted that Command List must be located at 1K aligned memory address and Received FIS be 256 bytes aligned.
@@ -622,8 +619,7 @@ void stop_cmd(HBA_PORT *port)
 	}
 
 }
-```
-
+```markdown
 ## AHCI & ATAPI
 
 The documentation regarding using the AHCI interface to access an ATAPI device (most likely an optical drive) is rather poorly explained in the specification. However, once you understand that the HBA does most of the work for you it is rather simple. The AHCI/ATAPI method works by issuing the ATA PACKET command (0xA0) instead of the READ (READ is shown in the example below) and populating the ACMD field of the HBA\_CMD\_TBL with the 12/16 byte ATAPI command and setting the 'a' field to 1 in the HBA\_CMD\_HEADER which tells the HBA to perform the multi-step process (all done automatically) of transmitting the PACKET command, then sending the ATAPI device the ACMD.

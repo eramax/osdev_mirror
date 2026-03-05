@@ -48,8 +48,7 @@ We need the binutils and the [GCC](GCC.md "GCC") packages from [[1]](http://ftp.
   export TARGET=i586-elf
   cd /usr/src
   mkdir build build/binutils build/gcc
-```
-
+```markdown
 ### binutils
 
 ```go
@@ -57,8 +56,7 @@ We need the binutils and the [GCC](GCC.md "GCC") packages from [[1]](http://ftp.
   /usr/src/binutils-x.xx/configure --target=$TARGET --prefix=$PREFIX --disable-nls
   make all
   make install
-```
-
+```markdown
 ### gcc
 
 This needs some work out. First, unpack gcc, and we got /usr/src/gcc-x.x.x Go to /usr/src/gcc-x.x.x/gcc, and unpack gdc.This will create a subdirectory named "d".

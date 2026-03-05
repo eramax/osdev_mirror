@@ -53,8 +53,7 @@ section '.data' data readable writeable
 _hello                                  du 'Hello World',13,10,0
 
 section '.reloc' fixups data discardable
-```
-
+```markdown
 ## Description
 
 There's only two functions, as you can see in the Hello World example. The names came from the original [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI") SDK.
@@ -82,8 +81,7 @@ They were written for those who wants to roll their own UEFI boot loader in asse
 key:
 key.scancode:	dw 			0
 key.unicode:	du			0
-```
-
+```markdown
 ### Detecting Memory Map
 
 ```asm
@@ -104,8 +102,7 @@ memmapkey:	dq			0
 memmapdescsize:	dq			0
 memmapdescver:	dq			0
 memmapbuff:	rb			MEMMAP_BUFFSIZE
-```
-
+```markdown
 Note that memmapkey is needed for ExitBootServices. If you use memory allocation or free, you'll have to query again map to get a valid key.
 
 ### Iterating on disks
@@ -158,8 +155,7 @@ Note that memmapkey is needed for ExitBootServices. If you use memory allocation
 tmp:		dq			0
 blkiouuid:	db			EFI_BLOCK_IO_PROTOCOL_UUID
 bootdiskblkio:	dq			0
-```
-
+```markdown
 ### Loading a sector from device
 
 ```asm
@@ -187,8 +183,7 @@ bootdiskblkio:	dq			0
 lba:		dq			0
 sizeinbytes:	dq			0
 diskbuff:	rb			DISK_BUFFSIZE
-```
-
+```markdown
 ### Get sorted list of available video modes
 
 For a detailed description, see the [GOP](../../Hardware_&_Drivers/Video/GOP.md "GOP") article.
@@ -315,8 +310,7 @@ To access framebuffer, you'll have to get it's address. This code returns it in 
 		mov			rax, qword [rax + EFI_GRAPHICS_OUTPUT_PROTOCOL.Mode]
 		mov			rbx, qword [rax + EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE.FrameBufferBase]
 		mov			rcx, qword [rax + EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE.FrameBufferSize]
-```
-
+```markdown
 ## The include file
 
 And finally the library that makes the magic alive:

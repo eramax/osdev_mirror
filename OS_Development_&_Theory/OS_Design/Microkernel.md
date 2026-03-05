@@ -20,7 +20,7 @@ date: "25 January 2026, at 01:36."
 
 ## Design
 
-[![](../../assets/images/Microkernel.png)](File/Microkernel.png)
+![![](../../assets/images/Microkernel.png)](File/Microkernel.png)
 
 Basic overview of a microkernel
 

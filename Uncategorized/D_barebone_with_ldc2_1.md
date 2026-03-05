@@ -207,8 +207,7 @@ pml1_base:
 	dq (i << 12) | 0x087
 	%assign i i+1
 	%endrep
-```
-
+```markdown
 ### load.s
 
 ```asm
@@ -308,8 +307,7 @@ stack:
 	%rep STACK_SIZE
 	dd 0
 	%endrep
-```
-
+```markdown
 ### defines.mac
 
 ```
@@ -328,8 +326,7 @@ stack:
 ; other definitions
 
 %define STACK_SIZE				0x4000
-```
-
+```markdown
 ### kmain.d
 
 ```cpp

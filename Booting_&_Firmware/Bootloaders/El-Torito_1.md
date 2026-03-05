@@ -81,8 +81,7 @@ MBR, and GPT as was done for debian-7.1.0-amd64-netinst.iso:
  ...
  boot1
  ...
-```
-
+```asm
 Option -eltorito-alt-boot separates the settings
 for the BIOS boot image from those for the EFI
 boot image.
@@ -115,8 +114,7 @@ must rather be
 
 ```
  -boot-info-table [-o IsoFile.iso]
-```
-
+```asm
 or more safely for the terminal
 
 ```

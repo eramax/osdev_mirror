@@ -72,8 +72,7 @@ struct hpet : public description_table_header
     uint16_t minimum_tick;
     uint8_t page_protection;
 } __attribute__((packed));
-```
-
+```markdown
 ## HPET - timer vs comparators
 
 There is just one up counting main counter in the timer, but interrupt generation is handled by \*comparators\*. There're from 3 to 32 comparators, and the exact amount is indicated by `comparator_count` field in the above `hpet` structure. Keep in mind you have to initialize both the main counter and all of the comparators. Also, the routing as well as **allowed** routing of comparator interrupts is independent, so you have to detect and set it up for each of them individually. More information on this procedure is provided further in the text.
@@ -227,8 +226,7 @@ if (time < COUNTER_CLK_PERIOD)
 
 write_register_64(timer_configuration(n), (ioapic_input << 9) | (1 << 2));
 write_register_64(timer_comparator(n), read_register(main_counter) + time);
-```
-
+```markdown
 I hope the above code is obvious. If it's not, please analyze the meaning of specific fields in registers used above.
 
 ### Periodic mode

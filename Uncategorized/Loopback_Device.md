@@ -66,8 +66,7 @@ Copy GRUB's second stage files. (GRUB stage[12] could also be located in /usr/li
 
 ```
 cp /lib/grub/i386-pc/stage[12] /mnt/myfloppy/grub
-```
-
+```sql
 Create a device mapping for the GRUB installation. *You need quotations around the first part.*
 
 ```bash
@@ -85,14 +84,12 @@ In the GRUB console:
 ```erlang
 root (fd0)
 setup (fd0)
-```
-
+```makefile
 NOTE: You must unmount /mnt/myfloppy before using a emulator to directly read /dev/loop0, such as:
 
 ```
 qemu -fda /dev/loop0
-```
-
+```makefile
 NOTE: When deleting the loop device, the original floppy.img file will be saved with the modified contents.
 
 ### Floppy Disk Images With FAT16
@@ -101,8 +98,7 @@ Create an empty image.
 
 ```
 dd if=/dev/zero of=floppy.img bs=512 count=2880
-```
-
+```sql
 Set it up for mounting.
 
 ```
@@ -119,8 +115,7 @@ Mount!
 
 ```
 mount -t msdos /dev/loop0 /mnt/myfloppy
-```
-
+```sql
 ### Floppy Disk Images With FAT12
 
 The steps mentioned below will be useful for the BrokenThorn Entertainment tutorials
@@ -129,8 +124,7 @@ Create an empty image.
 
 ```
 dd if=/dev/zero of=floppy.img bs=512 count=2880
-```
-
+```sql
 Set it up for mounting.
 
 ```
@@ -159,8 +153,7 @@ Destroy loopback device
 
 ```
 losetup -d /dev/loop0
-```
-
+```markdown
 ### Hard Disk Images
 
 A hard disk image contains an MBR, then a number of partitions, but the 'mount' instruction in Linux works with disk partitions, not full disks. To mount a partition contained in our disk image, we need to make sure the 'mount' command only sees our partition, not the whole disk.
@@ -175,8 +168,7 @@ Write the disk image (I'll assume the filename c.img throughout):
 
 ```
 dd if=/dev/zero of=/path/to/c.img bs=516096c count=#cylinders
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -195,8 +187,7 @@ Now to create the MBR and partition table on the disk image (Usually you need to
 
 ```
 fdisk -u -C#cylinders -S63 -H16 /path/to/c.img
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -238,8 +229,7 @@ Make a note of the start sector (63 here) and the block count (503968 here).
 
 ```
 w - Write partition table to our 'disk' and exit.
-```
-
+```markdown
 Ignore any errors about rereading the partition table. Since it's not a physical device we really don't care.
 
 We now have a partition table on our disk image.
@@ -272,8 +262,7 @@ For ext2fs, use:
 
 ```
 mke2fs -b1024 /dev/loop0 #blocks
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -291,8 +280,7 @@ For FAT32, use:
 
 ```
 mkdosfs -F32 /dev/loop0 #blocks
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -314,14 +302,12 @@ Command:
 
 ```
 mount -text2 /dev/loop0 /mnt/wherever
-```
-
+```asm
 or:
 
 ```
 mount -tvfat /dev/loop0 /mnt/wherever
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -343,8 +329,7 @@ Filesystem    Type    Size  Used Avail Use% Mounted on
 ```
 Filesystem    Type    Size  Used Avail Use% Mounted on
 /dev/loop0    ext2    477M   13K  452M   1% /mnt/wherever
-```
-
+```yaml
 (Yup, these are for the same disk image. By default ext2fs reserves/uses quite a bit of space even empty.)
 
 #### Unmount, Detach
@@ -356,8 +341,7 @@ Command:
 ```
 umount /dev/loop0
 losetup -d /dev/loop0
-```
-
+```yaml
 Explanation:
 
 |  |  |
@@ -373,14 +357,12 @@ Mounting:
 
 ```
 mount -text2 -oloop=/dev/loop0,offset=32256 /path/to/c.img /mnt/wherever
-```
-
+```yaml
 Unmounting:
 
 ```
 umount /path/to/c.img
-```
-
+```cpp
 This is essentially a combination of the losetup and mount commands we used previously when formatting the partition. If used it also means we lose access to the raw 'disk' or 'partition' through /dev/loop0.
 
 See also <http://www.pixelbeat.org/scripts/lomount.sh>
@@ -396,8 +378,7 @@ now you can just call:
 ```
 mount /mnt/wherever
 umount /mnt/wherever
-```
-
+```markdown
 #### The End
 
 That's it, you now know how to handle hard disk images under Linux. Whilst mounted you can use it in exactly the same way you use a normal disk partition. Multiple partitions are an extension of this, just change the offset of the losetup command according to the partition you want to use (And format using the correct number of blocks).
@@ -427,8 +408,7 @@ To unmount:
 ```
 umount /mnt/myfloppy
 mdconfig -d -u md0
-```
-
+```cpp
 ## Loopback Device under OpenBSD
 
 OpenBSD has used [vnconfig(8)](http://www.openbsd.org/cgi-bin/man.cgi?query=vnconfig&apropos=0&sektion=0&manpath=OpenBSD+Current&arch=i386&format=html) since version 2.2 (perhaps earlier..).

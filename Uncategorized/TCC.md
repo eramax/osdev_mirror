@@ -121,8 +121,7 @@ del win%P%\*.o
 @if _%PROCESSOR_ARCHITECTURE%_==_AMD64_ goto x86_64
 
 :finished
-```
-
+```markdown
 5. Save to tcc-0.9.26 with any name you want, but the extension MUST be .bat. If you use notepad, you will have to change the type from "Text Documents" to "All Files".
 
 6. Run the script, make sure everything compiled correctly (note that there may be warnings about assignments from incompatible pointer types and bound checking not supporting malloc in a certain environment, but these are okay), and inside win32-elf you should have a working ELF compiler. You should also have win32 and win64 for 32-bit and 64-bit PE compilers, and a 64-bit ELF compiler in win64-elf. Note: The 64-bit compilers won't be compiled on a non-64 bit OS.
@@ -174,8 +173,7 @@ _start:
  
 @@:
         jmp     @b
-```
-
+```markdown
 ### kernel.c
 
 ```cpp
@@ -200,8 +198,7 @@ kmain (void)
     *((unsigned char *) 0xB8008) = 'O';
     *((unsigned char *) 0xB8009) = 0x1F;
 }
-```
-
+```markdown
 ## Compiling and linking
 
 Assemble start32.asm with:
@@ -226,8 +223,7 @@ If you would prefer it in binary form, for example, if you're using your own boo
 
 ```
 tcc -nostdlib -Wl,-Ttext,0x100000 -Wl,--oformat,binary -static start32.o kernel.o -o kernel-i386.bin
-```
-
+```markdown
 That's all!
 
 ## Inline Assembly
@@ -257,8 +253,7 @@ Then adding this to your bochsrc.bxrc file in a text editor:
 ```makefile
 port_e9_hack: enabled=1
 magic_break: enabled=1
-```
-
+```markdown
 And from [Bochs](../Development_Tools_&_Languages/Debugging/Bochs.md "Bochs") install location, executing bochsdbg.exe instead of bochs.exe.
 
 ## GDT and struct warning
@@ -285,8 +280,7 @@ struct some_struct {
    unsigned char a;
    unsigned char b;
 } __attribute__((packed));
-```
-
+```markdown
 ## Inline Function Warning
 
 TCC doesn't support function inlining, because the 'inline' keyword is ignored, so if a function needs to be inlined, you must use defines instead.

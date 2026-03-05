@@ -79,8 +79,7 @@ void enable_cursor(uint8_t cursor_start, uint8_t cursor_end)
 	outb(0x3D4, 0x0B);
 	outb(0x3D5, (inb(0x3D5) & 0xE0) | cursor_end);
 }
-```
-
+```markdown
 ### Disabling the Cursor
 
 **Source in C**
@@ -113,8 +112,7 @@ disable_cursor:
 	pop eax
 	popf
 	ret
-```
-
+```markdown
 ### Moving the Cursor
 
 Keep in mind that you don't need to update the cursor's location every time a new character is displayed. It would be faster to instead only update it after printing an entire string.
@@ -167,8 +165,7 @@ VGA.Width equ 80
 	mov al, bh
 	out dx, al
 	ret
-```
-
+```markdown
 ### Get Cursor Position
 
 With this code, you get: pos = y \* VGA\_WIDTH + x. To obtain the coordinates, just calculate: y = pos / VGA\_WIDTH; x = pos % VGA\_WIDTH;.
@@ -185,15 +182,14 @@ uint16_t get_cursor_position(void)
     pos |= ((uint16_t)inb(0x3D5)) << 8;
     return pos;
 }
-```
-
+```markdown
 ## Font based "graphical" cursor
 
 ### Used by
 
 Back in the DOS days it was quite common not to use the hardware VGA cursor at all, instead overriding the VGA fonts to create an arrow pointer just like in graphical modes. This technique was used in [Norton Utilities](https://en.wikipedia.org/wiki/Norton_Utilities) or the DOS version of [Norton Diskedit](Norton_Diskedit.md "Norton Diskedit") for example.
 
-[![Arrow cursor in text mode](../assets/images/Itmouse.png)](File/Itmouse.png "Arrow cursor in text mode")
+![![Arrow cursor in text mode](../assets/images/Itmouse.png)](File/Itmouse.png "Arrow cursor in text mode")
 
 You can easily spot this font altering cursor by the cursor color: as only the fonts are altered and the attribute bytes are untouched, the pointer changes color as you move it around.
 

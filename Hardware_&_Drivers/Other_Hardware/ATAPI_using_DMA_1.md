@@ -76,8 +76,7 @@ byte offset		function
 0x8			Command (byte)
 0xA			Status (byte)
 0xC-0xF			PRDT Address (uint32_t)
-```
-
+```markdown
 ### The Command Byte
 
 The command byte has only 2 operational bits. All the rest should be 0.

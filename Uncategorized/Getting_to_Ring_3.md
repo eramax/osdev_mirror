@@ -88,8 +88,7 @@ ring3_data->code = 0; // not code but data
 install_tss(&gdt[5]); // TSS segment will be the fifth 
 
 flush_tss();
-```
-
+```markdown
 In actuality, the CPU can be put into user mode with just these two segments. However it is impossible to return to ring 0 for system calls, faults, or even IRQs. That is where the TSS comes in.
 
 ## The TSS
@@ -187,8 +186,7 @@ flush_tss:
 	mov ax, (5 * 8) | 0 ; fifth 8-byte selector, symbolically OR-ed with 0 to set the RPL (requested privilege level).
 	ltr ax
 	ret
-```
-
+```markdown
 At this point the kernel is ready to enter ring 3. It's worth noticing that the DPL of the TSS descriptor in GDT has *nothing* to do with the privilege level the task will run on: that depends on the DPL of the code segment used to set CS. The DPL of the TSS descriptor determines at which privilege level is it possible to CALL it, triggering a hardware context switch (32-bit only).
 
 From the Intel® 64 and IA-32 Architectures Software Developer’s Manual Volume 3, Section 7.2.2 (TSS Descriptor):
@@ -221,8 +219,7 @@ jump_usermode:
 	push (3 * 8) | 3 ; code selector (ring 3 code with bottom 2 bits set for ring 3)
 	push test_user_function ; instruction address to return to
 	iret
-```
-
+```markdown
 This will call test\_user\_function and it will be operating in user mode! Have the test\_user\_function execute a cli or other privileged instruction and you'll be pleased by a [General Protection Fault](General_Protection_Fault.md "General Protection Fault").
 
 ### sysexit method
@@ -249,8 +246,7 @@ jump_usermode:
 	mov edx, test_user_function ; to be loaded into EIP
 	mov ecx, esp ; to be loaded into ESP
 	sysexit
-```
-
+```markdown
 ### sysret method
 
 The other way is to use the sysret instruction as follows:

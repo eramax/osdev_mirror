@@ -149,8 +149,7 @@ Actually, the average case is worse. People tend to add many more problematic or
  i686-elf-as boot.s -o boot.o
  i686-elf-gcc kernel.c -o kernel.o -ffreestanding
  i686-elf-gcc -T link.ld boot.o kernel.o -o kernel.bin -nostdlib -ffreestanding -lgcc
-```
-
+```markdown
 ### Reimplementing libgcc
 
 You cannot use the host [libgcc](Libgcc.md "Libgcc") when building a kernel. The Linux [libgcc](Libgcc.md "Libgcc") has some nasty dependencies last timed I checked. The common case newbies run into is 64-bit integer division on 32-bit systems, but the compiler may generate such calls in many cases. You will often end up rewriting [libgcc](Libgcc.md "Libgcc") when you should have been using the real thing in the first place.
@@ -165,8 +164,7 @@ You need to pass even more options to the command lines that build programs for 
 
 ```
  i686-myos-gcc hello.c -o hello
-```
-
+```markdown
 to cross-compile the hello world program to your operating system.
 
 ### Compiler releases break your OS

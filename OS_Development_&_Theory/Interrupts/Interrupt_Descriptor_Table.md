@@ -108,8 +108,7 @@ struct InterruptDescriptor32 {
    uint8_t  type_attributes; // gate type, dpl, and p fields
    uint16_t offset_2;        // offset bits 16..31
 };
-```
-
+```markdown
 Example *type\_attributes* values that people are likely to use (assuming DPL is 0):
 
 * 32-bit **Interrupt Gate: 0x8E** (p=1, dpl=0b00, type=0b1110 => type\_attributes=0b1000\_1110=**0x8E**)

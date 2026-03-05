@@ -59,8 +59,7 @@ disable_ints();		// important that no interrupts happen (perform a CLI)
 outportb(0x70, 0x8A);	// select Status Register A, and disable NMI (by setting the 0x80 bit)
 outportb(0x71, 0x20);	// write to CMOS/RTC RAM
 enable_ints();		// (perform an STI) and reenable NMI if you wish
-```
-
+```markdown
 Other bytes of the CMOS RAM are used by the RTC for other functions, or by the [BIOS](../../Booting_&_Firmware/Firmware/BIOS.md "BIOS") and other such services.
 
 ### IRQ Danger
@@ -80,8 +79,7 @@ char prev=inportb(0x71);	// read the current value of register B
 outportb(0x70, 0x8B);		// set the index again (a read will reset the index to register D)
 outportb(0x71, prev | 0x40);	// write the previous value ORed with 0x40. This turns on bit 6 of register B
 enable_ints();
-```
-
+```markdown
 This will turn on the IRQ with the default 1024 Hz rate. Be sure that you install the IRQ handler before you enable the RTC
 IRQ. The interrupt will happen almost immediately.
 
@@ -106,8 +104,7 @@ char prev=inportb(0x71);	// get initial value of register A
 outportb(0x70, 0x8A);		// reset index to A
 outportb(0x71, (prev & 0xF0) | rate); //write only our rate to A. Note, rate is the bottom 4 bits.
 enable_ints();
-```
-
+```cpp
 ### Interrupts and Register C
 
 It is important to know that upon a IRQ 8, Status Register C will contain a bitmask telling which interrupt happened.

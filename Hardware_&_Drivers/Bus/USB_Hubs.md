@@ -7,7 +7,7 @@ date: "9 July 2023, at 04:29."
 | --- | --- |
 | [This page is under construction!](../../Uncategorized/Under_Construction.png.md "This page is under construction!") This page or section is a work in progress and may thus be incomplete. Its content may be changed in the near future. |  |
 
-[![](../../assets/images/USBSystem.gif)](File/USBSystem.gif)
+![![](../../assets/images/USBSystem.gif)](File/USBSystem.gif)
 
 Figure 2: USB System Illustration
 

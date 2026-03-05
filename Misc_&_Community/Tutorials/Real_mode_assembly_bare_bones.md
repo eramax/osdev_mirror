@@ -13,7 +13,7 @@ date: "9 July 2023, at 04:44."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |
 | --- |
@@ -223,8 +223,7 @@ Or on Linux:
 ```
 nasm kernel.asm -f bin -o kernel.bin
 dd if=kernel.bin of=/dev/sda
-```
-
+```markdown
 Those commands assemble your kernel binary and write them to the first disk (sda might be your system disk, so use sdb, sdc etc. according to your configuration. USB-sticks also appear as one of the "sd" devices). Go ahead and test out your operating system now!
 
 ## What next?

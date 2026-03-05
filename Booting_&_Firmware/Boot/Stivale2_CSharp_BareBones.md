@@ -9,7 +9,7 @@ date: "3 April 2022, at 17:43."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 ## Contents
 
@@ -66,8 +66,7 @@ If you are using debian based system you can install most of them with these com
 sudo apt install nasm ld.lld xorriso qemu-system-x86 mono-runtime
 // First download tysila2.deb from project's repository
 sudo dpkg -i tysila2.deb
-```
-
+```markdown
 ### Actual code
 
 First of all you need to create following files and directories:
@@ -82,8 +81,7 @@ First of all you need to create following files and directories:
     ├── linker.ld
     ├── Makefile
     └── stivale2.cs
-```
-
+```markdown
 #### limine.cfg
 
 This is [Limine](../Bootloaders/Limine.md "Limine") configuration file which tells bootloader what to do:
@@ -103,8 +101,7 @@ PROTOCOL=stivale2
 KERNEL_PATH=boot:///kernel.elf
 # Disable KASLR
 KASLR=no
-```
-
+```yaml
 #### Makefile
 
 These are simple makefile that will be excecuted when you run make command:
@@ -131,8 +128,7 @@ distclean:
 	$(MAKE) -s -C $(KERNELDIR)/source clean
 	rm -rf $(KERNELDIR)/limine
 	rm -rf $(KERNELDIR)/iso_root
-```
-
+```bash
 source/Makefile:
 
 ```yaml
@@ -194,8 +190,7 @@ clean:
 
 run:
 	$(QEMU) $(QEMUFLAGS) -cdrom $(ISO)
-```
-
+```bash
 #### Linker script
 
 Script that ld.lld will use to link relocatable elf objects
@@ -250,8 +245,7 @@ SECTIONS
         *(.bss*)
     } :data
 }
-```
-
+```bash
 #### Kernel
 
 These files contain code that will be executed when kernel runs:
@@ -300,8 +294,7 @@ _ZN6kernel6Kernel7ProgramM_0_4halt_Rv_P0:
     hlt
     jmp _ZN6kernel6Kernel7ProgramM_0_4halt_Rv_P0
 [GLOBAL _ZN6kernel6Kernel7ProgramM_0_4halt_Rv_P0]
-```
-
+```bash
 source/kernel.cs
 
 ```cpp
@@ -343,8 +336,7 @@ namespace Kernel
         }
     }
 }
-```
-
+```bash
 #### Console
 
 This is an example code that provides console write and writeline functions:
@@ -438,8 +430,7 @@ namespace Kernel
         }
     }
 }
-```
-
+```markdown
 #### Stivale2.cs
 
 Because file is too long its recommended to [download](https://github.com/ilobilo/stivale2-cs-barebones/blob/main/source/stivale2.cs) it and place under source/

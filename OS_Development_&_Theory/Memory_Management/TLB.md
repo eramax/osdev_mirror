@@ -24,8 +24,7 @@ The TLB is not transparently informed of changes made to paging structures. Ther
 ```asm
 	movl	%cr3,%eax
 	movl	%eax,%cr3
-```
-
+```makefile
 Note: setting the global (G) bit in a page directory/table entry will prevent that entry from being flushed. This is useful for pinning interrupt handlers in place.
 
 An alternate (and better) method is to use the `invlpg` instruction, which should be used instead of the above method when doing small mapping modifications (creation, removing, changing.) `invlpg` is mostly used in page unmapping and remapping routines in order to invalidate a previous cached translation. If `invlpg` or some other TLB flush method had not been used, the mapping would remain cached, producing undefined consequences.

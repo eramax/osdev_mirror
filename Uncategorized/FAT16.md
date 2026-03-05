@@ -203,8 +203,7 @@ To read the filesystem, find out how big a 'sector' and a 'cluster' are. A secto
 uint64_t clusterArray = clusterheapoffset * sectorsize - 2 * clustersize;
 uint64_t fatOffset = fatoffset * sectorsize;
 uint64_t usablespace = clustercount * clustersize;
-```
-
+```markdown
 Note that all values in the BPB are now naturally aligned and that this code is \*significantly\* simpler than FAT32's BPB reading.
 
 ### File Allocation Table
@@ -257,8 +256,7 @@ unsigned int ent_offset = fat_offset % sector_size;
 unsigned short table_value = *(unsigned short*)&FAT_table[ent_offset];
 
 //the variable "table_value" now has the information you need about the next cluster in the chain.
-```
-
+```markdown
 If "table\_value" is greater than or equal to (>=) 0xFFF8 then there are no more clusters in the chain. This means that the whole file has been read. If "table\_value" equals (==) 0xFFF7 then this cluster has been marked as "bad". "Bad" clusters are prone to errors and should be avoided. If "table\_value" is not one of the above cases then it is the cluster number of the next cluster in the file.
 
 The entries under index 0 and 1 are reserved. The zeroth entry is reserved because index 0 is used as value of other entries signifying that the given cluster is free. Zeroth entry has to hold value of the BPB\_Media field from in the low 8 bits, and the rest of the bits have to be set to zero. For example, if BPB\_Media is 0xF8, then the zeroth entry should hold the value 0xFFF8. The first entry is reserved for the future and must hold the value 0xFFFF.
@@ -280,8 +278,7 @@ unsigned int table_value = *(unsigned int*)&FAT_table[ent_offset];
 if (fat32) table_value &= 0x0FFFFFFF;
 
 //the variable "table_value" now has the information you need about the next cluster in the chain.
-```
-
+```markdown
 If "table\_value" is greater than or equal to (>=) 0x0FFFFFF8 (or 0xFFFFFFF8 for exFAT) then there are no more clusters in the chain. This means that the whole file has been read. If "table\_value" equals (==) 0x0FFFFFF7 (or 0xFFFFFFF7 for exFAT) then this cluster has been marked as "bad". "Bad" clusters are prone to errors and should be avoided. If "table\_value" is not one of the above cases then it is the cluster number of the next cluster in the file.
 
 The entries under index 0 and 1 are reserved. The zeroth entry is reserved because index 0 is used as value of other entries signifying that the given cluster is free. Zeroth entry has to hold value of the BPB\_Media field from in the low 8 bits, and the rest of the bits have to be set to zero. For example, if BPB\_Media is 0xF8, then the zeroth entry should hold the value 0xFFFFFFF8. The first entry is reserved for the future and must to hold the value 0xFFFFFFFF.
@@ -342,8 +339,7 @@ The first line is the long file name entry (the second line is the regular 8.3 e
 
 ```asm
 b 00 i 00 n 00 00 00 FF FF
-```
-
+```markdown
 Notice that each character is two bytes long and that the name is null terminated. The two FF's at the end are the padding at the end of the long file name. This is also what the other FF's in the long file name entry are.
 The final important thing to notice about the long file name entry is it's attribute byte at offset 11. the 0x0F attribute allows us to verify that this is indeed a long file name entry.
 
@@ -560,8 +556,7 @@ else
 {
    fat_type = FAT32;
 }
-```
-
+```markdown
 ### Reading Directories
 
 The first step in reading directories is finding and reading the root directory. On a FAT 12 or FAT 16 volumes the root directory is at a fixed position immediately after the File Allocation Tables:

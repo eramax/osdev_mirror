@@ -124,8 +124,7 @@ should be
 
 ```cpp
 if (align == 1 && (placement_address & 0x00000FFF)) // If the address is not already page-aligned
-```
-
+```markdown
 ## Problem: Paging Code
 
 The paging code isn't terribly good and it is worth it to fully understand paging and design it all yourself. Paging code tends to be quite ugly, but it'll probably be decent after your fifth design revision. There is no need to always re-enable paging in switch\_page\_directory, it is likely best to have a special function the first time paging is enabled. The Inline Assembly in 6.4.5. doesn't need to be volatile as it is simply reading a memory value, which has no side-effects and it is acceptable if the compiler optimizes it away if the value is never used.
@@ -140,14 +139,12 @@ To fix the problem, change this:
 
 ```cpp
 if ((location+sizeof(header_t)) & 0xFFFFF000 != 0)
-```
-
+```kotlin
 to this:
 
 ```cpp
 if ((location+sizeof(header_t) & 0xFFFFF000) != 0)
-```
-
+```markdown
 See the section on user mode below for more details.
 
 ## Problem: VFS Code
@@ -226,14 +223,12 @@ Then edit **task.c** and add this to the top of the file:
 
 ```cpp
 extern void perform_task_switch(u32int, u32int, u32int, u32int);
-```
-
+```asm
 and replace the Inline Assembly with:
 
 ```rust
 perform_task_switch(eip, current_directory->physicalAddr, ebp, esp);
-```
-
+```markdown
 ## Problem: User mode
 
 There are several problems. The downloadable code has everything fixed except a find\_smallest\_hole() page-aligned heap allocation bug.
@@ -264,8 +259,7 @@ It should be:
     push %1
     jmp isr_common_stub
 %endmacro
-```
-
+```markdown
 ### Problem 2: Don't forget to allow interrupts in user mode in idt\_set\_gate
 
 Find this comment in chapter 4 and uncomment the code:
@@ -274,8 +268,7 @@ Find this comment in chapter 4 and uncomment the code:
    // We must uncomment the OR below when we get to using user-mode.
    // It sets the interrupt gate's privilege level to 3.
    idt_entries[num].flags   = flags /* | 0x60 */;
-```
-
+```markdown
 ### Problem 3: regs var must called by reference instead of by value in the irq and isr handlers
 
 Various changes are needed.
@@ -293,14 +286,12 @@ isr\_handler() and irq\_handler(), change
 
 ```erlang
 handler(regs);
-```
-
+```kotlin
 to
 
 ```erlang
 handler(&regs);
-```
-
+```markdown
 This fixes a problem where the syscall hander won't get called.
 
 ### Problem 4: Missing documentation around set\_kernel\_stack

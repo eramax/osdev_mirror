@@ -5,7 +5,7 @@ date: "22 November 2025, at 05:27."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 |  |  |
 | --- | --- |
@@ -45,8 +45,7 @@ cargo +dev-x86_64-unknown-myos r --target x86_64-unknown-myos
 
 ```cpp
 git clone https://github.com/rust-lang/rust
-```
-
+```markdown
 ### Configuration
 
 ```bash
@@ -60,8 +59,7 @@ target = ["x86_64-unknown-linux-gnu", "x86_64-unknown-myos"]
 
 [rust]
 incremental = true
-```
-
+```markdown
 ### Adding the target
 
 Adding a target to the rust compiler takes several files. rustc\_target must be told about the new target with a base spec and a target spec. The bootstrap crate must be told that the new target, while not in the downloaded bootstrap compiler, is valid. Also, a test is added for the new target that checks assembly code generation. The test is not strictly necessary, but tidy, the rust compiler's style enforcer, will not pass without it, so it is good practice.
@@ -196,8 +194,7 @@ pub(crate) fn target() -> Target {
  //@ revisions: x86_64_unknown_netbsd
  //@ [x86_64_unknown_netbsd] compile-flags: --target x86_64-unknown-netbsd
  //@ [x86_64_unknown_netbsd] needs-llvm-components: x86
-```
-
+```markdown
 ### Adapt library/std
 
 In addition to rustc, std must also be modified to support the target. By default, std will error on build if the OS isn't explicitly supported, so we must add our OS to the list of supported OSes. In addition, we must provide a PAL (Platform Abstraction Layer) to tell std how to interact with our OS.
@@ -250,16 +247,14 @@ pub extern "C" fn _start() {
         main(0, ptr::null());
     };
 }
-```
-
+```cpp
 If your kernel does not provide a stack in `rsp` or provides its CLI arguments in a way impossible to read from a C function, you will have to use [naked functions](https://github.com/rust-lang/rfcs/blob/master/text/2972-constrained-naked.md) to provide `_start` as assembly.
 
 ### Add toolchain
 
 ```
 rustup toolchain link dev-x86_64-unknown-myos ~/Documents/rust/rust/build/x86_64-unknown-linux-gnu/stage2
-```
-
+```markdown
 ## Making the standard library functional
 
 Even though both rustc and std know about the target, not even an empty program will run. This is because the standard library requires two things from the OS to be able to initialize. A memory allocator and [thread local storage](../../OS_Development_&_Theory/Processes_&_Threads/Thread_Local_Storage.md "Thread Local Storage") (TLS).
@@ -302,8 +297,7 @@ unsafe impl GlobalAlloc for System {
     #[inline]
     unsafe fn dealloc(&self, _ptr: *mut u8, _layout: Layout) {}
 }
-```
-
+```markdown
 ### Thread local storage
 
 #### Global statics (easiest, single-threaded only)
@@ -326,8 +320,7 @@ If your OS is single-threaded or you don't want to implement full TLS before add
          #[doc(hidden)]
          mod static_local;
          #[doc(hidden)]
-```
-
+```markdown
 #### OS APIs (slow, easier than ELF native)
 
 This option is slower than the other multi-threaded compatible version, but is easier to implement, requiring only to implement the functions in the PAL's `thread_local_key.rs` file. The key is a value unique to a TLS variable, though shared amongst threads. This is rustc's default method of doing TLS.
@@ -347,8 +340,7 @@ This option is the fastest way of doing TLS, but requires more complex suport fr
          ..Default::default()
      }
  }
-```
-
+```markdown
 ### Basic printing
 
 With memory allocation and TLS in place, the Rust stdlib is now functional enough to not crash. However, it's fairly useless as no IO functions work. Adding print output is a natural next step, and will also allow easier debugging of panics.
@@ -398,8 +390,7 @@ Example code is provided below. The given code assumes syscalls are done with in
 +pub fn panic_output() -> Option<impl io::Write> {
 +    Some(Stderr::new())
  }
-```
-
+```markdown
 Now you should be able to compile and run the default Rust hello world program for your target and see it print to screen.
 
 ## Runtime
@@ -429,8 +420,7 @@ rustc-dep-of-std = [
 	"compiler_builtins",
 	"cfg-if/rustc-dep-of-std"
 ]
-```
-
+```markdown
 Do keep in mind that the same crate with different feature flags are seen as [**different crates** by the compiler](https://github.com/rust-lang/cargo/issues/2363). This means that if you any globals in the runtime crate and have a project that uses both stdlib and your runtime crate there will be two separate sets of those globals. One way to work around this is by giving these globals an explicit name with `#[export_name = "__rt_whatever"]` and weakly linking them with `#[linkage = "weak"]`.
 
 ## Troubleshooting

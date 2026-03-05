@@ -98,8 +98,7 @@ To attach a module you could do something like this:
 
 ```
     ./attachmod.py mymodule mykernelimage 1
-```
-
+```markdown
 Where 1 is a 32-bit integer value. I use the value one in the kernel code further down to
 determine if it is an ELF32 module and if so I load it into a newly created user address space.
 
@@ -202,8 +201,7 @@ To enumerate modules attached to the image:
 
 	for (m = kPkgGetFirstMod(); m; m = kPkgGetNextMod(m)) {
         }
-```
-
+```markdown
 ### Loading An Elf Module
 
 The code below is the absolute minimal needed to load an ELF32 into memory. It skips a lot of
@@ -229,8 +227,7 @@ To compile:
 ```
 arm-eabi-gcc -nostdlib -nostartfiles -ffreestanding -std=gnu99 main.c -o main 
 arm-eabi-ld main.o -o main -Ttext 0x80000000 -N
-```
-
+```cpp
 *For the -N flag. LD produces large files where the file offset of sections are equal to the virtual address. See <https://sourceware.org/ml/binutils/2009-04/msg00099.html>*
 
 #### Kernel Code
@@ -372,8 +369,7 @@ int kelfload(KTHREAD *th, uintptr addr, uintptr sz) {
         /* flush the TLB */
         asm("mcr p15, #0, r0, c8, c7, #0");
 }
-```
-
+```markdown
 Of course it is just minimal but it should be enough for you to get started with and improve it!
 
 ## Full Source

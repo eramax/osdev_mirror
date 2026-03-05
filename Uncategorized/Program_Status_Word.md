@@ -49,8 +49,7 @@ struct s390_psw {
     uint32_t flags;
     uint32_t address;
 } __attribute__((packed, aligned(8)));
-```
-
+```markdown
 ### Structure (z/Arch)
 
 ```cpp
@@ -60,8 +59,7 @@ struct s390x_psw {
     uint32_t hi_address;
     uint32_t lo_address;
 } __attribute__((packed, aligned(8)));
-```
-
+```markdown
 ### Portable PSW declaration
 
 ```markdown
@@ -85,8 +83,7 @@ const S390_PSW_DECL(
     0,
     S390_PSW_ENABLE_ARCHMODE | S390_PSW_ENABLE_MCI | S390_PSW_WAIT_STATE| S390_PSW_IO_INT | S390_PSW_DAT
 );
-```
-
+```markdown
 ### Service Interrupt handler
 
 ```asm

@@ -188,7 +188,7 @@ However, an implementation may require an IMPLEMENTATION DEFINED TLB invalidatio
 
 ### Image
 
-[![Smmu-transaction-flowchart.png](../../assets/images/Smmu-transaction-flowchart.png)](File/Smmu-transaction-flowchart.png)
+![![Smmu-transaction-flowchart.png](../../assets/images/Smmu-transaction-flowchart.png)](File/Smmu-transaction-flowchart.png)
 
 ### Synopsis:
 
@@ -217,7 +217,7 @@ Do not allow a single StreamID to map to multiple contexts. Multiple stream IDs 
 
 ### Flow for Translation-type scenarios
 
-[![Smmu-stage1-into-stage2-flowchart.png](../../assets/images/Smmu-stage1-into-stage2-flowchart.png)](File/Smmu-stage1-into-stage2-flowchart.png)
+![![Smmu-stage1-into-stage2-flowchart.png](../../assets/images/Smmu-stage1-into-stage2-flowchart.png)](File/Smmu-stage1-into-stage2-flowchart.png)
 
 ## Stream Mapping
 
@@ -239,7 +239,7 @@ The SMMU maintains its own TLB of translations to speed up client transactions. 
 
 Section 2.5: "Software must treat all TLB entries as being tagged with the input address. For other attributes [sic] TLB enteries are categorized so that the tagging applied to an entry depends on the translation regime. For a particular translation regime, a TLB entry must specify 'appropriate information' [sic], and certain conditions [sic] must be satisfied. For example, a non-secure stage 1 TLB entry must specify an ASID."
 
-[![Smmu-tlb-tagging.png](../../assets/images/Smmu-tlb-tagging.png)](File/Smmu-tlb-tagging.png)
+![![Smmu-tlb-tagging.png](../../assets/images/Smmu-tlb-tagging.png)](File/Smmu-tlb-tagging.png)
 
 ### TLB Prefetching behaviour
 

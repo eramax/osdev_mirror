@@ -33,8 +33,7 @@ The most familiar use of the preprocessor is to include header files (containing
 ```cpp
 #include <stdio.h>
 #include "myheader.h"
-```
-
+```markdown
 The effect is that the contents of the given header file are pasted into the source file. The *technical* difference between <> and "" is that the compiler is allowed to satisfy <> includes internally, i.e. without actually accessing any on-disk files of that name. None of the prominent compilers do this, to the knowledge of the author, but it has become common practice to use <> for system headers and "" for your own header files.
 
 Header files are searched for in a list of preconfigured directories (the *include path*). This list of include directories can be prepended to by the user (e.g. by using the "-I <directory>" option of [GCC](../../Development_Tools_&_Languages/Toolchain/GCC.md "GCC")).
@@ -49,8 +48,7 @@ The preprocessor can *define* tokens. It is good custom to write these tokens in
 
 ```
 #define MYTOKEN
-```
-
+```markdown
 Most compilers also allow the definition of preprocessor tokens on the command line, e.g. the "-D MYTOKEN" option for [GCC](../../Development_Tools_&_Languages/Toolchain/GCC.md "GCC").
 
 ## Conditional Compilation
@@ -69,8 +67,7 @@ The preprocessor can *conditionally* select which parts of source code to compil
 #else
 /* This source will be compiled */
 #endif
-```
-
+```markdown
 Note that such *#if* / *#ifdef* / *#ifndef* - *#endif* sections can be nested.
 
 ## Header Guards
@@ -88,8 +85,7 @@ The solution are *header guards*, a combination of conditional compilation and t
 /* declaractions here */
 
 #endif
-```
-
+```markdown
 ## Preprocessor Macros, pt. 2
 
 Preprocessor tokens can also be assigned a *value*.
@@ -115,16 +111,14 @@ The *#if* statement can be used to base conditional compilation on token values.
 #if OTHERTOKEN != 42
 /* Won't be compiled. */
 #endif
-```
-
+```cpp
 The *#if* directive also allows for a simple construct to disable a region of code without having to worry about nested */\* ... \*/* style comments:
 
 ```cpp
 #if 0
 /* disabled code */
 #endif
-```
-
+```markdown
 Such code can easily be re-enabled temporarily with no more effort than replacing the "0" with a "1". Source comments as to why you disabled code this way are in order.
 
 ## #undef

@@ -9,7 +9,7 @@ date: "10 July 2023, at 17:58."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 [Compilers](../../Uncategorized/Compiler.md "Compiler") are a very important piece of software in any Operating System Developer's toolkit. Without it, your code would only be code. You would have to write all executables by hand, or in assembly, and then assemble it. Compilers make this easy by allowing us to use a higher level language, such as [C](../../Development_Tools_&_Languages/Languages/C_2.md "C"), [C++](../../Development_Tools_&_Languages/Languages/C++_1.md "C++"), or [D](../../Uncategorized/D_1.md "D"), in traditionally lower level programming. For example, Operating System development (such as the first builds of unix and apple DOS) used to have to be written in Assembly, which isn't neccesarily very portable, but with the creation of languages such as C, you are able to program in higher level, human-readable code that can be ported to any operating system that has a c compiler for it. Today, we are going to learn how to write a dsl in the C programming language.
 

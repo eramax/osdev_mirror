@@ -584,8 +584,7 @@ void start() {
 	/* infinite loop */
 	for(;;);
 }
-```
-
+```markdown
 ### Linker Script (file: link.ld)
 
 This is saved in a file named *link.ld* which is referenced by the linker. QEMU loads the image to 0x10000, but on a real piece of hardware it might be different. This load position by QEMU may have something to do with the integrator-cp board, but I am not sure. Most ARM code is actually position independent code because the branch instructions do not address 32-bits and this is because of the 32-bit size of all instructions in ARM mode. But, when your code references symbols in the other sections it will use absolute addressing. It is possible in theory for GCC to emit position independent data references but I have found no standard option. I have heard of patches that add this ability to GCC, but just keep this in mind. I also yank out the text section in the build scripts below to make a flat binary and this is why I place everything into the text section.
@@ -600,8 +599,7 @@ SECTIONS
     .text : { *(.text*) *(.rodata*) *(.data*) *(.bss*)}
     _EOI = .;
 }
-```
-
+```markdown
 ### Compile And Link
 
 VERY IMPORTANT - I do not include linking with *LIBGCC* in this example because I know some of you may not be using a proper cross-compiler setup. BUT, you SHOULD link against *LIBGCC* because it is part of the GCC compiler. See [ARM Overview (Missing Division Functions / LIBGCC)](../../Architecture/ARM/ARM_Overview.md "ARM Overview") and also [Libgcc](../../Uncategorized/Libgcc.md "Libgcc").
@@ -612,8 +610,7 @@ VERY IMPORTANT - I do not include linking with *LIBGCC* in this example because 
 arm-eabi-gcc -s -I./inc -nostdlib -nostartfiles -ffreestanding -std=gnu99 -c *.c
 arm-eabi-ld -T link.ld -o __arm.bin *.o
 arm-eabi-objcopy -j .text -O binary __arm.bin arm.bin
-```
-
+```markdown
 ### Test
 
 ```

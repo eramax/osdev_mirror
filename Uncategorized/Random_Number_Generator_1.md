@@ -9,6 +9,6 @@ For those concerned about even power spectral density (aka white noise), it shou
 
 Here's a comparison of the frequency spectrum of glibc's rand() vs an LFSR:
 
-[![Rand spectrum.png](../assets/images/400px-Rand_spectrum.png)](../File/Rand_spectrum.png)
+![![Rand spectrum.png](../assets/images/400px-Rand_spectrum.png)](../File/Rand_spectrum.png)
 
 Retrieved from "<https://wiki.osdev.org/index.php?title=Talk:Random_Number_Generator&oldid=16614>"

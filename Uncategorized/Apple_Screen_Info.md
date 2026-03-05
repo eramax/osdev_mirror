@@ -19,8 +19,7 @@ typedef EFI_STATUS (EFIAPI *GetAppleScreenInfo)(APPLE_SCREEN_INFO_PROTOCOL *This
 struct _APPLE_SCREEN_INFO_PROTOCOL {
     GetAppleScreenInfo GetInfo;
 };
-```
-
+```markdown
 ### Detection
 
 ```cpp

@@ -140,8 +140,7 @@ In Standard (or Compatibility) mode, data is sent to the connected device by wri
  		Timer_Delay( 10 );
  	}
  }
-```
-
+```cpp
 Timer\_Delay() pauses processing for the specified number of milliseconds. inb() and outb() read and write a byte of data to/from the IO port. You can find the IO functions in the [Inline Assembly Examples page](../../Uncategorized/Examples_1.md "Inline Assembly/Examples").
 
 [**`lpthandler.tar:`** Code and binary for "LPT Handler for Windows"](http://devel.archefire.org/TextRecordings/lpthandler.tar)
@@ -150,7 +149,7 @@ Timer\_Delay() pauses processing for the specified number of milliseconds. inb()
 
 [**YouTube video:** Basics of Parallel Port Programming Under Windows, Part 2 of 2](https://www.youtube.com/watch?v=zAxeCLuWZCk)
 
-[![Win32 lpthandler exe 0000.jpg](../../assets/images/Win32_lpthandler_exe_0000.jpg)](File/Win32_lpthandler_exe_0000.jpg)
+![![Win32 lpthandler exe 0000.jpg](../../assets/images/Win32_lpthandler_exe_0000.jpg)](File/Win32_lpthandler_exe_0000.jpg)
 
 ```cpp
 /*

@@ -36,8 +36,7 @@ I make a few minor changes and one or two major changes. You can find the full s
 ```cpp
     git clone http://kmcg3413.net/armthin.git
     git checkout origin/bPHASE1
-```
-
+```markdown
 This should give you the source with all the changes below. If you have been following along from the previous pages then you will only have to cover these simple changes. If you are new then I recommend you start from [IRQ, Timer, And PIC](../../Hardware_&_Drivers/Timers/ARM_Integrator-CP_IRQTimerAndPIC.md "ARM Integrator-CP IRQTimerAndPIC").
 
 ### New Define For Timer Support
@@ -45,8 +44,7 @@ This should give you the source with all the changes below. If you have been fol
 ```cpp
 /* max number of ticks for a task */
 #define KTASKTICKS 10000
-```
-
+```markdown
 This sets the time in which threads are interrupted for a context switch. The lower the
 higher the frequency or maximum time a thread can execute.
 
@@ -101,8 +99,7 @@ void ll_rem(void **p, void *i) {
 		}
 	}
 }
-```
-
+```markdown
 ### Separate Scheduler Function
 
 I have added support for sleeping threads, and a wake up flag. This is by no means a correct design, but rather just a demonstration of how you could put threads to sleep and wake them up. It also supports a timeout which allows a thread to not only wake up with an external signal but also after a specified amount of time.
@@ -287,8 +284,7 @@ void ksched() {
 		//kprintf("CODE PAGE????\n");
 	}
 }
-```
-
+```markdown
 Here we have the basic save thread state and load thread state blocks. These possibly could be implemented in a much faster way, but I choose to avoid premature optimization for the sake of being straight forward. In the middle between the save and load state blocks you have the code to choose the next thread. In it's simplest form it simply grabs the next thread in the current process, and if no thread left it grabs the next process and the first thread. It continues this until it has a thread to run. In the form above it does the exact same except it checks if the thread is sleeping, then it checks the *timeout* (minimum time to sleep for) and if it is expired it sets the thread as awake and runs it. It also checks if any signal has been asserted to the thread and if so (and only if) then the thread is woken if it is sleeping. You might be wondering why I remove the wake signal (bit) only if the thread is sleeping. This has to do with my future design of the IPC for the system.
 
 ### Added Idle Thread And Kernel Thread
@@ -322,8 +318,7 @@ void kidle() {
 	}
 }
 The ''kidle'' immediantly yields. The scheduler could be coded differently where it only executes the ''kidle'' if there are no other threads to run, but I decided to keep it simple at this stage.
-```
-
+```markdown
 ### Creation Of Kernel And Idle Thread
 
 ```makefile
@@ -355,8 +350,7 @@ The ''kidle'' immediantly yields. The scheduler could be coded differently where
 	ks->idleth = th;
 	ks->idleproc = process;
         ....
-```
-
+```markdown
 Here both the kernel thread and *idle* thread are created under the same process. You could have created a separate process if you like.
 
 ### New Exception Handlers
@@ -484,8 +478,7 @@ void k_exphandler(uint32 lr, uint32 type) {
 	
 	return;
 }
-```
-
+```markdown
 The biggest difference here is the addition of systems call and the termination of a thread when it has an exception.
 
 ### Added memset
@@ -503,8 +496,7 @@ void memset(void *p, uint8 v, uintptr sz) {
 		_p[x] = v;
 	}
 }
-```
-
+```markdown
 ### Changes In kelfload
 
 ```makefile
@@ -584,8 +576,7 @@ int kelfload(KPROCESS *proc, uintptr addr, uintptr sz) {
         /* flush the TLB */
         asm("mcr p15, #0, r0, c8, c7, #0");
 }
-```
-
+```markdown
 Here we simple allocate memory for the sections and then copy them into memory. I switch address spaces and flush the TLB to make this easier to perform. It could be faster just to map the memory into kernel space and copy to it in certain situations, but I decided that this method was the simplest.
 
 ### Changed To Creation Of Process From Modules
@@ -609,8 +600,7 @@ Here we simple allocate memory for the sections and then copy them into memory. 
 		}
 	}
         .....
-```
-
+```markdown
 I simply changed from creating of a task to the creation of a process, and *kelfload* was changed to create a thread of the passed process instead of a task.
 
 ### SWI Exception Entry And Exit Changed
@@ -633,8 +623,7 @@ our new *sched()* function.
 	asm("msr spsr, r0"); \
 	asm("pop {r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12}"); \
 	asm("LDM sp!, {pc}^")
-```
-
+```markdown
 The *SWI* entry and exit assembly now saves everything the same way as the other exception handlers allowing the scheduler to be called to save the current thread and load the next meaning system calls can switch threads for *sleep* and *yield*.
 
 ### Added System Call Numbers
@@ -644,8 +633,7 @@ The *SWI* entry and exit assembly now saves everything the same way as the other
 #define KSWI_SLEEP				101
 #define KSWI_YEILD				102
 #define KSWI_GETTICKPERSECOND	103
-```
-
+```markdown
 ### New KPROCESS And Updated KTHREAD
 
 ```cpp
@@ -665,8 +653,7 @@ typedef struct _KPROCESS {
 	KVMMTABLE			vmm;
 	KTHREAD				*threads;
 } KPROCESS;
-```
-
+```asm
 The *KTHREAD* was updated with linked list fields added, *timeout*, and *flags*. The *KPROCESS* is new and was added to provide a process like structure to tasking. The *vmm* field was moved from the thread structure to the process structure since all threads share the same
 address space.
 
@@ -695,8 +682,7 @@ address space.
  	/* virtual memory management */
  	KVMMTABLE		vmm;			/* kernel virtual memory map */
  	uint32			vmm_ucte;		/* unused coarse table entries */
-```
-
+```markdown
 The old thread/task structures removed and the new field added. A pointer to the first process entry (linked list) was added, and a pointer to the current process and thread.
 
 ### Second Module Added
@@ -714,8 +700,7 @@ int _start(unsigned int *smmio) {
 	}
 	return 0;
 }
-```
-
+```markdown
 ### First Module
 
 This module demonstrates going to sleep.
@@ -749,8 +734,7 @@ int _start(unsigned int *smmio) {
 	}
 	return 0;
 }
-```
-
+```markdown
 This module demonstrates going to sleep instead of busy looping which wastes CPU that could be used for another thread.
 
 ### Change In Timer Initialization

@@ -120,8 +120,7 @@ menuentry "OS Name" {
    multiboot /boot/kernel-file
    boot
 }
-```
-
+```markdown
 That's basically it. Copy these files to a disk image, pop it in an emulator, and you're done!
 
 Double check that you put the brace on the same line of "menuentry". It can't be on a new line. This is not C.
@@ -138,8 +137,7 @@ Putting GRUB 2 on a bootable USB storage device is a nice way to experiment with
 
 ```
 sudo mkfs.vfat -F 32 -n YourLabel -I /dev/sdX
-```
-
+```clojure
 (where sdX is your USB device)
 
 The "-I" option is needed because we are targeting a partition-less device
@@ -150,8 +148,7 @@ The "-I" option is needed because we are targeting a partition-less device
 
 ```
 sudo grub-install --root-directory=/media/YourLabel --no-floppy --recheck --force /dev/sdX
-```
-
+```markdown
 It is important to do this as root (or sudo), else the generated device.map listing available boot devices can be empty.
 /media/YourLabel is the mount point under Fedora 16, it may be different for other distributions.
 
@@ -214,8 +211,7 @@ Syncing disks.
 ```bash
 $ sudo losetup /dev/loop0 disk.img
 $ sudo losetup /dev/loop1 disk.img -o 1048576
-```
-
+```cpp
 *-o* option defines offset from start of the file. Number *1048576* is actually *1024^2 = 1MB* and that's the start of your partition.
 
 4. Format your partition
@@ -241,8 +237,7 @@ Note that if you tried to mount your first loop device which doesn't have any of
 
 ```
 sudo grub-install --root-directory=/mnt --no-floppy --modules="normal part_msdos ext2 multiboot biosdev" /dev/loop0
-```
-
+```cpp
 If you mistyped */dev/loop1* (pointing on your partition) instead of */dev/loop0* (pointing on your MBR), you would receive message that *grub-install* can't use 'embedding' (because there's no space for it) and that it would like to use 'block lists', which are not recomended.
 
 Don't forget to flush the filesystem buffers when manipulating with files on mounted disk image. On a Unix-like system, this can be simply done by executing the sync program in your shell.
@@ -326,8 +321,7 @@ hdiutil attach disk.img
 
 grub-install --modules="part_msdos biosdisk fat multiboot configfile" --root-directory="/Volumes/NO NAME" disk.img
 Installation finished. No error reported.
-```
-
+```markdown
 And there it is! You know have a disk.img, that will have GRUB 2 installed, ready to go. It should be mountable in OS X simply by double clicking (or with the mount command).
 Enjoy!
 
@@ -337,8 +331,7 @@ Whatever device you are using, you may want to have a PC partition table and cre
 
 ```
 --modules="part_msdos"
-```
-
+```markdown
 In general, if GRUB 2 happens to fail to do what you want and you suspect that it needs some missing functionality, just try to add a module name you believe has the functionality you need to the --modules argument. The module files generally are in /boot/grub/i386-pc/.
 
 ## Multiboot
@@ -368,8 +361,7 @@ The installation of GRUB 2 on OS X is a little tricky. The latest released versi
 
 ```cpp
 git clone git://git.savannah.gnu.org/grub.git
-```
-
+```clojure
 (This was tested on revision: 77063f4cb672f423272db7e21ca448cf3de98dcf)
 
 **2.** A tool named **objconv** is required, get it from:
@@ -387,8 +379,7 @@ Download sources, compile (see website for details) and make available in your P
 ```
 ../grub/configure --disable-werror TARGET_CC=i386-elf-gcc TARGET_OBJCOPY=i386-elf-objcopy \
 TARGET_STRIP=i386-elf-strip TARGET_NM=i386-elf-nm TARGET_RANLIB=i386-elf-ranlib --target=i386-elf
-```
-
+```markdown
 **5.** Run "make" and "make install"
 
 Now you have a working GRUB 2 that has the required files to build an image that boots on i386 platforms.
@@ -407,8 +398,7 @@ After completing the build, GRUB refused to do anything as it was missing a font
 
 ```asm
 bin/grub-mkfont -o share/grub/unicode.pf2 /usr/share/fonts/truetype/unifont/unifont.ttf
-```
-
+```markdown
 GRUB might warn you about share/locale/ missing. To solution is to create the missing directory.
 
 ### Building a GRUB UEFI binary (BOOTX64.EFI)
@@ -441,8 +431,7 @@ Finally, all that's left is to create the binary. Note that you have to specify 
 
 ```asm
 bin/grub-mkstandalone -O x86_64-efi -o BOOTX64.EFI "boot/grub/grub.cfg=build/grub.cfg"
-```
-
+```markdown
 ### Blessing the binary on macOS
 
 Macs require bootable binaries to be 'blessed' by a utility:

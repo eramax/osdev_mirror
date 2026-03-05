@@ -86,8 +86,7 @@ Also, if you simply read the X- or Y-Axis Movement Value fields you will get an 
 	rel_x = d - ((state << 4) & 0x100)
 	d = third_byte
 	rel_y = d - ((state << 3) & 0x100)
-```
-
+```markdown
 The pseudo code above will cause *((state << 4) & 0x100)* to equal *0x100* only if the signed bit (9'th bit stored in the first byte) is set. If the 9'th bit is set then the value is deemed negative, but the value in *second\_byte* is not stored in one or two's complement form. It is instead stored as a positive 8-bit value. So, if *second\_byte* is say a *2* then it will become *2 minus 0* since the negative (9'th bit) is off. But, if it is on then it will become *2 minus 0x100* which will produce the twos complement, or *-2*. It will also cause the register to be correctly sign extended no matter its size.
 
 ### Set Sample Rate Example
@@ -103,8 +102,7 @@ outb(0xD4, 0x64);                    // tell the controller to address the mouse
 outb(100, 0x60);                     // write the parameter to the controller's data port
 while(!(inb(0x64) & 1) asm("pause"); // wait until we can read
 ack = inb(0x60);                     // read back acknowledge. This should be 0xFA
-```
-
+```markdown
 ## Mouse Extensions
 
 Here, an example of mouse that supports extensions. To maintain backwards compatibility

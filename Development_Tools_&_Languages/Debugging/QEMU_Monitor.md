@@ -65,8 +65,7 @@ To inspect an instruction at a certain memory location use `i` instead. The form
 ```yaml
 (qemu) x/i 0x7C00
 0x00007c00:  mov    %dl,(%esi)
-```
-
+```markdown
 **Note:** `x` normally inspects a virtual or linear addresses. In case paging is set up, `xp` can be used to assure to display the physical address.
 
 ### Read I/O ports

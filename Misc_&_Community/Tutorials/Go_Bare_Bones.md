@@ -9,7 +9,7 @@ date: "10 February 2025, at 07:42."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 In this tutorial you'll learn how to get started using the Go language to write your own OS. It will be an example of how to create a very minimal system to get text on the screen. It's in no way an example of how you should organize or structure your project.
 
@@ -150,8 +150,7 @@ You can then assemble boot.s using:
 
 ```
 i686-elf-as boot.s -o boot.o
-```
-
+```markdown
 ## Writing the Terminal package in Go
 
 :   *Please read [Printing to Screen](../../Uncategorized/Printing_to_Screen.md "Printing to Screen") to understand what this code does.*
@@ -259,8 +258,7 @@ Compile using:
 
 ```
 i686-elf-gccgo -static -Werror -nostdlib -nostartfiles -nodefaultlibs -c terminal.go -o terminal.go.o
-```
-
+```markdown
 ## How imported packages are found
 
 When you import a package with gccgo it will look for the import data in the following files and will use the first one it finds.
@@ -274,8 +272,7 @@ A .gox file contains just the import data. If you wanted to extract it from our 
 
 ```
 i686-elf-objcopy -j .go_export terminal.go.o terminal.gox
-```
-
+```markdown
 ## Writing a kernel in Go
 
 Now we create the file kernel.go that contains the Main() function called from our bootstrap assembly we've already created and compiled above. It will import the terminal package we also created & compiled. Then we use that package to print text to the screen.
@@ -305,8 +302,7 @@ Compile using:
 
 ```
 i686-elf-gccgo -static -Werror -nostdlib -nostartfiles -nodefaultlibs -c kernel.go -o kernel.go.o
-```
-
+```markdown
 ## Linking the Kernel
 
 Now we create the file linker.ld which will be used as instructions to link the object files we have into the final kernel program, usable by the bootloader.
@@ -362,8 +358,7 @@ You can link your kernel using:
 
 ```
 i686-elf-gcc -T linker.ld -o myos.bin -ffreestanding -O2 -nostdlib boot.o terminal.go.o kernel.go.o -lgcc
-```
-
+```markdown
 The file myos.bin is now your kernel. Note that we are linking against [libgcc](../../Uncategorized/Libgcc.md "Libgcc"), which implements various routines that your cross-compiler depends on. Leaving it out will give you problems in the future.
 
 ## Testing your operating system (QEMU)

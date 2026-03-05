@@ -249,8 +249,7 @@ From an inode address (remember that they start at 1), we can determine which gr
 
 ```asm
   block group = (inode – 1) / INODES_PER_GROUP
-```
-
+```rust
 where INODES\_PER\_GROUP is a field in the Superblock
 
 ### Finding an inode inside of a Block Group
@@ -259,8 +258,7 @@ Once we know which group an inode resides in, we can look up the actual inode by
 
 ```sql
   index = (inode – 1) % INODES_PER_GROUP
-```
-
+```cpp
 where % denotes the [Modulo operation](https://en.wikipedia.org/wiki/Modulo_operation) and INODES\_PER\_GROUP is a field in the Superblock (the same field which was used to determine which block group the inode belongs to).
 
 Next, we have to determine which block contains our inode. This is achieved from:

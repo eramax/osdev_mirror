@@ -20,8 +20,7 @@ Manual:Language - or similitar technics? It surely won't work! You **must** use 
 
 ```asm
 int printf(const char *format, ...);
-```
-
+```markdown
 Have you seen the other members of the *printf()* family? They're
 
 * *printf()*: Write formatted data to **stdout**
@@ -61,8 +60,7 @@ struct Stream {
     char *buf;
     pfnStreamWriteBuf pfn_write_all;
 };
-```
-
+```markdown
 ## Implementation
 
 This is a not a tutorial, it aims only to guide you through creating your own format or implementing an existing one.

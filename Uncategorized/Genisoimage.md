@@ -182,8 +182,7 @@ as /tmp/youriso.iso:
 ```bash
 $prog -U -b boot.img -hide boot.img \
       -V "Your Name..." -iso-level 3 -o /tmp/youriso.iso /tmp/deploy
-```
-
+```cpp
 Note that the ISOPATH for option **-b** is relative to the
 root directory of the ISO filesystem. By providing the floppy image
 as /tmp/deploy/boot.img you managed to let it appear in the ISO

@@ -5,7 +5,7 @@ date: "10 June 2025, at 01:11."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../assets/images/Difficulty_2.png) Medium |
 
 |  |  |
 | --- | --- |
@@ -69,8 +69,7 @@ The variable endkernel will be declared in the kernel as:
 
 ```cpp
 extern uint32_t endkernel;
-```
-
+```elixir
 The variable itself has no value, it is the address of the variable that we are using. endkernel will be used to calculate the address of the first page frame
 after the kernel. The code for searching through the array is also very simple:
 

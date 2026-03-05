@@ -5,7 +5,7 @@ date: "14 January 2026, at 19:30."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 | [Kernel Designs](Kernels.md "Kernels") |
 | --- |
@@ -71,8 +71,7 @@ _start:
 
     push ebx                         ; Push pointer to multiboot info structure
     call lmain
-```
-
+```cpp
 ### Loader
 
 The loader must now set up its own **32-bit** [GDT](../../Architecture/x86/Global_Descriptor_Table.md "Global Descriptor Table") and parse the multiboot structure given to it by the bootstrap.  
@@ -152,8 +151,7 @@ We do this by putting 2 assembly functions at the end of the lmain function
                setup_longmode();                                                                                    /* Set up long mode and jump to the kernel code */
                enter_kernel(kentry, (uint32_t) mb_info);
        }
-```
-
+```markdown
 ### Setting up long mode
 
 Before we even look at switching to long mode, we must make sure that it is available on the current CPU.
@@ -198,8 +196,7 @@ enter_kernel:
 section .data
 k_ptr:
     dd  0
-```
-
+```markdown
 ### Compiling and linking the loader
 
 The loader must be compiled and linked as a 32-bit ELF file with the Multiboot header within the first 8 kB (See [Bare Bones](../../Misc_&_Community/Tutorials/Bare_Bones.md "Bare Bones") Tutorial to see how to do this)
@@ -224,8 +221,7 @@ menuentry "Kernel" {
 
     // More modules may be added here in the form 'module <path> "<cmdline>"'
 }
-```
-
+```makefile
 Note: if you are using Multiboot 2, replace the above multiboot/module lines with multiboot2/module2
 
 To build it:

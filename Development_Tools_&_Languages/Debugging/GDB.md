@@ -42,8 +42,7 @@ Implement the above functions in your kernel, include the gdb-stub.c in the comp
    set_debug_traps();   /*setup exception handlers*/
    kprintf("Waiting for GDB(0x%X) : ", sys_gdb_port );
    __asm__("int3");   /*break point exception to sync with GDB host*/
-```
-
+```markdown
 Now start your test machine and your kernel will wait for a GDB host connection.
 
 ### Using Emulator Stubs
@@ -66,8 +65,7 @@ $ gdb YOUR-KERNEL
 Remote debugging using :1234
 0x0000fff0 in ?? ()
 (gdb)
-```
-
+```markdown
 If you are debugging a kernel running on a real machine then use *target remote /dev/tty2* instead of the network port.
 
 If it prompts you after the "target remote" line asking whether to kill a program that is already being debugged answer "n".

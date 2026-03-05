@@ -9,7 +9,7 @@ date: "12 July 2022, at 18:31."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 In this tutorial, developers will create a hard drive or ISO image containing a bare bones UEFI application for the x86-64 platform.
 
@@ -57,16 +57,14 @@ autoreconf
 ./configure
 make
 sudo make install
-```
-
+```markdown
 ## Testing the emulator
 
 Now is a good time to check the emulator is working successfully with the OVMF firmware.
 
 ```
 qemu-system-x86_64 -L OVMF_dir/ -pflash OVMF.fd
-```
-
+```markdown
 should launch qemu and launch a UEFI shell prompt.
 
 ## Preparing the files
@@ -108,8 +106,7 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 
     return Status;
 }
-```
-
+```markdown
 ### gnu-efi/lib/data.c
 
 Developers will also need bring in the data.c file from the gnu-efi distribution, as this contains many predefined GUIDs for the various UEFI services. To avoid bloat and unnecessary dependencies on the rest of gnu-efi, it will need to be edited to remove the references to 'LibStubStriCmp', 'LibStubMetaiMatch', and 'LibStubStrLwrUpr' (simply set all the members of the LibStubUnicodeInterface structure be NULL).
@@ -128,8 +125,7 @@ x86_64-w64-mingw32-gcc -ffreestanding -Ipath/to/gnu-efi/inc -Ipath/to/gnu-efi/in
 x86_64-w64-mingw32-gcc -ffreestanding -Ipath/to/gnu-efi/inc -Ipath/to/gnu-efi/inc/x86_64 -Ipath/to/gnu-efi/inc/protocol -c -o data.o path/to/gnu-efi/lib/data.c
 # link: (flags before -o become LDFLAGS in the Makefile)
 x86_64-w64-mingw32-gcc -nostdlib -Wl,-dll -shared -Wl,--subsystem,10 -e efi_main -o BOOTX64.EFI hello.o data.o
-```
-
+```markdown
 Note here that '--subsystem 10' specifies an EFI application for ld.
 
 ### Under LLVM/clang
@@ -150,8 +146,7 @@ LDFLAGS='-target x86_64-unknown-windows
 clang $CFLAGS -c -o hello.o hello.c
 clang $CFLAGS -c -o data.o path/to/gnu-efi/lib/data.c
 clang $LDFLAGS -o BOOTX64.EFI hello.o data.o
-```
-
+```cpp
 Passing '--target x86\_64-unknown-windows' to clang tells it to compile for x86\_64 "Windows". This is quite not the same as 64-bit UEFI PE yet, but as before the "freestanding" part makes it a good kernel image. An example of this toolchain is found in the [c-efi](https://github.com/c-util/c-efi) project.
 
 Note the '-mno-red-zone' part used here as well -- it is a [bad idea](https://stackoverflow.com/questions/25787408/why-cant-kernel-code-use-a-red-zone) to use a red zone for kernel code if interrupts are to be implemented. It should be done with GCC as well, but read [Libgcc without red zone](../../Uncategorized/Libgcc_without_red_zone.md "Libgcc without red zone") for the extra work needed to be done.
@@ -168,16 +163,14 @@ mformat -i fat.img -f 1440 ::
 mmd -i fat.img ::/EFI
 mmd -i fat.img ::/EFI/BOOT
 mcopy -i fat.img BOOTX64.EFI ::/EFI/BOOT
-```
-
+```markdown
 ### Running as a USB stick image
 
 The FAT image can either be written directly to a USB stick and used in in a UEFI machine, or it can be run directly in QEMU:
 
 ```
 qemu-system-x86_64 -L OVMF_dir/ -pflash OVMF.fd -usb -usbdevice disk::fat.img
-```
-
+```markdown
 ### Creating and running the HD image
 
 The HD image is a disk image in the [GPT](../../Uncategorized/GPT.md "GPT") format, with the FAT image specially identified as a 'EFI System Partition'.
@@ -185,8 +178,7 @@ The HD image is a disk image in the [GPT](../../Uncategorized/GPT.md "GPT") form
 ```
 mkgpt -o hdimage.bin --image-size 4096 --part fat.img --type system
 qemu-system-x86_64 -L OVMF_dir/ -pflash OVMF.fd -hda hdimage.bin
-```
-
+```markdown
 ### Creating and running the CD image
 
 The ISO image is a standard ISO9660 image which contains the FAT image as a file. A special El Torito option (-e) then points EFI aware systems to this image to be loaded. The CD image can either be burned to a CD and ran in a UEFI machine, or run directly in QEMU:

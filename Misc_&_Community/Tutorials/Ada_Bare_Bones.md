@@ -91,8 +91,7 @@ do
 	cp "${system_compiler_dir}/adainclude/$f" "${rts_dir}/src/"
 	ln -s "${rts_dir}/src/$f" "${rts_dir}/rts/boards/i386/adainclude/$f"
 done
-```
-
+```markdown
 ## Files
 
 ### gnat.adc
@@ -108,8 +107,7 @@ Additionally, it is possible to apply additional global configuration files by a
       --  ...
       for Global_Configuration_Pragmas use "kernel.adc";
    end Builder;
-```
-
+```cpp
 It is also possible to instruct the compiler to apply additional files containing configuration pragmas to the current compilation using the switch -gnatec=path on the command line. These configuration pragmas are applied in addition to those found in gnat.adc, if it is present.
 More information on configuration files can be found in the GNAT documentation: [[2]](https://gcc.gnu.org/onlinedocs/gnat_ugn/Handling-of-Configuration-Pragmas.html)
 
@@ -158,8 +156,7 @@ Passing the -r flag to the binder instructs it to emit a list of further restric
    package Binder is
       for Default_Switches ("Ada") use ("-r");
    end Binder;
-```
-
+```rust
 ### system.ads
 
 Every Ada program must have access to the System package, this essentially tells the compiler what kind of hardware we are building for, therefore there will be 1 system.ads file per architecture your kernel supports.
@@ -184,8 +181,7 @@ Also, add the following line in the private part of the package:
 private
 
    Run_Time_Name : constant String := "Bare Bones Run Time";
-```
-
+```sql
 According to targparm.ads, it must be the first thing after the private keyword. It should also show up in error messages in parentheses, but I've not managed to get it to show up thus far. This is useful as it should show you which RTS you are currently using, just in case you configure your build incorrectly.
 
 ### Last chance handler
@@ -204,8 +200,7 @@ with System;
 procedure Last_Chance_Handler
   (Source_Location : System.Address; Line : Integer);
 pragma Export (C, Last_Chance_Handler, "__gnat_last_chance_handler");
-```
-
+```markdown
 #### last\_chance\_handler.adb
 
 ```ada
@@ -218,8 +213,7 @@ begin
       null;
    end loop;
 end Last_Chance_Handler;
-```
-
+```sql
 The contents of the Last\_Chance\_Handler procedure will need to be tailored to the specific platform of the kernel. Typically this procedure will dump information regarding the exception to output media such as a [serial port](../../Hardware_&_Drivers/Other_Hardware/Serial_Ports.md "Serial Ports").
 
 ### Compiling the runtime
@@ -273,8 +267,7 @@ Now compile with the following command:
 
 ```
 gprbuild -XBoard=pc -Pgnat.gpr
-```
-
+```markdown
 Inside rts/boards/i386/adainclude/ the RTS sources should be symbolically linked along with the custom last\_chance\_hander and system files. Inside rts/boards/i386/adalib/ there should be the libgnat-4.6.a file as well as \*.ali matching the source files, which are required by GNAT.
 
 *Note: Please note that the above lib might need it's name changed as some OSes might have built libgnat with a version number different to the one used here. The system libnat version may be libgnat-4.4.a and GNAT will expect to find that, so change the name in the GPR file accordingly.*
@@ -336,8 +329,7 @@ hang:
                                         # HLT is in a loop just in case a single HLT instruction fails to execute
                                         # for some reason, (such as in the case of an NMI).
     jmp   hang
-```
-
+```markdown
 ### multiboot.ads
 
 I won't show the source to this package as I have made it more Ada-like and it's quite large, so I will link to the current versions, [multiboot.ads](https://github.com/Lucretia/bare_bones/blob/master/src/pc/multiboot.ads) and [multiboot.adb](https://github.com/Lucretia/bare_bones/blob/master/src/pc/multiboot.adb).
@@ -469,8 +461,7 @@ package Console is
 
    procedure Clear (Background : in Background_Colour := Black);
 end Console;
-```
-
+```markdown
 #### console.adb
 
 ```ada
@@ -512,8 +503,7 @@ package body Console is
       end loop;
    end Clear;
 end Console;
-```
-
+```markdown
 ### bare\_bones.adb
 
 This is platform independent and therefore goes into the src directory.
@@ -530,8 +520,7 @@ begin
         Screen_Height_Range'First);
 end Bare_Bones;
 pragma No_Return (Bare_Bones);
-```
-
+```markdown
 ### linker.ld
 
 This is a PC specific script so goes into the src/pc directory.
@@ -572,8 +561,7 @@ SECTIONS
     }
     end = .; _end = .; __end = .;
 }
-```
-
+```markdown
 ### makefile
 
 Place this file in the root directory.
@@ -606,8 +594,7 @@ obj/startup.o: src/$(BOARD)/startup.s
 
 clean:
 	-rm obj/* *~ bare_bones
-```
-
+```markdown
 ### bare\_bones.gpr
 
 Place this file in the root directory.
@@ -667,8 +654,7 @@ project Bare_Bones is
           "-T../src/" & Board & "/linker.ld", "-v");
    end Linker;
 end Bare_Bones;
-```
-
+```markdown
 ## Raspberry Pi
 
 ### Boot process
@@ -695,8 +681,7 @@ git clone git://github.com/gonzoua/u-boot-pi.git
 
 cd u-boot-pi
 make rpi_b_config
-```
-
+```markdown
 ## Testing
 
 Make sure you have built the RTS above before this next stage otherwise you won't be able to compile the kernel.

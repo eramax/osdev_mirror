@@ -85,8 +85,7 @@ Here -d means print debug messages. The -s tells FUSE to use single thread, and 
 
 ```
 fusermount -u somedir
-```
-
+```markdown
 ### Adding File Stats
 
 First and most important part of the file system driver is to get the attributes of a file (or directory). This hook is called when the user opens the file, lists a directory or calls stat(). It receives a path and an empty stat buffer which you have to fill in according to your file system. If everything was ok, the function returns 0, otherwise a **negative** errno, like "return -ENOENT;".
@@ -119,8 +118,7 @@ Of course, we have to tell FUSE that we have implemented a hook by adding it to 
 static struct fuse_operations myfs_ops = {
   .getattr = myfs_getattr
 };
-```
-
+```markdown
 ### Add Directory Listings
 
 Very similar to the first hook, but this time we got a function as argument:
@@ -133,8 +131,7 @@ int myfs_readdir(const char *path, void *buffer, fuse_fill_dir_t filler, off_t o
   filler(buffer, "abc.txt", NULL, 0); // any filename at path in your image
   return 0;
 }
-```
-
+```rust
 If you also implement the "opendir" hook, then *fi->fh* will hold the file handle for the opened directory, and you have to read the entry at *offset*. Otherwise you have to use the *path* argument to get the directory entries in that directory.
 
 Of course, we have to tell FUSE that we have implemented a hook by adding it to myfs\_opts:

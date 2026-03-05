@@ -80,8 +80,7 @@ Also, in most assembly languages, a function or variable that it to be exported 
 ```python
 global foo
 global frotz
-```
-
+```markdown
 ## Name Mangling
 
 In some object formats ([a.out](../Architecture/x86/A.out.md "A.out")), the name of a C function is automagically mangled by prepending it with an underscore ("\_"). Thus, to call a C function foo() in assembly with such a format, you must define it as extern \_foo instead of extern foo. This requirement does not apply to most modern formats such as [COFF](../Development_Tools_&_Languages/Formats/COFF.md "COFF"), [PE](../Development_Tools_&_Languages/Formats/PE.md "PE"), and [ELF](../Development_Tools_&_Languages/Formats/ELF.md "ELF").
@@ -104,8 +103,7 @@ push edx   ; high 32-bit of quux
 push bl    ; baz
 push ecx   ; bar
 call foo
-```
-
+```markdown
 ## Accessing Function Arguments
 
 In the GCC/x86 C calling convention, the first thing any function that accepts formal arguments should do is push the value of EBP (the frame base pointer of the calling function), then copy the value of ESP to EBP. This sets the function's own frame pointer, which is used to track both the arguments and (in C, or in any properly reentrant assembly code) the local variables.

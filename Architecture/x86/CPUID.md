@@ -39,8 +39,7 @@ This assembly routine checks if CPUID is supported:
     popfd                                ;Restore original EFLAGS
     and eax,0x00200000                   ;eax = zero if ID bit can't be changed, else non-zero
     ret
-```
-
+```markdown
 Note 1: There are some old CPUs where CPUID is supported but the ID bit in EFLAGS is not (NexGen). There are also CPUs that support CPUID if and only if it has to be enabled first (Cyrix M1).
 
 Note 2: You can simply attempt to execute the CPUID instruction and see if you get an invalid opcode exception. This avoids problems with CPUs that do support CPUID but don't support the ID bit in EFLAGS; and is likely to be faster for CPUs that do support CPUID (and slower for CPUs that don't).
@@ -52,8 +51,7 @@ The idea of the CPUID instruction is that you can call it with different values 
 ```asm
 mov eax, 0x0
 cpuid
-```
-
+```markdown
 There are differences between AMD and Intel. According to the Intel CPUID application note, we should first check the Vendor ID String for "GenuineIntel" before taking out information, such as the Processor Signature, Processor Feature Flags, etc.
 
 ### CPU Vendor ID String
@@ -104,8 +102,7 @@ EDX = 'I' 'e' 'n' 'i'
 ECX = 'l' 'e' 't' 'n' 
  
  Where, MSB stands for "Most Significant Byte" and LSB is the "Least Significant Byte".
-```
-
+```markdown
 Also, EAX is set to the maximum EAX value supported for CPUID calls, as not all queries are supported on all processors.
 
 ### CPU Features
@@ -179,8 +176,7 @@ enum {
     CPUID_FEAT_EDX_IA64         = 1 << 30,
     CPUID_FEAT_EDX_PBE          = 1 << 31
 };
-```
-
+```markdown
 ## Using CPUID from GCC
 
 Alternatively, one can use the \_\_get\_cpuid function that comes with GCC. To use this function, include <cpuid.h>.

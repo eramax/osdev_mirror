@@ -62,8 +62,7 @@ struct ACPISDTHeader {
   uint32_t CreatorID;
   uint32_t CreatorRevision;
 };
-```
-
+```markdown
 ### Header fields
 
 #### Signature
@@ -90,8 +89,7 @@ bool doChecksum(ACPISDTHeader *tableHeader)
 
     return sum == 0;
 }
-```
-
+```markdown
 ### Other fields
 
 The XSDT contains pointers to other tables:
@@ -101,8 +99,7 @@ struct XSDT {
   struct ACPISDTHeader h;
   uint64_t PointerToOtherSDT[(h.Length - sizeof(h)) / 8];
 };
-```
-
+```markdown
 **Important**: Note that the 'PointerToOtherSDT' field as defined above should be aligned to a 4-byte boundary and not the default 8-byte alignment for a uint64\_t.
 The offset to the first pointer from the beginning of the XSDT table is 36 bytes.
 

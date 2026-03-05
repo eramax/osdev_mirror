@@ -9,7 +9,7 @@ date: "30 April 2025, at 03:46."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 | [Executable Formats](../../Development_Tools_&_Languages/Formats/Executable_Formats.md "Executable Formats") |
 | --- |
@@ -54,8 +54,7 @@ typedef uint32_t Elf32_Off;	    // Unsigned offset
 typedef uint32_t Elf32_Addr;	// Unsigned address
 typedef uint32_t Elf32_Word;	// Unsigned int
 typedef int32_t  Elf32_Sword;	// Signed int
-```
-
+```markdown
 The ELF file format is made to function on a number of different architectures, many of which support different data widths. For support across multiple machine types, the ELF format provides a set of guidelines for fixed width types that make up the layout of the section and data represented within object files. You may choose to name your types differently or use types defined in stdint.h directly, but they should conform to those shown above.
 
 ## The ELF Header
@@ -119,8 +118,7 @@ enum Elf_Type {
 
 # define EM_386		(3)  // x86 Machine Type
 # define EV_CURRENT	(1)  // ELF Current Version
-```
-
+```markdown
 The file header also provides information about the machine type and file type. Once again, only the relevant definitions have been included above.
 
 ### Checking the ELF Header
@@ -180,8 +178,7 @@ bool elf_check_supported(Elf32_Ehdr *hdr) {
 	}
 	return true;
 }
-```
-
+```markdown
 The next step to loading an ELF object is to check that the file in question is intended to run on the machine that has loaded it. Again, the ELF header provides the necessary information about the file's intended target. The code above assumes that you have implemented a function called **elf\_check\_file**() (or used the one provided above), and that the local machine is i386, little-endian and 32-bit. It also only allows for executable and relocatable files to be loaded, although this can be changed as necessary.
 
 #### Loading the ELF File
@@ -218,8 +215,7 @@ void *elf_load_file(void *file) {
 	}
 	return NULL;
 }
-```
-
+```markdown
 ## The ELF Section Header
 
 The ELF format defines a lot of different types of section and their relevant headers, not all of which are present in every file, and there's no guarantee on which order they appear in. Thus, in order to parse and process these sections the format also defines section headers, which contain information such as section names, sizes, locations and other relevant information. The list of all the section headers in an ELF image is referred to as the section header table.
@@ -259,8 +255,7 @@ enum ShT_Attributes {
 	SHF_WRITE	= 0x01, // Writable section
 	SHF_ALLOC	= 0x02  // Exists in memory
 };
-```
-
+```markdown
 Above are a number of constants that are relevant to the tutorial (a good deal more exist). The enumeration **ShT\_Types** defines a number of different types of sections, which correspond to values stored in the field **sh\_type** in the section header. Similarly, **ShT\_Attributes** corresponds to the field **sh\_flags**, but are bit flags rather than stand-alone values.
 
 ### Accessing Section Headers
@@ -275,8 +270,7 @@ static inline Elf32_Shdr *elf_sheader(Elf32_Ehdr *hdr) {
 static inline Elf32_Shdr *elf_section(Elf32_Ehdr *hdr, int idx) {
 	return &elf_sheader(hdr)[idx];
 }
-```
-
+```markdown
 The two methods above provide convenient access to section headers on a by-index basis using the principles noted above, and they will be used frequently in the example code that follows.
 
 ### Section Names
@@ -301,8 +295,7 @@ static inline char *elf_lookup_string(Elf32_Ehdr *hdr, int offset) {
 	if(strtab == NULL) return NULL;
 	return strtab + offset;
 }
-```
-
+```markdown
 Note that before you attempt to access the name of a section, you should first check that the section has a name (the offset given by sh\_name is not equal to **SHN\_UNDEF**).
 
 ## ELF Sections
@@ -341,8 +334,7 @@ enum StT_Types {
 	STT_OBJECT		= 1, // Variables, arrays, etc.
 	STT_FUNC		= 2  // Methods or functions
 };
-```
-
+```markdown
 As mentioned above, **st\_info** contains both the symbol type and biding, so the 2 macros above provide access to the individual values. The enumeration **StT\_Types** provides a number of possible symbol types, and **StB\_Bindings** provides possible symbol bindings.
 
 #### Accessing the Value of a Symbol
@@ -401,8 +393,7 @@ If the section to which the symbol is relative (given by **st\_shndx**) is equal
 		return (int)hdr + symbol->st_value + target->sh_offset;
 	}
 }
-```
-
+```markdown
 If the value of **sh\_ndx** is equal to **SHN\_ABS**, the symbol's value is absolute and is returned immediately. If **sh\_ndx** doesn't contain a special value, that means the symbol is defined in the local ELF object. Since the value given by **sh\_value** is relative to a section defined **sh\_ndx**, the relevant section header entry is accessed, and the symbol's address is computed by adding the address of the file in memory to the symbol's value with its section offset.
 
 ### The String Table
@@ -444,8 +435,7 @@ static int elf_load_stage1(Elf32_Ehdr *hdr) {
 	}
 	return 0;
 }
-```
-
+```markdown
 The example above allocates as much memory as necessary for the section, described by the **sh\_size** field of the section's header. Although the function in the example only seeks out sections that needs to be allocated, it can be modified to perform other operation that should be performed early on into the loading process.
 
 ### Relocation Sections
@@ -478,8 +468,7 @@ enum RtT_Types {
 	R_386_32		= 1, // Symbol + Offset
 	R_386_PC32		= 2  // Symbol + Offset - Section Offset
 };
-```
-
+```markdown
 As previously mentioned, the **r\_info** field in **Elf32\_Rel**(**a**) refers to 2 separate values, thus the set of macro functions above can be used to attain the individual values; **ELF32\_R\_SYM**() provides access to the symbol index and **ELF32\_R\_TYPE**() provides access to the relocation type. The enumeration **RtT\_Types** defines the relocation typs this tutorial will encompass.
 
 #### Relocation Example
@@ -513,8 +502,7 @@ static int elf_load_stage2(Elf32_Ehdr *hdr) {
 	}
 	return 0;
 }
-```
-
+```markdown
 Note that the code above only processes **Elf32\_Rel** entries, but it can be modified to process entries with explicit addends as well. The code also relies on a function called **elf\_do\_reloc** which will be shown in the next example. This example function stops, displays an error message, and returns an error code if it's unable to process a relocation.
 
 #### Relocating a Symbol
@@ -566,8 +554,7 @@ Next the value of the symbol being relocated is accessed. If the symbol table in
 	}
 	return symval;
 }
-```
-
+```markdown
 Finally, this segment of code details the actual relocation process, performing the necessary calculating the relocated symbol and returning it's value on success. If the relocation type is unsupported an error message is displayed, relocation is stopped and the function returns an error code. Assuming no errors have occurred, relocation is now complete.
 
 ## The ELF Program Header

@@ -9,7 +9,7 @@ date: "25 December 2025, at 00:40."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 Tools needed to build the project:
 
@@ -114,8 +114,7 @@ section .bss
 align 32
 KERNEL_STACK:
         resb KERNEL_STACKSIZE
-```
-
+```markdown
 ### kernel.pas
 
 ```cpp
@@ -189,8 +188,7 @@ begin
 end;
 
 end.
-```
-
+```markdown
 ### console.pas
 
 ```cpp
@@ -341,8 +339,7 @@ begin
 end;
 
 end.
-```
-
+```markdown
 ### multiboot.pas
 
 ```pascal
@@ -401,8 +398,7 @@ type
 implementation
 
 end.
-```
-
+```markdown
 ### system.pas
 
 Since fpc-3.2.0 there was added necessary parts (in code block that part was highlighted by comment lines), because without them developer could met error like:
@@ -496,8 +492,7 @@ interface
 implementation
 
 end.
-```
-
+```markdown
 ### Linker script
 
 linker.script
@@ -534,24 +529,21 @@ SECTIONS
   }
   end = .; _end = .; __end = .;
 }
-```
-
+```markdown
 ### Compiling and Linking the modules
 
 Assemble stub.asm with:
 
 ```
 nasm -f elf32 stub.asm -o stub.o
-```
-
+```markdown
 * -f elf32 - needed *exact* under x86\_64 systems to make correct object file
 
 The Pascal modules with:
 
 ```
 fpc -Aelf -n -O3 -Op3 -Si -Sc -Sg -Xd -CX -XXs -Pi386 -Rintel -Tlinux kernel.pas
-```
-
+```markdown
 * -Aelf - instructs the internal fpc assembler to output an ELF object.;
 * -n - ignores fpc.cfg;
 * -O3 - perform level 3 optimizations;
@@ -570,8 +562,7 @@ Then link the whole thing with:
 
 ```
 i386-elf-ld --gc-sections -s -Tlinker.script -o kernel.obj stub.o kernel.o multiboot.o system.o console.o
-```
-
+```markdown
 * --gc-sections -s, in combination with -CX -XXs above, eliminates RTTI symbols from resulting binary
 
 In case of trouble linking under x86\_64 system try this line:
@@ -597,8 +588,7 @@ That type of error can encounter if *i386-linux-ld* have wrong content. In my si
 ```bash
 #!/bin/bash
 /full/path/to/compiled/cross/binutils/ld-new -A elf32-i386 $@
-```
-
+```markdown
 ### makeiso.sh
 
 Also a good option is create a bootable ISO file to make run it with VirtualBox or qemu:
@@ -629,8 +619,7 @@ And simple run:
 
 ```
 qemu-system-i386 pascal-kernel.iso
-```
-
+```markdown
 ### Alternative compiling: Makefile
 
 Accumulating the lines from previous part we can make a **Makefile**:

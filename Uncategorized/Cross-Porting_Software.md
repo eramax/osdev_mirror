@@ -5,7 +5,7 @@ date: "10 July 2023, at 14:49."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../assets/images/Difficulty_3.png) Advanced |
 
 This page is notes on how to port software to your operating system by cross-compiling it. Many core packages use autoconf-generated ./configure script that provide a convenient interface for our purposes. This assumes your operating is somewhat Unix-like. There is a lot of subtle semantics that first-time porters often get wrong and particular packages occasionally misbehave. This tutorial assumes you are porting a package using a conventional configure script (generated with autoconf), but the principles can be adapted to other build systems.
 
@@ -75,8 +75,7 @@ You extract the source code somewhere appropriate:
 ```markdown
 # Use --extract --file if you have a hard time surviving xkcd 1168.
 tar -xf libfoo-4.2.tar.xz
-```
-
+```markdown
 ## pkg-config
 
 Libraries increasingly provide pkg-config files that describe where the headers are installed and how to link against the library (and private library dependencies if statically linked). Working with pkg-config is preferable to fighting it (see below on packages rolling their own foo-config program) and it nicely supports system roots and is cross-compile aware. It's possible to compile a custom cross-pkg-config, or you can simply wrap your system one. Make a x86\_64-myos-pkg-config executable shell script and put it somewhere in your path for the duration of the cross-compilation:
@@ -92,8 +91,7 @@ export PKG_CONFIG_PATH=$PKG_CONFIG_LIBDIR
 # TODO: Perhaps it's a bug in the libraries if their pkg-config files doesn't
 #       record that only static libraries were built.
 exec pkg-config --static "$@"
-```
-
+```markdown
 You then set PKG\_CONFIG=x86\_64-myos-pkg-config to packages use your custom pkg-config instead, and PKG\_CONFIG\_FOR\_BUILD=pkg-config so packages that wish to compile local programs use the system pkg-config.
 
 ## Build

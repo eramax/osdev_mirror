@@ -13,7 +13,7 @@ date: "8 April 2020, at 20:31."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../assets/images/Difficulty_2.png) Medium |
 
 Finally what you were expecting is going to be real. I'm going to show you the GameBoy Advance barebones.
 
@@ -36,7 +36,7 @@ Finally what you were expecting is going to be real. I'm going to show you the G
 
 The Nintendo GameBoy Advance screen, is an LCD with 240x160 resolution, that is entirely refreshed every 60th of a second. After a scanline has been drawn (the HDraw period, 240 pixels), there is a pause (HBlank, 68 pixels) before it starts drawing the next scanline. Likewise, after the 160 scanlines (VDraw) is a 68 scanline blank (VBlank) before it starts over again. To avoid tearing, positional data is usually updated at the VBlank. This is why most games run at 60 or 30 FPS.
 
-[![](../assets/images/Gba_screen_specs.png)](File/Gba_screen_specs.png)
+![![](../assets/images/Gba_screen_specs.png)](File/Gba_screen_specs.png)
 
 The diagram of the GameBoy Advance Display
 
@@ -97,8 +97,7 @@ int main()
 
     return 0;
 }
-```
-
+```markdown
 ## Compiling
 
 To compile the Assembly source code, you just need to do this:

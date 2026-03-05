@@ -67,8 +67,7 @@ The collection of assembly instructions can look like this:
 
 ```asm
 mov.x32(EAX,EDX);
-```
-
+```markdown
 * Here the "mov" is the class's field name.
 * The "x32" is the Java method, but it also is used as a way to show us the instruction operand size (32 bits here).
 * The "EAX" and "EDX" are also fields of the ancestor class and represent well known in the assembly syntax registers.

@@ -419,8 +419,7 @@ int detect_devtype (int slavebit, struct DEVICE *ctrl)
 	if (cl==0x3c && ch==0xc3) return ATADEV_SATA;
 	return ATADEV_UNKNOWN;
 }
-```
-
+```markdown
 ### ATA Driver
 
 A complete singletasking (polling) PIO mode driver for reading a hard disk

@@ -31,8 +31,7 @@ struct message {
   dst //the destination process that receives
   body //the body of the message (usually holds type and arguments, it's up to you)
 }
-```
-
+```cpp
 Sending and receiving must be atomic. This means you must prevent task switches until it's finished. I have two different timers in my OS, one for the wallclock, and another for preemption. So for me this means masking the latter, and reenabling it at the end. You could also use a [mutex](https://wiki.osdev.org/index.php?title=Mutex&action=edit&redlink=1 "Mutex (page does not exist)") or [semaphore](Semaphore.md "Semaphore") to accomplish mutual exclusion.
 
 Blocking and non blocking: the sender can be blocked upon sending a message, but this does not necessarily have to be so. The receiver must block if there's no message waiting. Blocking means the OS will remove the process from ready queue, and won't allocate CPU resources for it until the blockade is cancelled. When it happens, it simply puts the process back into the ready queue (most likely to the top). Processes on the blocked queue will not use any CPU time. This prevents a [busy loop](../../Uncategorized/Busy_loop.md "Busy loop").
@@ -46,8 +45,7 @@ You should maintain a queue for every process to record blocked waiting processe
  pushwaitqueue(recvpid,sendpid) //put sendpid on recvpid process' sender waiting queue
  topwaitqueue()                 //get the last pid in queue
  popwaitqueue()                 //get the last pid in queue and remove it from queue
-```
-
+```cpp
 Now a few words on synchronization: if it's asynchronous, it means the sender is not interested whether the receiver accepts the message or not. It will send the message and move on (won't block). This also means the message could be lost, hence messaging is unreliable. On the other hand, a synchronous sender will wait (block) until the message is delivered, this creates a rendezvous point (so the sender process and the receiver process will run synchronized after the message is accepted). Also because the sender knows when and if the message has arrived, it's a reliable messaging system.
 
 Finally, [circular buffer](https://wiki.osdev.org/index.php?title=Circular_buffer&action=edit&redlink=1 "Circular buffer (page does not exist)"). It's a FIFO (First In, First Out) buffer. It's implemented by pointers (or indeces) head and tail. If you push something in a FIFO, it will be stored at the memory pointed to by head, and head will be adjusted. On pop, the item will be read from the memory pointed to by tail, and tail will be adjusted. If head or tail reaches the end of the buffer, they will wrap around.
@@ -59,8 +57,7 @@ struct circbuff {
   int count; //number of elements in buff
   message buffer[MAXITEMS]; //buffer to hold messages
 }
-```
-
+```markdown
 You could calculate the number of items in the buffer using the head and tail variables, but as being circular, there's a special case which cannot be handled without a count variable: head will be equal to tail if the buffer is empty, and also when it's full.
 
 ## Asynchronous
@@ -84,8 +81,7 @@ void async_send(msg)
   unmap_buffer();
   enable_task_switch();
 }
-```
-
+```markdown
 ### Receiving
 
 Doesn't matter whether it's synchronized or not, receiver must block if it's message queue is empty, and there's nothing to process.
@@ -118,8 +114,7 @@ message async_recvpoll()
   enable_task_switch();
   return (tmp);
 }
-```
-
+```markdown
 Note that we count on recv being blocking to implement synchronous transfer. If you use the non-blocking code above, you'll have to take care of that on your own.
 
 ## Synchronous
@@ -134,8 +129,7 @@ message sync_send(msg)
   async_send(msg); //we send the message
   return(async_recv()); //and we block waiting for the response
 }
-```
-
+```markdown
 ### Receiving
 
 Likewise,

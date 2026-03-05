@@ -5,7 +5,7 @@ date: "9 July 2023, at 04:08."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 |  |  |
 | --- | --- |
@@ -53,8 +53,7 @@ extern void yield(); // Switch task frontend
 extern void switchTask(Registers *old, Registers *new); // The function which actually switches
 
 #endif /* __TASK_H__ */
-```
-
+```markdown
 ## *task.c*
 
 This file defines the actual wrappers that *switchTask()* uses, *createTask()* and *yield()*:
@@ -102,8 +101,7 @@ void yield() {
     runningTask = runningTask->next;
     switchTask(&last->regs, &runningTask->regs);
 }
-```
-
+```markdown
 ## *switch.S*
 
 This is the file that actually changes between tasks. It defines a function, *switchTask()*, which does all the magic. It saves all registers to *from* and loads them from *to*. It is trickier than you might think. Its function prototype is
@@ -164,8 +162,7 @@ switchTask:
     xchg (%esp), %eax #We do not have any more registers to use as tmp storage
     mov (%eax), %eax #EAX
     ret #This ends all!
-```
-
+```markdown
 ## Doing it
 
 Put this on some source file

@@ -151,8 +151,7 @@ struct bootsector {
         char bootcode[390];
         char bootsign[2];
 };
-```
-
+```markdown
 Block bitmap is cluster 2, upcase tbl is cluster 3.
 
 ### Boot Checksum Calculation
@@ -179,8 +178,7 @@ UInt32 BootChecksum (UCHAR * Sectors, USHORT BytesPerSector)
   }
   return Checksum;
 }
-```
-
+```markdown
 ### Directory entries
 
 32-byte entries. Entries contain one of a few possible entry types, first byte identifies which type it is. The second byte identifies how many subsequent entries are part of this entry. All bytes after are dependent on the type of entry. Any entry with the highest bit of entrytype set is not used.
@@ -217,8 +215,7 @@ struct {
         uint8_t entrytype = 0xC1, entrycount = 0x00;
         uint16_t name[15];
 } filenameEntry;
-```
-
+```markdown
 ## Disk Hexdump Examples
 
 ### Short filenames
@@ -230,8 +227,7 @@ struct {
    01040330  00 00 00 00 17 00 00 00  00 00 02 00 00 00 00 00  |................|
    01040340  c1 00 69 00 6d 00 61 00  67 00 65 00 00 00 00 00  |..i.m.a.g.e.....|
    01040350  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
-```
-
+```markdown
 ### Longer filenames
 
 ```
@@ -243,8 +239,7 @@ struct {
    010800b0  67 00 6c 00 65 00 2e 00  61 00 6e 00 64 00 72 00  |g.l.e...a.n.d.r.|
    010800c0  c1 00 6f 00 69 00 64 00  2e 00 6d 00 75 00 73 00  |..o.i.d...m.u.s.|
    010800d0  69 00 63 00 00 00 00 00  00 00 00 00 00 00 00 00  |i.c.............|
-```
-
+```markdown
 ### Really Long filenames
 
 ```

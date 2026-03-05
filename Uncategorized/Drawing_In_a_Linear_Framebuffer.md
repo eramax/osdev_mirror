@@ -96,8 +96,7 @@ Pitch and pixel width are usually announced by VESA mode info. Once you know the
 
 ```cpp
 unsigned char *pixel = vram + y*pitch + x*pixelwidth;
-```
-
+```markdown
 ### Color
 
 The second thing to know is what value you should write for "red". This depends on your screen setup, again. In EGA mode, you have a fixed palette featuring dark-red (color 4) and light-red (color 12). Yet, EGA requires you to plot each bit of that on different pixel plane, so refer to EGA programming tutorials if you **really** want such modes supported.
@@ -129,8 +128,7 @@ static void putpixel(unsigned char* screen, int x,int y, int color) {
     screen[where + 1] = (color >> 8) & 255;   // GREEN
     screen[where + 2] = (color >> 16) & 255;  // RED
 }
-```
-
+```markdown
 ### Optimizations
 
 It can be tempting from here to write other drawing functions from calls to putpixel... Don't. Drawing a filled rectangle means you access successive pixels and then advance by "pitch - rect\_width" to fill the next line. If you do a "for(y=100;y<200;y++) for(x=100;x<200;x++) putpixel (screen,x,y,RED);" loop, you'll recompute 'where' about 10,000 times, as well as make an excessive amount of function calls. Even if the compiler has optimized y\*pitch into adds and shifts instead of multiplication, it's silly to waste CPU time while you could do
@@ -150,8 +148,7 @@ static void fillrect(unsigned char *vram, unsigned char r, unsigned char g, unsi
         where+=pitch;
     }
 }
-```
-
+```markdown
 That should be enough to get you started coding (or googling for) a decent video library.
 
 ## Drawing Text
@@ -188,8 +185,7 @@ void draw_char(screen, where, font_char*) {
         j = x;
     }
 }
-```
-
+```markdown
 ## Drawing Icons
 
 :   *Main article:* [Loading Icons](Loading_Icons.md "Loading Icons")

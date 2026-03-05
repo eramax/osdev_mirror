@@ -48,8 +48,7 @@ typedef struct {
   unsigned char bpp;                // must be 32
   unsigned char pixeltype;          // must be 40
 } __attribute__((packed)) tga_header_t;
-```
-
+```cpp
 This is followed by the data, each pixel on 4 bytes: blue, green, red, alpha channels in order. This simple. Many image editors support this format (like The GIMP), or you can use [ImageMagick](https://imagemagick.org/index.php) CLI tool to convert any image format into .tga with a simple command (available in all Linux distributions).
 
 ```bash
@@ -150,8 +149,7 @@ unsigned int *tga_parse(unsigned char *ptr, int size)
     data[1] = h;
     return data;
 }
-```
-
+```cpp
 This will decode the most common TGA variants according to the Targa specification. It will return pixels in a format that's most common for frame buffers.
 
 ### PNG, JPEG and other "professional" formats

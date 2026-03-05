@@ -64,8 +64,7 @@ int main(void)
 {
     return 0;
 }
-```
-
+```markdown
 ### Tables
 
 Tables should be created like this:
@@ -100,8 +99,7 @@ Additionally you can use the {{Yes}} and {{No}} for comparison tables. You can c
 <sup>[[#Note1|1]]</sup>
 
 <small id="Note1">Note 1: Some description here.</small>
-```
-
+```markdown
 ### Sections with additional info
 
 The layout of additional info sections should be like this:

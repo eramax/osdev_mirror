@@ -91,8 +91,7 @@ ata_chs_read:   pushfq
                 pop rax
                 popfq
                 ret
-```
-
+```cpp
 ## Read in LBA mode
 
 |  |  |
@@ -166,8 +165,7 @@ ata_lba_read:
                pop rax
                popfq
                ret
-```
-
+```markdown
 # ATA write sectors
 
 A write is mostly equivalent to performing a read operation. The only changes needed are a change in command (0x30 for chs write), and the direction of the data, which is written (rep outsw from \*SI) to the data port rather than read (rep insw to \*DI).

@@ -9,7 +9,7 @@ date: "9 October 2025, at 21:49."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 This tutorial focuses on creating a GCC cross-compiler for your own operating system. This compiler that we build here will have a generic target (i686-elf) that allows you to leave the current operating system behind, meaning that no headers or libraries of the host operating system will be used. Without using a cross-compiler for operating system development, a lot of unexpected things can happen because the compiler assumes that the code is running on the host operating system.
 
@@ -99,7 +99,7 @@ Instead you should build it yourself with arm-none-eabi being the $TARGET.
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../assets/images/Difficulty_1.png) Beginner |
 
 The GNU Compiler Collection is an advanced piece of software with dependencies. You need the following in order to build GCC:
 
@@ -193,8 +193,7 @@ pkgs.mkShell {
         pkgsCross.i686-embedded.buildPackages.gcc
     ];
 }
-```
-
+```cpp
 Read more at [the official Nix documentation page for cross-compilation](https://nix.dev/tutorials/cross-compilation.html).
 
 ### macOS Users
@@ -211,8 +210,7 @@ export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
 export CPP=/usr/bin/cpp-4.2
 export LD=/usr/bin/gcc-4.2
-```
-
+```cpp
 You will want to unset these exports once you compiled and installed the cross compiler.
 
 **Note for Lion users:** If you're on Lion (or above) chances are that you don't have the "real" GCC since Apple removed it from the Xcode package, but you can still install it. You can do it via Homebrew or by compiling from source, both are perfectly described on [a StackExchange answer](https://apple.stackexchange.com/a/38247).
@@ -238,8 +236,7 @@ sudo port install gmp mpfr libmpc
 --enable-languages=c,c++ --without-headers \
 --enable-interwork --enable-multilib \
 --with-gmp=/usr --with-mpc=/opt/local --with-mpfr=/opt/local
-```
-
+```markdown
 **Note:** There is an issue with port's GMP, so the version from OS X from /usr is used instead.
 **Note2:** If you still have some errors, try making a case-sensitive APFS disk image using disk utility app and build from there
 
@@ -275,8 +272,7 @@ Please note that we build everything out of the source directory tree, as is con
 export PREFIX="$HOME/opt/cross"
 export TARGET=i686-elf
 export PATH="$PREFIX/bin:$PATH"
-```
-
+```markdown
 We add the installation prefix to the PATH of the current shell session. This ensures that the compiler build is able to detect our new binutils once we have built them.
 
 The prefix will configure the build process so that all the files of your cross-compiler environment end up in $HOME/opt/cross. You can change that prefix to whatever you like (e.g., /opt/cross or $HOME/cross would be options). If you have administrator access and wish to make the cross-compiler toolchain available to all users, you can install it into the /usr/local prefix - or perhaps a /usr/local/cross prefix if you are willing to change the system configuration such that this directory is in the search paths for all users. Technically, you could even install directly to /usr, so that your cross-compiler would reside alongside your system compiler, but that is not recommended for several reasons (like risking to overwrite your system compiler if you get TARGET wrong, or getting into conflict with your system's package management).
@@ -291,8 +287,7 @@ cd build-binutils
 ../binutils-x.y.z/configure --target=$TARGET --prefix="$PREFIX" --with-sysroot --disable-nls --disable-werror
 make
 make install
-```
-
+```cpp
 This compiles the binutils (assembler, disassembler, and various other useful stuff), runnable on your system but handling code in the format specified by $TARGET.
 
 **--disable-nls** tells binutils not to include native language support. This is basically optional, but reduces dependencies and compile time. It will also result in English-language diagnostics, which the people on the [Forum](http://forum.osdev.org/) understand when you ask your questions. ;-)
@@ -309,8 +304,7 @@ The protocol for building GDB to target a different architecture is very similar
 ../gdb.x.y.z/configure --target=$TARGET --prefix="$PREFIX" --disable-werror
 make all-gdb
 make install-gdb
-```
-
+```cpp
 The **--disable-nls** and **--with-sysroot** options don't seem to have any effect.
 
 ### GCC
@@ -338,8 +332,7 @@ make all-target-libstdc++-v3
 make install-gcc
 make install-target-libgcc
 make install-target-libstdc++-v3
-```
-
+```markdown
 We build [libgcc](Libgcc.md "Libgcc"), a low-level support library that the compiler expects available at compile time. Linking against [libgcc](Libgcc.md "Libgcc") provides integer, floating point, decimal, stack unwinding (useful for exception handling) and other support functions. Note how we are *not* simply running make && make install as that would build way too much, not all components of gcc are ready to target your unfinished operating system.
 
 **--disable-nls** is the same as for binutils above.
@@ -368,8 +361,7 @@ To use your new compiler simply by invoking $TARGET-gcc, add $HOME/opt/cross/bin
 
 ```javascript
 export PATH="$HOME/opt/cross/bin:$PATH"
-```
-
+```markdown
 This command will add your new compiler to your PATH for this shell session. If you wish to use it permanently, add the PATH command to your ~/.profile configuration shell script or similar. Consult your shell documentation for more information.
 
 You can now move on to complete the [Bare Bones](../Misc_&_Community/Tutorials/Bare_Bones.md "Bare Bones") tutorial variant that lead you here and complete it using your new cross-compiler. If you built a new GCC version as your system compiler and used it to build the cross-compiler, you can now safely uninstall it unless you wish to continue using it.
@@ -397,8 +389,7 @@ The solution is simply to create the empty folders:
 ```
 mkdir -p $SYSROOT/mingw/include
 mkdir -p $SYSROOT/mingw/lib
-```
-
+```markdown
 This will allow the build to proceed. The reason this happens is that the mingw32 (and mingw itself) configures INCLUDE\_PATH and LIBRARY\_PATH to be, as can be guessed, /mingw/include and /mingw/lib, instead of the defaults /usr/include and /usr/lib. Why the build fails even though nothing is required in those folders, and why it doesn't just make them, is beyond me.
 
 ### GCC libsanitizer failing to build

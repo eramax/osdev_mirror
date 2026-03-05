@@ -18,8 +18,7 @@ MinGW32's objcopy should do the job (parameters go something like this: -x -g -X
 ```asm
 mov eax, [es:0x3c]          ; PE header pointer in MZ header
 mov ecx, [es:eax+0x28]      ; AddressOfEntryPoint in PE header
-```
-
+```markdown
 where es is loaded with base address of your [PE](../Development_Tools_&_Languages/Formats/PE_Binaries.md "PE Binaries") file in memory, ecx will be loaded with the entry point relative to base address of PE file. Of course, if this is protected mode with a flat 4GB address space, use a register instead of using ES.
 
 **Note:** The options and procedures described here for Visual C++ operating system development are for VS.NET 2003. Similar procedures should work on earlier versions. Consult the MSDN or post to the forum if you have any questions.
@@ -147,8 +146,7 @@ The following outlines how you can configure building and debugging your operati
  symbol-file kernel.elf
  add-symbol-file boot_sect.elf 0x7c00
  directory $(RemoteSourceDir)/src
-```
-
+```markdown
 :   These will load the symbols for your kernel and bootsector respectively, allowing you to debug through the sourcecode in your debugger.
 
 :   If you have all of your source under a **src/** subdirectory, it appears that NASM may cause all \*.asm files but the main one to be resolved using relative, instead of absolute paths, thus resulting in GDB being unable to find them when attempting to set breakpoints. Specifying **directory $(RemoteSourceDir)/src** adds the **src/** folder as an additional search location for GDB to use when resolving breakpoint locations. If you're not using a **src/** folder, then you likely don't need this line
@@ -206,8 +204,7 @@ EXPORT NAKED int AnotherFunction(unsigned __int64)
     ret
   }
 }
-```
-
+```markdown
 I use these to create functions that end up with reasonably undecorated names like `_SomeFunction@8` instead of `?@SomeFunction@YAKK000I@@Z` (as a \_\_cdecl normal function would be named...) The macros also allow easy import and export from a DLL.
 
 ## Compiler Options
@@ -397,8 +394,7 @@ __declspec(align(4)) MULTIBOOT_HEADER header {
     0,
     (uint32_t)&entry - BASE_ADDR + LOADBASE
 };
-```
-
+```cpp
 ## The Rebase Utility
 
 Attached to [this thread](http://forum.osdev.org/viewtopic.php?t=10632 "topic:10632") is the source code for a page-granular rebase utility. It changes the base address of any PE file with a relocation section to the nearest page-aligned address and then removes the relocation section. It compiles under Visual Studio .NET 2003 with default settings successfully, but should work fine on any Microsoft compiler.
@@ -411,14 +407,12 @@ driver\fat.sys
 driver\fd.sys
 driver\kbdmouse.sys
 driver\vga.sys
-```
-
+```asm
 and call the utility from a batch file or the console as
 
 ```
 mvrebase 0xC0000000 rebasefiles.txt
-```
-
+```asm
 and, in the example given above, it will base kernel.sys at 0xC0000000 and will base subsequent files at the next page-aligned address.
 
 ## Express 64 bit compilers
@@ -459,8 +453,7 @@ BITS 64 ;64 bit version
 disable:
 cli
 ret  ;No decoration at all
-```
-
+```cpp
 ## Intrinsics
 
 For intrinsics, #include <intrin.h>. This IS suitable for a kernel, but don't ignore standard headers. An example follows:

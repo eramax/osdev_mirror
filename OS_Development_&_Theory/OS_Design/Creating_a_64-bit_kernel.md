@@ -5,7 +5,7 @@ date: "9 July 2023, at 15:59."
 
 | Difficulty level |
 | --- |
-| [Difficulty 2.png](../../Uncategorized/Difficulty_2.png.md) Medium |
+| ![Difficulty 2.png](../../assets/images/Difficulty_2.png) Medium |
 
 | [Kernel Designs](Kernels.md "Kernels") |
 | --- |
@@ -64,8 +64,7 @@ void kernel_main(void)
 {
     /* What goes here is up to you */
 }
-```
-
+```markdown
 ## Compiling
 
 Compile each source file like any piece of C code, just remember to use the cross-compiler and the proper options.
@@ -73,8 +72,7 @@ Linking will be done later...
 
 ```
 x86_64-elf-gcc -ffreestanding -mcmodel=large -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -c foo.c -o foo.o
-```
-
+```cpp
 The -mcmodel=large argument enables us to run the kernel at any 64-bit virtual memory address we want. In fact, using the 'large' code model is discouraged due to its inefficiency, but it can be fine as a start. Check the [SysV AMD64 ABI](../../Uncategorized/System_V_ABI.md "System V ABI") document for extra details.
 
 You will need to instruct GCC not to use the the AMD64 ABI 128-byte 'red zone', which resides below the stack pointer, or your kernel will be *interrupt unsafe*. Check this [thread](http://forum.osdev.org/viewtopic.php?t=21720) on the forums for extra context.
@@ -144,8 +142,7 @@ You can link the kernel like this:
 
 ```
 x86_64-elf-gcc -ffreestanding <other options> -T <linker script> <all object files> -o <kernel executable> -nostdlib -lgcc
-```
-
+```markdown
 **Note**: Obviously there is no bootstrap assembly yet, which is the hard part of starting out, and you can't link without it.
 
 ## Loading
@@ -194,8 +191,7 @@ Set up GRUB to boot your loader as a kernel in its own right, and your actual ke
 title My Kernel
 kernel --type=multiboot <loader executable>
 module <kernel executable>
-```
-
+```markdown
 ### With a 32-bit bootstrap in your kernel
 
 This requires the use of any ELF64-compatible loader that loads into protected-mode (GRUB2, or patched GRUB Legacy). This may be the simplest in the long run, but is more difficult to set up.
@@ -215,8 +211,7 @@ multiboot_header:
 bootstrap:
     (32-bit to 64-bit code goes here)
     (jump to 64-bit code)
-```
-
+```markdown
 Then, add the following to your original linker file:
 
 #### link.ld
@@ -244,8 +239,7 @@ SECTIONS
         . = ALIGN(4096);
     }
 ...
-```
-
+```sql
 The above edits allow the linker to link the bootstrap code with physical addressing, as virtual addressing is set up by the bootstrap.
 Note that in this case, KERNEL\_VMA will be equivalent to 0x0, meaning that text would have a virtual address at KERNEL\_LMA + KERNEL\_VMA instead of just at KERNEL\_VMA.
 Change '+=' to '=' and your bootstrap code if you do not want this behaviour.
@@ -258,8 +252,7 @@ Set up GRUB2 to boot your kernel (depends on your bootloader) with grub.cfg:
 menuentry "My Kernel" {
     multiboot <kernel executable>
 }
-```
-
+```markdown
 #### With Visual C++
 
 The technique for creating a 64 bit kernel with a 32 bit bootstrap is similar to GCC. You need to create an assembly bootstrap with nasm (masm may work, but the author uses nasm).

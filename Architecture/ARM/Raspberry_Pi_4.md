@@ -30,8 +30,7 @@ CPU is a BCM2711, containing 4 Cortex-A72 cores. In Linux they appear as
    CPU variant	: 0x0
    CPU part	: 0xd08
    CPU revision	: 3
-```
-
+```markdown
 The graphics is done with a Video Core VI. This is backwards-compatible with Video Core IV from Broadcom.
 
 ## Device memory map
@@ -68,8 +67,7 @@ Taken from Linux /proc/iomem as root
      600000000-6000fffff : PCI Bus 0000:01
        600000000-600000fff : 0000:01:00.0
          600000000-600000fff : xhci-hcd
-```
-
+```markdown
 ## Devices as found by Linux, with addresses and Linux driver name
 
 ```

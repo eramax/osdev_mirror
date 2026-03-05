@@ -3,7 +3,7 @@ title: "Uniform Driver Interface"
 date: "8 September 2016, at 22:35."
 ---
 
-[![Logo](../assets/images/300px-Udi_color_330x220.jpg)](File/Udi_color_330x220.jpg)
+![![Logo](../assets/images/300px-Udi_color_330x220.jpg)](File/Udi_color_330x220.jpg)
 
 The official Project UDI logo
 
@@ -53,7 +53,7 @@ The Uniform Driver Interface would, should it be widely adopted, provide a commo
 
 ## Core components of UDI Drivers
 
-[![Environment](../assets/images/Core_spec-8.gif)](File/Core_spec-8.gif)
+![![Environment](../assets/images/Core_spec-8.gif)](File/Core_spec-8.gif)
 
 High level view of UDI environments
 

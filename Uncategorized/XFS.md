@@ -56,8 +56,7 @@ __be64 owner; /* parent object */
 __be64 blkno; /* location on disk */
 __be64 lsn; /* last modification in log, not logged */
 };
-```
-
+```markdown
 * `magic`: This is the unique ID telling the OS that the filesystem is an XFS filesystem. The magic humber for XFS is `58 46 53 42` which in ASCII is "XFSB" standing for XFS Block.
 * `crc`: This is a checksum for the header to ensure data integrity. It’s not logged, meaning it doesn’t get saved in the XFS transaction log (journal).
 * `uuid`: This is the filesystem identifier. It’s a unique 128-bit identifier (UUID) for the XFS filesystem, used to distinguish between different XFS filesystems.
@@ -82,8 +81,7 @@ uuid_t bb_uuid;
 __be32 bb_owner;
 __le32 bb_crc;
 };
-```
-
+```markdown
 Short blocks use 32-bit pointers for the filesystem blocks.
 
 * `bb_magic`: Specifies the magic number for the per-allocation group B+tree block.
@@ -114,8 +112,7 @@ __be64 bb_owner;
 __le32 bb_crc;
 __be32 bb_pad;
 };
-```
-
+```markdown
 Long format B+trees are given 64-bit filesystem block numbers instead of 32-bit allocation group block numbers.
 
 * `bb_magic` Specifies the magic number for the B+tree block.

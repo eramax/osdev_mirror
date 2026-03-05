@@ -18,7 +18,7 @@ An Xbox does not have an OS per se. The Xbox's firmware consists of its NT-based
 
 ## Specifications
 
-[![](../assets/images/300px-Xbox-Console-Open-Drives.jpg)](File/Xbox-Console-Open-Drives.jpg)
+![![](../assets/images/300px-Xbox-Console-Open-Drives.jpg)](File/Xbox-Console-Open-Drives.jpg)
 
 The Xbox uses standard computer DVD and hard drives.
 

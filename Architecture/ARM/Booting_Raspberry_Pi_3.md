@@ -17,7 +17,7 @@ date: "9 July 2023, at 19:08."
 
 | Difficulty level |
 | --- |
-| [Difficulty 1.png](../../Uncategorized/Difficulty_1.png.md) Beginner |
+| ![Difficulty 1.png](../../assets/images/Difficulty_1.png) Beginner |
 
 This is a tutorial on bare-metal OS development on the Raspberry Pi 3 (RPi 3).
 
@@ -69,8 +69,7 @@ There is also another file required to boot properly. A config.txt file must be 
 boot_delay=1
 force_turbo=1
 enable_uart=1
-```
-
+```cpp
 More details about booting and configuration can be found at thse links.
 
 <https://elinux.org/RPi_Software#Overview>
@@ -121,8 +120,7 @@ SECTIONS
         *(.bss*) 
     } 
 }
-```
-
+```markdown
 ## Booting the Kernel
 
 For the RPi 3, after the start.elf finishes, the CPU and SRAM have been enabled and control is given to the kernel image. But there are a few things we must do in order to set up a basic C environment. This is known as a bootstrap stage which initializes our OS and programming environment on startup and hands control to the kernel. Keep in mind that this is for a minimalistic development environment on a single core.
@@ -161,8 +159,7 @@ Note that with the latest firmware, this is not necessary, as only the primary c
 _start: ldr     x4, =_start
         mov     sp, x4
         b       kern_main
-```
-
+```markdown
 ## Writing the Kernel
 
 The kernel is as simple as creating a kern\_main function for the bootstrap stage to transfer control to. You notice that in start.S we have the program branch into the function. All we need to do is provide one.

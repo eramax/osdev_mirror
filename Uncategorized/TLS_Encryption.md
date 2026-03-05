@@ -18,8 +18,7 @@ typedef struct __attribute__((packed)) {
 	uint16_t length;       // length of encrypted_data
         uint8_t encrypted_data[];
 } TLSRecord;
-```
-
+```markdown
 ## Encrypting / Decrypting data with AES CBC
 
 Any encrypted data in this example is using AES 128-bit in CBC mode. AES encrypts 128-bit (16 bytes) blocks of data using a 128, 192 or 256-bit secret key. The CBC mode tells how to use AES to encrypt some plaintext which is not 16-bytes long (and no, you don't want to encrypt each 16-byte block [independently](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Electronic_Codebook_.28ECB.29))
@@ -86,8 +85,7 @@ def decrypt(message, key_AES, key_MAC, seq_num, content_type, debug=False):
         print('')
 
     return plaintext
-```
-
+```cpp
 ## Another Encryption: AES GCM (Optional)
 
 Another popular mode of operation used by TLS in conjunction with AES is the [Galois Counter Mode (GCM)](https://en.wikipedia.org/wiki/Galois/Counter_Mode).
@@ -105,8 +103,7 @@ server_write_key = keys[16:32]
 # The IVs are only 4 bytes long
 client_IV = keys[32:36]
 server_IV = keys[36:40]
-```
-
+```markdown
 The GCM algorithm take as input an initialization vector (IV), the plaintext, an AES key as well as authenticated data. While those may vary depending on the use of GCM, TLS is using the following format:
 
 * The IV is a 12-bytes array composed of an implicit part and an explicit part

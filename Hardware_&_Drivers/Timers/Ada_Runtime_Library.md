@@ -35,8 +35,7 @@ The GNAT compiler offers a facility for configuring the runtime-library used dur
 
 ```cpp
 for Runtime ("Ada") use "example";
-```
-
+```cpp
 directive in the project’s configuration file.  
 This can be either the name of a run-time library that is visible to the compiler due to being in one of its search directories, or a relative path specifying the location of a run-time library directory.
 
@@ -67,8 +66,7 @@ Shown below is an example directory structure for a run-time library GNAT projec
         - adalib        ( Contains the compiled run-time static library. )
     - obj               ( The intermediate build directory. Contains build artifacts. )
     - source            ( Contains the run-time library source files. )
-```
-
+```cpp
 An example GNAT project configuration file for creating a run-time library can be seen below. The comment annotations will explain the relevant options.  
 For more information regarding GNAT project configuration refer to the AdaCore documentation: [[1]](https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug/gnat_project_manager.html)
 
@@ -196,8 +194,7 @@ ${INCLUDE_DIR}:
 
 ${LIB_DIR}:
 	mkdir -p ${LIB_DIR}
-```
-
+```cpp
 We can begin creating the source code for a minimal run-time by copying a list of files from our compiler's native run-time directory into the source directory of our run-time GNAT project. If you're using FSF GNAT this is most likely in a similar location to: /usr/lib/gcc/x86\_64-linux-gnu/<version>/adainclude/. If you're using AdaCore GNAT Pro the directory structure for run-time sources is broken down into different sections, but you should still be able to find the same required files. *Note: If you intend to use source files obtained from AdaCore's GNAT Pro or associated material in the construction of a run-time library, be sure to read their licensing to understand any restrictions imposed upon the use of their open-source material.*   
 A list of files to copy from your compiler's default hosted run-time to your run-time library project's source directory are found below, together with an explanation of their purpose.
 
@@ -232,8 +229,7 @@ Also, add the following line in the private part of the package:
 ```cpp
 private
    Run_Time_Name : constant String := "Bare Bones Run Time";
-```
-
+```markdown
 According to targparm.ads, this directive should be the first thing after the private keyword.
 
 ### Platform-specific support code
@@ -349,8 +345,7 @@ package body x86.Port_IO is
         Volatile => True);
    end Outb;
 end x86.Port_IO;
-```
-
+```markdown
 Fundamentally, the role of the runtime library is to implement the features defined in the Ada language standard for the particular target platform. This requires the creation of target-specific packages to interface with platform features such as internal clocks, [UARTs](../Other_Hardware/UART.md "UART") and [timers](PIT.md "PIT"), among other things. These packages can then be used by language-defined packages in the runtime library to expose this functionality to the linked application.
 
 ### System initialization code
@@ -377,8 +372,7 @@ A practical usage of this would be to define a runtime.xml file, placed within t
    </config>
   </configuration>
 </gprconfig>
-```
-
+```cpp
 Where ${RUNTIME} is a predefined variable made available by Gprbuild.
 
 Additional documentation for these features can be found at: [[4]](http://docs.adacore.com/live/wave/gprbuild/html/gprbuild_ug/gprbuild_ug/companion_tools.html#configuration)

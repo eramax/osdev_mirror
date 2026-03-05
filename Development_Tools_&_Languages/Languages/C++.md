@@ -57,8 +57,7 @@ int __cdecl _purecall()
 {
     // Do nothing or print an error message.
 }
-```
-
+```makefile
 If, during runtime, your kernel detects that a call to a pure virtual function couldn't be made, it calls the above functions. These functions should actually never be called, because without hacks, or through undefined behaviour of your kernel, it is not possible to instantiate a class that doesn't define all pure virtual functions.
 
 ## Global objects
@@ -76,8 +75,7 @@ Global objects must have their constructors called before they are used. Usually
 	object2.object2();
 	object3.object3();
 	// ...
-```
-
+```cpp
 Global or static objects have to be constructed by the environment before they are available to C++. Care should be taken if global/static objects need **new** and **delete** in their constructors. In this case it is best to construct these objects only after your kernel heap is ready for use (and you have access to dynamic memory allocation). Not doing so can cause an object to attempt to allocate memory via the non-working **new** operator. This also simplifies the storing of the destructor functions in **\_\_cxa\_atexit**, because you don't have to use a static and fixed-size structure.
 
 ### GCC
@@ -266,8 +264,7 @@ void __cxa_finalize(void *f)
 	#ifdef __cplusplus
 	};
 	#endif
-```
-
+```markdown
 ### Visual C++
 
 :   *Main article:* [Visual Studio](../../Uncategorized/Visual_Studio.md "Visual Studio")
@@ -374,8 +371,7 @@ EXTERN int onexitinit()
 #pragma data_seg(".CRT$XIB")      // run onexitinit automatically
 __declspec(allocate(".CRT$XIB")) static _PIFV pinit = onexitinit;
 #pragma data_seg()
-```
-
+```markdown
 ## Local Static Variables (GCC Only)
 
 When you declare a local static variable, GCC puts a guard around the variable's constructor call. This ensures that only one thread can call the constructor at the same time to initialize it.
@@ -440,8 +436,7 @@ if (!guard.first_byte)
 		}
 	}
 }
-```
-
+```markdown
 ## The Operators 'new' and 'delete'
 
 Before you can properly use **new** and **delete**, you have to implement some sort of memory management. You also have to implement both operators (including their array counterparts). **new** and **delete** respectively allocate and delete memory (much like **malloc** and **free** in C). Take a look at the [Memory Management](../../OS_Development_&_Theory/Memory_Management/Memory_Management.md "Memory Management") article if you would like to know more about this subject.
@@ -470,8 +465,7 @@ void operator delete[](void *p)
 {
     free(p);
 }
-```
-
+```cpp
 You could also let **new** use **calloc** (allocate and zero). This way, newly allocated memory will always be zeroed (thus, not contain garbage). The standard **new** implementations do however not clear the returned memory.
 
 An easy malloc implementation you can port to your OS is [liballoc](https://github.com/blanham/liballoc/). It only requires basic [Paging](../../OS_Development_&_Theory/Memory_Management/Paging.md "Paging") (that is, store a list of used and free pages, and have a function to find the next free page) to work.

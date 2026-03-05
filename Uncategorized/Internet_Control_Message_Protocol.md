@@ -35,8 +35,7 @@ struct icmp_packet {
     uint8_t icmp_code;
     uint16_t checksum;
 };
-```
-
+```cpp
 ## Checksum
 
 An ICMP checksum is performed over the header and data in the same manner as an [IPv4](https://wiki.osdev.org/index.php?title=IPv4&action=edit&redlink=1 "IPv4 (page does not exist)") checksum. There is no IPv4 psuedo-header required.
@@ -48,8 +47,7 @@ Essentially, the algorithm is as follows:
 2. Add any stray bytes in the case of an uneven length.
 3. Fold the sum into one 16-bit word (add the top 16 bits to the bottom 16 bits until the top 16 bits are zero).
 4. Return the 16-bit 1's complement of the result.
-```
-
+```markdown
 When verifying an incoming packet, you should perform the checksum over the header and data without modifying any data in the packet. Your calculated checksum will be zero if the checksum is valid, and non-zero if the checksum is invalid.
 
 ## ICMP Types
@@ -65,8 +63,7 @@ struct icmp_echo_packet {
     uint16_t echo_id;
     uint16_t echo_seq;
 };
-```
-
+```markdown
 Following this header is an arbitrary length of data.
 
 The ICMP code for an echo request or reply is always zero.

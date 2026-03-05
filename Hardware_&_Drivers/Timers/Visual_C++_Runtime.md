@@ -91,8 +91,7 @@ bool CallConstructors() {
         _initterm(__xc_a, __xc_z);
 	return true;
 }
-```
-
+```markdown
 ## new And delete Operators
 
 One of the first things you'll want to do is implement new and delete operators. At first, you can't really implement them, and just need to have their stubs. Later on, when you get your memory manager working, you can fully implement them. Bellow are the stubs:

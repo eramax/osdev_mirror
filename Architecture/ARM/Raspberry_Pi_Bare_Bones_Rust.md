@@ -13,7 +13,7 @@ date: "7 November 2023, at 11:38."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 This tutorial directly follows [Raspberry Pi Bare Bones](Raspberry_Pi_Bare_Bones.md "Raspberry Pi Bare Bones") to accomplish the same task using Rust instead of C.
 
@@ -38,8 +38,7 @@ In the C tutorial, you created a reference to a symbol "kernel\_main" in boot.S.
 ```asm
 	// Call kernel_main
 	ldr r3, =kernel_main
-```
-
+```markdown
 At the end of that tutorial, the compiled kernel.c object file kernel.o provided a definition for this symbol using its function "kernel\_main" to the linker when creating kernel.elf.
 
 We will create a Rust library (.rlib) which defines the symbol kernel\_main instead.
@@ -62,8 +61,7 @@ We will need to recompile some of the Rust language later, so we need this compo
 
 ```
  cargo install xargo
-```
-
+```cpp
 We will use [xargo](https://github.com/japaric/xargo) to build our project, which works just like a drop-in replacement for Cargo. xargo automatically handles the significant task of compiling and linking in components of the Rust language we will need (such as libcore.rs) for our target.
 
 ```tcl
@@ -94,8 +92,7 @@ In this directory create a file called arm-none-eabihf.json with this content:
     "relocation-model": "static",
     "no-compiler-rt": true
 }
-```
-
+```cpp
 Rust uses LLVM as a backend, which expects this kind of specification file for non-standard (has no triple) compilation targets. Filling out the values of this is beyond the scope of this tutorial; more information can be found in [rust-cross](https://github.com/japaric/rust-cross) which covers cross compiling Rust in detail.
 
 In your Cargo.toml, add
@@ -128,8 +125,7 @@ Now, revisit the command which built kernel.elf in the C tutorial, but instead o
 
 ```
 arm-none-eabi-gcc -T linker.ld -o myos.elf -ffreestanding -O2 -nostdlib boot.o path/to/libkernel.rlib
-```
-
+```cpp
 This is it! You've built Rust code for bare metal arm that will run on the Raspberry Pi!
 
 #### Hello

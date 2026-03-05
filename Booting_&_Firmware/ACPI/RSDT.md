@@ -59,8 +59,7 @@ struct ACPISDTHeader {
   uint32_t CreatorID;
   uint32_t CreatorRevision;
 };
-```
-
+```markdown
 ### Header fields
 
 #### Signature
@@ -87,8 +86,7 @@ bool doChecksum(ACPISDTHeader *tableHeader)
 
     return sum == 0;
 }
-```
-
+```markdown
 ### Other fields
 
 In case you used RsdtPointer, the complete table structure is:
@@ -107,8 +105,7 @@ struct XSDT {
   struct ACPISDTHeader h;
   uint64_t PointerToOtherSDT[(h.Length - sizeof(h)) / 8];
 };
-```
-
+```markdown
 ## How to use
 
 Well, suppose you want to find the [FADT](FADT.md "FADT"). The FADT, being a SDT has a ACPISDTHeader. It's signature is "FACP".

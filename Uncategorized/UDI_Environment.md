@@ -52,8 +52,7 @@ typedef int8_t		udi_sbit8_t;
 typedef int16_t		udi_sbit16_t;
 typedef int32_t		udi_sbit32_t;
 typedef bool		udi_bool_t;
-```
-
+```markdown
 The driver must use these types while passing arguments and returning variables. They can also use the fast ints instead of the fixed width ones.
 
 #### Abstract Types
@@ -68,8 +67,7 @@ It must have at least 16 bits in size, for following guidelines.
 
 ```cpp
 typedef <INTEGRAL TYPE> udi_size_t;
-```
-
+```markdown
 ##### Index Type
 
 This is **used by the driver** to access indices of object stored in an array. It holds values in the range 0 to 255 (is zero-based) for the driver. As indices to environment object are global for the driver, it is transferable across domain boundaries.
@@ -174,8 +172,7 @@ typedef <HANDLE> udi_origin_handle_t;
 
 ```
 #define UDI_NULL_ORIGIN <NULL HANDLE VALUE>
-```
-
+```markdown
 Environments should use **origin handles** to hold information about origination of user requests. UDI drivers are responsible for copying the origin handle from received control blocks into control blocks generated on behalf of that control block. This is used by the environment to track quota usage, resource distribution, etc. in the system.
 
 The UDI\_NULL\_ORIGIN may be set for the origin of any control block instead of copying it from another source, but drivers can't allocate or delete origin handles on their own. They are **transferable opaque handles**.
@@ -190,8 +187,7 @@ These are **not transferable between regions**.
 
 ```cpp
 typedef <OPAQUE TYPE> udi_timestamp_t;
-```
-
+```markdown
 ### Semi-Opaque Types
 
 UDI also levers the advantages of object that have a driver-visible part and implementation-dependent part too. The visible part is a C structure and is kept with a pointer by the driver.

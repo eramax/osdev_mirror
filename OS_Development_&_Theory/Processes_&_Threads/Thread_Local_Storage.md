@@ -22,8 +22,7 @@ errno:
 	.zero	4
 ...
 	movl	%fs:errno@tpoff, %eax
-```
-
+```markdown
 The errno global variable is put into a special thread local bss section (.tbss) (or .tdata if initialized) and special actions occur at program link time and program load time. A per-thread allocation (containing the thread local storage, the user-space thread structure and perhaps other things) is made when the thread is created. Each per-thread variable is located at a fixed offset inside this allocation. In the above example, the %fs segment starts at the thread's user-space thread structure (%fs thus works as an extra register), and the special errno@tpoff linker symbol is the offset from the thread's userspace thread structure to the per-thread errno value.
 
 ## Contents

@@ -5,7 +5,7 @@ date: "10 July 2023, at 20:22."
 
 | Difficulty level |
 | --- |
-| [Difficulty 4.png](../../Uncategorized/Difficulty_4.png.md) Master |
+| ![Difficulty 4.png](../../assets/images/Difficulty_4.png) Master |
 
 |  |  |
 | --- | --- |

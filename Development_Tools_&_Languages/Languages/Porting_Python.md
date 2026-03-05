@@ -5,7 +5,7 @@ date: "28 August 2025, at 19:04."
 
 | Difficulty level |
 | --- |
-| [Difficulty 4.png](../../Uncategorized/Difficulty_4.png.md) Master |
+| ![Difficulty 4.png](../../assets/images/Difficulty_4.png) Master |
 
 |  |  |
 | --- | --- |
@@ -82,8 +82,7 @@ This will install the **python** binary in the specified installation directory.
 
 ```
 ln -s python3 <install_dir>/usr/bin/python
-```
-
+```cpp
 And you're done!
 
 ## The Process (for Python2)
@@ -96,8 +95,7 @@ Run:
 
 ```
 ./configure && make python Parser/pgen
-```
-
+```rust
 in the Python-2.5 directory.
 
 This will build a version of Python using your host compiler.
@@ -140,8 +138,7 @@ To install, run:
 
 ```go
 make install prefix=<install_dir> HOSTPYTHON=./hostpython HOSTPGEN=./Parser/hostpgen BLDSHARED="i686-myos-gcc -shared" CROSS_COMPILE=yes
-```
-
+```markdown
 And you're done!
 
 ## setup.py
@@ -211,8 +208,7 @@ Now we're pretty much done. Keep going down until you find the Berkeley DB stuff
 
 ```
         db_inc_paths = [] # std_variants + db_inc_paths
-```
-
+```markdown
 The last step is to comment out the sqlite include paths (search for sqlite\_inc\_paths, again, keep the []).
 
 Save, exit your editor, and get compiling!

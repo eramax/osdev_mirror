@@ -86,8 +86,7 @@ mov ecx, 100   ; number of retries
     ; no random number available
 .done:
     ; random number is in EAX
-```
-
+```markdown
 It is up to you and your users to trust RDSEED. Because it is implemented in hardware, it effectively is a black box that may contain all sorts of bugs, or worse, backdoors.
 
 ### Dedicated hardware
@@ -141,8 +140,7 @@ mov ecx, 100   ; number of retries
     ; no random number available
 .done:
     ; random number is in EAX
-```
-
+```markdown
 It is automatically seeded by the same entropy source that RDSEED reads from, and cannot be seeded manually. It therefore is subject to the same caveats as RDSEED.
 
 ### Ciphers
@@ -174,16 +172,14 @@ void srand(unsigned int seed)
 {
     next = seed;
 }
-```
-
+```cpp
 This is a fairly standard but mediocre [Linear Congruential Generator](https://en.wikipedia.org/wiki/Linear_congruential_generator) (LCG). It returns 15 random bits.
 
 It is based on this recurrence formula
 
 ```
  Xn+1 = (aXn + c) mod m
-```
-
+```cpp
 where the modulus m is the maximum number of random values the LCG can produce. For the example in the C standard, a = 1103515245, c = 12345 and m = 232 (implicitly).
 The quality of the LCG depends heavily on these values and finding good values is difficult. Wikipedia has [a list of common parameters](https://en.wikipedia.org/wiki/Linear_congruential_generator#Parameters_in_common_use).
 
@@ -207,8 +203,7 @@ INPUT --> | 0   1   0   0   0   1   0   0   1   1   1   1   0   0   0   1 | --> 
           +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
 
 INPUT = bit 11 XOR bit 13 XOR bit 14 XOR bit 16
-```
-
+```cpp
 Larger (and smaller) LFSR's are also possible. Smart people have derived polynomials that will ensure that given any non-zero input, the period of the LFSR is as large as it can be (2n - 1). Such a polynomial is written as x16 + x14 + x13 + x11 + 1. For this example polynomial for *n* = 16, bits 16, 14, 13 and 11 must be XOR'ed together and provided as input, counting from the left and starting with 1. Polynomials for other values of *n* can be found [here on Wikipedia](https://en.wikipedia.org/wiki/Linear_feedback_shift_register#Some_polynomials_for_maximal_LFSRs) and on page 5 of [this PDF document](http://www.xilinx.com/support/documentation/application_notes/xapp052.pdf).
 
 Note that the seed must never be zero. This also means that it is never possible for all registers to have bit value zero, and that of the 2n possible combinations of registers, the all-zero state is not allowed. Therefore, 2n - 1 states is the maximum possible.
@@ -225,8 +220,7 @@ float wichmann_hill(void) {
   seed[2] = (170 * seed[2]) % 30323;
   return fmod(seed[0] / 30269.0 + seed[1] / 30307.0 + seed[2] / 30323.0, 1.0);
 }
-```
-
+```markdown
 This version is known to have a period of just shy of of seven trillion (the least common multiple of 30268, 30306, and 30322).
 
 ### Mersenne Twister
@@ -311,8 +305,7 @@ static word_t mt_random(void)
     index++;
     return y;
 }
-```
-
+```cpp
 Some implementations automatically seed the generator with seed 5489, but this will (obviously) lead to the same outputs at every initialization.
 
 It outperforms all PRNGs listed above, but it is rather slow due to its large state size. It also has problems in some statistical areas. See ["It is high time we let go of the Mersenne Twister"](https://arxiv.org/abs/1910.06437).

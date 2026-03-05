@@ -174,8 +174,7 @@ To use (in Linux):
 ```bash
    $ nasm -o boot boot.asm
    $ qemu-system-x86_64 -hda boot
-```
-
+```markdown
 [Oculusfervoris](https://wiki.osdev.org/index.php?title=User:Oculusfervoris&action=edit&redlink=1 "User:Oculusfervoris (page does not exist)") 06:31, 5 June 2011 (UTC)
 
 ## Not to put 64bit code in MBR

@@ -5,7 +5,7 @@ date: "10 July 2023, at 20:34."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 This is a demonstration tutorial of how you could write an OS using Java. The methods described in here however are quite generic - you can use similar approaches for other bytecoded languages, such as .NET. In addition, this article contains a simple compiler that can be a source of inspiration for any custom languages.
 
@@ -331,8 +331,7 @@ public class Compiler
         writeOutput(args[1], outputdata);
     }
 }
-```
-
+```markdown
 Yes, that's a compiler in a magic 256 lines of code. The result is Intel syntax assembly, because there already are decent tools for assembly out there that deal with object formats out there. Of course you can write your own later as well.
 
 ## HAL and Runtime
@@ -368,8 +367,7 @@ nl_combuster_minijavaos_Hal__poke:
 	mov dl, [esp+4]
 	mov [eax], dl
 	ret 2
-```
-
+```markdown
 ## A primitive kernel
 
 "Hello world!" is a very overrated thing. Or is it? Strings are a full-blown object in Java, and passing objects safely is one of the things skipped in the compiler itself. Instead, we can count our numbers to show what we have actually works:
@@ -393,8 +391,7 @@ public class Kernel
         }                
     }
 }
-```
-
+```markdown
 This is little more than some simple VGA code, but it demonstrates that we can call Java code, do some calculations, and then call our hardware abstraction layer to complete the little bits Java just couldn't do.
 
 ## Wrapping it all together
@@ -442,8 +439,7 @@ _start:
 .hang:
 	;hlt
 	jmp .hang
-```
-
+```markdown
 #### Linker script
 
 Linking also happens with the same script as [Bare Bones](../../Misc_&_Community/Tutorials/Bare_Bones.md "Bare Bones")
@@ -494,8 +490,7 @@ SECTIONS
 	/* The compiler may produce other sections, by default it will put them in
 	   a segment with the same name. Simply add stuff here as needed. */
 }
-```
-
+```markdown
 #### GRUB
 
 Some configuration files for GRUB legacy. Doing this with a CD is the easiest way, really:
@@ -511,8 +506,7 @@ timeout 30
 title Java OS 
 root (cd)
 kernel (cd)/kernel
-```
-
+```markdown
 #### Build instructions
 
 To simplify things, here's the Makefile that glues all the steps together. This one is a bit more elaborate as it covers for pretty much all the intermediate steps needed. Compile the compiler, make an executable jar file, compile the java files to class files, to assembly files, to object files, to an ELF binary. Include the runtime halfway into the process, then build a CD image with GRUB.

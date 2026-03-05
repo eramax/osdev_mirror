@@ -43,7 +43,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0073523402.jpg](ISBN_0073523402.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0073523402/osdev-20/) | Algorithms |
+| ![ISBN 0073523402.jpg](../assets/images/ISBN_0073523402.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0073523402/osdev-20/) | Algorithms |
 | **Author(s):** Sanjoy Dasgupta, Christos Papadimitriou, Umesh Vazirani |
 | **Year:** 2006 |
 | **Supplementary material and/or errata:** [Penultimate draft](http://www.cs.berkeley.edu/~vazirani/algorithms.html), [Errata](http://cseweb.ucsd.edu/~dasgupta/book/index.html), [Link](http://highered.mcgraw-hill.com/sites/0073523402/) |
@@ -52,7 +52,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0130220051.jpg](ISBN_0130220051.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130220051/osdev-20/) | Algorithms and Data Structures |
+| ![ISBN 0130220051.jpg](../assets/images/ISBN_0130220051.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130220051/osdev-20/) | Algorithms and Data Structures |
 | **Author(s):** Niklaus Wirth |
 | **Year:** 1985 |
 | **Supplementary material and/or errata:** [Oberon Version 2004](http://www.inf.ethz.ch/personal/wirth/AD.pdf) |
@@ -61,7 +61,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 032157351X.jpg](ISBN_032157351X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/032157351X/osdev-20/) | Algorithms, 4th ed. |
+| ![ISBN 032157351X.jpg](../assets/images/ISBN_032157351X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/032157351X/osdev-20/) | Algorithms, 4th ed. |
 | **Author(s):** Kevin Wayne, and Robert Sedgewick |
 | **Year:** 2011 |
 | **Supplementary material and/or errata:** [Link](http://algs4.cs.princeton.edu/) |
@@ -70,7 +70,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321751043.jpg](ISBN_0321751043.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321751043/osdev-20/)   [ISBN 0201853922.jpg](ISBN_0201853922.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201853922/osdev-20/) | The Art of Computer Programming |
+| ![ISBN 0321751043.jpg](../assets/images/ISBN_0321751043.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321751043/osdev-20/)   ![ISBN 0201853922.jpg](../assets/images/ISBN_0201853922.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201853922/osdev-20/) | The Art of Computer Programming |
 | **Author(s):** Donald E. Knuth |
 | **Year:** 2011 |
 | **Supplementary material and/or errata:** [Link](http://www-cs-faculty.stanford.edu/~uno/taocp.html) |
@@ -79,7 +79,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0262033844.jpg](ISBN_0262033844.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0262033844/osdev-20/) | Introduction to Algorithms, 3rd ed. |
+| ![ISBN 0262033844.jpg](../assets/images/ISBN_0262033844.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0262033844/osdev-20/) | Introduction to Algorithms, 3rd ed. |
 | **Author(s):** Thomas H. Cormen, Charles E. Leiserson, Ronald L Rivest, Clifford Stein |
 | **Year:** 2009 |
 | **Supplementary material and/or errata:** [Link](http://mitpress.mit.edu/algorithms/) |
@@ -90,7 +90,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1558603204.jpg](ISBN_1558603204.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558603204/osdev-20/) | Advanced Compiler Design and Implementation |
+| ![ISBN 1558603204.jpg](../assets/images/ISBN_1558603204.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558603204/osdev-20/) | Advanced Compiler Design and Implementation |
 | **Author(s):** Steven S. Muchnick |
 | **Year:** 1997 |
 | **Supplementary material and/or errata:** <https://web.archive.org/web/20250626152135/https://www.math.tau.ac.il/~msagiv/courses/acd/bugs.htm> |
@@ -99,7 +99,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0130525642.jpg](ISBN_0130525642.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130525642/osdev-20/) | Assemblers and Loaders |
+| ![ISBN 0130525642.jpg](../assets/images/ISBN_0130525642.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130525642/osdev-20/) | Assemblers and Loaders |
 | **Author(s):** David Salomon |
 | **Year:** 1993 |
 | **Supplementary material and/or errata:** [Freely available](http://www.davidsalomon.name/assem.advertis/AssemAd.html) |
@@ -108,7 +108,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321486811.jpg](ISBN_0321486811.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321486811/osdev-20/) | Compilers: Principles, Techniques, & Tools |
+| ![ISBN 0321486811.jpg](../assets/images/ISBN_0321486811.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321486811/osdev-20/) | Compilers: Principles, Techniques, & Tools |
 | **Author(s):** Alfred V. Aho, Monica S. Lam, Ravi Sethi, and Jeffrey D. Ullman |
 | **Year:** 2006 |
 | **Supplementary material and/or errata:** [Link](http://dragonbook.stanford.edu/) |
@@ -117,7 +117,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 9780128154120.jpg](ISBN_9780128154120.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0128154128/osdev-20/) | Engineering a Compiler |
+| ![ISBN 9780128154120.jpg](../assets/images/ISBN_9780128154120.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0128154128/osdev-20/) | Engineering a Compiler |
 | **Author(s):** Keith D. Cooper, Linda Torczon |
 | **Year:** 2022 |
 | **Supplementary material and/or errata:** |
@@ -126,7 +126,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1558604960.jpg](ISBN_1558604960.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558604960/osdev-20/) | Linkers and Loaders |
+| ![ISBN 1558604960.jpg](../assets/images/ISBN_1558604960.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558604960/osdev-20/) | Linkers and Loaders |
 | **Author(s):** John R. Levine |
 | **Year:** 1999 |
 | **Supplementary material and/or errata:** [Free manuscript](http://www.iecc.com/linker/), [Errata and code](http://linker.iecc.com/) |
@@ -139,7 +139,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 012383872X.jpg](ISBN_012383872X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/012383872X/osdev-20/) | Computer Architecture: A Quantitative Approach, 5th ed. |
+| ![ISBN 012383872X.jpg](../assets/images/ISBN_012383872X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/012383872X/osdev-20/) | Computer Architecture: A Quantitative Approach, 5th ed. |
 | **Author(s):** John L. Hennessy, and David A. Patterson |
 | **Year:** 2011 |
 | **Supplementary material and/or errata:** [Link](http://booksite.mkp.com/9780123838728/index.php) |
@@ -148,7 +148,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0136108040.jpg](ISBN_0136108040.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136108040/osdev-20/) | Computer Systems: A Programmer's Perspective, 2nd ed. |
+| ![ISBN 0136108040.jpg](../assets/images/ISBN_0136108040.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136108040/osdev-20/) | Computer Systems: A Programmer's Perspective, 2nd ed. |
 | **Author(s):** Randal E. Bryant, and David R. O'Hallaron |
 | **Year:** 2010 |
 | **Supplementary material and/or errata:** [Manuscript, Web asides, errata](http://csapp.cs.cmu.edu/), [Link](http://www.pearsonhighered.com/pearsonhigheredus/educator/product/products_detail.page?isbn=9780136108047), [Blog](http://csappbook.blogspot.ro/) |
@@ -157,7 +157,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0132916525.jpg](ISBN_0132916525.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132916525/osdev-20/) | Structured Computer Organization, 6th ed. |
+| ![ISBN 0132916525.jpg](../assets/images/ISBN_0132916525.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132916525/osdev-20/) | Structured Computer Organization, 6th ed. |
 | **Author(s):** Andrew S. Tanenbaum, and Todd Austin |
 | **Year:** 2012 |
 | **Supplementary material and/or errata:** [Link](http://www.pearsonhighered.com/educator/product/Structured-Computer-Organization/9780132916523.page) |
@@ -170,7 +170,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201596164.jpg](ISBN_0201596164.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201596164/osdev-20/) | The Indispensable PC Hardware Book, 4th ed. |
+| ![ISBN 0201596164.jpg](../assets/images/ISBN_0201596164.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201596164/osdev-20/) | The Indispensable PC Hardware Book, 4th ed. |
 | **Author(s):** Hans-Peter Messmer |
 | **Year:** 2001 |
 | **Supplementary material and/or errata:** N/A |
@@ -179,7 +179,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201479508.jpg](ISBN_0201479508.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201479508/osdev-20/) | The Undocumented PC, 2nd ed. |
+| ![ISBN 0201479508.jpg](../assets/images/ISBN_0201479508.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201479508/osdev-20/) | The Undocumented PC, 2nd ed. |
 | **Author(s):** Frank van Gilluwe |
 | **Year:** 1996 |
 | **Supplementary material and/or errata:** N/A |
@@ -194,7 +194,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0132126958.jpg](ISBN_0132126958.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132126958/osdev-20/) | Computer Networks, 5th ed. |
+| ![ISBN 0132126958.jpg](../assets/images/ISBN_0132126958.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132126958/osdev-20/) | Computer Networks, 5th ed. |
 | **Author(s):** Andrew S. Tanenbaum, and David J. Wetherall |
 | **Year:** 2010 |
 | **Supplementary material and/or errata:** [Link](http://www.computernetworks5e.org/) |
@@ -203,7 +203,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0132856204.jpg](ISBN_0132856204.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132856204/osdev-20/) | Computer Networking: A Top-Down Approach, 6th ed. |
+| ![ISBN 0132856204.jpg](../assets/images/ISBN_0132856204.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0132856204/osdev-20/) | Computer Networking: A Top-Down Approach, 6th ed. |
 | **Author(s):** James F. Kurose, Keith W. Ross |
 | **Year:** 2012 |
 | **Supplementary material and/or errata:** [Link](http://www.pearsonhighered.com/product?isbn=0132856204) |
@@ -216,7 +216,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201550210.jpg](ISBN_0201550210.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201550210/osdev-20/) | Inside AppleTalk, 2nd ed. |
+| ![ISBN 0201550210.jpg](../assets/images/ISBN_0201550210.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201550210/osdev-20/) | Inside AppleTalk, 2nd ed. |
 | **Author(s):** Gursharan S. Sidhu, Richard F. Andrews, and Alan B. Oppenheimer |
 | **Year:** 1990 |
 | **Supplementary material and/or errata:** [Free book](http://web.archive.org/web/20011124183351/http://developer.apple.com/macos/opentransport/docs/dev/Inside_AppleTalk.pdf) |
@@ -227,7 +227,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0136832105.jpg](ISBN_0136832105.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136832105/osdev-20/) | The Little Black Book: Mail Bonding with OSI Directory Services |
+| ![ISBN 0136832105.jpg](../assets/images/ISBN_0136832105.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136832105/osdev-20/) | The Little Black Book: Mail Bonding with OSI Directory Services |
 | **Author(s):** Marshall T. Rose |
 | **Year:** 1991 |
 | **Supplementary material and/or errata:** N/A |
@@ -236,7 +236,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0136430163.jpg](ISBN_0136430163.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136430163/osdev-20/) | The Open Book: A Practical Perspective on OSI |
+| ![ISBN 0136430163.jpg](../assets/images/ISBN_0136430163.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136430163/osdev-20/) | The Open Book: A Practical Perspective on OSI |
 | **Author(s):** Marshall T. Rose |
 | **Year:** 1990 |
 | **Supplementary material and/or errata:** N/A |
@@ -247,7 +247,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321336313.jpg](ISBN_0321336313.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321336313/osdev-20/)   [ISBN 020163354X.jpg](ISBN_020163354X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/020163354X/osdev-20/)   [ISBN 0201634953.jpg](ISBN_0201634953.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201634953/osdev-20/) | TCP/IP Illustrated |
+| ![ISBN 0321336313.jpg](../assets/images/ISBN_0321336313.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321336313/osdev-20/)   ![ISBN 020163354X.jpg](../assets/images/ISBN_020163354X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/020163354X/osdev-20/)   ![ISBN 0201634953.jpg](../assets/images/ISBN_0201634953.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201634953/osdev-20/) | TCP/IP Illustrated |
 | **Author(s):** Gary R. Wright, Kevin R. Fall, and W. Richard Stevens |
 | **Year:** 2011 (Vol1), 1995 (Vol2), 1996 (Vol3) |
 | **Supplementary material and/or errata:** [Volume 2](http://www.kohala.com/start/unpv22e/unpv22e.html), [Volume 3](http://www.kohala.com/start/tcpipiv3.html) |
@@ -262,7 +262,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1717425364.jpg](ISBN_1717425364.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1717425364/osdev-20/) | USB: The Universal Serial Bus |
+| ![ISBN 1717425364.jpg](../assets/images/ISBN_1717425364.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1717425364/osdev-20/) | USB: The Universal Serial Bus |
 | **Author(s):** Benjamin David Lunt |
 | **Year:** 2018 |
 | **Supplementary material and/or errata:** [Link](http://www.fysnet.net/the_universal_serial_bus.htm) |
@@ -275,7 +275,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0136006639.jpg](ISBN_0136006639.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136006639/osdev-20/) | Modern Operating Systems, 3rd ed. |
+| ![ISBN 0136006639.jpg](../assets/images/ISBN_0136006639.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0136006639/osdev-20/) | Modern Operating Systems, 3rd ed. |
 | **Author(s):** Andrew S. Tanenbaum |
 | **Year:** 2007 |
 | **Supplementary material and/or errata:** [Link](http://www.pearsonhighered.com/pearsonhigheredus/educator/product/products_detail.page?isbn=0136006639) |
@@ -284,7 +284,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1118063333.jpg](ISBN_1118063333.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1118063333/osdev-20/) | Operating System Concepts, 9th ed. |
+| ![ISBN 1118063333.jpg](../assets/images/ISBN_1118063333.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1118063333/osdev-20/) | Operating System Concepts, 9th ed. |
 | **Author(s):** Avi Silberschatz, Peter Baer Galvin, and Greg Gagne |
 | **Year:** 2012 |
 | **Supplementary material and/or errata:** [Link](http://codex.cs.yale.edu/avi/os-book/OS9/os9c/index.html) |
@@ -293,7 +293,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 013230998X.jpg](ISBN_013230998X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013230998X/osdev-20/) | Operating systems: Internals and Design Principles, 7th ed. |
+| ![ISBN 013230998X.jpg](../assets/images/ISBN_013230998X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013230998X/osdev-20/) | Operating systems: Internals and Design Principles, 7th ed. |
 | **Author(s):** William Stallings |
 | **Year:** 2011 |
 | **Supplementary material and/or errata:** [Link 1](http://williamstallings.com/OperatingSystems/), [Link 2](http://www.pearsonhighered.com/educator/product/Operating-Systems-Internals-and-Design-Principles/9780132309981.page) |
@@ -302,7 +302,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 198508659X.jpg](ISBN_198508659X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/B00TPZ17O4/osdev-20/) | Operating Systems: Three Easy Pieces |
+| ![ISBN 198508659X.jpg](../assets/images/ISBN_198508659X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/B00TPZ17O4/osdev-20/) | Operating Systems: Three Easy Pieces |
 | **Author(s):** Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau |
 | **Year:** 2015 |
 | **Supplementary material and/or errata:** [Website](http://pages.cs.wisc.edu/~remzi/OSTEP/) |
@@ -313,7 +313,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1588530000.jpg](ISBN_1588530000.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1588530000/osdev-20/) | MMURTL V1.0 |
+| ![ISBN 1588530000.jpg](../assets/images/ISBN_1588530000.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1588530000/osdev-20/) | MMURTL V1.0 |
 | **Author(s):** Richard A. Burgess |
 | **Year:** 2000 |
 | **Supplementary material and/or errata:** [Book, code](http://www.ipdatacorp.com/mmurtl/) |
@@ -322,7 +322,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0131429388.jpg](ISBN_0131429388.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131429388/osdev-20/) | Operating Systems: Design and Implementation, 3rd ed. |
+| ![ISBN 0131429388.jpg](../assets/images/ISBN_0131429388.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131429388/osdev-20/) | Operating Systems: Design and Implementation, 3rd ed. |
 | **Author(s):** Andrew S. Tanenbaum, and Albert S. Woodhull |
 | **Year:** 2006 |
 | **Supplementary material and/or errata:** [Link](http://www.pearsonhighered.com/educator/academic/product/0,,0131429388,00%2ben-USS_01DBC.html) |
@@ -331,7 +331,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1558604979.jpg](ISBN_1558604979.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558604979/osdev-20/) | Practical File System Design with the Be File System |
+| ![ISBN 1558604979.jpg](../assets/images/ISBN_1558604979.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1558604979/osdev-20/) | Practical File System Design with the Be File System |
 | **Author(s):** Dominic Giampaolo |
 | **Year:** 1998 |
 | **Supplementary material and/or errata:** [Free book and code](http://www.nobius.org/~dbg/) |
@@ -340,7 +340,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201544288.jpg](ISBN_0201544288.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201544288/osdev-20/) | Project Oberon: The Design of an Operating System and Compiler |
+| ![ISBN 0201544288.jpg](../assets/images/ISBN_0201544288.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201544288/osdev-20/) | Project Oberon: The Design of an Operating System and Compiler |
 | **Author(s):** Niklaus Wirth, and Jürg Gutknecht |
 | **Year:** 1992 |
 | **Supplementary material and/or errata:** [New, updated edition 2013, with processor in FPGA](http://www.inf.ethz.ch/personal/wirth/ProjectOberon/index.html), the first edition of 1992 is available [here](http://www.inf.ethz.ch/personal/wirth/ProjectOberon1992.pdf) with the original [code](ftp://ftp.ethoberon.ethz.ch/Oberon/Books/ProjectOberon/). |
@@ -349,7 +349,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321968972.jpg](ISBN_0321968972.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/B00O56CFEE/osdev-20/) | The Design and Implementation of the FreeBSD Operating System, 2nd ed. |
+| ![ISBN 0321968972.jpg](../assets/images/ISBN_0321968972.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/B00O56CFEE/osdev-20/) | The Design and Implementation of the FreeBSD Operating System, 2nd ed. |
 | **Author(s):** Marshall Kirk McKusick, George V. Neville-Neil, and Robert N.M. Watson |
 | **Year:** 2014 |
 | **Supplementary material and/or errata:** [Link](http://www.informit.com/store/design-and-implementation-of-the-freebsd-operating-9780321968975) |
@@ -358,7 +358,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0735648735.jpg](ISBN_0735648735.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735648735/osdev-20/)   [ISBN 0735665877.jpg](ISBN_0735665877.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735665877/osdev-20/) | Windows Internals, 6th ed. |
+| ![ISBN 0735648735.jpg](../assets/images/ISBN_0735648735.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735648735/osdev-20/)   ![ISBN 0735665877.jpg](../assets/images/ISBN_0735665877.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735665877/osdev-20/) | Windows Internals, 6th ed. |
 | **Author(s):** Mark Russinovich, David A. Solomon, and Alex Ionescu |
 | **Year:** 2012 |
 | **Supplementary material and/or errata:** [Link](http://technet.microsoft.com/en-us/sysinternals/bb963901.aspx) |
@@ -375,7 +375,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 013089592X.jpg](ISBN_013089592X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013089592X/osdev-20/) | C: A Reference Manual, 5th ed. |
+| ![ISBN 013089592X.jpg](../assets/images/ISBN_013089592X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013089592X/osdev-20/) | C: A Reference Manual, 5th ed. |
 | **Author(s):** Samuel P. Harbison III, and Guy L. Steele Jr. |
 | **Year:** 2002 |
 | **Supplementary material and/or errata:** [Link](http://careferencemanual.com/) |
@@ -384,7 +384,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0131103628.jpg](ISBN_0131103628.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131103628/osdev-20/) | The C Programming Language, 2nd ed. |
+| ![ISBN 0131103628.jpg](../assets/images/ISBN_0131103628.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131103628/osdev-20/) | The C Programming Language, 2nd ed. |
 | **Author(s):** Brian W. Kernighan, and Dennis M. Ritchie |
 | **Year:** 1988 |
 | **Supplementary material and/or errata:** [Link](http://cm.bell-labs.com/cm/cs/cbook/) |
@@ -393,7 +393,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321563212.jpg](ISBN_0321563212.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321563212/osdev-20/) | The CERT C Secure Coding Standard |
+| ![ISBN 0321563212.jpg](../assets/images/ISBN_0321563212.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321563212/osdev-20/) | The CERT C Secure Coding Standard |
 | **Author(s):** Robert C. Seacord |
 | **Year:** 2008 |
 | **Supplementary material and/or errata:** [Freely available](https://www.securecoding.cert.org/confluence/display/seccode/CERT+C+Secure+Coding+Standard) |
@@ -404,7 +404,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321304543.jpg](ISBN_0321304543.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321304543/osdev-20/) | The Art of Computer Virus Research and Defense |
+| ![ISBN 0321304543.jpg](../assets/images/ISBN_0321304543.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321304543/osdev-20/) | The Art of Computer Virus Research and Defense |
 | **Author(s):** Peter Szor |
 | **Year:** 2005 |
 | **Supplementary material and/or errata:** [Link](http://www.informit.com/store/product.aspx?isbn=0321304543) |
@@ -413,7 +413,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0764574817.jpg](ISBN_0764574817.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0764574817/osdev-20/) | Reversing: Secrets of Reverse Engineering |
+| ![ISBN 0764574817.jpg](../assets/images/ISBN_0764574817.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0764574817/osdev-20/) | Reversing: Secrets of Reverse Engineering |
 | **Author(s):** Eldad Eilam |
 | **Year:** 2005 |
 | **Supplementary material and/or errata:** [Link](http://eu.wiley.com/WileyCDA/WileyTitle/productCd-0764574817.html) |
@@ -422,7 +422,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0470068523.jpg](ISBN_0470068523.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0470068523/osdev-20/) | Security Engineering, 2nd ed. |
+| ![ISBN 0470068523.jpg](../assets/images/ISBN_0470068523.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0470068523/osdev-20/) | Security Engineering, 2nd ed. |
 | **Author(s):** Ross Anderson |
 | **Year:** 2008 |
 | **Supplementary material and/or errata:** [Link](http://www.cl.cam.ac.uk/~rja14/book.html) |
@@ -437,7 +437,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0471117099.jpg](ISBN_0471117099.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0471117099/osdev-20/) | Applied Cryptography, 2nd ed. |
+| ![ISBN 0471117099.jpg](../assets/images/ISBN_0471117099.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0471117099/osdev-20/) | Applied Cryptography, 2nd ed. |
 | **Author(s):** Bruce Schneier |
 | **Year:** 1996 |
 | **Supplementary material and/or errata:** [Link](http://www.schneier.com/book-applied.html) |
@@ -450,7 +450,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0735619670.jpg](ISBN_0735619670.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735619670/osdev-20/) | Code Complete, 2nd ed. |
+| ![ISBN 0735619670.jpg](../assets/images/ISBN_0735619670.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0735619670/osdev-20/) | Code Complete, 2nd ed. |
 | **Author(s):** Steve McConnell |
 | **Year:** 2004 |
 | **Supplementary material and/or errata:** [Link](http://www.cc2e.com/) |
@@ -459,7 +459,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201835959.jpg](ISBN_0201835959.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201835959/osdev-20/) | The Mythical Man-Month: Essays on Software Engineering, 20th Anniversary Edition |
+| ![ISBN 0201835959.jpg](../assets/images/ISBN_0201835959.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201835959/osdev-20/) | The Mythical Man-Month: Essays on Software Engineering, 20th Anniversary Edition |
 | **Author(s):** Frederick P. Brooks, Jr. |
 | **Year:** 1995 |
 | **Supplementary material and/or errata:** N/A |
@@ -470,7 +470,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0201633612.jpg](ISBN_0201633612.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201633612/osdev-20/) | Design Patterns: Elements of Reusable Object-Oriented Software |
+| ![ISBN 0201633612.jpg](../assets/images/ISBN_0201633612.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0201633612/osdev-20/) | Design Patterns: Elements of Reusable Object-Oriented Software |
 | **Author(s):** Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides |
 | **Year:** 1994 |
 | **Supplementary material and/or errata:** |
@@ -479,7 +479,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0596009658.jpg](ISBN_0596009658.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0596009658/osdev-20/) | Learning the bash Shell, 3rd ed. |
+| ![ISBN 0596009658.jpg](../assets/images/ISBN_0596009658.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0596009658/osdev-20/) | Learning the bash Shell, 3rd ed. |
 | **Author(s):** Cameron Newham, and Bill Rosenblatt |
 | **Year:** 2005 |
 | **Supplementary material and/or errata:** [Free book, errata, and code](http://shop.oreilly.com/product/9780596009656.do), [more errata](http://oreilly.com/catalog/bash3/errata/) |
@@ -488,7 +488,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 059652983X.jpg](ISBN_059652983X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/059652983X/osdev-20/) | Learning the vi and Vim Editors, 7th ed. |
+| ![ISBN 059652983X.jpg](../assets/images/ISBN_059652983X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/059652983X/osdev-20/) | Learning the vi and Vim Editors, 7th ed. |
 | **Author(s):** Arnold Robbins, Elbert Hannah, and Linda Lamb |
 | **Year:** 2008 |
 | **Supplementary material and/or errata:** [Link](http://shop.oreilly.com/product/9780596529833.do) |
@@ -497,7 +497,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0596006101.jpg](ISBN_0596006101.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0596006101/osdev-20/) | Managing Projects with GNU Make, 3rd ed. |
+| ![ISBN 0596006101.jpg](../assets/images/ISBN_0596006101.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0596006101/osdev-20/) | Managing Projects with GNU Make, 3rd ed. |
 | **Author(s):** Robert Mecklenburg |
 | **Year:** 2004 |
 | **Supplementary material and/or errata:** [Free book, errata, and code](http://shop.oreilly.com/product/9780596006105.do), [more errata](http://oreilly.com/catalog/make3/errata/) |
@@ -506,7 +506,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0138297711.jpg](ISBN_0138297711.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0138297711/osdev-20/) | Source File Management with SCCS |
+| ![ISBN 0138297711.jpg](../assets/images/ISBN_0138297711.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0138297711/osdev-20/) | Source File Management with SCCS |
 | **Author(s):** Israel Silverberg |
 | **Year:** 1991 |
 | **Supplementary material and/or errata:** N/A |
@@ -517,7 +517,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 113318779X.jpg](ISBN_113318779X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/113318779X/osdev-20/) | Introduction to the Theory of Computation, 3rd ed. |
+| ![ISBN 113318779X.jpg](../assets/images/ISBN_113318779X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/113318779X/osdev-20/) | Introduction to the Theory of Computation, 3rd ed. |
 | **Author(s):** Michael Sipser |
 | **Year:** 2012 |
 | **Supplementary material and/or errata:** [Link](http://www.cengage.com/search/productOverview.do?Ntt=introduction+to+the+theory+of+computation&x7c;&x7c;991938321204392568016032450701059771599&N=4294922451&Ntk=all%7C%7CP_EPI%7C%7CP_EPI&x7c%3B&x7c%3B991938321204392568016032450701059771599), [Errata](http://math.mit.edu/~sipser/book.html) |
@@ -526,7 +526,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0716782669.jpg](ISBN_0716782669.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0716782669/osdev-20/)   [ISBN 071678291X.jpg](ISBN_071678291X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/071678291X/osdev-20/) | The Language of Machines: An Introduction to Computability and Formal Languages |
+| ![ISBN 0716782669.jpg](../assets/images/ISBN_0716782669.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0716782669/osdev-20/)   ![ISBN 071678291X.jpg](../assets/images/ISBN_071678291X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/071678291X/osdev-20/) | The Language of Machines: An Introduction to Computability and Formal Languages |
 | **Author(s):** Robert W Floyd, and Richard Beigel |
 | **Year:** 1994 |
 | **Supplementary material and/or errata:** [Link](http://web.archive.org/web/20100117200711/http://knight.cis.temple.edu/~beigel/long.html#lom) |
@@ -537,7 +537,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0321637739.jpg](ISBN_0321637739.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321637739/osdev-20/) | Advanced Programming in the UNIX Environment, 3rd ed. |
+| ![ISBN 0321637739.jpg](../assets/images/ISBN_0321637739.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0321637739/osdev-20/) | Advanced Programming in the UNIX Environment, 3rd ed. |
 | **Author(s):** Stephen A. Rago, and W. Richard Stevens |
 | **Year:** 2013 |
 | **Supplementary material and/or errata:** [Link](http://www.apuebook.com/) |
@@ -546,7 +546,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0139319573.jpg](ISBN_0139319573.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0139319573/osdev-20/) | UNIX Curses Explained |
+| ![ISBN 0139319573.jpg](../assets/images/ISBN_0139319573.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0139319573/osdev-20/) | UNIX Curses Explained |
 | **Author(s):** Berny Goodheart |
 | **Year:** 1991 |
 | **Supplementary material and/or errata:** N/A |
@@ -555,7 +555,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 0131411551.jpg](ISBN_0131411551.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131411551/osdev-20/)   [ISBN 0130810819.jpg](ISBN_0130810819.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130810819/osdev-20/) | UNIX Network Programming |
+| ![ISBN 0131411551.jpg](../assets/images/ISBN_0131411551.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0131411551/osdev-20/)   ![ISBN 0130810819.jpg](../assets/images/ISBN_0130810819.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/0130810819/osdev-20/) | UNIX Network Programming |
 | **Author(s):** Andrew M. Rudoff, Bill Fenner, and W. Richard Stevens |
 | **Year:** 2003 (Vol1), 1998 (Vol2) |
 | **Supplementary material and/or errata:** [Volume 1](http://www.unpbook.com/), [Volume 2](http://www.kohala.com/start/unpv22e/unpv22e.html) |
@@ -564,7 +564,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 013937681X.jpg](ISBN_013937681X.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013937681X/osdev-20/) | The Unix Programming Environment |
+| ![ISBN 013937681X.jpg](../assets/images/ISBN_013937681X.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/013937681X/osdev-20/) | The Unix Programming Environment |
 | **Author(s):** Brian W. Kernighan, and Rob Pike |
 | **Year:** 1983 |
 | **Supplementary material and/or errata:** [Link](http://cm.bell-labs.com/cm/cs/upe/index.html) |
@@ -573,7 +573,7 @@ date: "18 September 2025, at 03:57."
 
 |  |  |
 | --- | --- |
-| [ISBN 1695978552.jpg](ISBN_1695978552.jpg.md) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1695978552/osdev-20/) | UNIX: A History and a Memoir |
+| ![ISBN 1695978552.jpg](../assets/images/ISBN_1695978552.jpg) [Buy_from_amazon.gif](https://www.amazon.com/exec/obidos/ASIN/1695978552/osdev-20/) | UNIX: A History and a Memoir |
 | **Author(s):** Brian W. Kernighan |
 | **Year:** 2019 |
 | **Supplementary material and/or errata:** |

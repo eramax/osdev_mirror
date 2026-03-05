@@ -68,8 +68,7 @@ For example here's the description of the [Real Time Clock](../../Hardware_&_Dri
                     IO (Decode16, 0x0072, 0x0072, 0x02, 0x06)
                 })
             }
-```
-
+```asm
 and what's it became after compilation:
 
 ```cpp

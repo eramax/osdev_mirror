@@ -9,7 +9,7 @@ date: "9 July 2023, at 15:53."
 
 | Difficulty level |
 | --- |
-| [Difficulty 3.png](../../Uncategorized/Difficulty_3.png.md) Advanced |
+| ![Difficulty 3.png](../../assets/images/Difficulty_3.png) Advanced |
 
 ## Contents
 
@@ -39,8 +39,7 @@ Having working and production ready llvm/clang cross-compiler involves much more
 (such that having llvm/clang use correct target associated sysroot, static linker, C/C++ libraries, etc.)
 See clang Universal driver.
 For working and production ready clang/llvm cross-compiler use dedicated tools (such as EmbToolkit) generating one for you.
-```
-
+```markdown
 ### About
 
 Generally speaking, a cross-compiler is a compiler that runs on platform A (the **host**), but generates executables for platform B (the **target**). These two platforms may (but do not need to) differ in CPU, operating system, and/or [executable format](../Formats/Executable_Formats_2.md "Category:Executable Formats").
@@ -84,8 +83,7 @@ cd llvm/tools
 svn co http://llvm.org/svn/llvm-project/cfe/trunk clang
 cd ../projects
 svn co http://llvm.org/svn/llvm-project/compiler-rt/trunk compiler-rt
-```
-
+```markdown
 ### Building from sources (Possibly Unstable)
 
 After having checked out the sources (see above), in bash, from the "crossllvm" directory:
@@ -96,8 +94,7 @@ cd build
 ../llvm/configure --enable-optimized
 make
 make install
-```
-
+```makefile
 Note: This Autoconf build has been removed from current versions of the LLVM build. All new builds must use CMake.
 
 Or with CMake (adjust the source path as needed):
@@ -108,8 +105,7 @@ cd build
 cmake -DCMAKE_BUILD_TYPE:STRING=Release ../llvm/
 make
 make install
-```
-
+```cpp
 Now you have got LLVM and Clang built!
 
 Alternatively, a faster and more up-to-date way for building from source (using ninja) is available [here](http://atta-metta.net/blog/2013/05/23/compiling-llvm-trunk/). The linked article was written in May of 2013, so all of the article's provided custom patches are no longer required. Assuming you are using recent versions (released during or after June 2013) of compiler-rt, lldb, and libc++ then you can safely skip installing the provided patches within the article and proceed with compiling using the unmodified content of the git repos the article instructs you to download.
@@ -122,8 +118,7 @@ Open a terminal
 
 ```
 sudo apt-get install clang
-```
-
+```markdown
 Note, you might have to disable host functionality. See Useful Flags
 
 ## Building libc++
@@ -133,8 +128,7 @@ $ git clone http://llvm.org/git/libcxx.git
 $ export TRIPLE=-apple-
 $ cd libcxx/lib
 $ ./buildit
-```
-
+```markdown
 Built libc++ is not installed by default, you can use make install or copy files manually.
 
 ## Usage
@@ -157,8 +151,7 @@ An example for compiling to a generic X86 ELF target would be:
 
 ```
 --target=i686-pc-none-elf -march=i686
-```
-
+```markdown
 ### Useful Flags
 
 Some usefull flags for OS development.

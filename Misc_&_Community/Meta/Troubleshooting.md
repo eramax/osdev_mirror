@@ -62,8 +62,7 @@ exc_0d_handler:
     ;; and that normal operations continues.
     pop gs
     iret
-```
-
+```markdown
 Once you have implemented such a technique, it may be wise to test it, deliberately issuing 'faulty' instructions to see if the correct code is displayed. Having the 'double fault' exception (08) displayed somewhere else on the screen may also be a smart move.
 
 #### What to do if characters cannot be displayed
@@ -98,8 +97,7 @@ void gpfExcHandler(void) {
    nestexc--;
    return;
 }
-```
-
+```cpp
 You need to know, of course, that some exceptions are not 'resumable'. If your kernel issued a division by zero, trying to return to the 'div' instruction will only trigger the exception one more time (yeah! altogether, now :). Such loops cannot be solved by the 'nestexc' counter
 
 #### Showing the stack content
@@ -115,8 +113,7 @@ stack_dump:
   call dump_hex
   pop ebp
   ret ; note that this is not going to work, but it should be here for completion.
-```
-
+```asm
 and use void dump\_hex(char \*stack).
 
 #### Locating the Faulty instruction
@@ -159,8 +156,7 @@ Now, we can use objdump -drS bin/init.o to get a look at the disassembled output
                         225: R_386_PC32 kprint
          DbMsk);
 #endif
-```
-
+```markdown
 Of course, as I picked up a random address, there's nothing wrong to see at +21f, but I guess you got my point. :)
 
 #### Locating the offending line of source code
@@ -169,8 +165,7 @@ Once you have found the address of the faulty instruction in the previous step, 
 
 ```asm
 addr2line -e <your_kernel.elf> <address of faulty instruction>
-```
-
+```markdown
 ### Enhanced debugging techniques
 
 #### Stack tracing
@@ -206,8 +201,7 @@ On the place of the ... the rest of the code is filled in. Now, if you analyze t
 0000FFF4 0010002C -> this is an old EIP
 0000FFF8 00000001 -> this is an argument
 0000FFFC 00000000 -> this is the EBP at the start of the first function, not necessarily valid!
-```
-
+```markdown
 Now, you can traverse along the path of execution. The content of EBP is the old value of EBP, that is, the one of the last stack frame. The value above that is the old instruction pointer (which points inside the current function), and the values above that, up to but not including the value pointed to by the old EBP, are the arguments. Note that the arguments don't have to belong to this function, GCC occasionally saves an add to esp by not popping the values. By then pretending the old EBP is the current EBP, you can unwind another call. Do this until you are fed up by it, you have enough output or the stack ends. If the last one, watch out for not generating a double fault.
 
 If you use C++ name mangling, the arguments are encoded in the function name. If you can read that, you can decode what the value on the stack must be, so you can actually present it to the user in the form of a normal function call with legible arguments and everything. This is the 'crème de la crème' of stack dumping methods, so most aren't expected to do this.
@@ -259,8 +253,7 @@ void scheduler_choose_task() {
     if (in_critical_section()) return;
     if (dbg[3]==1) panic();             //check here.. it crashes
 }
-```
-
+```clojure
 (Or mix it with a call count, Z++; if (Z>5 && dbg[3] == 1) panic().)
 
 Using the \_\_LINE\_\_ aids tracing the program flow:

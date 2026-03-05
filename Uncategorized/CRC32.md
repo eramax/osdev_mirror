@@ -199,8 +199,7 @@ build_16b_crc_tbl:
 	dec ecx
 	jge short .crc_tbll	; loop until ecx goes negative
 	ret
-```
-
+```markdown
 ### Without table
 
 A table is usually much faster but requires substantially more memory.

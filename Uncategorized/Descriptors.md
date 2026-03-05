@@ -19,7 +19,7 @@ All descriptors are 8 bytes in size. Different types may have different format.
 
 One thing they all have in common is the "type\_attr" field (byte at offset 5) that contains descriptor type and some common attributes. Thus, if you have a descriptor of yet unknown type, you should look at the "type\_attr" byte to find out the type. (Maybe you want to analyze and display the contents of some table)
 
-```
+```cpp
 // a "general" structure of a descriptor whose type we don't know,
 // only for the sake of discussion - you will want to use a more specific structure
 // according to the type you're dealing with, or define a union for all types
@@ -62,7 +62,7 @@ These are descriptors in the GDT that have S=1. Bit 3 of "type" indicates whethe
 
 The structure for a code/data descriptor is as follows:
 
-```
+```cpp
 struct SegDescr{
     uint16_t limit_1;   // limit, bits 0..15
     uint16_t base_1;    // base, bits 0..15
@@ -91,7 +91,7 @@ Additional attributes from lim\_attr (bits 4..7):
 
 The following snippet calculates the base and 20-bit limit from a descriptor:
 
-```
+```asm
 // computing base and limit values - putting the bits together
 
 uint32_t SegDescr::base(){

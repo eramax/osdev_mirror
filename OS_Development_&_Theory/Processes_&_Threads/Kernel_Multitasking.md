@@ -24,7 +24,7 @@ In most kernels, each task has its own kernel stack used when a task moves betwe
 
 For example (NASM syntax, 32-bit 80x86, "cdecl" calling convention, single-CPU only/globals used for "per CPU" variables, no support for FPU/MMX/SSE/AVX, untested):
 
-```
+```yaml
 ;C declaration:
 ;   void switch_tasks(thread_control_block *next_thread);
 ;

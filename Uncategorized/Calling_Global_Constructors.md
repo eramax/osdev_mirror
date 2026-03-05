@@ -47,7 +47,7 @@ The idea is that the these files together form the \_init and \_fini functions d
 
 As a special extension, GCC allows C programs to run functions as global constructors. For more information, consult the compiler documentation. This is normally used as:
 
-```
+```bash
 __attribute__ ((constructor)) void foo(void)
 {
 	printf("foo is running and printf is available at this point\n");
@@ -69,14 +69,14 @@ i686-elf-gcc $CFLAGS -print-file-name=crtbegin.o
 
 will make the compiler print the path to the correct crtbegin.o file (that is ABI compatible with the $CFLAGS options) to the standard output. The same works with crtend.o. If you are using GNU Make, you can do it easily in your makefile assuming $(CC) is your cross-compiler and $(CFLAGS) is the flags you would normally pass it:
 
-```
+```yaml
 CRTBEGIN_OBJ:=$(shell $(CC) $(CFLAGS) -print-file-name=crtbegin.o)
 CRTEND_OBJ:=$(shell $(CC) $(CFLAGS) -print-file-name=crtend.o)
 ```
 
 You can then use them as such (adapted to your real build system):
 
-```
+```yaml
 OBJS:=foo.o bar.o
 
 CRTI_OBJ=crti.o
@@ -108,7 +108,7 @@ It is very easy to use these object files in user-space, as the cross-compiler a
 
 It is very simple to implement this under x86. You simply have to define the header of two functions in crti.o and the footer in crtn.o and use these objects in your C library or kernel. You can then simply call \_init to perform the initialization tasks and call \_fini to perform the termination tasks (normally done from a crt0.o or my-kernel-boot-object.o).
 
-```
+```asm
 /* x86 crti.s */
 .section .init
 .global _init
@@ -127,7 +127,7 @@ _fini:
 	/* gcc will nicely put the contents of crtbegin.o's .fini section here. */
 ```
 
-```
+```asm
 /* x86 crtn.s */
 .section .init
 	/* gcc will nicely put the contents of crtend.o's .init section here. */
@@ -144,7 +144,7 @@ _fini:
 
 The system ABI on x86\_64 is similar to its 32-bit counterpart and we also just need to provide function headers and function footers and the compiler will insert the rest of the \_init and \_fini functions through crtbegin.o and crtend.o.
 
-```
+```asm
 /* x86_64 crti.s */
 .section .init
 .global _init
@@ -163,7 +163,7 @@ _fini:
 	/* gcc will nicely put the contents of crtbegin.o's .fini section here. */
 ```
 
-```
+```asm
 /* x86_64 crtn.s */
 .section .init
 	/* gcc will nicely put the contents of crtend.o's .init section here. */
@@ -182,7 +182,7 @@ In this case things are slightly different. The system ABI mandates the use of s
 
 The solution is to provide your own crti.o object that inserts a symbol at the start of .init\_array and .fini\_array sections, as well as your own crtn.o that inserts a symbol at the end of the sections. In this case it is actually possible to write crti.o and crtn.o in C, because we are not writing incomplete functions. These files should be compiled like the rest of your kernel and otherwise used normally as crti.o and crtn.o.
 
-```
+```cpp
 /* crti.c for ARM - BPABI - use -std=c99 */
 typedef void (*func_ptr)(void);
 
@@ -205,7 +205,7 @@ func_ptr _init_array_start[0] __attribute__ ((used, section(".init_array"), alig
 func_ptr _fini_array_start[0] __attribute__ ((used, section(".fini_array"), aligned(sizeof(func_ptr)))) = { };
 ```
 
-```
+```cpp
 /* crtn.c for ARM - BPABI - use -std=c99 */
 typedef void (*func_ptr)(void);
 
@@ -215,7 +215,7 @@ func_ptr _fini_array_end[0] __attribute__ ((used, section(".fini_array"), aligne
 
 Additionally, if you use constructor/desctructor priorities, the compiler will append these priorities to the section name. The linker script is expected to expected to sort these, so you will have to add the following to your linker script. Note that we have to treat the crti.o and crtn.o objects specially because we need to put the symbols in the right order. Alternatively, you can emit the \_init\_array\_start, \_init\_array\_end, \_fini\_array\_start, \_fini\_array\_end symbols yourself from the linker script.
 
-```
+```cpp
 /* Include the list of initialization functions sorted. */
 .init_array :
 {
@@ -239,7 +239,7 @@ Additionally, if you use constructor/desctructor priorities, the compiler will a
 
 Another way to execute the global constructors / destructors is to execute the .ctors / .dtors symbols manually (assuming you have your own ELF loader, see [ELF\_Tutorial](../Misc_&_Community/Tutorials/ELF_Tutorial.md "ELF Tutorial")). Once you have loaded each ELF file into memory, and all of the symbols have been resolved and relocated you can use .ctors / .dtors to execute the global constructors / destructors manually (apparently, the same applies to .init\_array and .fini\_array). To do this, you must first locate the .ctors / .dtors section headers:
 
-```
+```asm
 for (i = 0; i < ef->ehdr->e_shnum; i++)
 {
     char name[250];
@@ -269,7 +269,7 @@ for (i = 0; i < ef->ehdr->e_shnum; i++)
 
 Now that you have the .ctors / .dtors section headers, you can resolve each constructor using the following. Note that .ctors / .dtors is a table of pointers (32bit for ELF32 and 64bit for ELF64). Each pointer is a function that must be executed.
 
-```
+```rust
 typedef void(*ctor_func)(void);
 
 for(i = 0; i < ef->ctors->sh_size / sizeof(void *); i++)
@@ -292,7 +292,7 @@ Don't be surprised if you only have one entry in .ctors / .dtors. At least on x8
 
 If you don't call the constructors / destructors that GCC provides, GCC will generate code that will segfault under certain conditions with x86\_64. Take this for example:
 
-```
+```cpp
 class A
 {
     public: 

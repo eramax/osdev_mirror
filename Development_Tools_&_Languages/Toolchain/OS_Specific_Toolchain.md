@@ -121,7 +121,7 @@ Note: this will use the 'generic' emulation. One side-effect is that gas will in
 
 This file tells the gnu linker what 'emulation' to use for each target. An emulation is basically a combination of linker script and executable file format. We are going to define our own emulation called elf\_i386\_myos. We need to add an entry to the case statement here after 'Please try to keep this table more or less in alphabetic order ... case "${targ}" in':
 
-```
+```makefile
 i[3-7]86-*-myos*)
 			targ_emul=elf_i386_myos
 			targ_extra_emuls=elf_i386
@@ -223,7 +223,7 @@ This header allows you to customize your toolchain using preprocessor macros. Th
 
 You can explore gcc/defaults.h for a full list of things you can modify, and more importantly, the assumptions GCC will make about various aspects of your target. For instance, if PID\_TYPE is not defined in myos.h, then GCC will default it to int, which can be problematic if that's not what your pid\_t is defined as.
 
-```
+```cpp
 /* Useful if you wish to make target-specific GCC changes. */
 #undef TARGET_MYOS
 #define TARGET_MYOS 1
@@ -273,7 +273,7 @@ This file describes how the libstdc++ configure file will examine your operating
 
 Find the 'case ${host} in' just prior to 'extra\_parts="$extra\_parts crtbegin.o crtend.o crti.o crtn.o"' (around line 368) and add the cases:
 
-```
+```makefile
 i[34567]86-*-myos*)
 	extra_parts="$extra_parts crti.o crtbegin.o crtend.o crtn.o"
 	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic"
@@ -288,7 +288,7 @@ x86_64-*-myos*)
 
 You should disable fixincludes for your operating system. Find the case statement and add a pattern for your operating system. For instance:
 
-```
+```makefile
 # Check for special fix rules for particular targets
 case $machine in
     *-myos* | \
@@ -353,7 +353,7 @@ If you want to support dynamic linking with your toolchain, you need to...
 
 You can modify the arguments passed to the linker using LINK\_SPEC. This can be used to force 4KB alignment of sections on 64 bit systems, as ld defaults to 2MB alignment.
 
-```
+```cpp
 /* Tell ld to force 4KB pages*/
 #undef LINK_SPEC
 #define LINK_SPEC "-z max-page-size=4096"

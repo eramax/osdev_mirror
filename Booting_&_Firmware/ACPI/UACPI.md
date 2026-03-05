@@ -62,7 +62,7 @@ Refer to the project's [README](https://github.com/UltraOS/uACPI?tab=readme-ov-f
 
 Below is an example of basic uACPI initialization sequence that enters ACPI mode, parses tables, brings the event system online, and finally loads & initializes the namespace.
 
-```
+```cpp
 #include <uacpi/uacpi.h>
 #include <uacpi/event.h>
 
@@ -131,7 +131,7 @@ There are multiple ways to implement device discovery for an ACPI namespace, bel
 In this approach, we don't use a centralized bus system, but instead write ad-hoc find/discover() function for each supported device, then register it somewhere
 so that it's called by kernel code during initialization.
 
-```
+```cpp
 // ps2k.c
 #include <uacpi/utilities.h>
 #include <uacpi/resources.h>
@@ -165,7 +165,7 @@ void find_ps2_keyboard()
 }
 ```
 
-```
+```erlang
 // acpi_init.c
 void find_acpi_devices(void) {
     find_ps2_keyboard();
@@ -186,7 +186,7 @@ As you can see it's a very simple approach, but it has lots of drawbacks:
 
 In this approach, we treat the ACPI namespace as a bus in our kernel, and let devices provide a way to identify them.
 
-```
+```cpp
 // acpi_bus.h
 #include <uacpi/uacpi.h>
 #include <uacpi/namespace.h>
@@ -204,7 +204,7 @@ struct acpi_driver {
 void acpi_register_driver(struct acpi_driver *driver);
 ```
 
-```
+```cpp
 // ps2k.c
 #include <acpi_bus.h>
 
@@ -256,7 +256,7 @@ int ps2k_init(void)
 }
 ```
 
-```
+```cpp
 // acpi_bus.c
 #include <acpi_bus.h>
 
@@ -318,7 +318,7 @@ It does require a lot mode code and design to get going initially though.
 
 ### Shutting Down the System
 
-```
+```cpp
 #include <uacpi/sleep.h>
 
 int system_shutdown(void) {
@@ -364,7 +364,7 @@ int system_shutdown(void) {
 
 The example below hooks up the power button press using a fixed event callback.
 
-```
+```cpp
 #include <uacpi/event.h>
 
 /*

@@ -33,7 +33,7 @@ Of course you can also use [GCC Cross-Compiler](../Development_Tools_&_Languages
 
 Download and compile [GNU-EFI](https://github.com/ncroxon/gnu-efi).
 
-```
+```bash
 $ git clone https://github.com/ncroxon/gnu-efi.git
 $ cd gnu-efi
 $ make
@@ -63,7 +63,7 @@ The traditional "Hello, world" UEFI program is shown below, which we will compil
 
 **main.c**:
 
-```
+```cpp
 #include <efi.h>
 #include <efilib.h>
 
@@ -81,7 +81,7 @@ efi_main (EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 
 To compile the main.c above, you'll have to use some environment specific command line options. These are:
 
-```
+```bash
 $ gcc -Ignu-efi-dir/inc -fpic -ffreestanding -fno-stack-protector -fno-stack-check -fshort-wchar -mno-red-zone -maccumulate-outgoing-args -c main.c -o main.o
 ```
 
@@ -98,7 +98,7 @@ Replace 'gnu-efi-dir' with your repository's path.
 
 It is very simple, but there is a trick to it. To generate properly relocatable code, we should link it as a shared library.
 
-```
+```bash
 $ ld -shared -Bsymbolic -Lgnu-efi-dir/x86_64/lib -Lgnu-efi-dir/x86_64/gnuefi -Tgnu-efi-dir/gnuefi/elf_x86_64_efi.lds gnu-efi-dir/x86_64/gnuefi/crt0-efi-x86_64.o main.o -o main.so -lgnuefi -lefi
 ```
 
@@ -113,7 +113,7 @@ Replace 'gnu-efi-dir' with your repository's path.
 
 The last step is to convert our ELF shared object into an UEFI PE.
 
-```
+```bash
 $ objcopy -j .text -j .sdata -j .data -j .rodata -j .dynamic -j .dynsym  -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc --target efi-app-x86_64 --subsystem=10 main.so main.efi
 ```
 
@@ -127,19 +127,19 @@ Now you can copy **main.efi** to your [EFI System Partition](EFI_System_Partitio
 
 The **libefi.a** has wrappers for the most common UEFI functions, but you might need to call something not covered. For completeness, it provides:
 
-```
+```erlang
 uefi_call_wrapper(func, numarg, ...);
 ```
 
 For example, the "Print" function used in our main.c and which accepts printf compatible arguments, is under the hood nothing else than a call to:
 
-```
+```rust
 uefi_call_wrapper(ST->ConOut->OutputString, 2, ST->ConOut, buffer);
 ```
 
 The biggest advantage of 'uefi\_call\_wrapper' is that doesn't matter what ABI your gcc is using, it will always correctly translate that into UEFI ABI. If, and only if you've used the correct gcc options, then you should be able to make the same call as:
 
-```
+```rust
 ST->ConOut->OutputString(ST->ConOut, buffer);
 ```
 

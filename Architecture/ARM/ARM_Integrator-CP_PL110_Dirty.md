@@ -40,7 +40,7 @@ But, for the most part you are going to be uploading a flat binary file.
 
 ## C Code
 
-```
+```cpp
 typedef int(*PFN)(void);
 
 void start(void);
@@ -116,7 +116,7 @@ If all goes well QEMU will display a light blue screen.
 
 ## Assembly
 
-```
+```asm
 main:
 	eor	r0, r0, r0
 	mov	r0, #0xc0 << 24
@@ -173,7 +173,7 @@ The 0x10000 is the area in memory this image is going to start at.
 
 ### link.ld
 
-```
+```ld
 ENTRY (entry)
 
 SECTIONS
@@ -190,7 +190,7 @@ You can notice now we are supporting the compile of multiple sources, and a sepe
 script (above). This build scheme supports properly referencing global variables in your code, but still produces a flat
 binary file with no header or sections. It also directs any output written to the serial port to stdout.
 
-```
+```bash
 #!/bin/sh
 arm-linux-gnueabi-gcc -Wall -Wextra -Werror -nostdlib -nostartfiles -ffreestanding -std=gnu99 -c *.c
 arm-linux-gnueabi-ld -T link.ld -o _armos.bin *.o

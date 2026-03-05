@@ -65,7 +65,7 @@ By now, you should have set up your [cross-compiler](../../Development_Tools_&_L
 
 We will now create the file called boot.s and discuss its contents a little.
 
-```
+```bash
 # Declare constants used for creating a multiboot header.
 .set ALIGN,    1<<0             # align loaded modules on page boundaries
 .set MEMINFO,  1<<1             # provide memory map
@@ -158,7 +158,7 @@ i686-elf-as boot.s -o boot.o
 
 Now we'll create the file terminal.go. It's the package "terminal" our kernel will depend on for printing text to the screen.
 
-```
+```go
 package terminal
 
 import "unsafe"
@@ -280,7 +280,7 @@ i686-elf-objcopy -j .go_export terminal.go.o terminal.gox
 
 Now we create the file kernel.go that contains the Main() function called from our bootstrap assembly we've already created and compiled above. It will import the terminal package we also created & compiled. Then we use that package to print text to the screen.
 
-```
+```cpp
 package kernel
 
 import "terminal"
@@ -311,7 +311,7 @@ i686-elf-gccgo -static -Werror -nostdlib -nostartfiles -nodefaultlibs -c kernel.
 
 Now we create the file linker.ld which will be used as instructions to link the object files we have into the final kernel program, usable by the bootloader.
 
-```
+```cpp
 /* The bootloader will look at this image and start execution at the symbol
    designated as the entry point. */
 ENTRY(_start)

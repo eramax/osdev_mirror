@@ -42,7 +42,7 @@ You should also have read [Getting Started](Getting_Started.md "Getting Started"
 
 This is the assembly file, most of it isn't that hard to understand.
 
-```
+```asm
 interrupt_vector_table:
     b . @ Reset
     b . 
@@ -72,7 +72,7 @@ Assemble with:
 
 Now we get to the interesting part. We're going to display some characters via the serial port, those characters being "hello, world!" of course.
 
-```
+```cpp
 #define SERIAL_BASE 0x16000000
 #define SERIAL_FLAG_REGISTER 0x18
 #define SERIAL_BUFFER_FULL (1 << 5)
@@ -112,7 +112,7 @@ arm-elf-gcc -Wall -Wextra -Werror -nostdlib -nostartfiles -ffreestanding -std=gn
 
 ## link.ld
 
-```
+```ld
 ENTRY (_start)
 
 SECTIONS

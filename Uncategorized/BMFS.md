@@ -44,26 +44,26 @@ While using the instructions from the project is the most reliable way to build 
 
 Starting by cloning the project using git, and entering the directory.
 
-```
+```cpp
    git clone https://github.com/ReturnInfinity/BMFS
    cd BMFS
 ```
 
 Then use GNU Make to build the project, specifying that you are cross compiling using the CONFIG variable.
 
-```
+```go
    make CONFIG=cross
 ```
 
 The cross compiler here defaults to x86\_64-none-elf-gcc. If you would like to use a different target, use the CROSS\_COMPILE variable like this:
 
-```
+```go
    make CONFIG=cross CROSS_COMPILE=aarch64-none-elf-
 ```
 
 Once the project is built, you can install it in a location of your choosing by using the PREFIX variable, and the install target.
 
-```
+```go
    make CONFIG=cross install PREFIX=/home/taylor/.local
 ```
 
@@ -85,7 +85,7 @@ The header bmfs/bmfs.h is there for convenience to include all the headers used 
 
 Start by including that header in your code.
 
-```
+```cpp
    #include <bmfs/bmfs.h>
    
    void open_file(const char *path) {
@@ -97,7 +97,7 @@ Once that's done, you'll need to tell BMFS how to read the disk that contains th
 
 You can do that using the BMFSDisk structure.
 
-```
+```asm
    int my_disk_read(void *disk_data, void *buf, bmfs_uint64 len, bmfs_uint64 *read_len);
    
    int my_disk_seek(void *disk_data, bmfs_uint64_t pos, int whence);
@@ -116,7 +116,7 @@ You can do that using the BMFSDisk structure.
 
 Now that the disk is initialized, you can initialize the file system structure and read the file system contents.
 
-```
+```asm
    int open_file(const char *path) {
    
        /* Initialize disk here */
@@ -139,7 +139,7 @@ Now that the disk is initialized, you can initialize the file system structure a
 
 With the disk and the file system initialized, you can open the file.
 
-```
+```cpp
    int show_file(const char *path) {
    
        /* Initialize disk here. */
@@ -183,7 +183,7 @@ Opening a directory is similar to opening a file.
 
 You'll have to initialize the file system the same as you did for the file.
 
-```
+```cpp
    int list_dir(const char *path) {
    
        /* Initialize the file system here. */
@@ -222,7 +222,7 @@ For that reason, the BMFS utility program was designed. It allows a user to crea
 
 To build the utility program, just use the standard 'make' and 'make install' commands in the project directory.
 
-```
+```cpp
    git clone https://github.com/ReturnInfinity/BMFS
    cd BMFS
    make
@@ -231,13 +231,13 @@ To build the utility program, just use the standard 'make' and 'make install' co
 
 Create a disk image called 'bmfs.img' using the 'init' command.
 
-```
+```asm
    bmfs init
 ```
 
 To use a different name, use the `--disk` option.
 
-```
+```asm
    bmfs --disk my-file-system.img init
 ```
 
@@ -249,19 +249,19 @@ If this is not the case, just specify the name using the '--disk' option for eac
 
 To create a directory, us the 'mkdir' command.
 
-```
+```asm
    bmfs mkdir /drivers
 ```
 
 To transfer a file from the host system to the image, us the 'cp' command.
 
-```
+```asm
    bmfs cp ahci-driver.sys /drivers/ahci.sys
 ```
 
 To list the contents of a directory, us the 'ls' command.
 
-```
+```asm
    bmfs ls /drivers
 ```
 

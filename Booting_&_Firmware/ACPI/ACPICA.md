@@ -109,7 +109,7 @@ There are a couple of ways of doing this:
 
 The UEFI System Table contains a pointer to an array of **Configuration Tables**. You just need to find the entry matching the [RSDP](RSDP.md "RSDP"), which has a different GUID for the ACPI 1.0 format, vs ACPI 2.0 or later.
 
-```
+```cpp
 static const EFI_GUID acpi_20 = { 0x8868e871,0xe4f1,0x11d3,\
 {0xbc,0x22,0x00,0x80,0xc7,0x3c,0x88,0x81} };
 
@@ -149,7 +149,7 @@ On non-UEFI X86 systems, the RSDP can be found by searching the first megabyte o
 
 So on a BIOS X86 boot, you can just do:
 
-```
+```asm
 ACPI_PHYSICAL_ADDRESS AcpiOsGetRootPointer() { 
     ACPI_PHYSICAL_ADDRESS Ret = 0; 
     AcpiFindRootPointer(&Ret); 
@@ -181,7 +181,7 @@ The same of AcpiOsPredefinedOverride but for entire ACPI tables. You can replace
 
 #### AcpiOsMapMemory
 
-```
+```cpp
 void *AcpiOsMapMemory(ACPI_PHYSICAL_ADDRESS PhysicalAddress, ACPI_SIZE Length)
 ```
 
@@ -194,7 +194,7 @@ This is not really easy. ACPICA is asking you to map a physical address in the v
 
 #### AcpiOsUnmapMemory
 
-```
+```cpp
 void AcpiOsUnmapMemory(void *where, ACPI_SIZE length)
 ```
 
@@ -211,19 +211,19 @@ Get the physical address pointed by LogicalAddress and put it in \*PhysicalAddre
 
 #### AcpiOsAllocate
 
-```
+```cpp
 void *AcpiOsAllocate(ACPI_SIZE Size);
 ```
 
 Dynamically allocate memory in the heap. Return NULL on error or end of memory. In other words:
 
-```
+```asm
 return malloc(size)
 ```
 
 #### AcpiOsFree
 
-```
+```cpp
 void AcpiOsFree(void *Memory);
 ```
 
@@ -266,7 +266,7 @@ ACPI_THREAD_ID AcpiOsGetThreadId()
 
 Return the unique ID of the running thread. In the Linux implementation:
 
-```
+```asm
 return pthread_self();
 ```
 
@@ -278,13 +278,13 @@ ACPI_STATUS AcpiOsExecute(ACPI_EXECUTE_TYPE Type, ACPI_OSD_EXEC_CALLBACK Functio
 
 Create a new thread (or process) with entry point at *Function* using parameter *Context*. *Type* is not really useful. When the scheduler chooses this thread it has to pass in *Context* to the first argument (RDI for x86-64, stack for x86-32 (using System V ABI) to have something like:
 
-```
+```sql
 Function(Context);
 ```
 
 #### AcpiOsSleep
 
-```
+```cpp
 void AcpiOsSleep(UINT64 Milliseconds)
 ```
 
@@ -292,7 +292,7 @@ Put the current thread to sleep for *n* milliseconds.
 
 #### AcpiOsStall
 
-```
+```cpp
 void AcpiOsStall(UINT32 Microseconds)
 ```
 
@@ -312,7 +312,7 @@ Create space for a new Mutex using malloc (or eventually new) and put the addres
 
 #### AcpiOsDeleteMutex
 
-```
+```cpp
 void AcpiOsDeleteMutex(ACPI_MUTEX Handle)
 ```
 
@@ -332,7 +332,7 @@ This would be silly too if not for the Timeout parameter. Timeout can be one of:
 
 #### AcpiOsReleaseMutex
 
-```
+```cpp
 void AcpiOsReleaseMutex(ACPI_MUTEX Handle)
 ```
 
@@ -381,7 +381,7 @@ Create a new spinlock and put its address in \*OutHandle. Spinlock should disabl
 
 #### AcpiOsDeleteLock
 
-```
+```cpp
 void AcpiOsDeleteLock(ACPI_HANDLE Handle)
 ```
 
@@ -395,7 +395,7 @@ Lock the spinlock and return a value that will be used as parameter for ReleaseL
 
 #### AcpiOsReleaseLock
 
-```
+```cpp
 void AcpiOsReleaseLock(ACPI_SPINLOCK Handle, ACPI_CPU_FLAGS Flags)
 ```
 
@@ -418,7 +418,7 @@ uint32_t handler(void *);
 
 In this case just assign the handler to the IRQ number with that context. I wasn't as lucky so I did:
 
-```
+```cpp
 #include <Irq.h>
 ACPI_OSD_HANDLER ServiceRout;
 
@@ -469,7 +469,7 @@ Here are some examples of different operations that ACPICA can help with.
 
 To power off the machine:
 
-```
+```cpp
 AcpiEnterSleepStatePrep(5);
 cli(); // disable interrupts
 AcpiEnterSleepState(5);

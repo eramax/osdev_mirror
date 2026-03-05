@@ -43,7 +43,7 @@ We need the binutils and the [GCC](GCC.md "GCC") packages from [[1]](http://ftp.
 
 ### Preparation
 
-```
+```javascript
   export PREFIX=/usr/local/cross
   export TARGET=i586-elf
   cd /usr/src
@@ -52,7 +52,7 @@ We need the binutils and the [GCC](GCC.md "GCC") packages from [[1]](http://ftp.
 
 ### binutils
 
-```
+```go
   cd /usr/src/build/binutils
   /usr/src/binutils-x.xx/configure --target=$TARGET --prefix=$PREFIX --disable-nls
   make all
@@ -63,14 +63,14 @@ We need the binutils and the [GCC](GCC.md "GCC") packages from [[1]](http://ftp.
 
 This needs some work out. First, unpack gcc, and we got /usr/src/gcc-x.x.x Go to /usr/src/gcc-x.x.x/gcc, and unpack gdc.This will create a subdirectory named "d".
 
-```
+```tcl
   cd /usr/src/gcc-x.x.x
   ./gcc/d/setup-gcc.sh
 ```
 
 Then go to /usr/src/gcc-x.x.x/gcc/d, open d-lang.cc and look at line 188. You'll see this
 
-```
+```cpp
  const char* cygwin_d_os_versym = D_OS_VERSYM;
 ```
 
@@ -78,7 +78,7 @@ Change D\_OS\_VERSYM to whatever you want, since it is a string, like "MyOS". Bu
 
 Now, you can build [GCC](GCC.md "GCC"):
 
-```
+```go
   cd /usr/src/build-gcc
   export PATH=$PATH:$PREFIX/bin
   ../gcc-x.x.x/configure --target=$TARGET --prefix=$PREFIX --disable-nls \

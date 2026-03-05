@@ -130,7 +130,7 @@ prog="xorriso -as mkisofs"
 
 Produce ISO 9660 filesystem image ./bootable.iso :
 
-```
+```bash
 $prog -R -J -c boot/bootcat \
       -b boot/loader.sys -no-emul-boot -boot-load-size 4 \
       -o ./bootable.iso ./prepared_for_iso
@@ -207,7 +207,7 @@ specifies to be ignored.
 Debian used for its installation image debian-7.1.0-amd64-netinst.iso
 the following options of xorriso's mkisofs emulation:
 
-```
+```asm
 xorriso -as mkisofs \
   ... \
   -c isolinux/boot.cat \
@@ -245,7 +245,7 @@ See [libisofs/doc/boot\_sectors.txt](https://dev.lovelyhq.com/libburnia/libisofs
 
 A Boot Information Table may be put into a boot image. It starts at offset 8 and is 56 bytes long. If you are familiar with Bios Parameter Blocks, you can think of the Boot Information Table as doing a similar job.
 
-```
+```asm
 [ORG 0x7C00]
 [BITS 16]
 start:

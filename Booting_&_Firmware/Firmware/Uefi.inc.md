@@ -29,7 +29,7 @@ It is not intend to be an universal UEFI library, because you won't need all UEF
 
 This shows how to import and use the library. The macro hides UEFI ABI from the programmer, so you don't have to worry about number of arguments, stack alignment and in which registers to pass arguments etc.
 
-```
+```fortran
 format pe64 dll efi
 entry main
 
@@ -73,7 +73,7 @@ They were written for those who wants to roll their own UEFI boot loader in asse
 
 ### Reading a character from keyboard
 
-```
+```asm
 @@:		uefi_call_wrapper	ConIn, ReadKeyStroke, ConIn, key
 		cmp			dword [key.scancode], 0
 		jz			@b
@@ -86,7 +86,7 @@ key.unicode:	du			0
 
 ### Detecting Memory Map
 
-```
+```asm
 		mov			dword [memmapdescsize], 48
 		uefi_call_wrapper	BootServices, GetMemoryMap, memmapsize, memmapbuff, memmapkey, memmapdescsize, memmapdescver
 		cmp			dword [memmapdescsize], 0
@@ -110,7 +110,7 @@ Note that memmapkey is needed for ExitBootServices. If you use memory allocation
 
 ### Iterating on disks
 
-```
+```asm
 		; query device handles
 		mov			dword [tmp], DEVICEHANDLE_BUFFSIZE
 		uefi_call_wrapper	BootServices, LocateHandle, 2, blkiouuid, 0, tmp, devicehandle_buff
@@ -162,7 +162,7 @@ bootdiskblkio:	dq			0
 
 ### Loading a sector from device
 
-```
+```asm
 		mov			rax, qword [bootdiskblkio]
 		stc
 		or			rax, rax
@@ -193,7 +193,7 @@ diskbuff:	rb			DISK_BUFFSIZE
 
 For a detailed description, see the [GOP](../../Hardware_&_Drivers/Video/GOP.md "GOP") article.
 
-```
+```asm
 		; installation check on GOP. This must return buffer too small if GOP supported
 		xor			rax, rax
 		mov			qword [tmp], rax
@@ -310,7 +310,7 @@ gopmodes:	rb			MODE_BUFFSIZE
 
 To access framebuffer, you'll have to get it's address. This code returns it in rbx, and buffer's size in rcx:
 
-```
+```asm
 		mov			rax, qword [gopinterface]
 		mov			rax, qword [rax + EFI_GRAPHICS_OUTPUT_PROTOCOL.Mode]
 		mov			rbx, qword [rax + EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE.FrameBufferBase]
@@ -321,7 +321,7 @@ To access framebuffer, you'll have to get it's address. This code returns it in 
 
 And finally the library that makes the magic alive:
 
-```
+```asm
 ;*********************************************************************
 ;*                                                                   *
 ;*          UEFI library for fasm by bzt, Public Domain              *

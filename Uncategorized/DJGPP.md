@@ -24,7 +24,7 @@ Once you have downloaded binutils, if you have LESS than 64mb of memory, edit th
 
 use DJTARX to unpack the binutils into your root directory (its easier).
 
-```
+```yaml
 C:
 CD \
 DJTARX \download\binutils-2.9.1.tar.gz
@@ -34,7 +34,7 @@ Once its unpacked you will have to make some very minor modifications to you DJG
 
 Enter into the DJGPP\bin directory and COPY flex.exe lex.exe, bash.exe to sh.exe and make a new directory in your root called \bin and copy sh.exe to \bin\sh.exe
 
-```
+```dockerfile
 C:
 CD \
 COPY flex.exe lex.exe
@@ -49,7 +49,7 @@ Now enter the binutils directory (cd binutils-2.9.1) and edit the "configure" sc
 
 Near the top of the script are three lines that read
 
-```
+```clojure
 remove
 hard_link
 symbolic_link
@@ -57,7 +57,7 @@ symbolic_link
 
 alter these lines so they read
 
-```
+```clojure
 remove=rm
 hard_link=cp
 symbolic_link=cp
@@ -69,7 +69,7 @@ Execute the bash shell by typing bash, your prompt should change to "bash$ ".
 
 Now you have to setup bash to work with djgpp, enter these commands.
 
-```
+```javascript
 export CC="c:/djgpp/bin/gcc.exe"
 export LD="c:/djgpp/bin/ld.exe"
 export BISON="c:/djgpp/bin/bison.exe"

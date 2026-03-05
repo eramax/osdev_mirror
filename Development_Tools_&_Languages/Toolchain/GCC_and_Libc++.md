@@ -20,7 +20,7 @@ For the most part, the information in [Libsupcxx](../../Uncategorized/Libsupcxx.
 
 Before you can compile anything, your going to need a cross compiler. The following assumes that you have created a GCC cross compiler using [GCC\_Cross-Compiler](GCC_Cross-Compiler.md "GCC Cross-Compiler") with the following:
 
-```
+```javascript
    export PREFIX="$HOME/opt/cross"
    export TARGET=x86_64-elf
    export PATH="$PREFIX/bin:$PATH"
@@ -36,13 +36,13 @@ To compile libc++ you will need both libcxx and libcxxabi. Libcxxabi provides al
 
 Before we can start, download all of the sources that we need, and setup our build environment
 
-```
+```cpp
    wget ftp://sourceware.org/pub/newlib/newlib-2.3.0.20160104.tar.gz
    git clone http://llvm.org/git/libcxxabi
    git clone http://llvm.org/git/libcxx
 ```
 
-```
+```cpp
    tar xvf newlib*.tar.gz    
    mv newlib-*/ newlib/
 ```
@@ -55,7 +55,7 @@ Before we can start, download all of the sources that we need, and setup our bui
 
 Your going to want to keep everything consistent. The newlib #defines setup newlib to compile for x86\_64, as well as enable the portions of newlib that are needed by libc++. For example, libc++ will need functions like strtold, which on x86\_64 requires you to enable long double support in newlib (likely you will never use this in a kernel, but it's needed to compile). Libc++ also needs a timer of some sort, and it's likely that you will be providing your own malloc/free. In addition, we disable threading support (also not usually needed in a kernel), and we tell libc++ to use posix timers and enable support for them in newlib.
 
-```
+```javascript
    export NEWLIB_DEFINES="-D_HAVE_LONG_DOUBLE -D_LDBL_EQ_DBL -D_POSIX_TIMERS -U__STRICT_ANSI__ -DMALLOC_PROVIDED"
    export LIBCXXABI_DEFINES="-DLIBCXXABI_HAS_NO_THREADS"
    export LIBCXX_DEFINES="-D_LIBCPPABI_VERSION=1002 -D_NEWLIB_VERSION -D_LIBCPP_HAS_NO_THREADS -D_LIBCPP_HAS_NO_MONOTONIC_CLOCK"
@@ -63,7 +63,7 @@ Your going to want to keep everything consistent. The newlib #defines setup newl
 
 With respect to cflags, since we are on x86\_64 we need -fpic, and since this is a kernel, we need -mno-red-zone. Since this is a custom GCC cross compiler, we use -ffreestanding to enable GCC's built-in includes like stdint.h etc... And then finally we disable thread statics which prevents GCC from creating calls to thread guards, and disable cxa-atexit in favor of newlib's version (which could be removed if you have your own global constructor / destructor logic that is more c++ friendly).
 
-```
+```javascript
    export CFLAGS="-ffreestanding -fpic -mno-red-zone $NEWLIB_DEFINES"
    export CXXFLAGS="-std=c++14 -fno-use-cxa-atexit -fno-threadsafe-statics $CFLAGS"
 ```
@@ -72,7 +72,7 @@ With respect to cflags, since we are on x86\_64 we need -fpic, and since this is
 
 At the time of writing, there are two issues with libcxx that need to be addressed. The first is libcxx assumes that some cmath functions are actually functions and not macros, while newlib uses macros, so we need to remove the use of "using" for these functions. Finally, libcxx has some c++17 functions that don't have a clean way to #define them out, and GCC currently doesn't have support for these (specifically uncaught exceptions). The following patch cleans these issues up:
 
-```
+```cpp
    diff -Naur libcxx/include/cmath libcxx_patched/include/cmath
    --- libcxx/include/cmath	2016-01-13 09:54:11.630532663 -0800
    +++ libcxx_patched/include/cmath	2016-01-13 09:53:42.351909907 -0800
@@ -134,7 +134,7 @@ At the time of writing, there are two issues with libcxx that need to be address
 
 ## Compile NewLib
 
-```
+```asm
    pushd build-newlib
    ../newlib/configure --target=$TARGET --prefix=$PREFIX
    make all
@@ -143,7 +143,7 @@ At the time of writing, there are two issues with libcxx that need to be address
 
 ## Compile Libcxxabi
 
-```
+```asm
    pushd libcxxabi/src
    ~/opt/cross/bin/x86_64-elf-g++ -I../../libcxx/include/ -I../../newlib/newlib/libc/include/ -I../include/ $LIBCXXABI_DEFINES $CXXFLAGS -c *.cpp
    ~/opt/cross/bin/x86_64-elf-ar rcs libcxxabi.a *.o
@@ -152,7 +152,7 @@ At the time of writing, there are two issues with libcxx that need to be address
 
 ## Compile Libcxx
 
-```
+```asm
    pushd libcxx/src
    ~/opt/cross/bin/x86_64-elf-g++ -I../../libcxxabi/include/ -I../../newlib/newlib/libc/include/ -I../include/ $LIBCXX_DEFINES $CXXFLAGS -c *.cpp
    ~/opt/cross/bin/x86_64-elf-ld -shared *.o -o libcxx.so -L../../libcxxabi/src/ -lcxxabi -L/home/user/sandbox/build-newlib/x86_64-elf/no-red-zone/newlib -lc -L/home/user/opt/cross/lib/gcc/x86_64-elf/5.2.0/no-red-zone/ -lgcc

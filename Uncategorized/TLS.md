@@ -67,7 +67,7 @@ This cipher suite is not the strongest available, but is still relatively popula
 
 Any communication in TLS starts with a 5-byte TLS Record header:
 
-```
+```makefile
 typedef struct __attribute__((packed)) {
 	uint8_t content_type;
 	uint16_t version;
@@ -88,7 +88,7 @@ This header may be followed by another TLS header, such as a TLS Handshake heade
 
 ### Handshake Records
 
-```
+```makefile
 typedef struct __attribute__((packed)) {
 	uint8_t handshake_type;
 	uint8_t[3] length;
@@ -124,7 +124,7 @@ The most common operation (used among others by the RSA and Diffie-Hellman Ephem
 
 For better performance, it is recommended to use the full power of 32 (or 64-bit) numbers instead of performing operations one bit at a time. Here is an example:
 
-```
+```cpp
 typedef struct {
 	uint16_t size;  // number of 32-bit words
 	uint32_t *data;

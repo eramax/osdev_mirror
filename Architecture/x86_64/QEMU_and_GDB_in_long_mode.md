@@ -24,7 +24,7 @@ This error happens when QEMU has switched to long mode. There are two workaround
 
 When you start GDB, connect to QEMU with these commands:
 
-```
+```bash
 $ gdb
 (gdb) set arch i386:x86-64:intel
 (gdb) target remote localhost:1234
@@ -49,7 +49,7 @@ This is a slightly modified version of the patch posted in [this thread](http://
 
 [NOTE]: There is an updated version (for GDB 12.1) of this patch at <https://github.com/mduft/tachyon3/blob/master/tools/patches/gdb-12.1-archswitch.patch> - this is confirmed working with QEMU 7.2.0.
 
-```
+```cpp
 --- gdb/remote.c  	2016-04-14 11:13:49.962628700 +0300
 +++ gdb/remote.c	2016-04-14 11:15:38.257783400 +0300
 @@ -7181,8 +7181,28 @@
@@ -103,7 +103,7 @@ This is an easy solution if you don't care to loose a few seconds of computation
 
 where your qemudbg should have something like this:
 
-```
+```fortran
     target remote localhost:1234
 ```
 

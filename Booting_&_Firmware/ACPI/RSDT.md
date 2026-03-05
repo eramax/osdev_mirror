@@ -47,7 +47,7 @@ You only need to sum all the bytes in the table and compare the result to 0 (mod
 The RSDT is the main System Description Table. However there are many kinds of SDT. All the SDT may be split into two parts. One (the header) which is common to all the SDT and another (data) which is different for each table.
 The structure of the header is:
 
-```
+```cpp
 struct ACPISDTHeader {
   char Signature[4];
   uint32_t Length;
@@ -75,7 +75,7 @@ Total size of the table, inclusive of the header.
 
 A 8-bit checksum field of the whole table, inclusive of the header. All bytes of the table summed must be equal to 0 (mod 0x100). You should always do a checksum of the table before using it, even if you found the table linked by other tables.
 
-```
+```cpp
 bool doChecksum(ACPISDTHeader *tableHeader)
 {
     unsigned char sum = 0;
@@ -93,7 +93,7 @@ bool doChecksum(ACPISDTHeader *tableHeader)
 
 In case you used RsdtPointer, the complete table structure is:
 
-```
+```asm
 struct RSDT {
   struct ACPISDTHeader h;
   uint32_t PointerToOtherSDT[(h.Length - sizeof(h)) / 4];
@@ -102,7 +102,7 @@ struct RSDT {
 
 If you instead used the XsdtPointer, then the table is:
 
-```
+```asm
 struct XSDT {
   struct ACPISDTHeader h;
   uint64_t PointerToOtherSDT[(h.Length - sizeof(h)) / 8];
@@ -114,7 +114,7 @@ struct XSDT {
 Well, suppose you want to find the [FADT](FADT.md "FADT"). The FADT, being a SDT has a ACPISDTHeader. It's signature is "FACP".
 You may use this code:
 
-```
+```rust
 void *findFACP(void *RootSDT)
 {
     RSDT *rsdt = (RSDT *) RootSDT;

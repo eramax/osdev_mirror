@@ -60,7 +60,7 @@ qemu-system-x86_64 -cdrom xomb.iso
 
 ## boot.s
 
-```
+```asm
 ; boot.s
 
 ; entry is from bootloader
@@ -220,7 +220,7 @@ pml1_base:
 
 ## load.s
 
-```
+```asm
 ; load.s
 
 ; entry is from boot.s
@@ -341,7 +341,7 @@ stack:
 
 ## kmain.d
 
-```
+```cpp
 module kmaina;
 extern(C) void kmain(int bootLoaderID, void *data) {
         int ypos = 0; //Starting points of the cursor

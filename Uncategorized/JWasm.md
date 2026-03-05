@@ -31,19 +31,19 @@ JWasm conforms to the Microsoft Macro Assembler notation and uses the standard [
 
 This notation is a fully specified format which occurs in the following form:
 
-```
+```asm
     mov eax, DWORD PTR [edi]
 ```
 
 Over time, the parsers in assemblers have improved to the stage where if the assembler can recognize the size of the data then the SIZE specifier may be omitted as such.
 
-```
+```asm
     mov eax, [edi]
 ```
 
 This allows for clearer code that is easier to read. However, there are some contexts where the assembler cannot independently determine the data size; For example, if the source operand is a memory operand. In this situation the historical data SIZE specifiers must be used. The following is an example of this situation.
 
-```
+```asm
     movzx eax, [esi]            ; generates an error - data SIZE cannot be determined by the assembler
     movzx eax, BYTE PTR [esi]   ; zero extend a BYTE into the 32 bit EAX register
 ```
@@ -60,7 +60,7 @@ For a corresponding data entry in the initialised data section,
 
 This data entry can be addressed in the following manner.
 
-```
+```asm
     mov eax, OFFSET textitem
 ```
 
@@ -68,7 +68,7 @@ This data entry can be addressed in the following manner.
 
 Operating systems provide memory for the area of memory referred to as the stack. Under x86 hardware, the stack is the main method of transferring arguments to procedures. Arguments are normally placed on the stack by the PUSH mnemonic in the following form. This example assumes the **STDCALL** calling convention and 32 bit data size.
 
-```
+```asm
     push arg3
     push arg2
     push arg1
@@ -79,7 +79,7 @@ The CALL mnemonic pushed the return address onto the stack then branches to the 
 
 The programmer can use the **name** of the argument in the place of the direct [EBP+displacement] notation to make the code more readable with no loss of performance. When the programmer needs to use the ADDRESS of a transient stack variable (normally referred to as a **LOCAL** variable) they have a number of methods. In a prototyped function call they can use the **ADDR** operator to obtain the address of a **LOCAL** variable. Alternatively they can use the direct Intel mnemonic **LEA** to load the effective address of the variable into a register:
 
-```
+```asm
     lea eax, named_local_variable
 ```
 
@@ -89,7 +89,7 @@ JWasm, like MASM, uses named variables to represent both fixed and transient add
 
 There is some flexibility in how square brackets can be used in historical Intel notation compatible assemblers.
 
-```
+```asm
     mov eax, [ecx+edx]
     mov eax, [ecx][edx]
 ```
@@ -115,7 +115,7 @@ The code to call this function using the **INVOKE** notation is as follows.
 
 Which is translated exactly to,
 
-```
+```asm
     push lParam
     push wParam
     push WM_COMMAND
@@ -130,7 +130,7 @@ The advantage of the **INVOKE** method is that it tests the size of the data typ
 JWasm conforms to the historical MASM notation in terms of emulating high level control and loop structures.  
 It supports the **.IF** block structure,
 
-```
+```bash
   .if
     ; ...
   .elseif
@@ -142,7 +142,7 @@ It supports the **.IF** block structure,
 
 It also supports the **.WHILE** loop structure,
 
-```
+```asm
   .while eax > 0
     sub eax, 1
   .endw
@@ -150,7 +150,7 @@ It also supports the **.WHILE** loop structure,
 
 And the **.REPEAT** loop structure.
 
-```
+```asm
   .repeat
     sub eax, 1
   .until eax < 1
@@ -166,7 +166,7 @@ The pre-processor in JWasm emulates the capacity in the Microsoft Macro Assemble
 
 At its simplest, a macro in JWasm is constructed as follows:
 
-```
+```asm
     ItemName MACRO argument1, argument2, argument3:VARARG
       mov argument1, argument2
       mov argument3, argument1
@@ -181,7 +181,7 @@ This macro is called as follows,
 
 It is expanded by the pre-processor to,
 
-```
+```asm
     mov eax, ecx
     mov edx, eax
 ```

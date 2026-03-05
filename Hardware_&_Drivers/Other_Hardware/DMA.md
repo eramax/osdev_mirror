@@ -340,7 +340,7 @@ You need only implement 1 to 3 tiny routines to perform a DMA transfer. This exa
 Note: the following code is not optimal, because there is an OUT to the same IO port twice (in two places). This causes an extra delay on the IO Port
 bus. Real code should separate the two "out 0x4" and "out 0x5" calls with an "out" to some other port.
 
-```
+```ada
 initialize_floppy_DMA:
 ; set DMA channel 2 to transfer data from 0x1000 - 0x33ff in memory
 ; paging must map this _physical_ memory elsewhere and _pin_ it from paging to disk!
@@ -361,7 +361,7 @@ initialize_floppy_DMA:
 Once you have set up your start address and transfer length you do not need to touch it again, if you are using autoinit. Once reading or writing
 is selected, you don't need to change that, either. To *change* selecting reading or writing you use the mode register.
 
-```
+```ada
 prepare_for_floppy_DMA_write:
     out 0x0a, 0x06      ; mask DMA channel 2 and 0 (assuming 0 is already masked)
     out 0x0b, 0x5A      ; 01011010

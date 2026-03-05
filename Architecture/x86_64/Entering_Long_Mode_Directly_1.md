@@ -22,7 +22,7 @@ Thanks for the code! However, for me, it needed some changes to work:
 
 My version:
 
-```
+```bash
    [ORG 0x00007C00]
    [BITS 16]
     
@@ -171,7 +171,7 @@ My version:
 
 To use (in Linux):
 
-```
+```bash
    $ nasm -o boot boot.asm
    $ qemu-system-x86_64 -hda boot
 ```
@@ -213,7 +213,7 @@ It seems the SS selector must be writable (at least on some CPUs)
 
 My CPU crashed on the "MOV SS,AX" instruction in long mode. I found out the reason was that the section
 
-```
+```asm
    .data equ $ - gdt
    dq 0x0000900000000000
              ^
@@ -221,7 +221,7 @@ My CPU crashed on the "MOV SS,AX" instruction in long mode. I found out the reas
 
 was not writeable in the GDT!!! Changing the code to:
 
-```
+```asm
    .data equ $ - gdt
    dq 0x0000930000000000
              ^

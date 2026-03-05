@@ -53,7 +53,7 @@ Since this change added new registers, it is disabled by default as the typical 
 
 to check for SSE CPUID.01h:EDX.SSE[bit 25] needs to be set
 
-```
+```asm
 mov eax, 0x1
 cpuid
 test edx, 1<<25
@@ -65,7 +65,7 @@ jz .noSSE
 
 In order to allow SSE instructions to be executed without generating a #UD, we need to alter the CR0 and CR4 registers.
 
-```
+```bash
 clear the CR0.EM bit (bit 2) [ CR0 &= ~(1 << 2) ]
 set the CR0.MP bit (bit 1) [ CR0 |= (1 << 1) ]
 set the CR4.OSFXSR bit (bit 9) [ CR4 |= (1 << 9) ]
@@ -74,7 +74,7 @@ set the CR4.OSXMMEXCPT bit (bit 10) [ CR4 |= (1 << 10) ]
 
 Here is an asm example:
 
-```
+```asm
 ;now enable SSE and the like
 mov eax, cr0
 and ax, 0xFFFB		;clear coprocessor emulation CR0.EM
@@ -92,14 +92,14 @@ FXSAVE and FXRSTOR are used to save and load the complete SSE, x87 FPU, and MMX 
 
 Example usage:
 
-```
+```cpp
 char fxsave_region[512] __attribute__((aligned(16)));
 asm volatile(" fxsave %0 "::"m"(fxsave_region));
 ```
 
 or in asm:
 
-```
+```yaml
 segment .code
 SaveFloats:
 fxsave [SavedFloats]
@@ -195,7 +195,7 @@ AVX is enabled by setting bit 2 of the XCR0 register. Bit 1 of XCR0 must also be
 
 Here is an example of assembly code enabling AVX after SSE has been enabled (you should check AVX and XSAVE are supported first, see above):
 
-```
+```asm
 enable_avx:
     push rax
     push rcx

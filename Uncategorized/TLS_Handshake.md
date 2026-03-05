@@ -29,7 +29,7 @@ Any TLS communication starts with a TLS handshake, which establishes what protoc
 
 Most packets during the communication are of type Handshake (0x16) and are followed by a Handshake packet header:
 
-```
+```makefile
 typedef struct __attribute__((packed)) {
 	uint8_t content_type;  // 0x16
 	uint16_t version;
@@ -179,7 +179,7 @@ Because computing gxy mod p using 1024-bytes integers can be tedious in most pro
 
 premaster\_key is however only a first step. Both client and server uses the PRF function to come up with a 48-byte master secret. The PRF function is used once again to generate a 104-bytes series of data which will represent all the secret keys used in the conversation (the length may differ depending on the cipher suite used):
 
-```
+```markdown
 # g_y, g and p are provided in the Server Key Exchange message
 # The client determines x
 premaster_secret = pow(g_y, x, p)
@@ -221,7 +221,7 @@ The server then sends its part of the key exchange. In the following case it wil
 
 This message indicates that the server is done and is awaiting for client input.
 
-```
+```cpp
 typedef struct __attribute__((packed)) {
 	uint8_t handshake_type;  // 0x0E
 	uint8_t length[3];  // 0x000000
@@ -243,7 +243,7 @@ The client sends the Change Cipher Spec message to indicate it has completed its
 
 The whole message (including the TLS Record header) is 6 bytes long:
 
-```
+```cpp
 typedef struct __attribute__((packed)) {
 	uint8_t content_type;  // 0x14
         uint16_t version; // 0x0303 for TLS 1.2
@@ -270,7 +270,7 @@ Regarding how to compute elliptic curve point multiplication, Wikipedia offers [
 
 If you want to test Elliptic Curves in Python, [TinyEC](https://pypi.python.org/pypi/tinyec) is a very useful package (along with the [source code](https://github.com/alexmgr/tinyec) in pure Python):
 
-```
+```markdown
 import tinyec.ec as ec
 import tinyec.registry as reg
 
@@ -293,7 +293,7 @@ The RSA key exchange is by today's standard an old key exchange protocol and doe
 
 With the RSA key exchange, the server does not send any "Server Key Exchange" message. Instead, the client decides the premaster\_secret, which is a 48-bytes string composed of a two-bytes TLS version (0x0303 for TLS 1.2) followed by 46 random bytes. It then encrypts that premaster\_secret using the [PKCS #1 protocol](https://tools.ietf.org/html/rfc2313) (aka RSA encryption version 1.5) as well as the key from the Web site's certificate as the public key. Because the public key is always the same, a leak of the Web site's private key would allow to decrypt previously recorded TLS conversations. This is why the RSA key exchange protocol offers no forward secrecy.
 
-```
+```python
 import os
 from Crypto.Cipher import PKCS1_v1_5
 from Crypto.PublicKey import RSA
@@ -312,7 +312,7 @@ encrypted_premaster_secret = cipher.encrypt(premaster_secret)
 
 Without the Crypto.Cipher.PKCS1\_v1\_5 package:
 
-```
+```markdown
 import os
 
 # Come up with a random premaster_secret

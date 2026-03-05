@@ -30,7 +30,7 @@ which has one-digit numbers, one letter variables, an addition operator,
 a multiplication operator, and left and right parentheses, you might define it
 as:
 
-```
+```cpp
    enum TokType {CHAR_LITERAL, INT_LITERAL, ADDOP, MULOP, LPAREN, RPAREN};
    
    struct Token 

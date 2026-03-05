@@ -278,7 +278,7 @@ Note that as a special case a bSize of 3 corresponds to 4 bytes.
 
 The report descriptor's items are parsed in a sequential manner. The parser is a state machine. A complete report descriptor may look something like this:
 
-```
+```cpp
 static const uint8_t hidReportDescriptor [] = 
 {
     0x05, 0x01,    // UsagePage(Generic Desktop[1])

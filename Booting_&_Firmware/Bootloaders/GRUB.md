@@ -110,7 +110,7 @@ GRUB 2, like GRUB Legacy, needs a configuration file to find your kernel. In GRU
 
 Here's a sample configuration file (NOTE: This file should be placed into the /boot/grub folder of your disk image, and be named **grub.cfg**):
 
-```
+```asm
 set timeout=15
 set default=0 # Set the default menu entry
 
@@ -165,7 +165,7 @@ Hobby operating systems don't have to use real devices when running on virtual m
 
 1. Create new disk image file
 
-```
+```bash
 $ dd if=/dev/zero of=disk.img bs=512 count=131072
 131072+0 records in
 131072+0 records out
@@ -174,13 +174,13 @@ $ dd if=/dev/zero of=disk.img bs=512 count=131072
 
 2. Create new DOS partition table with bootable entry for your filesystem
 
-```
+```bash
 $ fdisk disk.img
 ```
 
 Add new partition, starting at 1MB (2048th sector). This is more space than GRUB actually needs.
 
-```
+```sql
 Command (m for help): n
 Partition type:
    p   primary (0 primary, 0 extended, 4 free)
@@ -211,7 +211,7 @@ Syncing disks.
 
 3. Setup two loop devices. One will be used for writing GRUB and its additional codes to MBR, and the second will be used for mounting filesystem of your operating system.
 
-```
+```bash
 $ sudo losetup /dev/loop0 disk.img
 $ sudo losetup /dev/loop1 disk.img -o 1048576
 ```
@@ -221,17 +221,17 @@ $ sudo losetup /dev/loop1 disk.img -o 1048576
 4. Format your partition
 You can simply use [[any supported filesystem](http://www.gnu.org/software/grub/manual/grub.html#Features)] like ext2 or FAT32.
 
-```
+```bash
 $ sudo mke2fs /dev/loop1
 ```
 
-```
+```bash
 $ sudo mkdosfs -F32 -f 2 /dev/loop1
 ```
 
 5. Mount your newly formatted partition
 
-```
+```bash
 $ sudo mount /dev/loop1 /mnt
 ```
 
@@ -271,7 +271,7 @@ dd if=/dev/zero of=disk.img count=163840 bs=512
 
 What will show on your screen (in OS X anyway) is on the left, what you enter is on the right.
 
-```
+```makefile
 fdisk -e disk.img
 
 The signature for this MBR is invalid.
@@ -317,7 +317,7 @@ newfs_msdos -F 32 /dev/diskX
 
 8. Now you'll want to unmount it, then recombine the two images, then install GRUB.
 
-```
+```markdown
 hdiutil detach /dev/diskX
 cat mbr.img fs.img > disk.img
 
@@ -366,7 +366,7 @@ The installation of GRUB 2 on OS X is a little tricky. The latest released versi
 
 **1.** Clone the developer version of the sources:
 
-```
+```cpp
 git clone git://git.savannah.gnu.org/grub.git
 ```
 
@@ -374,7 +374,7 @@ git clone git://git.savannah.gnu.org/grub.git
 
 **2.** A tool named **objconv** is required, get it from:
 
-```
+```cpp
 https://github.com/vertis/objconv
 ```
 
@@ -405,7 +405,7 @@ Older GRUB versions are riddled with nasty bugs. As this probably includes the v
 
 After completing the build, GRUB refused to do anything as it was missing a font file. To fix this, run
 
-```
+```asm
 bin/grub-mkfont -o share/grub/unicode.pf2 /usr/share/fonts/truetype/unifont/unifont.ttf
 ```
 
@@ -421,7 +421,7 @@ This method uses two separate configuration files; this is needed as all GRUB da
 
 Start off with creating the memdisk grub.cfg. I saved it at build/grub.cfg (we'll need this path later on):
 
-```
+```erlang
 insmod part_msdos
 configfile (hd0,msdos1)/boot/grub/grub.cfg
 ```
@@ -430,7 +430,7 @@ All this does is loading the module for reading the disk partitions (line 1) and
 
 The second grub.cfg (the one on the disk) is pretty much up to you, except that you have to load the part\_msdos module and set the root (which by default is memdisk):
 
-```
+```bash
 insmod part_msdos
 set root=(hd0,msdos1)
 ```
@@ -439,7 +439,7 @@ Add your regular GRUB2 configuration below the `set root` line.
 
 Finally, all that's left is to create the binary. Note that you have to specify what file to include at what path in the memdisk:
 
-```
+```asm
 bin/grub-mkstandalone -O x86_64-efi -o BOOTX64.EFI "boot/grub/grub.cfg=build/grub.cfg"
 ```
 
@@ -447,7 +447,7 @@ bin/grub-mkstandalone -O x86_64-efi -o BOOTX64.EFI "boot/grub/grub.cfg=build/gru
 
 Macs require bootable binaries to be 'blessed' by a utility:
 
-```
+```asm
 bless --verbose --folder=/Volumes/EFI --file=/Volumes/EFI/EFI/BOOT/BOOTX64.EFI --setBoot
 ```
 

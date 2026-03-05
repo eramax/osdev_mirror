@@ -37,7 +37,7 @@ Be aware, asm(""); (no constaints, known as [basic asm](https://gcc.gnu.org/onli
 
 Read a 8/16/32-bit value at a given memory location using another segment than the default C data segment. Unfortunately there is no constraint for manipulating segment registers directly, so issuing the mov <reg>, <segmentreg> manually is required.
 
-```
+```cpp
 static inline uint32_t farpeekl(uint16_t sel, void* off)
 {
     uint32_t ret;
@@ -54,7 +54,7 @@ static inline uint32_t farpeekl(uint16_t sel, void* off)
 
 Write a 8/16/32-bit value to a segment:offset address too. Note that much like in farpeek, this version of farpoke saves and restore the segment register used for the access.
 
-```
+```cpp
 static inline void farpokeb(uint16_t sel, void* off, uint8_t v)
 {
     asm ( "push %%fs\n\t"
@@ -72,7 +72,7 @@ static inline void farpokeb(uint16_t sel, void* off, uint8_t v)
 
 Sends a 8/16/32-bit value on a I/O location. Traditional names are outb, outw and outl respectively. The a modifier enforces val to be placed in the eax register before the asm command is issued and Nd allows for one-byte constant values to be assembled as constants, freeing the edx register for other cases.
 
-```
+```cpp
 static inline void outb(uint16_t port, uint8_t val)
 {
     __asm__ volatile ( "outb %b0, %w1" : : "a"(val), "Nd"(port) : "memory");
@@ -87,7 +87,7 @@ static inline void outb(uint16_t port, uint8_t val)
 
 Receives a 8/16/32-bit value from an I/O location. Traditional names are inb, inw and inl respectively.
 
-```
+```cpp
 static inline uint8_t inb(uint16_t port)
 {
     uint8_t ret;
@@ -105,7 +105,7 @@ Wait a very small amount of time (1 to 4 microseconds, generally). Useful for im
 
 You can do an IO operation on any unused port: the Linux kernel by default uses port 0x80, which is often used during POST to log information on the motherboard's hex display but almost always unused after boot.
 
-```
+```cpp
 static inline void io_wait(void)
 {
     outb(0x80, 0);
@@ -118,7 +118,7 @@ static inline void io_wait(void)
 
 Returns a true boolean value if IRQs are enabled for the CPU.
 
-```
+```cpp
 static inline bool are_interrupts_enabled()
 {
     unsigned long flags;
@@ -133,7 +133,7 @@ static inline bool are_interrupts_enabled()
 
 Sometimes it is helpful to disable interrupts and then only re-enable them if they were disabled before. While the above function can be used for that, the below functions do it the same way regardless of the setting of the state of the IF:
 
-```
+```cpp
 static inline unsigned long save_irqdisable(void)
 {
     unsigned long flags;
@@ -160,7 +160,7 @@ Memory clobber to force ordering, cc clobber because all condition codes are ove
 
 Define a new interrupt table.
 
-```
+```cpp
 static inline void lidt(void* base, uint16_t size)
 {
     // This function works in 32 and 64bit mode
@@ -181,7 +181,7 @@ Request for CPU identification. See [CPUID](../Architecture/x86/CPUID_1.md "CPUI
 
 *Note*: [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") has a <cpuid.h> header you should use instead of this.
 
-```
+```json
 static inline void cpuid(int code, uint32_t* a, uint32_t* d)
 {
     asm volatile ( "cpuid" : "=a"(*a), "=d"(*d) : "0"(code) : "ebx", "ecx" );
@@ -192,7 +192,7 @@ static inline void cpuid(int code, uint32_t* a, uint32_t* d)
 
 Read the current value of the CPU's time-stamp counter and store into EDX:EAX. The time-stamp counter contains the amount of clock ticks that have elapsed since the last CPU reset. The value is stored in a 64-bit MSR and is incremented after each clock cycle.
 
-```
+```cpp
 static inline uint64_t rdtsc()
 {
     uint64_t ret;
@@ -205,7 +205,7 @@ This can be used to find out how much time it takes to do certain functions, ver
 
 On [x86\_64](../Architecture/x86/X86-64_3.md "X86-64"), the "A" constraint expects to write into the "rdx:rax" registers instead of "edx:eax". So GCC can in fact optimize the above code by not setting RDX at all. You instead need to do it manually with bitshifting:
 
-```
+```json
 uint64_t rdtsc(void)
 {
     uint32_t low, high;
@@ -220,7 +220,7 @@ Read [GCC Inline Assembly Machine Constraints](https://gcc.gnu.org/onlinedocs/gc
 
 Read the value in a control register.
 
-```
+```cpp
 static inline unsigned long read_cr0(void)
 {
     unsigned long val;
@@ -233,7 +233,7 @@ static inline unsigned long read_cr0(void)
 
 Invalidates the [TLB](../OS_Development_&_Theory/Memory_Management/TLB.md "TLB") (Translation Lookaside Buffer) for one specific virtual address. The next memory reference for the page will be forced to re-read PDE and PTE from main memory. Must be issued every time you update one of those tables. The m pointer points to a logical address, not a physical or virtual one: an offset for your ds segment.
 
-```
+```cpp
 static inline void invlpg(void* m)
 {
     /* Clobber memory to avoid optimizer re-ordering access before invlpg, which may cause nasty bugs. */
@@ -245,7 +245,7 @@ static inline void invlpg(void* m)
 
 Write a 64-bit value to a MSR. The A constraint stands for concatenation of registers EAX and EDX.
 
-```
+```cpp
 static inline void wrmsr(uint32_t msr_id, uint64_t msr_value)
 {
     asm volatile ( "wrmsr" : : "c" (msr_id), "A" (msr_value) );
@@ -254,7 +254,7 @@ static inline void wrmsr(uint32_t msr_id, uint64_t msr_value)
 
 On x86\_64, this needs to be:
 
-```
+```cpp
 static inline void wrmsr(uint64_t msr, uint64_t value)
 {
     uint32_t low = value & 0xFFFFFFFF;
@@ -271,7 +271,7 @@ static inline void wrmsr(uint64_t msr, uint64_t value)
 
 Read a 64-bit value from a MSR. The A constraint stands for concatenation of registers EAX and EDX.
 
-```
+```cpp
 static inline uint64_t rdmsr(uint32_t msr_id)
 {
     uint64_t msr_value;
@@ -282,7 +282,7 @@ static inline uint64_t rdmsr(uint32_t msr_id)
 
 On x86\_64, this needs to be:
 
-```
+```cpp
 static inline uint64_t rdmsr(uint64_t msr)
 {
     uint32_t low, high;

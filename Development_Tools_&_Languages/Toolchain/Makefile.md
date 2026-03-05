@@ -66,7 +66,7 @@ A *definition* declares a variable, and assigns a value to it. Its general synta
 
 A rule defines a *target*, 0..n *dependencies*, and 0..n *commands*. The general idea is that *make* checks if the target (file) is there; if it isn't, or any of the dependencies is newer than the target, the commands are executed. The general syntax is:
 
-```
+```makefile
 target: dependency
 	command
 ```
@@ -85,7 +85,7 @@ As the Makefile presented in this tutorial takes care of automated testing in a 
 
 As stated above, this tutorial is mainly derived from work done on the PDCLib project - which builds a single linker library. In that project, there is strictly one library function per source file. In each such source file, there is a test driver attached for conditional compilation, like this:
 
-```
+```cpp
 #ifdef TEST
 int main()
 {
@@ -103,7 +103,7 @@ First, various "file lists" are assembled which are needed later in the Makefile
 
 ### Non-Source Files
 
-```
+```yaml
 # This is a list of all non-source files that are part of the distribution.
 AUXFILES := Makefile Readme.txt
 ```
@@ -112,7 +112,7 @@ Further down we will have a target *"dist"*, which packages all required files i
 
 ### Project Directories
 
-```
+```yaml
 PROJDIRS := functions includes internals
 ```
 
@@ -122,7 +122,7 @@ Those are subdirectories holding the actual sources. (Or rather, searched for so
 
 ### Sources and Headers
 
-```
+```yaml
 SRCFILES := $(shell find $(PROJDIRS) -type f -name "\*.c")
 HDRFILES := $(shell find $(PROJDIRS) -type f -name "\*.h")
 ```
@@ -131,7 +131,7 @@ It should be obvious to see what these two lines do. We now have a list of all s
 
 ### Object Files and Test Driver Executables
 
-```
+```yaml
 OBJFILES := $(patsubst %.c,%.o,$(SRCFILES))
 TSTFILES := $(patsubst %.c,%_t,$(SRCFILES))
 ```
@@ -148,7 +148,7 @@ But most compilers - including [GCC](GCC.md "GCC") - can do this automatically f
 
 We need two separate sets of dependency files; one for the library objects, and one for the test driver executables (which usually have additional includes, and thus dependencies, not needed for the OBJFILES).
 
-```
+```yaml
 DEPFILES    := $(patsubst %.c,%.d,$(SRCFILES))
 TSTDEPFILES := $(patsubst %,%.d,$(TSTFILES))
 ```
@@ -157,7 +157,7 @@ TSTDEPFILES := $(patsubst %,%.d,$(TSTFILES))
 
 The last list is the one with all sources, headers, and auxiliary files that should end up in a distribution tarball.
 
-```
+```yaml
 ALLFILES := $(SRCFILES) $(HDRFILES) $(AUXFILES)
 ```
 
@@ -165,7 +165,7 @@ ALLFILES := $(SRCFILES) $(HDRFILES) $(AUXFILES)
 
 The next one can take you by surprise. When you write a rule for *make clean*, and there happens to be a file named *clean* in your working directory, you might be surprised to find that *make* does nothing, because the "target" of the rule *clean* already exists. To avoid this, declare such rules as *phony*, i.e. disable the checking for a file of that name. These will be executed every time:
 
-```
+```bash
 .PHONY: all clean dist check testdrivers todolist
 ```
 
@@ -173,7 +173,7 @@ The next one can take you by surprise. When you write a rule for *make clean*, a
 
 If you thought *-Wall* does tell you everything, you'll be in for a rude surprise now. If you don't even use *-Wall*, shame on you. ;)
 
-```
+```yaml
 WARNINGS := -Wall -Wextra -pedantic -Wshadow -Wpointer-arith -Wcast-align \
             -Wwrite-strings -Wmissing-prototypes -Wmissing-declarations \
             -Wredundant-decls -Wnested-externs -Winline -Wno-long-long \
@@ -189,7 +189,7 @@ Now come the rules, in their typical backward manner (top-level rule first). The
 
 ### Top-Level Targets
 
-```
+```makefile
 all: pdclib.a
 
 pdclib.a: $(OBJFILES)
@@ -212,7 +212,7 @@ The *$?* in the *pdclib.a* rule is an internal variable, which *make* expands to
 
 ### Automated Testing, pt. 2
 
-```
+```bash
 check: testdrivers
 	-@rc=0; count=0; \
         for file in $(TSTFILES); do \
@@ -230,7 +230,7 @@ The *echo " TST $$file"* in there is useful in case you get a *SEGFAULT* or some
 
 ### Dependencies, pt. 2
 
-```
+```erlang
 -include $(DEPFILES) $(TSTDEPFILES)
 ```
 
@@ -238,7 +238,7 @@ Further below, you will see how dependency files are *generated*. Here, we *incl
 
 ### Extracting TODO Statements
 
-```
+```makefile
 todolist:
 	-@for file in $(ALLFILES:Makefile=); do fgrep -H -e TODO -e FIXME $$file; done; true
 ```
@@ -251,7 +251,7 @@ Taking all files in your project, with exception of the Makefile itself, this wi
 
 Now comes the dependency magic I talked about earlier. Note that this needs GCC 3.3 or newer.
 
-```
+```makefile
 %.o: %.c Makefile
 	@$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 ```
@@ -266,7 +266,7 @@ Note that the dependency list of the rule includes the Makefile itself. If you c
 
 Of course we also need a rule for generating the test driver executables (and their dependency files):
 
-```
+```makefile
 %_t: %.c Makefile pdclib.a
 	@$(CC) $(CFLAGS) -MMD -MP -DTEST $< pdclib.a -o $@
 ```
@@ -281,7 +281,7 @@ Backing up your files is a perfect candidate of a task that should be automated.
 
 Below is an example of a *backup* target, which creates a dated 7-Zip archive of the directory where the Makefile resides.
 
-```
+```yaml
 THISDIR := $(shell basename `pwd`)
 TODAY := $(shell date +%Y-%m-%d)
 BACKUPDIR := projectBackups/$(TODAY)
@@ -304,7 +304,7 @@ Sometimes it is useful to react on the existence or content of certain environme
 
 Luckily, 'make' allows for conditional evaluation and manual error reporting, quite akin to the C preprocessor:
 
-```
+```bash
 ifndef FRAMEWORK_PATH
     $(error FRAMEWORK_PATH is not set. Please set to the path where you installed "Framework".)
 endif

@@ -13,7 +13,7 @@ The CPUID instruction can be used to check if SMEP and SMAP are available. CPUID
 
 SMEP and SMAP can be initialized by setting bits 20 and 21 of CR4 respectively.
 
-```
+```cpp
 #define CPUID_SMEP 7
 #define CPUID_SMAP 20
 #define CPU_CR4_SMEP_BIT 20
@@ -41,7 +41,7 @@ void supervisor_memory_protection_init(void) {
 
 Sometimes it may be necessary to modify user space accessible memory from ring 0, such as when setting up the stack for user space code, or performing certain syscalls. In these cases, SMAP protections can be disabled by setting the AC flag. This flag can be set and cleared with the STAC and CLAC instructions. A version of memcpy which allows copying data from ring 3 to ring 0, or vice versa, may look like this:
 
-```
+```cpp
 static inline void cpu_flags_set_ac(void) {
     // Set AC bit in RFLAGS register.
     __asm__ volatile ("stac" ::: "cc");

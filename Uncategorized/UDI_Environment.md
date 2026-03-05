@@ -44,7 +44,7 @@ The fundamental types given by UDI are -
 
 The Uniform Driver Interface declares specific-length types for use in arithmetic and logical operations. They have fixed lengths that don't change between different platforms.
 
-```
+```cpp
 typedef	uint8_t		udi_ubit8_t;
 typedef uint16_t	udi_ubit16_t;
 typedef uint32_t	udi_ubit32_t;
@@ -66,7 +66,7 @@ This type is used for referring to the size to any **buffer** or **object**. It 
 
 It must have at least 16 bits in size, for following guidelines.
 
-```
+```cpp
 typedef <INTEGRAL TYPE> udi_size_t;
 ```
 
@@ -76,7 +76,7 @@ This is **used by the driver** to access indices of object stored in an array. I
 
 I think is type need not have a 1 byte size as the UDI environment **may encrypt** the index to hide it from the driver (information presented in this statement is not guaranteed).
 
-```
+```cpp
 typedef <INTEGRAL TYPE> udi_index_t;
 ```
 
@@ -116,13 +116,13 @@ These handles may or may not be transferable depending on the object being refer
 
 **File** -
 
-```
+```cpp
 #include "udi.h"
 ```
 
 **Declaration** -
 
-```
+```cpp
 typedef <HANDLE> udi_channel_t;
 ```
 
@@ -138,13 +138,13 @@ typedef <HANDLE> udi_channel_t;
 
 **File** -
 
-```
+```cpp
 #include "udi.h"
 ```
 
 **Declaration** -
 
-```
+```cpp
 typedef <HANDLE> udi_buf_path_t;
 ```
 
@@ -160,13 +160,13 @@ All UDI buffers are associated with buffer path handles. They indicate destinati
 
 **File** -
 
-```
+```cpp
 #include "udi.h"
 ```
 
 **Declaration** -
 
-```
+```cpp
 typedef <HANDLE> udi_origin_handle_t;
 ```
 
@@ -188,7 +188,7 @@ These are **not transferable between regions**.
 
 **i) Timestamp Type** - This is used to refer to a point in time and is relative to a starting point that is implementation defined. The driver cannot make use of it on its own and it is for determining relative differences in time. The implementation should use the **kernel-timestamp** maintained by the kernel for scheduling use. It should be able to do so effectively by mapping the time variable in user-space itself.
 
-```
+```cpp
 typedef <OPAQUE TYPE> udi_timestamp_t;
 ```
 
@@ -224,13 +224,13 @@ This type is used for providing a uniform method of reporting status or error wi
 
 **File** -
 
-```
+```cpp
 #include <udi.h>
 ```
 
 **Declaration** -
 
-```
+```cpp
 typedef udi_ubit32_t udi_status_t;
 ```
 
@@ -246,7 +246,7 @@ typedef udi_ubit32_t udi_status_t;
 
 **StatusValues** -
 
-```
+```cpp
 #define UDI_OK                             0  // request was successfully completed without any errors
 #define UDI_STAT_NOT_SUPPORTED             1  // this operation is not supported or given parameters are not handled by the environment
 #define UDI_STAT_NOT_UNDERSTOOD            2  // parameters given exceed a range or don't make sense in this context, used in channel operations

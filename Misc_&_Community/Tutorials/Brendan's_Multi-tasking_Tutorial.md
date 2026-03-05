@@ -47,7 +47,7 @@ Start by creating some kind of data structure that will keep track of a task's i
 * A "next task" field that can be used for multiple different linked lists of tasks later on.
 * A "state" field (also to be used later).
 
-```
+```cpp
 struct thread_control_block
 {
     void* esp;
@@ -72,7 +72,7 @@ Don't forget that you can come back and add fields to this structure whenever yo
 
 Once you've created an initial data structure for keeping track of a task's information; create an `initialize_multitasking` function. The idea here (initially) is that there's already a task that has been running since boot, and you only need to create the information for it by allocating some memory for the task's information structure that you just created and setting the fields in that structure as appropriate.
 
-```
+```cpp
 void initialize_multitasking();
 ```
 
@@ -84,12 +84,12 @@ Note that the low-level task switch code should be written in pure assembly. If 
 
 For example (NASM syntax, 32-bit 80x86, `cdecl` calling convention, single-CPU only/globals used for "per CPU" variables, no support for FPU/MMX/SSE/AVX, untested):
 
-```
+```cpp
 extern void switch_to_task(thread_control_block* next_thread);
 extern thread_control_block* current_task_TCB;
 ```
 
-```
+```yaml
 ;C declaration:
 ;   void switch_to_task(thread_control_block *next_thread);
 ;
@@ -173,7 +173,7 @@ To do this you'll need some kind of time counter, like the CPU's time stamp coun
 
 For time accounting, when certain things happen you want to subtract the counter's current value from the value it had last time (to determine how much time elapsed since last time); then add the time elapsed to the amount of time that the current task has consumed and update the time the counter was read last, a little bit like this:
 
-```
+```cpp
 void update_time_used(void) {
     current_count = read_counter();
     elapsed = last_count - current_count;
@@ -206,7 +206,7 @@ The next change is to update the low-level "switch\_to\_task()" function, so tha
 
 Finally; the "schedule()" function needs to be changed so that it removes the task from the "ready to run" list before doing a task switch, making it something like this:
 
-```
+```cpp
 void schedule(void) {
     if( first_ready_to_run_task != NULL) {
         thread_control_block * task = first_ready_to_run_task;
@@ -232,7 +232,7 @@ To work around that problem, there's two alternatives - have a function that ret
 
 The first option is probably more efficient; but we don't really care much about getting the highest performance possible at this stage, and because I want to make it look a little bit like a lock (to make it easier to support multiple CPUs later) I'm going to use the second option. It might look like this:
 
-```
+```cpp
 int IRQ_disable_counter = 0;
 
 void lock_scheduler(void) {
@@ -256,7 +256,7 @@ Once that's done, you need to add a comment to your "schedule()" function and to
 
 Then you need to comply with the new comment by locking and unlocking the scheduler at the right places. Fortunately you only have a few kernel tasks that call "schedule()" directly; so you only need to add locking/unlocking to them. The end result might look a little like this:
 
-```
+```erlang
 void test_kernel_task(void) {
     // unlock_scheduler();
 
@@ -282,7 +282,7 @@ Rather than duplicating this logic in all of the places that block and unblock t
 
 Blocking a task is incredibly easy (mostly because we prepared for it in the last step by making sure a task in the "running" state is not on the scheduler's "ready to run" list). You only need to set the task's state and then find another task to run, which might look a little like this:
 
-```
+```erlang
 void block_task(int reason) {
     lock_scheduler();
     current_task_TCB->state = reason;
@@ -299,7 +299,7 @@ If the scheduler decides that preemption will happen, it just calls "switch\_to\
 
 The code might look something like this:
 
-```
+```cpp
 void unblock_task(thread_control_block * task) {
     lock_scheduler();
     if(first_ready_to_run_task == NULL) {
@@ -331,7 +331,7 @@ Sometimes a task wants to do something regularly (e.g. maybe it's displaying an 
 
 To fix the problem you need a function that uses absolute time instead of relative time (e.g. "sleep until time since boot is >= 123456"). This might look a little like this:
 
-```
+```erlang
     delay = 250000000;   // 250000000 nanoseconds is 250 milliseconds
     next_update = get_time_since_boot();
     for(;;) {
@@ -345,7 +345,7 @@ For code like this, the time between calls to "do\_something()" still varies, bu
 
 Fortunately, if you have "nano\_sleep\_until()" then you can use it to implement "nano\_sleep()", like this:
 
-```
+```cpp
 void nano_sleep(uint64_t nanoseconds) {
     nano_sleep_until(get_time_since_boot() + nanoseconds);
 }
@@ -377,7 +377,7 @@ We already have code for locking and unlocking the scheduler; but you can't real
 
 It might look a little like this:
 
-```
+```cpp
 int postpone_task_switches_counter = 0;
 int task_switches_postponed_flag = 0;
 
@@ -408,7 +408,7 @@ void unlock_stuff(void) {
 
 The "schedule()" function only needs a few lines to check "postpone\_task\_switches\_counter" and set "task\_switches\_postponed\_flag", and that might end up a looking like this:
 
-```
+```cpp
 void schedule(void) {
     if(postpone_task_switches_counter != 0) {
         task_switches_postponed_flag = 1;
@@ -424,7 +424,7 @@ void schedule(void) {
 
 You'd need to make the same little change at the start of the "switch\_to\_task()" function, but that's "architecture specific assembly". For 32-bit 80x86 it might just a few instructions inserted at the start of the function (before all other instructions), like:
 
-```
+```asm
     cmp dword [postpone_task_switches_counter],0
     je .continue
     mov dword [task_switches_postponed_flag],1
@@ -449,7 +449,7 @@ I'm going to use the easy way, not just because it's easier but also because we'
 
 For "nano\_sleep\_until()" you'd store the time the task is supposed to wake up somewhere, put the task on the unsorted list, then block the task. You'll need to add a "wake up time" field to the data structure you're using to keep track of tasks for this, and you'll need to define a new task state ("SLEEPING"). The code might look like this:
 
-```
+```cpp
 thread_control_block * sleeping_task_list = NULL;
 
 void nano_sleep_until(uint64_t when) {
@@ -483,7 +483,7 @@ Note that we're using the same "next" field in the data structure that the kerne
 
 The code for the timer IRQ handler depends a little on which timer you're using. If you're using the PIT chip on 80x86 PCs, and the PIT chip has been set to a frequency of about 1000 Hz, then the timer IRQ handler might look like this:
 
-```
+```cpp
 uint64_t time_since_boot = 0;
 uint64_t time_between_ticks = 1000000;  // 1000 Hz = 1 ms between ticks = 1000000 nanoseconds between ticks
 
@@ -537,7 +537,7 @@ To implement an idle task the first thing you'll need is an idle task(!). We can
 
 The code might look like this:
 
-```
+```cpp
 void kernel_idle_task(void) {
     for(;;) {
         HLT();
@@ -551,7 +551,7 @@ However; we don't really want to implement a complicated scheduler yet. Instead,
 
 For this, you'll need a variable to keep track of which task is the idle task. Then you'd modify the "unblock\_task()" code so that the idle task is always pre-empted, like this:
 
-```
+```cpp
 void unblock_task(thread_control_block * task) {
     lock_scheduler();
     if( (first_ready_to_run_task == NULL) || (current_task_TCB == idle_task) ) {
@@ -572,7 +572,7 @@ void unblock_task(thread_control_block * task) {
 
 The other thing you'd want to do is modify "schedule()" so that it tries to avoid giving the idle task CPU time when other task's are "ready to run":
 
-```
+```cpp
 void schedule(void) {
     if(postpone_task_switches_counter != 0) {
         task_switches_postponed_flag = 1;
@@ -610,7 +610,7 @@ The code for blocking a task should be fine (even though it does use "current\_t
 
 The (optional) code for time accounting does need to be fixed though, and it'd be nice to keep track of how much time the CPU spend idle too, so that can be changed to something like this:
 
-```
+```cpp
 uint64_t CPU_idle_time = 0;
 
 void update_time_used(void) {
@@ -628,7 +628,7 @@ void update_time_used(void) {
 
 That only leaves the "schedule()" function itself, which could end up like this:
 
-```
+```cpp
 void schedule(void) {
     thread_control_block * task;
 
@@ -689,7 +689,7 @@ The other thing that might be worth mentioning is that (for most scheduling algo
 
 For the earlier example (using the PIT on 80x86 at a frequency of 1000 Hz) it might look like this:
 
-```
+```cpp
 uint64_t time_slice_remaining = 0;
 
 uint64_t time_since_boot = 0;
@@ -744,7 +744,7 @@ The other change that's needed is that the "time\_slice\_remaining" variable nee
 
 If you added a wrapper earlier (when updating locking in Step 8), and if you implemented idle time using an idle task, then it might look like this:
 
-```
+```cpp
 #define TIME_SLICE_LENGTH  50000000   // 50000000 nanoseconds is 50 ms
 
 switch_to_task_wrapper(thread_control_block *task) {
@@ -764,7 +764,7 @@ switch_to_task_wrapper(thread_control_block *task) {
 
 If you added a wrapper earlier and implemented idle time without an idle task, then it might look like this:
 
-```
+```cpp
 #define TIME_SLICE_LENGTH  50000000   // 50000000 nanoseconds is 50 ms
 
 switch_to_task_wrapper(thread_control_block *task) {
@@ -799,7 +799,7 @@ So, how do you tell another task that it needs to clean up after a recently term
 
 The task termination might look like this:
 
-```
+```cpp
 thread_control_block *terminated_task_list = NULL;
 
 void terminate_task(void) {
@@ -833,7 +833,7 @@ Note that we're using the same "next" field in the data structure that the kerne
 
 Of course this won't work without a "cleaner" task. The cleaner task might look a little bit like this:
 
-```
+```erlang
 void cleaner_task(void) {
     thread_control_block *task;
 
@@ -865,7 +865,7 @@ For multi-CPU systems, a semaphore (or mutex) begins with data structure to keep
 
 The first thing we'll want is the semaphore's structure itself, which mostly just needs a few fields for counts plus a linked list for waiting tasks. For the linked list of waiting tasks I want to make sure tasks are taken from the front and added to the back to ensure that one task can be very unlucky and end up waiting forever while other tasks are lucky and keep acquiring the semaphore, which is slightly more tricky with singly linked lists (you need a "last task" field and a "first task" field). The semaphore's structure can be something like this:
 
-```
+```cpp
 typedef struct {
     int max_count;
     int current_count;
@@ -876,7 +876,7 @@ typedef struct {
 
 Next we'll want some functions to create a semaphore or a mutex, like this:
 
-```
+```rust
 SEMAPHORE *create_semaphore(int max_count) {
     SEMAPHORE * semaphore;
 
@@ -896,7 +896,7 @@ SEMAPHORE *create_mutex(void) {
 
 With that done, we want some functions to acquire a semaphore or a mutex:
 
-```
+```rust
 void acquire_semaphore(SEMAPHORE * semaphore) {
     lock_stuff();
     if(semaphore->current_count < semaphore->max_count) {
@@ -923,7 +923,7 @@ void acquire_mutex(SEMAPHORE * semaphore) {
 
 Lastly, we need to be able to release the semaphore or mutex:
 
-```
+```rust
 void release_semaphore(SEMAPHORE * semaphore) {
     lock_stuff();
 

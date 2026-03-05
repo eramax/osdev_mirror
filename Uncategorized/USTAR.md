@@ -72,7 +72,7 @@ Pretty much that's all you need to know for a basic implementation.
 
 We need a helper function to convert ASCII octal number into binary:
 
-```
+```cpp
 int oct2bin(unsigned char *str, int size) {
     int n = 0;
     unsigned char *c = str;
@@ -87,7 +87,7 @@ int oct2bin(unsigned char *str, int size) {
 
 Then file lookup is as simple as:
 
-```
+```cpp
 /* returns file size and pointer to file data in out */
 int tar_lookup(unsigned char *archive, char *filename, char **out) {
     unsigned char *ptr = archive;

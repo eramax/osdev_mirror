@@ -212,7 +212,7 @@ Assuming one knows how to read sectors from disk and has setup a function allowi
 
 An extremely simple MBR complying to the standard could look like:
 
-```
+```asm
 [bits 16]
 [org 0x0600]
 

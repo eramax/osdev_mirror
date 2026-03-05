@@ -13,7 +13,7 @@ This is what *both* the Linux Kernel and the Xen hypervisor will be using soon f
 
 Anyone have any objection to replacing the CPUID flags with this updated one from Comos?
 
-```
+```cpp
 enum {
     CPUID_FEAT_ECX_SSE3         = 1 << 0,  // streaming SIMD extensions 3 (SSE3)
     CPUID_FEAT_ECX_MONITOR      = 1 << 3,  // monitor/mwait
@@ -78,7 +78,7 @@ I updated the page already with a more complete version, but if you see anything
 
 The following is an updated cpuid\_string function (which returns a string which is a bit more friendly to the user (this actually returns a readably null terminated string!)
 
-```
+```cpp
 static inline int cpuid_string(int code, int where[4]) {
   __asm__ volatile ("cpuid":"=a"(*where),"=b"(*(where+0)),
                "=d"(*(where+1)),"=c"(*(where+2)):"a"(code));

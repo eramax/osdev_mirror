@@ -154,7 +154,7 @@ Loading of large immediate values into registers can be interestingly different 
 Example, of machine code produced by GCC to load a register with a 32-bit value. As you can note the immediate value is technically outside of the instruction stream. On the x86/x64 the complete
 value would have been encoded into the instruction. Also, take note how each instruction is constant in length. The instruction doing the work is LDR using the PC register and a immediate offset in order to place the value 0x12345678 into the register R3.
 
-```
+```yaml
 00000000 <main>:
    0:	e1a0c00d 	mov	ip, sp
    4:	e92dd800 	push	{fp, ip, lr, pc}
@@ -169,7 +169,7 @@ value would have been encoded into the instruction. Also, take note how each ins
 
 An example of loading the register by storing the value in the instruction stream so to speak.
 
-```
+```asm
 mov	r8, #0x78
 add	r8, r8, #0x56 << 8
 add	r8, r8, #0x34 << 16
@@ -251,7 +251,7 @@ You must also make sure you use the *libgcc* that has been compiled for your tar
 
 This issue is actually complicated because different CPUs may not support hardware division, support it only through the floating point operations, in thumb mode, in native mode, or a combination. Also, in certain situations you may find it faster or more compact to use different methods because you may be interested in code size or performance. The *libgcc* will handle all of these situations and provide the needed symbols, however here are some various sources of information that can give you a more in-depth understanding:
 
-```
+```cpp
 The following links talk about different methods in handling this problem: 
     http://forum.osdev.org/viewtopic.php?f=1&t=23857&p=212244
     http://stackoverflow.com/questions/8348030/how-does-one-do-integer-signed-or-unsigned-division-on-arm
@@ -290,7 +290,7 @@ ARM cores have two other differences from x86/x64:
 
 An example for the latter:
 
-```
+```asm
 uint32        *a;
 uint16        *b;
 
@@ -351,7 +351,7 @@ Also, if you use a *B* instruction. Remember, its relative to the instruction po
 
 Failure to realize this can lead to some service routines that work long enough for you to think they are working then bug out days down the road and leave you looking through a lot of added code.
 
-```
+```cpp
 #define ARM4_XRQ_RESET   0x00
 #define ARM4_XRQ_UNDEF   0x01
 #define ARM4_XRQ_SWINT   0x02
@@ -380,7 +380,7 @@ void arm4_xrqinstall(uint32 ndx, void *addr)
 
 You have to use *cpsr* not *%%cpsr* or any other form.
 
-```
+```cpp
 uint32 arm4_cpsrget()
 {
     uint32      r;
@@ -412,7 +412,7 @@ In some cases GCC when targeting ARM architecture may not handle signed values a
 
 Consider the case:
 
-```
+```cpp
 void foo(char *a)
 {
     *a = -1;
@@ -434,7 +434,7 @@ The expected value for *x* would be *-1* or *0xFFFF* in a twos complement system
 end up surprised and spend quite a many hours when you get *255* or *0xFF* as the result. And, here is
 the explanation.
 
-```
+```yaml
   4c:	ebfffffe 	bl	0 <foo>
   50:	e55b300f 	ldrb	r3, [fp, #-15]
   54:	e1a02003 	mov	r2, r3

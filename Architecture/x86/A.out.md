@@ -45,7 +45,7 @@ Every binary file begins with an exec structure, which is 32 bytes in size. Some
 
 32 bit executable header:
 
-```
+```makefile
 struct exec
 {
 
@@ -78,7 +78,7 @@ The fields have the following functions:
 
 Relocation records have a standard format which is described by the relocation\_info structure:
 
-```
+```yaml
 struct relocation_info
 {
 

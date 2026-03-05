@@ -18,7 +18,7 @@ For some reason, you might want to switch to 64 bit mode in your bootloader with
 
 The following can be used to switch directly to Long Mode. The code is well documented through comments, and nearly explains almost everything it does.
 
-```
+```bash
 %define PAGE_PRESENT    (1 << 0)
 %define PAGE_WRITE      (1 << 1)
 
@@ -168,7 +168,7 @@ LongMode:
 
 The following example bootsector has been provided for completeness. It checks whether the CPU supports x86\_64 or not. It then calls SwitchToLongMode to switch to long mode.
 
-```
+```asm
 %define FREE_SPACE 0x9000
 
 ORG 0x7C00

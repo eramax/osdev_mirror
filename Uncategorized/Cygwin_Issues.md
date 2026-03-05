@@ -163,7 +163,7 @@ It will probably keep this behaviour due to performance reasons. (*cgf*)
 
 :   /proc/mount is not yet implemented, but a few other procfs files are:
 
-```
+```bash
  $ ls /proc
 <cyg-pids/...>  cpuinfo  meminfo registry/ uptime loadavg  partitions  stat  version
 ```

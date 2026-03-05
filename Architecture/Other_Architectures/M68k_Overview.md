@@ -43,7 +43,7 @@ The 68k instruction set is mostly orthogonal, with most instructions allowing al
 Aside from the near-orthogonality, the 68k processor family presents a typical CISC instruction set. It uses dyadic instructions, as per x86, where, for most instructions, there is a source operand and a destination operand, where the operation is performed between the two and the result is stored in the destination.
 For example:
 
-```` ```
+```` ```asm
     move.l #2, d0
     addi.l #3, d0
 ``` ````

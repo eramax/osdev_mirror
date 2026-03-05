@@ -78,7 +78,7 @@ nvme_cap_strd = (nvme_base_addr >> 12) & 0xF;
 
 You can read from and write to a register with the following code. Make sure you map the NVMe base address to virtual memory before you attempt to operate on its registers.
 
-```
+```makefile
 uint32_t nvme_read_reg(uint32_t offset) {
 	volatile uint32_t *nvme_reg = (volatile uint32_t *)(nvme_base_addr + offset);
 	map_page((uint64_t)nvme_reg);
@@ -162,7 +162,7 @@ As you saw near the beginning of this page, you have access to two types of comm
 * *nvme\_queue* represents an NVMe queue described near the beginning of this page.
 * In this example, we are using a queue size of 64. (It's zero-based, so we'd set the size field to 63)
 
-```
+```rust
 bool create_admin_submission_queue(nvme_queue *sq) {
 	sq->address = (uint64_t)malloc(PAGE_SIZE);
 	if (sq->address == 0)
@@ -194,7 +194,7 @@ This example shows how you can read and write sectors from an NVMe disk. This as
 * *submission\_queue\_tail* is the IO submission queue tail.
 * *nvme\_cap\_strd* is the NVMe capability stride.
 
-```
+```makefile
 bool nvme_send_command(uint8_t opcode, uint32_t nsid, void *data, uint64_t lba, uint16_t num_blocks, nvme_completion *completion) {
 	uint64_t sq_entry_addr = submission_queue.address + (submission_queue_tail * sizeof(nvme_command_entry));
 	uint64_t cq_entry_addr = completion_queue.address + (completion_queue_head * sizeof(nvme_completion));

@@ -20,7 +20,7 @@ PrintScaledString(100,100,25,25,"A scaled font demo", rbgBlack);
 
 The PrintScaledString function looks at each character and calls a separate method to render each character. For simplicity's sake I'll only focus on the capital letter 'A'.
 
-```
+```cpp
 void PrintScaledString(int x, int y, int charWidth, int charHeight, char * str, int RGB)
  {
     int charX=x, charY=y;
@@ -47,7 +47,7 @@ void PrintScaledString(int x, int y, int charWidth, int charHeight, char * str, 
 
 You have several options for drawing scalable fonts, but the better looking fonts are more difficult to code. It's not very difficult to code very ugly fonts but if you want quality you'll need some skills. The letter 'A' is very simple:
 
-```
+```cpp
 void DrawA(int x, int y, int charWidth, int charHeight, int RGB
  {
     //first draw a line along the left side:

@@ -29,7 +29,7 @@ All integer literals should be assumed to be in little-endian notation. When sen
 
 #### C-style Packet Format
 
-```
+```cpp
 struct arp
 {
     u16 htype; // Hardware type

@@ -147,7 +147,7 @@ Conversion between the two is rather simple. The equations are as follows:
 
 This can be described in C with the following code:
 
-```
+```cpp
 void lba_2_chs(uint32_t lba, uint16_t* cyl, uint16_t* head, uint16_t* sector)
 {
     *cyl    = lba / (2 * FLOPPY_144_SECTORS_PER_TRACK);
@@ -240,7 +240,7 @@ Use standard "outb" and "inb" commands to access the registers.
 
 The basic set of floppy registers can be found in the following enumeration:
 
-```
+```cpp
 enum FloppyRegisters
 {
    STATUS_REGISTER_A                = 0x3F0, // read-only
@@ -539,7 +539,7 @@ bits are not correct, then the previous command encountered a fatal error, and y
 The following is an enumeration of the values of the command bytes. The ones that you actually will **use** are marked
 with a \* and a comment.
 
-```
+```cpp
 enum FloppyCommands
 {
    READ_TRACK =                 2,	// generates IRQ6
@@ -855,7 +855,7 @@ there may be a short delay required.
 
 The following code intentionally contains a common bug that causes an infinite loop (waiting for IRQ6) on most emulators.
 
-```
+```cpp
 volatile byte ReceivedIRQ = false;
 
 // This function gets called when an IRQ6 is generated.
@@ -885,7 +885,7 @@ Sure this code *looks* OK, but some emulators or floppy drives might manage to b
 *EnableController()* and the floppy already issued the IRQ6? Then *ReceivedIRQ* will be set to true, your driver will enter *WaitForIRQ()*,
 set it to false again and then infinitely loop, waiting for an IRQ that has already been received. It's usually better to do something like:
 
-```
+```cpp
 volatile byte ReceivedIRQ = false;
 
 // This function gets called when an IRQ6 is generated.

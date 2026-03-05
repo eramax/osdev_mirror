@@ -31,13 +31,13 @@ Somebody who has tried this, please fill this in. Theoretically, because disk-la
 
 If you have a v2 prom a the prom type
 
-```
+```asm
 boot floppy
 ```
 
 or if you have a v0 prom
 
-```
+```asm
 b fd()
 ```
 

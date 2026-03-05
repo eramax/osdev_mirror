@@ -103,7 +103,7 @@ Portage uses overlays to store packages that are not part of the original packag
 
 `nixpkgs` provides cross-compiled versions of most packages and their dependencies/compilers, that includes pre-compiled build tools for cross-compilation for every avaliable architecture in `pkgs.pkgsCross`. This code snippet declares a nix shell with `i686-elf-gcc` :
 
-```
+```python
 { pkgs ? import <nixpkgs> {} }:
 
 pkgs.mkShell {
@@ -124,7 +124,7 @@ Install a new version (compile it yourself or use MacPorts) and add --with-libic
 
 The makefiles of Binutils and GCC use the `$(CC)` variable to invoke the compiler. On OS X, this resolves to `gcc` by default, which is actually `clang`. Prior to OS X 10.8, the Clang that came with Xcode's Command Line Tools package was not able to build a working GCC. Users running OS X 10.7 or below may need to find and install GCC, either from [Homebrew](https://brew.sh), or from somewhere on Apple's website. You can try with the old GCC that comes preinstalled on some macOS versions.
 
-```
+```javascript
 # This is only necessary for OS X users running 10.7 or below.
 export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2

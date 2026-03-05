@@ -179,7 +179,7 @@ After that, you copy all your additional files (applications, images, texts, dir
 Finally, you are ready to produce the ISO filesystem image
 as /tmp/youriso.iso:
 
-```
+```bash
 $prog -U -b boot.img -hide boot.img \
       -V "Your Name..." -iso-level 3 -o /tmp/youriso.iso /tmp/deploy
 ```

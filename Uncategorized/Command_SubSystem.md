@@ -30,7 +30,7 @@ CSS addresses are real, this means that all addresses are physical and are not b
 
 There are 2 types of command words, the first is used by S360 for SIO/TIO set of instructions, these can be considered mostly obsolete. The second format is more modern and is actively used in most Z11 and z/Arch machines.
 
-```
+```asm
 // Format 0 Control Command Word
 struct css_ccw0 {
   uint8_t cmd;
@@ -79,7 +79,7 @@ Used mostly by telnet terminals to request them to be enabled (start listening/a
 
 Starts the execution of an ORB which will be executed on the given device.
 
-```
+```cpp
 // cc=0 - operational
 // cc=3 - not available/device was taken off
 int css_start_channel(
@@ -100,7 +100,7 @@ int css_start_channel(
 
 ### Store Channel
 
-```
+```cpp
 // cc=0 - operational
 // cc=3 - not available/device was taken off
 int css_store_channel(
@@ -123,7 +123,7 @@ int css_store_channel(
 
 Modify channel parameters.
 
-```
+```cpp
 // cc=0 - operational
 // cc=3 - not available/device was taken off
 int css_modify_channel(
@@ -146,7 +146,7 @@ int css_modify_channel(
 
 Usually used to obtain the status of a device after an execution/action.
 
-```
+```cpp
 // cc=0 - operational
 // cc=3 - not available/device was taken off
 int css_test_channel(

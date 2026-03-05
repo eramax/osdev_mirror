@@ -35,7 +35,7 @@ you'll need the following:
 
 First of all, let's create an empty disk image file, let's say 128 megabytes in size.
 
-```
+```bash
 $ dd if=/dev/zero of=diskimage.dd bs=1048576 count=128
 ```
 
@@ -43,7 +43,7 @@ $ dd if=/dev/zero of=diskimage.dd bs=1048576 count=128
 
 As the GPT is more complex thing than MBR partitioning tables, we'll use fdisk, which has an interactive interface (for macOS you will need to use the [gnu fdisk](https://www.gnu.org/software/fdisk/)). Inputs (that you're supposed to type) are after the ":" colons.
 
-```
+```bash
 $ fdisk diskimage.dd
 
 Welcome to fdisk (util-linux 2.30.2).
@@ -86,7 +86,7 @@ The commands used were:
 
 Now this is not at simple as it seems, because we have to create the file system somewhere in the middle of a file. For that, we'll create a [loop device](../../Uncategorized/Loopback_Device.md "Loopback Device").
 
-```
+```bash
 $ losetup -o $((2048*512)) --sizelimit $((8*1024*1024)) -f diskimage.dd
 ```
 
@@ -99,7 +99,7 @@ Here the arguments are:
 
 To see which device was used for your image, you can do
 
-```
+```bash
 $ losetup -a
 ```
 
@@ -107,7 +107,7 @@ which will list all loopback devices.
 
 Now that we have a device which points inside the image file exactly to the partition, we can create a FAT filesystem on it:
 
-```
+```bash
 $ mkfs.vfat -F 16 -n "EFI System" /dev/loop0
 ```
 
@@ -121,33 +121,33 @@ Here
 
 The next step is to mount our loopback device, so that we can copy files to the partition.
 
-```
+```bash
 $ mkdir somedir
 $ mount /dev/loop0 somedir
 ```
 
 For simplicity, let's call our kernel MSDOS.SYS and out configuration file CONFIG.SYS:
 
-```
+```bash
 $ cp MSDOS.SYS CONFIG.SYS somedir/
 ```
 
 Some boot loaders are so called two-stage loaders. This means they have two parts: a boot sector and a 2nd stage file. You must copy that 2nd stage to the partition:
 
-```
+```bash
 $ cp 2NDSTAGE.BIN somedir/
 ```
 
 [UEFI](../Firmware/UEFI.md "UEFI") will need a special [PE](../../Development_Tools_&_Languages/Formats/PE.md "PE") executable named **EFI/BOOT/BOOT(arch).EFI**, which you can create with [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI"):
 
-```
+```bash
 $ mkdir somedir/EFI somedir/EFI/BOOT
 $ cp BOOTX64.EFI somedir/EFI/BOOT
 ```
 
 Once you're finished with the copy, it is important to dismount the partition:
 
-```
+```bash
 $ umount somedir
 $ rmdir somedir
 ```
@@ -156,7 +156,7 @@ $ rmdir somedir
 
 If you're planning to create a hybrid image with the PMBR (that you can also boot on legacy BIOS machines), then you need to add the legacy BIOS boot loader code:
 
-```
+```bash
 $ dd if=boot.bin of=diskimage.dd conv=notrunc bs=446 count=1
 $ dd if=boot.bin of=diskimage.dd conv=notrunc bs=1 count=2 skip=510 seek=510
 ```

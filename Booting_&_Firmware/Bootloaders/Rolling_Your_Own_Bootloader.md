@@ -94,7 +94,7 @@ If you need guidance, feel free to check [lowlevel.asm](http://clicker.cvs.sourc
 
 Note also that most [File Systems](../../OS_Development_&_Theory/Filesystems/File_Systems.md "File Systems") involve some conversion between allocation units (blocks/clusters) and physical "Cylinder:Head:Sector" values. Those conversions are simple once you know the *sectors-per-track* and *heads* counts. Check out [OSRC](http://www.nondot.org/sabre/os/articles) for additional info. This is only relevant for outdated floppies; everything else, like hard drives, CDROMs, USB-sticks all use the simple LBA addressing scheme.
 
-```
+```makefile
 > Does anyone have a formula for converting DOS Sectors to
 > Physical Sectors (Head, Cylinder, Sector) such as used in
 > INT 13h?
@@ -115,7 +115,7 @@ The next step consist of collecting as much information as you can/need: [amount
 
 A very simple solution here is to organize your information as a flat table (ala [BIOS data area](../Firmware/BIOS.md "BIOS")). An alternative could be to add those information as a structured flow: you keep an index at a well-known address (or at some address you'll pass to the kernel when loaded) and that index gives for each "key" the address of the corresponding data structure. E.g.
 
-```
+```asm
   organization           lookup code (eax == signature)
   +------+------+          mov esi, well_known_index_address
   | RAM. | 1234 |        .loop:
@@ -132,7 +132,7 @@ A very simple solution here is to organize your information as a flat table (ala
 
 To enter protected mode you should first disable interrupts and set global descriptor table. After it set PE bit of CR0:
 
-```
+```asm
 mov eax,cr0
 or eax,1
 mov cr0,eax
@@ -141,7 +141,7 @@ mov cr0,eax
 After it set registers and do a far jump to kernel.
 If data selector is 10h, code selector is 8 and kernel offset is 10000h do:
 
-```
+```asm
 mov ax,10h
 mov ds,ax
 mov es,ax

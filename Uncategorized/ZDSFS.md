@@ -32,7 +32,7 @@ The filesystem uses DSCBs to hold the information of all files in the VTOC table
 
 To find the sequence of format 1 entries the OS has to read 0, 0, 3. Place the first 20 bytes into a buffer then obtain the location of the format 1 DSCBs:
 
-```
+```cpp
 void GetCHRFromVTOC(void *buffer) {
     uint16_t cyl, head;
     uint8_t rec;
@@ -62,7 +62,7 @@ This entry describes a dataset (file) general information, including location an
 
 The entries are ordered in a chain-like structure, where a formatId=0 entry denotes the end of said chain.
 
-```
+```cpp
 // NOTE: This code assumes EBCDIC is being used
 void CheckDSCB(struct DSCB1 *dscb, const char *name) {
     if(dscb1.ds1fmtid == '1') {
@@ -89,7 +89,7 @@ Finding the files is just a matter of reading records until reaching the end of 
 
 This is mostly specific to DASD devices but it's provided for clarity.
 
-```
+```cpp
 // NOTE: This code assumes EBCDIC is being used
 void FindFile(const char *name) {
     while(errcnt < 4) {

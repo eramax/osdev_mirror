@@ -30,7 +30,7 @@ Binary semaphores are most often used to guarantee [mutual exclusion](../../Unca
 
 Counting semaphores can be used as the building blocks to implement many synchronization models. The typical example of this is a statically allocated queue, as in the example below.
 
-```
+```asm
 Message queue[N];
 Semaphore slots = new Semaphore(N);
 Semaphore messages = new Semaphore(0);

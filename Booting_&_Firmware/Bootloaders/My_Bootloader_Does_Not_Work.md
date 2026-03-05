@@ -59,7 +59,7 @@ Your code involves a CS and an IP, the segment and offset. Your data is in the s
 Some BIOS start the bootloader with the CS 0x7C0 and IP 0. Others with CS 0 and IP 0x7C00. Both is the same memory location but different segment registers.
 Do a far JMP to set it to your preferred value. For example:
 
-```
+```makefile
 ORG 0x7C00
 start: JMP 0:skip
 skip: ... your code here ...

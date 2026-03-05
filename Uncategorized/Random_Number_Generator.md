@@ -66,7 +66,7 @@ True random number generators use physical devices or phenomena to generate rand
 Newer x86 and x86-64 processors have the instruction RDSEED for generating random numbers.
 To use RDSEED you will first need to check if the instruction is available.
 
-```
+```asm
 mov eax, 7     ; set EAX to request function 7
 mov ecx, 0     ; set ECX to request subfunction 0
 cpuid
@@ -76,7 +76,7 @@ and ebx, 1     ; ...test for the flag of interest...
 
 If EBX is set to 1 (or ZF is unset), the instruction is available. Then it can be used to generate a 16/32/64 bit random number (depending on the register size used as an argument). If a random number was generated, the Carry flag is set.
 
-```
+```asm
 mov ecx, 100   ; number of retries
 .retry:
     rdseed eax
@@ -121,7 +121,7 @@ Now follow some CSPRNGs. It is important to remember that, as with everything cr
 RDRAND is slightly older than RDSEED, and provides ([what Intel claims to be](https://software.intel.com/content/www/us/en/develop/blogs/the-difference-between-rdrand-and-rdseed.html)) a CSPRNG.
 Its presence is indicated by CPUID leaf 1, ECX bit 30:
 
-```
+```asm
 mov eax, 1     ; set EAX to request function 1
 mov ecx, 0     ; set ECX to request subfunction 0
 cpuid
@@ -131,7 +131,7 @@ and ecx, 1     ; ...test for the flag of interest...
 
 If ECX is set to 1 (or ZF is unset), the instruction is available. Usage is identical to RDSEED:
 
-```
+```asm
 mov ecx, 100   ; number of retries
 .retry:
     rdrand eax
@@ -159,7 +159,7 @@ Next are various regular PRNGs. These vary in all dimensions of quality, simplic
 
 Taken directly from the [C standard document (p. 347)](http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf):
 
-```
+```cpp
 // The following functions define a portable implementation of rand and srand.
 
 static unsigned long int next = 1;  // NB: "unsigned long int" is assumed to be 32 bits wide
@@ -200,7 +200,7 @@ The sequence of bits that an LFSR can produce will eventually repeat, but by cho
 
 The following is an example of an 16-bit LFSR using bits 11, 13, 14 and 16 XOR'ed together as its input. The period of this LFSR is 65535 bits, so it will generate a pseudo-random sequence of 65535 bits before the sequence repeats itself. The next bit produced by the LFSR is 1 (the value of bit 16) and the next input bit is 0.
 
-```
+```rust
             1                                       11      13  14      16
           +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
 INPUT --> | 0   1   0   0   0   1   0   0   1   1   1   1   0   0   0   1 | --> OUTPUT
@@ -217,7 +217,7 @@ Note that the seed must never be zero. This also means that it is never possible
 
 In 1982, Brian Wichmann and David Hill [proposed](https://doi.org/10.2307/2347988) to combine three linear congruential generators, then normalizing and summing the results to get a number uniformly distributed between 0 and 1. A common instance is:
 
-```
+```cpp
 static uint16_t seed[3]; /* seed with numbers between 1 and 30000 */
 float wichmann_hill(void) {
   seed[0] = (171 * seed[0]) % 30269;
@@ -235,7 +235,7 @@ The Mersenne Twister is an incredibly popular PRNG and is available on most plat
 
 Implementation according to Wikipedia:
 
-```
+```cpp
 #include <stddef.h>
 #include <stdint.h>
 #include <assert.h>
@@ -331,7 +331,7 @@ Like PCG, the xoshiro and related xoroshiro families are fairly new PRNGs.
 
 If you are still not satisfied, you may want to build your own PRNG. You can do this in a fairly trial-and-error way by writing something that looks good and subjecting it to automated statistical testing suites such as [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html)'s SmallCrush, Crush and finally BigCrush. These tests are very easy to run and can quickly point out problems, for example:
 
-```
+```cpp
 #include <unif01.h>
 #include <bbattery.h>
 

@@ -51,7 +51,7 @@ It's probably also desirable for the user to be able to edit their commands with
 
 Based on the explanations above, here is the main function for a simple shell:
 
-```
+```cpp
 void main(int argc, char* argv[]) // edit as appropriate for your kernel
 {
     while (true) // you may want to provide a built-in "exit" command
@@ -89,7 +89,7 @@ standard I/O streams
 
 The implementation of the functions referred to in the above code snippet depends heavily on the design of your operating system, but here are some typical examples:
 
-```
+```cpp
 static void output_prompt()
 {
     output_line(">");

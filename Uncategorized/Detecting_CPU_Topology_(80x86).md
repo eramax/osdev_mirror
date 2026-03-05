@@ -65,7 +65,7 @@ Once you've done these calculations the "chip number within NUMA domain" can be 
 
 For example:
 
-```
+```cpp
     for(domain = 0; domain <= highest_domain; domain++) {
         chip_number = 0;
         for(firstCPU = 0; firstCPU < total_CPUs; firstCPU++) {
@@ -125,7 +125,7 @@ For AMD CPUs (and not Intel), if CPUID eax=0x80000008 isn't supported just assum
 
 Your kernel needs to manage the processor topology in the system for things like load-balancing. You should make a topological tree which would be built by the system during setup.
 
-```
+```cpp
       typedef
       struct _CPU_DOMAIN {
           ULONG DomainID;/* SMT_ID, CoreID, PackageID or ClusterID*/

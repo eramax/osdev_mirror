@@ -74,7 +74,7 @@ To obtain the EDID for a device, we want to read 0x80 bytes from the I2C device 
 
 The following execution sequence demonstrates how the first 8 bytes can be retrieved:
 
-```
+```erlang
 void igfx_gmbus_reset(igfx_dev_state_t *driver)
 {
    igfx_write32(driver, driver->display_mmio_base + IGFX_GMBUS1, 0);
@@ -182,7 +182,7 @@ As this is going to rely on have displays already configured by the firmware, th
 
 This info is based on the intel\_reg\_dumper utility's output for integrated graphics for Haswell:
 
-```
+```yaml
 Ports:
 There are 5 ports: A,B,C,D,E
 These represent connections to displays.
@@ -199,11 +199,11 @@ There are 3 general pipes A,B,C and 1 'specialized' EDP pipe that actually maps 
 Pipes handle display timings/resolution settings, with the following registers:
 ```
 
-```
+```makefile
 SFUSE_STRAP : This controls overall display capability (can disable all display output - forcing the use of external graphics), VGA port capability (can disable the physical VGA port) and the physical presence of ports on the device (regardless of if the port has something plugged in).
 ```
 
-```
+```css
 PIPE_DDI_FUNC_CTL_[A-C,EDP] : Used to control how the system 'talks' to the device (HDMI/DisplayPort SST/DisplayPort MST), bits per channel, VSync and HSync polarities (from EDID) 
 WM_PIPE_[A-C] : These control when the controller generates memory accesses for pixels, the values depend on the timing information as obtained from the EDID, the exact calculation process is described in the Display Watermark section of the PRMs.
 WM_LP{1-3]: Configures the memory access timings for low power mode, the associated WM_LINETIME_[A-C] must be programmed before enabling one of these.
@@ -271,11 +271,11 @@ The steps are as follows:
 DDI_BUF_TRANS must be configured with voltage swing information, as specified in the Display chapter, "DDI Buffer" section
 ```
 
-```
+```yaml
 - Set the number of enabled lanes via writes to AUX 0x101, and configure the lanes,
 ```
 
-```
+```yaml
 First step of training is to set training pattern 1 and try voltage settings from smallest to largest until clock recovery is achieved
 - First set the sink device (via AUX channel/GMBUS) to start receiving training pattern 1 by performing a burst write to AUX 0x102-0x106, setting the lanes to expect training pattern 1 with the currently testing voltage level
 - Set the integrated graphics (DDI_TP_CTL) to send training pattern 1
@@ -284,7 +284,7 @@ First step of training is to set training pattern 1 and try voltage settings fro
 - If none of the voltage levels work, reduce the bitrate and try again
 ```
 
-```
+```yaml
 - For eDP, the voltage settings can be precallibrated, allowing skipping the clock recovery process, this is determined by AUX address 0x3 bit 6 (see section 3.5.1.3 of the DisplayPort 1.4 spec)
 ```
 

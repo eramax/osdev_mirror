@@ -43,7 +43,7 @@ Under systems without UEFI, the Entry Point Structure is located somewhere in ph
 
 This example C code searches the entry point in a 64-bit architecture. All it does is iterate for every 16-byte aligned memory addresses (from 0x000F0000 to 0x000FFFFF) and comparing 4 bytes from that address with the string "\_SM3\_". To acomplish that, it is needed to verify the checksum value (add all bytes and see if the lowest 8 bits of the result are zero):
 
-```
+```cpp
     /* Start address */
     char *eps = 0x000F0000;
 
@@ -74,7 +74,7 @@ This example C code searches the entry point in a 64-bit architecture. All it do
 
 Now, *eps* contains the address of the Entry Point Structure. Some systems may not have the SMBIOS, so an error check may be a good idea:
 
-```
+```cpp
     if ((unsigned int) eps == 0x00100000) {
         /* Error, SMBIOS could not be located */
         return -1;
@@ -87,7 +87,7 @@ On UEFI systems, the search-for-a-string method is not used to obtain the EPS. I
 
 This C code shows how that could get implemented using [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI"):
 
-```
+```cpp
     /* Will contain the address of the Entry Point Structure */
     void *SMBIOS_Pointer = NULL;
     UINTN status = LibGetSystemConfigurationTable(&SMBIOS3TableGuid, (void **)(&SMBIOS_Pointer));
@@ -108,7 +108,7 @@ Once the EPS is located in memory, information about the SMBIOS table can alread
 
 The first SMBIOS header is located at the **Structure Table Adress**. The value of *type* indicates what element the structure contains information about. *length* indicates the size of **header + data table**. The strings are not included in the length.
 
-```
+```asm
 struct SMBIOSHeader {
     uint8_t type;
     uint8_t length;
@@ -120,7 +120,7 @@ Immediately after the end of the header, is the data table. At the end of the da
 
 So, the end (and therefore the length) of the SMBIOS structure can be calculated by finding the two [Null Characters](../../Uncategorized/Null_Character.md "Null Character") in the string section. Your code might look like:
 
-```
+```rust
 size_t smbios_struct_len(struct SMBIOSHeader *hd)
 {
     size_t i;

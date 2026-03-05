@@ -76,7 +76,7 @@ To preform any mathematical equations, you use "SET /a VARIABLE=n?p" where VARIA
 
 An Example Batch File can be seen below, it takes three command line arguments, the file is a simple calculator.
 
-```
+```sql
 :: calc.bat -- Command line calculator, takes three arguments
 IF %2==+ GOTO ADD
 IF %2==- GOTO SUB

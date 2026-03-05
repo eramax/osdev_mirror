@@ -215,7 +215,7 @@ make sure that particular options are always in CFLAGS. This is done by having
 two phases in the makefiles: one that sets a default value and one that adds
 mandatory options the project makefile requires:
 
-```
+```markdown
 # Default CFLAGS:
 CFLAGS?=-O2 -g
 
@@ -301,7 +301,7 @@ features.
 
 You can easily download the source code using [Git](Git.md "Git") from the [Meaty Skeleton Git repository](https://gitlab.com/sortie/meaty-skeleton). This is preferable to doing a manual error-prone copy, as you may make a mistake or whitespace may get garbled due to bugs in our syntax highlighting. To clone the git repository, do:
 
-```
+```cpp
 git clone https://gitlab.com/sortie/meaty-skeleton.git
 ```
 
@@ -317,7 +317,7 @@ Operating systems development is about being an expert. Take the time to read th
 
 #### kernel/include/kernel/tty.h
 
-```
+```cpp
 #ifndef _KERNEL_TTY_H
 #define _KERNEL_TTY_H
 
@@ -421,7 +421,7 @@ install-kernel: myos.kernel
 
 #### kernel/kernel/kernel.c
 
-```
+```cpp
 #include <stdio.h>
 
 #include <kernel/tty.h>
@@ -434,7 +434,7 @@ void kernel_main(void) {
 
 #### kernel/arch/i386/tty.c
 
-```
+```cpp
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -525,7 +525,7 @@ void terminal_writestring(const char* data) {
 
 #### kernel/arch/i386/crtn.S
 
-```
+```asm
 .section .init
 	/* gcc will nicely put the contents of crtend.o's .init section here. */
 	popl %ebp
@@ -539,7 +539,7 @@ void terminal_writestring(const char* data) {
 
 #### kernel/arch/i386/vga.h
 
-```
+```makefile
 #ifndef ARCH_I386_VGA_H
 #define ARCH_I386_VGA_H
 
@@ -577,7 +577,7 @@ static inline uint16_t vga_entry(unsigned char uc, uint8_t color) {
 
 #### kernel/arch/i386/make.config
 
-```
+```bash
 KERNEL_ARCH_CFLAGS=
 KERNEL_ARCH_CPPFLAGS=
 KERNEL_ARCH_LDFLAGS=
@@ -590,7 +590,7 @@ $(ARCHDIR)/tty.o \
 
 #### kernel/arch/i386/crti.S
 
-```
+```asm
 .section .init
 .global _init
 .type _init, @function
@@ -610,7 +610,7 @@ _fini:
 
 #### kernel/arch/i386/linker.ld
 
-```
+```cpp
 /* The bootloader will look at this image and start execution at the symbol
    designated at the entry point. */
 ENTRY(_start)
@@ -658,7 +658,7 @@ SECTIONS
 
 #### kernel/arch/i386/boot.S
 
-```
+```bash
 # Declare constants for the multiboot header.
 .set ALIGN,    1<<0             # align loaded modules on page boundaries
 .set MEMINFO,  1<<1             # provide memory map
@@ -712,7 +712,7 @@ _start:
 
 #### libc/include/string.h
 
-```
+```cpp
 #ifndef _STRING_H
 #define _STRING_H 1
 
@@ -739,7 +739,7 @@ size_t strlen(const char*);
 
 #### libc/include/stdio.h
 
-```
+```cpp
 #ifndef _STDIO_H
 #define _STDIO_H 1
 
@@ -775,7 +775,7 @@ int puts(const char*);
 
 #### libc/include/stdlib.h
 
-```
+```cpp
 #ifndef _STDLIB_H
 #define _STDLIB_H 1
 
@@ -895,7 +895,7 @@ install-libs: $(BINARIES)
 
 #### libc/stdlib/abort.c
 
-```
+```cpp
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -916,7 +916,7 @@ void abort(void) {
 
 #### libc/string/memmove.c
 
-```
+```cpp
 #include <string.h>
 
 void* memmove(void* dstptr, const void* srcptr, size_t size) {
@@ -935,7 +935,7 @@ void* memmove(void* dstptr, const void* srcptr, size_t size) {
 
 #### libc/string/strlen.c
 
-```
+```makefile
 #include <string.h>
 
 size_t strlen(const char* str) {
@@ -948,7 +948,7 @@ size_t strlen(const char* str) {
 
 #### libc/string/memcmp.c
 
-```
+```cpp
 #include <string.h>
 
 int memcmp(const void* aptr, const void* bptr, size_t size) {
@@ -966,7 +966,7 @@ int memcmp(const void* aptr, const void* bptr, size_t size) {
 
 #### libc/string/memset.c
 
-```
+```cpp
 #include <string.h>
 
 void* memset(void* bufptr, int value, size_t size) {
@@ -979,7 +979,7 @@ void* memset(void* bufptr, int value, size_t size) {
 
 #### libc/string/memcpy.c
 
-```
+```cpp
 #include <string.h>
 
 void* memcpy(void* restrict dstptr, const void* restrict srcptr, size_t size) {
@@ -993,7 +993,7 @@ void* memcpy(void* restrict dstptr, const void* restrict srcptr, size_t size) {
 
 #### libc/stdio/puts.c
 
-```
+```cpp
 #include <stdio.h>
 
 int puts(const char* string) {
@@ -1003,7 +1003,7 @@ int puts(const char* string) {
 
 #### libc/stdio/putchar.c
 
-```
+```cpp
 #include <stdio.h>
 
 #if defined(__is_libk)
@@ -1023,7 +1023,7 @@ int putchar(int ic) {
 
 #### libc/stdio/printf.c
 
-```
+```cpp
 #include <limits.h>
 #include <stdbool.h>
 #include <stdarg.h>
@@ -1133,7 +1133,7 @@ These files go into the root source directory.
 
 #### build.sh
 
-```
+```bash
 #!/bin/sh
 set -e
 . ./headers.sh
@@ -1151,7 +1151,7 @@ chmod +x build.sh
 
 #### clean.sh
 
-```
+```bash
 #!/bin/sh
 set -e
 . ./config.sh
@@ -1173,7 +1173,7 @@ chmod +x clean.sh
 
 #### config.sh
 
-```
+```javascript
 SYSTEM_HEADER_PROJECTS="libc kernel"
 PROJECTS="libc kernel"
 
@@ -1206,7 +1206,7 @@ fi
 
 #### default-host.sh
 
-```
+```bash
 #!/bin/sh
 echo i686-elf
 ```
@@ -1219,7 +1219,7 @@ chmod +x default-host.sh
 
 #### headers.sh
 
-```
+```bash
 #!/bin/sh
 set -e
 . ./config.sh
@@ -1239,7 +1239,7 @@ chmod +x headers.sh
 
 #### iso.sh
 
-```
+```bash
 #!/bin/sh
 set -e
 . ./build.sh
@@ -1265,7 +1265,7 @@ chmod +x iso.sh
 
 #### qemu.sh
 
-```
+```bash
 #!/bin/sh
 set -e
 . ./iso.sh
@@ -1281,7 +1281,7 @@ chmod +x qemu.sh
 
 #### target-triplet-to-arch.sh
 
-```
+```bash
 #!/bin/sh
 if echo "$1" | grep -Eq 'i[[:digit:]]86-'; then
   echo i386

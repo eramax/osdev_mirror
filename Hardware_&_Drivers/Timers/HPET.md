@@ -36,7 +36,7 @@ date: "10 July 2023, at 14:17."
 
 The [HPET specification](http://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/software-developers-hpet-spec-1-0a.pdf) defines an ACPI 2.0 table that is to be used to detect presence, address and capabilities of HPET present in the system. If this table doesn't exist, you should assume there is no HPET and you should fall back to [PIT](PIT.md "PIT") or the [APIC timer](APIC_timer.md "APIC timer").
 
-```
+```asm
 struct address_structure
 {
     uint8_t address_space_id;    // 0 - system memory, 1 - system I/O
@@ -218,7 +218,7 @@ Keep in mind that allowed interrupt routing **may be insane**. Namely, you proba
 
 To enable one-shot mode:
 
-```
+```erlang
 // "time" is time in femtoseconds from now to interrupt
 if (time < COUNTER_CLK_PERIOD)
 {
@@ -235,7 +235,7 @@ I hope the above code is obvious. If it's not, please analyze the meaning of spe
 
 To enable periodic mode:
 
-```
+```erlang
 // "time" is time in femtoseconds from now to interrupt
 if (time < COUNTER_CLK_PERIOD)
 {

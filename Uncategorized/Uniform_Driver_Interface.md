@@ -121,7 +121,7 @@ The udiprops.txt file doesn't only allow for static configuration options, but i
 
 Below you can see a sample udiprops.txt:
 
-```
+```cmake
   properties_version 0x101
   
   message 1 Project UDI

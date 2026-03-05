@@ -71,7 +71,7 @@ mkdir ~/bin
 
 Create a build folder:
 
-```
+```tcl
 mkdir build
 cd build
 ```
@@ -84,7 +84,7 @@ Configure automake first:
 
 Make and install
 
-```
+```go
 make && make install
 ```
 
@@ -96,7 +96,7 @@ Now lets configure autoconf
 
 Then make and install:
 
-```
+```go
 make && make install
 ```
 
@@ -104,7 +104,7 @@ You should now have the proper binaries in ~/bin!
 
 To add these binaries to your path temporarily
 
-```
+```javascript
 export PATH=~/bin:$PATH
 ```
 
@@ -160,7 +160,7 @@ This is a directory that we need to create where we put our OS-specific extensio
 
 This file creates crt0.o, which is included in every application. It should define the symbol \_start, and then call the main() function, possibly after setting up process-space segment selectors and pushing argc and argv onto the stack. A simple implementation is:
 
-```
+```cpp
 #include <fcntl.h>
 
 extern void exit(int code);
@@ -178,7 +178,7 @@ void _start() {
 
 This file should contain the implementations for each glue function newlib requires.
 
-```
+```cpp
 /* note these headers are all provided by newlib - you don't need to provide them */
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -230,7 +230,7 @@ AC_OUTPUT
 
 A Makefile template for this directory:
 
-```
+```cpp
 AUTOMAKE_OPTIONS = cygnus
 INCLUDES = $(NEWLIB_CFLAGS) $(CROSS_CFLAGS) $(TARGET_CFLAGS)
 AM_CCASFLAGS = $(INCLUDES)
@@ -279,7 +279,7 @@ Newlib is very pesky about the compiler, and you probably haven't built your own
 
 **Note:** there must be a better way then this.
 
-```
+```markdown
 # newlib setup
 CURRDIR=$(pwd)
 
@@ -298,7 +298,7 @@ cd $CURRDIR
 
 Then run the following commands to build newlib
 
-```
+```go
 mkdir build-newlib
 cd build-newlib
 ../newlib-x.y.z/configure --prefix=/usr --target=i686-myos
@@ -313,7 +313,7 @@ make DESTDIR=${SYSROOT} install
 For some reason, the newer versions of newlib (at least for me) didn't put the libraries in a location where other utilities like binutils could find.
 So here's another hack to fix this:
 
-```
+```cpp
 cp -ar $SYSROOT/usr/i686-myos/* $SYSROOT/usr/
 ```
 

@@ -28,7 +28,7 @@ Prior to using the CPUID instruction, you should also make sure the processor su
 
 This assembly routine checks if CPUID is supported:
 
-```
+```asm
     pushfd                               ;Save EFLAGS
     pushfd                               ;Store EFLAGS
     xor dword [esp],0x00200000           ;Invert the ID bit in stored EFLAGS
@@ -49,7 +49,7 @@ Note 2: You can simply attempt to execute the CPUID instruction and see if you g
 
 The idea of the CPUID instruction is that you can call it with different values in EAX, and it will return different information about the processor. For example, if we want the Vendor ID String (see below), we should code something like that:
 
-```
+```asm
 mov eax, 0x0
 cpuid
 ```
@@ -60,7 +60,7 @@ There are differences between AMD and Intel. According to the Intel CPUID applic
 
 When called with EAX = 0, CPUID returns the vendor ID string in EBX, EDX and ECX. Writing these to memory in this order results in a 12-character string. These can be tested against known Vendor ID strings:
 
-```
+```cpp
 // Vendor strings from CPUs.
 #define CPUID_VENDOR_AMD           "AuthenticAMD"
 #define CPUID_VENDOR_AMD_OLD       "AMDisbetter!" // Early engineering samples of AMD K5 processor
@@ -114,7 +114,7 @@ When called with EAX = 1 (CPUID\_GETFEATURES), CPUID returns a bit field in EDX 
 Note that different brands of CPUs may have given different meanings to these.
 Recent processors also use ECX for features (which form a different set), with which you should be very careful as some old CPUs return bogus information in this register.
 
-```
+```cpp
 enum {
     CPUID_FEAT_ECX_SSE3         = 1 << 0,
     CPUID_FEAT_ECX_PCLMUL       = 1 << 1,
@@ -185,7 +185,7 @@ enum {
 
 Alternatively, one can use the \_\_get\_cpuid function that comes with GCC. To use this function, include <cpuid.h>.
 
-```
+```cpp
 #include <cpuid.h>
 
 /* Example: Get CPU's model number */
@@ -211,7 +211,7 @@ static int check_apic(void)
 
 CPUID can be invoked with various request codes (in eax) and will return values in general registers (much as a built-in service interrupt). The following code is made Public Domain out of Clicker's x86/cpu.h
 
-```
+```cpp
 /* DEPRECATED: You should use the <cpuid.h> header that comes with GCC instead. */
 
 enum cpuid_requests {

@@ -9,7 +9,7 @@ User Bluechill marked GCC 4.5.0 / Binutils 2.20 as "Yes / Successful" in the cro
 
 I just tried it (Linux Mint 7 / Gloria)... it requires the MPC library, which is not covered by the tutorial. And even with the library installed, I get a MPC-related error:
 
-```
+```go
 make[2]: Leaving directory '/home/solar/Projekte/propos/build-gcc/gcc'
 Checking multilib configuration for libgcc...
 mkdir -p -- i586-elf/libgcc
@@ -37,7 +37,7 @@ make: *** [all] Error 2
 
 And from i586-elf/libgcc/config.log:
 
-```
+```makefile
 configure:3233: /home/solar/Projekte/propos/build-gcc/./gcc/xgcc -B/home/solar/Projekte/propos/build-gcc/./gcc/ -B/usr/cross/i586-elf/bin/ -B/usr/cross/i586-elf/lib/ -isystem /usr/cross/i586-elf/include -isystem /usr/cross/i586-elf/sys-include    -c -g -O2  conftest.c >&5
 /home/solar/Projekte/propos/build-gcc/./gcc/cc1: error while loading shared libraries: libmpc.so.2: cannot open shared object file: No such file or directory
 configure:3237: $? = 1
@@ -65,7 +65,7 @@ See `config.log' for more details.
 
 The configure line:
 
-```
+```bash
 $ ../gcc-4.5.0/configure --target=$TARGET --prefix=$PREFIX --disable-nls \
       --enable-languages=c,c++ --without-headers --with-gmp=/usr/cross \
       --with-mpfr=/usr/cross --with-mpc=/usr/cross
@@ -73,7 +73,7 @@ $ ../gcc-4.5.0/configure --target=$TARGET --prefix=$PREFIX --disable-nls \
 
 And, just to make sure it's not the library being missing:
 
-```
+```bash
 $ ls /usr/cross/lib/
 libgmp.a   libgmp.so	 libgmp.so.10.0.1  libmpc.a   libmpc.so    libmpc.so.2.0.0  libmpfr.la	libmpfr.so.1
 libgmp.la  libgmp.so.10  libiberty.a	   libmpc.la  libmpc.so.2  libmpfr.a	    libmpfr.so	libmpfr.so.1.2.2

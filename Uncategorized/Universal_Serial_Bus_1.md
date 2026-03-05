@@ -7,7 +7,7 @@ date: "8 January 2010, at 07:11."
 
 I think merging this article and USB is a good idea. Something like:
 
-```
+```markdown
    * Adding USB (From this article.)
    * Low Level (The stuff currently in USB)
    * High Level (USB keyboards/mice in this article.)

@@ -23,7 +23,7 @@ The PLIC(Platform Level Interrupt Controller) is the RISC-V equivalent of the [P
 
 First, figure out the start address & size of the PLIC MMIO region & map it. In the DTB there should be an entry like this:
 
-```
+```makefile
 plic@c000000 {
 	phandle = < 0x03 >;
 	riscv,ndev = < 0x35 >;
@@ -38,7 +38,7 @@ plic@c000000 {
 
 Then, determine which interrupt source(s) to enable. For example, to receive interrupts from the [UART](../Hardware_&_Drivers/Other_Hardware/UART.md "UART") device, interrupt 0x0A must be enabled:
 
-```
+```makefile
 uart@10000000 {
 	interrupts = < 0x0a >;
 	interrupt-parent = < 0x03 >;
@@ -56,7 +56,7 @@ The priority and priority thresholds must be set to actually enable the interrup
 
 Finally, enable any interrupts on the [UART](../Hardware_&_Drivers/Other_Hardware/UART.md "UART") device:
 
-```
+```cpp
 uart_base[0] = 0x00; // Disable DLAB
 uart_base[1] = 0x01; // Enable data available interrupts
 ```

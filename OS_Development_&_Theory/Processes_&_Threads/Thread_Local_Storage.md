@@ -5,14 +5,14 @@ date: "18 November 2014, at 20:50."
 
 Thread Local Storage (TLS) are per-thread global variables. Compilers such as [GCC](../../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") provide a \_\_thread keyword to mark global variables as per-thread. Support is required in the program loader and thread creator.
 
-```
+```asm
 __thread int errno;
 int get_errno() { return errno; }
 ```
 
 A [x86-64](../../Architecture/x86/X86-64.md "X86-64") [System V ABI](../../Uncategorized/System_V_ABI.md "System V ABI") compiler would compile this code into assembly like this:
 
-```
+```bash
 	.globl	errno
 	.section	.tbss,"awT",@nobits
 	.align 4
@@ -69,7 +69,7 @@ The thread-self-pointer register is the base of the %gs segment. It is set to th
 
 The thread local storage (after having its size rounded up to its alignment) is located immediately prior to the user-space thread structure. The offsets are negative. To place the user-space thread structure and the thread local storage, do this:
 
-```
+```cpp
 size_t allocation_alignment = max(master_tls_alignment, alignof(struct uthread));
 size_t allocation_size = alignup(master_tls_size, allocation_alignment) + sizeof(struct uthread);
 unsigned char* allocation = allocate(allocation_size, allocation_alignment);
@@ -79,7 +79,7 @@ unsigned char* tls = ((unsigned char*) uthread) - alignup(master_tls_size, maste
 
 Do note that the thread local structure might not be at the beginning of the per-thread allocation if it its alignment is less of that than struct uthread. It is crucial that both the thread local storage and the user-space thread structure are properly aligned. You then initialize the user-space thread structure's self pointer and the thread local storage:
 
-```
+```rust
 uthread->self_pointer = uthread;
 memcpy(tls, master_tls, master_tls_size);
 ```

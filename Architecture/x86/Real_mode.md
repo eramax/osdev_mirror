@@ -61,7 +61,7 @@ In Real Mode, there is a little over 1 MB of "addressable" memory (including the
 
 There are six 16-bit segment registers: CS, DS, ES, FS, GS, and SS. When using segment registers, addresses are given with the following notation (where 'Segment' is a value in a segment register and 'Offset' is a value in an address register):
 
-```
+```yaml
  12F3  :  4B27
    ^       ^
 Segment   Offset
@@ -153,7 +153,7 @@ The program needs to go through the following steps:
 
 ## x86 Assembly Example
 
-```
+```makefile
 [bits 16]
 
 idt_real:

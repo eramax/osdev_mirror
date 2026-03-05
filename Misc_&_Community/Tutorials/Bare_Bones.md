@@ -98,7 +98,7 @@ You will now create a file called boot.s and discuss its contents. In this examp
 
 The very most important piece to create is the multiboot header, as it must be very early in the kernel binary, or the bootloader will fail to recognize us.
 
-```
+```cpp
 /* Declare constants for the multiboot header. */
 .set ALIGN,    1<<0             /* align loaded modules on page boundaries */
 .set MEMINFO,  1<<1             /* provide memory map */
@@ -230,7 +230,7 @@ The following shows how to create a simple kernel in C. This kernel uses the VGA
 
 **IMPORTANT NOTE**: the VGA text mode (as well as the BIOS) is deprecated on newer machines, and UEFI only supports pixel buffers. For forward compatibility you might want to start with that. Ask [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB") to set up a framebuffer using appropriate Multiboot flags or call [VESA VBE](../../Hardware_&_Drivers/Video/Vesa.md "Vesa") yourself. Unlike VGA text mode, a framebuffer has pixels, so you have to draw each glyph yourself. This means you'll need a different `terminal_putchar`, and you'll need a font (bitmap images for each character). All Linux distro ships [PC Screen Fonts](../../Uncategorized/PC_Screen_Font.md "PC Screen Font") that you can use, and the wiki article has a simple putchar() example. Otherwise everything else described here still stands (you have to keep track of the cursor position, implement line breaks and scrolling etc.)
 
-```
+```cpp
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -374,7 +374,7 @@ Note that you must have also built a cross C++ compiler for this work.
 
 You can now assemble boot.s and compile kernel.c. This produces two object files that each contain part of the kernel. To create the full and final kernel you will have to link these object files into the final kernel program, usable by the bootloader. When developing user-space programs, your toolchain ships with default scripts for linking such programs. However, these are unsuitable for kernel development and you need to provide your own customized linker script. Save the following in linker.ld:
 
-```
+```cpp
 /* The bootloader will look at this image and start execution at the symbol
    designated as the entry point. */
 ENTRY(_start)
@@ -451,7 +451,7 @@ grub-file --is-x86-multiboot myos
 
 grub-file is quiet but will exit 0 (successfully) if it is a valid multiboot kernel and exit 1 (unsuccessfully) otherwise. You can type echo $? in your shell immediately afterwards to see the exit status. You can add this grub-file check to your build scripts as a sanity test to catch the problem at compile time. Multiboot version 2 can be checked with the --is-x86-multiboot2 option instead. If you invoke the grub-file command manually in a shell, it is convenient to wrap it in a conditional to easily see the status. This command should work now:
 
-```
+```bash
 if grub-file --is-x86-multiboot myos; then
   echo multiboot confirmed
 else
@@ -467,7 +467,7 @@ In a few moments, you will see your kernel in action.
 
 You can easily create a bootable CD-ROM image containing the GRUB bootloader and your kernel using the program grub-mkrescue. You may need to install the GRUB utility programs and the program xorriso (version 0.5.6 or higher). First you should create a file called grub.cfg containing the contents:
 
-```
+```asm
 menuentry "myos" {
 	multiboot /boot/myos
 }

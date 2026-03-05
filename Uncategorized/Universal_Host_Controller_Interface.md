@@ -226,7 +226,7 @@ You need to create Queue Head which vertical pointer points to first Transfer De
 
 Example of control transfer that transfers USB Descriptor with length 18 bytes from low speed device:
 
-```
+```yaml
 FRAME ENTRY: 0x10000 | (1 << 1) (Queue Head at 0x10000)
 
 0x10000: QUEUE HEAD
@@ -276,13 +276,13 @@ Isochronous transfers are organized as list of Transfer Descriptors that are dir
 
 One way of managing transfers is to have few Queue Heads that will be transferred at 2X milliseconds, like Queue Head that will be transferred every millisecond, Queue Head that will be transferred every 2 milliseconds, Queue Head at every 4 milliseconds and so on. If you manage Queue Heads in this way, you can be sure that when any of them is called, in same frame should be also called all Queue Heads with lower millisecond time. So after you create them, you can connect them by horizontal pointers from slowest to fastest:
 
-```
+```rust
 QH 32 ms -> QH 16 ms -> QH 8 ms -> QH 4 ms -> QH 2 ms -> QH 1 ms -> invalid pointer
 ```
 
 All vertical pointers needs to be invalid. Now you can insert those Queue Heads to Frame List. To ensure that every Queue Head is called at right time, you should insert Queue Heads to frames that are divisible by their millisecond number. So for example frame 1 should point to QH 1 ms, frame 4 should point to QH 4 ms, QH 2 ms and QH 1 ms. Because you already connected slower Queue Heads to faster Queue Heads, you can insert slowest Queue Head to Frame list. Here is example how to do this:
 
-```
+```cpp
 #define UHCI_QUEUE_HEAD_POINTER (1 << 1)
 
 uint32_t *frame_list = (uint32_t *) uhci_controller_frame_list_base;
@@ -311,14 +311,14 @@ for(int i = 0; i < 1024; i++) {
 
 Now when you have Queue Head for transfer, you can easily insert it to transfer structure. For example if you want to insert new queue head to be transferred every 8 milliseconds, you simply do:
 
-```
+```rust
 new_queue_head->horizontal_pointer = queue_head_8_ms->horizontal_pointer;
 queue_head_8_ms->horizontal_pointer = (&new_queue_head | UHCI_QUEUE_HEAD_POINTER);
 ```
 
 And when you need to remove Queue Head after transfer is complete, you simply do:
 
-```
+```cpp
 // previous_queue_head points to queue head which we want to remove
 previous_queue_head->horizontal_pointer = queue_head_to_be_removed->horizontal_pointer;
 ```

@@ -28,7 +28,7 @@ There are multiple ways of handling symbolic links during path resolution: Some 
 Example:
 On a system substituting the hierarchy (Linux, glibc, shown as shell commands for clarity) :
 
-```` ```
+```` ```bash
 $ ln -T /dir1/sdir1 /dir2/sdirlink1
 $ cd /dir2/sdirlink1
 $ pwd
@@ -44,7 +44,7 @@ $ pwd
 
 On a system maintaining the symlink's hierarchy (posnk (old version), newlib, shown as shell commands for clarity) :
 
-```` ```
+```` ```bash
 $ ln -T /dir1/sdir1 /dir2/sdirlink1
 $ cd /dir2/sdirlink1
 $ pwd

@@ -33,7 +33,7 @@ To do this, you will have to create your interrupt handler in Assembly. This is 
 
 For example, on i386, the Linux kernel gets its arguments in `eax, ebx, ecx, edx, esi, edi, and ebp` in that order. The ABI however places all arguments in reverse order on the stack. Linux proceeds to construct a `pt_regs` structure on the stack and passes a pointer to it to a C function to handle the call itself. This can be simplified into something like this:
 
-```
+```asm
 Int128Handler:
     ; already on stack: ss, sp, flags, cs, ip.
     ; need to push ax, gs, fs, es, ds, -ENOSYS, bp, di, si, dx, cx, and bx
@@ -64,7 +64,7 @@ Int128Handler:
 
 Many protected mode OSes use EAX to hold the function code. DOS uses the AX register to store the function code — AH for the service and AL for functions of the service, or AH for the functions if there are no services. For example, let's say you have read() and write(). The codes are 1 for read() and 2 for write() from the interrupt 0A9h (an arbitrary choice, possibly wrong). You can write
 
-```
+```bash
  IntA9Handler:
      CMP AH, 1
      JNE .write
@@ -83,7 +83,7 @@ Many protected mode OSes use EAX to hold the function code. DOS uses the AX regi
 
 However, if all function codes are small contiguous numbers, a better option might be a function table, such as:
 
-```
+```asm
 dispatch_syscall:
     cmp eax, NR_syscalls
     ja .badcode
@@ -125,7 +125,7 @@ To use a call gate in 32-bit mode, an entry has to be added to the GDT. Assuming
 
 To use the gate, user-space code must use a far-call instruction. The offset will be ignored. Assuming the gate is the first entry in the GDT, segment 0x0b will have to be requested (offset 8 and RPL 3):
 
-```
+```asm
 call far 0x0b:0
 ```
 

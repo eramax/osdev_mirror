@@ -49,7 +49,7 @@ sudo apt-get install qemu ovmf gnu-efi binutils-mingw-w64 gcc-mingw-w64 xorriso 
 
 To install mkgpt you can run these commands:
 
-```
+```cpp
 git clone https://github.com/jncronin/mkgpt.git
 cd mkgpt
 automake --add-missing
@@ -75,7 +75,7 @@ should launch qemu and launch a UEFI shell prompt.
 
 Next, create a file with the following:
 
-```
+```cpp
 #include <efi.h>
 #include <efilib.h>
 
@@ -122,7 +122,7 @@ data.c includes this file. It must be copied as-is to the source directory.
 
 To build, use the cross-compiler:
 
-```
+```markdown
 # compile: (flags before -o become CFLAGS in the Makefile)
 x86_64-w64-mingw32-gcc -ffreestanding -Ipath/to/gnu-efi/inc -Ipath/to/gnu-efi/inc/x86_64 -Ipath/to/gnu-efi/inc/protocol -c -o hello.o hello.c
 x86_64-w64-mingw32-gcc -ffreestanding -Ipath/to/gnu-efi/inc -Ipath/to/gnu-efi/inc/x86_64 -Ipath/to/gnu-efi/inc/protocol -c -o data.o path/to/gnu-efi/lib/data.c
@@ -191,7 +191,7 @@ qemu-system-x86_64 -L OVMF_dir/ -pflash OVMF.fd -hda hdimage.bin
 
 The ISO image is a standard ISO9660 image which contains the FAT image as a file. A special El Torito option (-e) then points EFI aware systems to this image to be loaded. The CD image can either be burned to a CD and ran in a UEFI machine, or run directly in QEMU:
 
-```
+```asm
 mkdir iso
 cp fat.img iso
 xorriso -as mkisofs -R -f -e fat.img -no-emul-boot -o cdimage.iso iso

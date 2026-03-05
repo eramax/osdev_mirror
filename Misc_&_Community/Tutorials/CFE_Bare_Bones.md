@@ -16,7 +16,7 @@ This example shows how to boot a simple "Hello world!" kernel using Broadcom's C
 
 The entry point of the kernel is written in assembler language. It sets up a small stack (4 kB), calls the C entry point and puts the CPU in an endless loop.
 
-```
+```bash
 .global start
 .extern main
 
@@ -49,7 +49,7 @@ mipsel-elf-as -o Entry.o Entry.S
 
 The C part of the kernel contains a simple putchar function that outputs a character to the serial console, a printk function for printing a string, and the main function. Note that putchar directly accesses some hardware registers, which may be at a different address on other CPUs. This example prints the output to UART0 (16550A compatible) of the BCM7405, which is connected to the serial port of the ET9000.
 
-```
+```cpp
 void putchar(char c)
 {
 	volatile int* lsr = (volatile int*)0xb0400b14; // Line status register.
@@ -78,7 +78,7 @@ int main(void)
 
 Compile this code using:
 
-```
+```makefile
 mipsel-elf-gcc -o Main.o -c Main.c -Wall -Wextra -Werror \
 	-nostdlib -fno-builtin -nostartfiles -nodefaultlibs -O2
 ```
@@ -87,7 +87,7 @@ mipsel-elf-gcc -o Main.o -c Main.c -Wall -Wextra -Werror \
 
 Finally, we need to link our kernel. In this case we link the kernel to virtual address 0x80001000, which is the start of available RAM on the ET9000, accessed through the cached kseg0 window of the MIPS architecture.
 
-```
+```makefile
 OUTPUT_FORMAT(elf32-littlemips)
 OUTPUT_ARCH(mips:isa32)
 ENTRY(start)
@@ -155,7 +155,7 @@ These instructions are again hardware dependent. I have tested them on an ET9000
 
 If you see something like this, your kernel works:
 
-```
+```makefile
 CFE> boot -elf usbdisk0:Kernel.elf
 Loader:elf Filesys:fat Dev:usbdisk0 File:Kernel.elf Options:(null)
 Loading: 0x80001000/4112 0x80003000/4096 Entry address is 0x80001000

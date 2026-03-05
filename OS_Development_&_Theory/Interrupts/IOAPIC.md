@@ -59,7 +59,7 @@ Following there are two 32-bit register for each IRQ. The first IRQ has indexes 
 
 The register IOREGSEL is an MMIO register select register that is used to access all the other I/O APIC registers. The IOWIN register is the 'data' register. Once the IOREGSEL register has been set, the IOWIN register can be used to write or read the register in the IOREGSEL. The actual position in memory of the two registers is specified in the ACPI MADT Table and/or in the MP table. The IOREGSEL is at the address specified, and IOREGWIN is at the same address + 0x10.
 
-```
+```cpp
 #define IOAPICID          0x00
 #define IOAPICVER         0x01
 #define IOAPICARB         0x02

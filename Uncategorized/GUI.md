@@ -27,7 +27,7 @@ There are many ways to write a GUI, the following technique is a simple, quick a
 
 The Screen module creates a Back Buffer for off screen writing and exposes methods used by other modules to write to the buffer.
 
-```
+```cpp
  void InitScreen();
  void PutPixel(int X, int Y, int RGB);
  void PutRect(int X, int Y, int Width, int Height, int RGB);
@@ -38,7 +38,7 @@ Somewhere in real mode, the VESA BIOS Extentions were called to set the resoluti
 
 During initialization, a Back Buffer is allocated large enough to hold all the pixels and a thread is kicked off to refresh the screen. The refresh proc just copies the data from the back buffer to the video memory in a continuous loop:
 
-```
+```cpp
  void InitScreen(){
      ScreenBufferSize = VbeModeInfoBlock.XResolution * VbeModeInfoBlock.YResolution 
                                                      * (VbeModeInfoBlock.BitsPerPixel/8);
@@ -63,7 +63,7 @@ Writing to RAM is generally faster than writing to video memory and many areas o
 
 Now a function to plot pixels to the back buffer. This will be used by other methods instead of writing directly to video memory:
 
-```
+```cpp
  void PutPixel(int x,int y, int color){
     //do not write memory outside the screen buffer, check parameters against the VBE mode info
     if (x<0 || x>VbeModeInfoBlock.XResolution || y<0 || y>VbeModeInfoBlock.YResolution) return;
@@ -81,7 +81,7 @@ PutLine() and PutRect() a should check the boundaries of the X and Y parameters 
 
 In the RefreshScreenProc() method you'll notice the PaintDesktop() call. This GUI method works by painting every object from the bottom up. First the desktop background is painted then each window is painted on top of it (or one another depending on the z-order of the windows and their positions):
 
-```
+```cpp
  void PaintDesktop(){
     //fill the background of the desktop
     PutRect(0,0,Screen.Width, Screen.Height, 0xc0c0c0c0);
@@ -94,7 +94,7 @@ In the RefreshScreenProc() method you'll notice the PaintDesktop() call. This GU
 
 Each child window has it's own Paint() method as well and subsequently calls each of it's child window's Paint() method:
 
-```
+```cpp
  void Window::Paint(){
      //paint a navy blue window
      PutRect(this->Left, this->Top, this->Width, this->Height, rgbNavy);
@@ -110,7 +110,7 @@ Each child window has it's own Paint() method as well and subsequently calls eac
 
 After the Paint() method of all the windows have been called, the RefreshScreenProc calls PaintCursor():
 
-```
+```cpp
  void PaintCursor(){
     //just make a white box at the cursor position:
     PutRect(Mouse.X, Mouse.Y, 5, 5, rgbWhite);

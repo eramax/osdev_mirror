@@ -50,7 +50,7 @@ at loading an ELF32 module into user space.
 This scripts pads the module to a 32-bit boundary so reads will be aligned, and inserts the
 special header so it can be located. The header contains a few fields, see C code further down to see a structure defined for the header. The module can present it's own fields in the header through the *slots* field.
 
-```
+```makefile
 #!/usr/bin/python3
 import sys
 import struct
@@ -105,7 +105,7 @@ determine if it is an ELF32 module and if so I load it into a newly created user
 
 #### Module Enumeration Code
 
-```
+```makefile
 #ifndef KMOD_H
 #define KMOD_H
 #include "stdtypes.h"
@@ -197,7 +197,7 @@ KATTMOD *kPkgGetFirstMod() {
 
 To enumerate modules attached to the image:
 
-```
+```cpp
         KATTMOD   *m;
 
 	for (m = kPkgGetFirstMod(); m; m = kPkgGetNextMod(m)) {
@@ -211,7 +211,7 @@ checks and other advanced features.
 
 #### ELF Binary Code
 
-```
+```makefile
 int _start(unsigned int *smmio) {
 	int		x;
 
@@ -239,7 +239,7 @@ The first part of the kernel code here assumes you have been following along wit
 in this series of pages. So I am not going to go too deep to explain much of it. But, essentially I check that the module is of type *KMODTYPE\_ELFUSER* and if so then I find a free task slot and
 hand that to a function that will do the actual loading of the image.
 
-```
+```makefile
 	#define KMODTYPE_ELFUSER			1
 	/*
 		create a task for any attached modules of the correct type
@@ -266,7 +266,7 @@ hand that to a function that will do the actual loading of the image.
 
 And, of course the *kelfload* implementation. This is just a very minimal implementation intended to just get the image into memory as a demonstration and nothing advanced.
 
-```
+```cpp
 typedef uint16 Elf32_Half;
 typedef uint32 Elf32_Word;
 typedef uint32 Elf32_Off;
@@ -380,7 +380,7 @@ Of course it is just minimal but it should be enough for you to get started with
 
 You can access the full source with:
 
-```
+```cpp
     git clone http://kmcg3413.net/armthin.git
     git checkout origin/bINT_TIMER_PIC_TASKS_VMM_MOD_ELF
 ```

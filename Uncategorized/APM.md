@@ -28,7 +28,7 @@ The APM standard defines three interfaces through which the APM BIOS and the Ope
 
 This function checks if APM is even supported. It must be performed in **Real Mode** (or vm86 mode).
 
-```
+```asm
 ;perform an installation check
 mov ah,53h            ;this is an APM command
 mov al,00h            ;installation check command
@@ -55,7 +55,7 @@ This function connects to an APM interface based on the value of `interface_numb
 
 It must be performed in **Real Mode** (or vm86 mode).
 
-```
+```asm
 ;connect to an APM interface
 mov ah,53h               ;this is an APM command
 mov al,[interface_number];see above description
@@ -93,7 +93,7 @@ Once these GDT (or LDT) entries have been created, they can be used to call the 
 
 This function will disconnect from whatever interface is connected when it is called. If no interface is connected or an error occurs it will set the carry flag upon return. It may be performed in **any** APM interface mode.
 
-```
+```asm
 ;disconnect from any APM interface
 mov ah,53h               ;this is an APM command
 mov al,04h               ;interface disconnect command
@@ -115,7 +115,7 @@ jne APM_error            ;the error code 03h means that no interface was connect
 
 After an APM interface is connected, APM **always** runs as if it was version 1.0, to support legacy code. Unfortunately in that mode it isn't possible to do some things as setting the power state for all devices (as needed e.g. to shut the system down). So, if the APM installation check reports a version higher than 1.0, it might be useful to tell the APM that you support 1.1 or 1.2 version using INT 0x15 / AX=0x530E
 
-```
+```asm
 mov ah,53h               ;this is an APM command
 mov al,0eh               ;set driver supported version command
 mov bx,0000h             ;device ID of system BIOS
@@ -140,7 +140,7 @@ After the operating system has connected to an APM interface it can begin to con
 
 This function will enable power management for all devices. This is, by far, faster than enabling power management for each device separately.
 
-```
+```asm
 ;Enable power management for all devices
 mov ah,53h              ;this is an APM command
 mov al,08h              ;Change the state of power management...
@@ -166,7 +166,7 @@ This function will set the power state of every device to the value of `power_st
 
 To set the power state for a specific device, find the device number for the device in the APM documentation, and put the device number in bx instead of 0001h.
 
-```
+```asm
 ;Set the power state for all devices
 mov ah,53h              ;this is an APM command
 mov al,07h              ;Set the power state...

@@ -24,7 +24,7 @@ date: "15 July 2020, at 13:33."
 
 The following code is the smallest possible example of booting code from a disk.
 
-```
+```asm
 ; boot.asm
 hang:
     jmp hang
@@ -36,7 +36,7 @@ The CPU starts in real mode and the [BIOS](../../Booting_&_Firmware/Firmware/BIO
 
 There is often a boot signature (0xAA55) at the end. Older versions of some BIOSes looked for this in order to identify a boot sector on a disk. It is evidently unnecessary nowadays, unless you're running the code on a legacy BIOS, or in QEMU. If it's needed, the last line would be replaced with (or some version of it):
 
-```
+```asm
 ; boot.asm
 hang:
     jmp hang
@@ -50,7 +50,7 @@ Once you've booted, and the cursor is happily blinking on a blank screen, the di
 
 Try clearing the interrupts flag:
 
-```
+```asm
 ;boot.asm
      cli
  hang:

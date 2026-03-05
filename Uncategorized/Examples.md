@@ -7,7 +7,7 @@ date: "22 March 2011, at 15:55."
 
 Rolled back edit by imate900 that added the following lgdt function, which is wrong for many reasons. I just did not have time to fix the example yet.
 
-```
+```erlang
 void *lgdt(void *gdt, int entries)
 {
  struct { unsigned short *length, void *base } gdtr_t;

@@ -40,7 +40,7 @@ This signature is set/reset when the device is powered on, reset, or receives th
 Each ATAPI command packet is made of a 'command byte' (from the SCSI command set -- see below for a partial list), followed by 11 'data' bytes.
 For instance, reading the table of contents is achieved by sending the following byte string to the device, as a "command".
 
-```
+```cpp
 uint8_t atapi_readtoc[]=  { 0x43 /* ATAPI_READTOC */, 0, 1, 0, 0, 0, 0, 0, 12, 0x40, 0, 0};
 ```
 
@@ -81,26 +81,26 @@ First, you need to have a buffer. If it is going to be a DMA buffer, it needs to
 
 Assume that the command is in words Command1 through Command6. Device is the Primary slave. Select the target device by setting the master/slave bit in the Device Select Register. There are no other bits needed.
 
-```
+```erlang
 outb (0x1F6, slavebit<<4);
 ```
 
 If the command is going to use DMA, set the Features Register to 1, otherwise 0 for PIO.
 
-```
+```erlang
 outb (0x1F1, isDMA);
 ```
 
 The Sectorcount Register and LBA Low Register are unused currently. Send maxByteCount in LBA Mid and LBA High Registers.
 
-```
+```erlang
 outb (0x1F4, (maxByteCount & 0xff));
 outb (0x1F5, (maxByteCount >> 8));
 ```
 
 Send the ATAPI PACKET command to the Command Register
 
-```
+```erlang
 outb (0x1F7, 0xA0);
 ```
 
@@ -108,7 +108,7 @@ Wait for an IRQ, or poll for BSY to clear and DRQ to set.
 
 Then send the ATAPI command as 6 words, to the data port.
 
-```
+```erlang
 outw (0x1F0, Command1);
 outw (0x1F0, Command2);
 outw (0x1F0, Command3);
@@ -194,7 +194,7 @@ Once again, if you use polling to check BSY, DRQ, and ERR after sending the PACK
 
 Here is an example adapted from a working driver implementation.
 
-```
+```cpp
 // Handy register number defines
 #define DATA 0
 #define ERROR_R 1

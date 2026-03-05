@@ -104,7 +104,7 @@ Callee's responsibilities (callee is the routine being called)
 
 It looks like this in assembly (NASM):
 
-```
+```asm
 SECTION .text
 
 caller:
@@ -192,7 +192,7 @@ MOV  ESP, 0x105000  ; Set the stack pointer
 
 Remember that it grows downwards. You might allocate space for it in the kernel's .BSS section if it contains one:
 
-```
+```yaml
 SECTION .text
 
 set_up_stack:

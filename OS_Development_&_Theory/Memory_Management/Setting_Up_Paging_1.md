@@ -17,7 +17,7 @@ I changed the code so that it uses a page aligned address for the page directory
 It might be an idea to add a section to the end about how to deliberately trigger a page fault to test whether or not paging is correctly enabled.
 Maybe something simple like:
 
-```
+```asm
 .global _test_page_fault
 .type _test_page_fault, @function
 _test_page_fault:

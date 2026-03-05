@@ -25,7 +25,7 @@ UDI Physical I/O specification v1.1.
 
 ## Service Calls
 
-```
+```cpp
 /* Provided by bus drivers; enables child devices to request and enable their IRQs. */
 void udi_intr_attach_req(udi_intr_attach_cb_t *intr_attach_cb);
 /* Provided by bus drivers; enables child devices to disable their IRQs. */
@@ -42,7 +42,7 @@ void udi_intr_event_rdy(udi_intr_event_cb_t *intr_event_cb);
 
 ## Control block messages
 
-```
+```cpp
 /* Message/control-block type used by udi_intr_attach_req(). */
 typedef struct {
 	udi_cb_t gcb;

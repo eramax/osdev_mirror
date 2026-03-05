@@ -70,7 +70,7 @@ Make will build anything in parallel, as long as you use -j[N]. [Nedbrek](https:
 
 I disagree with Virtlink's edit [[1]](https://wiki.osdev.org/index.php?title=Makefile&diff=6210&oldid=6209). Indeed in the PDCLib makefile that was the "template" for this article, I have two different targets, one for TODO: comments and one for FIXME: comments, as the two represent very different levels of urgency; I only presented one of the two as I felt it would be trivial to adapt this to personal choice. You usually don't want TODOs in a FIXME-list, and vice versa. The -F option may make the grep faster, but I feel it's a bit non-KISS. And while we're at it printing file names, why not line numbers to go? Suggestion:
 
-```
+```yaml
 todolist:
 -@for file in $(ALLFILES); do grep -Hn TODO $$file; done; true
 ```
@@ -79,7 +79,7 @@ This will print a list of all *TODO* comments from my files, complete with file 
 
 :   'fgrep' seems simple enough, and has advantages, especially when you have a big project to build. On the other hand, '-Hn' (or '-H' for that matter) seems also a bit non-KISS to me, however it may be useful. And it is not that trivial to add another keyword, because you need the '-e' switch for that. To me (any possibly to you too), FIXME's are more urgent than TODO's (in the spirit of 'what's missing before you do a release') so maybe we should use those in the example instead. I suggest the following (or with 'fixme' replaced by 'todo'): [Virtlink](https://wiki.osdev.org/User:Virtlink "User:Virtlink") 16:03, 20 August 2008 (UTC)
 
-```
+```yaml
 fixmelist:
     -@for file in $(ALLFILES); do fgrep -Hn -e FIXME $$file; done; true
 ```
@@ -149,7 +149,7 @@ I know that using CFLAGS like I did is frowned upon, as it overwrites any enviro
 
 :   My personal solution is to have a different named set of flags and append CFLAGS as appropriate:
 
-```
+```bash
 CPARAMS := "-m32 -DNEEDED_DEFINE -DOTHER_DEFINE -Wall -Wextra -fno-omit-frame-pointer"
 (...)
 %.o: %.c
@@ -162,7 +162,7 @@ CPARAMS := "-m32 -DNEEDED_DEFINE -DOTHER_DEFINE -Wall -Wextra -fno-omit-frame-p
 
 How about CFLAGS += ...? e.g.
 
-```
+```go
 CFLAGS += -g -Wall
 
 make

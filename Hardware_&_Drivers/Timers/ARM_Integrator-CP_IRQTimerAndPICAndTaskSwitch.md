@@ -56,7 +56,7 @@ This is a continuation of the [IRQ, Timer, And PIC](ARM_Integrator-CP_IRQTimerAn
 
 ### Source
 
-```
+```cpp
 #ifdef B64
 typedef unsigned long long  uintptr;
 #else
@@ -590,7 +590,7 @@ void start() {
 
 This is saved in a file named *link.ld* which is referenced by the linker. QEMU loads the image to 0x10000, but on a real piece of hardware it might be different. This load position by QEMU may have something to do with the integrator-cp board, but I am not sure. Most ARM code is actually position independent code because the branch instructions do not address 32-bits and this is because of the 32-bit size of all instructions in ARM mode. But, when your code references symbols in the other sections it will use absolute addressing. It is possible in theory for GCC to emit position independent data references but I have found no standard option. I have heard of patches that add this ability to GCC, but just keep this in mind. I also yank out the text section in the build scripts below to make a flat binary and this is why I place everything into the text section.
 
-```
+```ld
 ENTRY (entry)
 
 SECTIONS

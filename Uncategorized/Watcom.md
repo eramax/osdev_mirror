@@ -30,7 +30,7 @@ The third party commercial tests that were used to test the compiler did not sur
 
 OpenWatcom's linker [WLink](WLink.md "WLink") can produce flat binaries using command line options or a linker script. The options aren't well documented (see the linker section of the C++ master reference), but one of its maintainers helped in putting together an example linker script:
 
-```
+```vhdl
  name kernel.bin                  # name of resulting binary
  output raw                       # type of binary (ELF, PE, MZ, PharLap, ...)
     offset=0x100000               # skip first meg; base address of binary

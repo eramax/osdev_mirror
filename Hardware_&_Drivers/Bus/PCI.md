@@ -69,7 +69,7 @@ The least significant byte selects the offset into the 256-byte configuration sp
 
 The following code segment illustrates the use of configuration mechanism #1 to read 16-bit fields from configuration space. Note that this segment, the outl(port, value) and inl(port) functions refer to the OUTL and INL Pentium assembly language instructions.
 
-```
+```asm
 uint16_t pciConfigReadWord(uint8_t bus, uint8_t slot, uint8_t func, uint8_t offset) {
     uint32_t address;
     uint32_t lbus  = (uint32_t)bus;
@@ -92,7 +92,7 @@ uint16_t pciConfigReadWord(uint8_t bus, uint8_t slot, uint8_t func, uint8_t offs
 
 When a configuration access attempts to select a device that does not exist, the host bridge will complete the access without error, dropping all data on writes and returning all ones on reads. The following code segment illustrates the read of a non-existent device.
 
-```
+```cpp
 uint16_t pciCheckVendor(uint8_t bus, uint8_t slot) {
     uint16_t vendor, device;
     /* Try and read the first configuration register. Since there are no
@@ -542,7 +542,7 @@ There are 3 ways to enumerate devices on PCI buses. The first way is "brute forc
 
 For all 3 methods, you need to be able to check if a specific device on a specific bus is present and if it is multi-function or not. Pseudo-code might look like this:
 
-```
+```cpp
  void checkDevice(uint8_t bus, uint8_t device) {
      uint8_t function = 0;
 
@@ -570,7 +570,7 @@ Please note that if you don't check bit 7 of the header type and scan all functi
 
 For the brute force method, the remaining code is relatively simple. Pseudo-code might look like this:
 
-```
+```cpp
  void checkAllBuses(void) {
      uint16_t bus;
      uint8_t device;
@@ -589,7 +589,7 @@ For this method, there are 32 devices per bus and 256 buses, so you call "checkD
 
 The first step for the recursive scan is to implement a function that scans one bus. Pseudo-code might look like this:
 
-```
+```cpp
  void checkBus(uint8_t bus) {
      uint8_t device;
 
@@ -603,7 +603,7 @@ The next step is to add code in "checkFunction()" that detects if the function i
 
 Pseudo-code might look like this:
 
-```
+```asm
  void checkFunction(uint8_t bus, uint8_t device, uint8_t function) {
      uint8_t baseClass;
      uint8_t subClass;
@@ -622,7 +622,7 @@ The final step is to handle systems with multiple PCI host controllers correctly
 
 Pseudo-code might look like this:
 
-```
+```cpp
  void checkAllBuses(void) {
      uint8_t function;
      uint8_t bus;

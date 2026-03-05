@@ -42,7 +42,7 @@ Our file structure will be as follows:
 
 ## start.asm
 
-```
+```cpp
 global start
 extern kmain        ; Allow kmain() to be called from the assembly code
 extern start_ctors, end_ctors, start_dtors, end_dtors
@@ -111,7 +111,7 @@ nasm -f elf -o start.o start.asm
 
 ## kernel.main.d
 
-```
+```cpp
 module kernel.main;
 import core.volatile;
 
@@ -178,7 +178,7 @@ gdc -fno-druntime -m32 -c kernel.main.d -o kernel.main.o -g
 
 ## linker.ld
 
-```
+```ld
 OUTPUT_FORMAT(elf32-i386)
 ENTRY (start)
 

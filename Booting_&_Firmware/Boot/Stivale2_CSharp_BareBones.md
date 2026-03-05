@@ -62,7 +62,7 @@ To compile and run the kernel you will need following programs installed:
 
 If you are using debian based system you can install most of them with these commands:
 
-```
+```cpp
 sudo apt install nasm ld.lld xorriso qemu-system-x86 mono-runtime
 // First download tysila2.deb from project's repository
 sudo dpkg -i tysila2.deb
@@ -90,7 +90,7 @@ This is [Limine](../Bootloaders/Limine.md "Limine") configuration file which tel
 
 limine.cfg
 
-```
+```markdown
 TIMEOUT=0
 VERBOSE=yes
 SERIAL=yes
@@ -113,7 +113,7 @@ Note: Make sure to use tabs instead of 8 spaces
 
 Makefile:
 
-```
+```makefile
 KERNELDIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
 all: limine
@@ -135,7 +135,7 @@ distclean:
 
 source/Makefile:
 
-```
+```yaml
 SOURCEDIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
 KERNEL := $(SOURCEDIR)/kernel.elf
@@ -202,7 +202,7 @@ Script that ld.lld will use to link relocatable elf objects
 
 source/linker.ld
 
-```
+```vhdl
 OUTPUT_FORMAT(elf64-x86-64)
 OUTPUT_ARCH(i386:x86-64)
 
@@ -258,7 +258,7 @@ These files contain code that will be executed when kernel runs:
 
 source/kernel.asm
 
-```
+```asm
 [EXTERN _ZN6kernel6Kernel7ProgramM_0_8RealMain_Rv_P1PV26stivale2#2Bstivale2_struct]
 
 section .data
@@ -304,7 +304,7 @@ _ZN6kernel6Kernel7ProgramM_0_4halt_Rv_P0:
 
 source/kernel.cs
 
-```
+```cpp
 using System.Runtime.CompilerServices;
 
 namespace Kernel
@@ -350,7 +350,7 @@ namespace Kernel
 This is an example code that provides console write and writeline functions:
 source/Console.cs
 
-```
+```cpp
 namespace Kernel
 {
     // Console colours
@@ -448,7 +448,7 @@ Because file is too long its recommended to [download](https://github.com/ilobil
 
 To compile and run the kernel go to main directory (Where limine.cfg, Makefile and source/ are) and run:
 
-```
+```go
 make -j$(nproc --all)
 ```
 

@@ -46,7 +46,7 @@ This tutorial describes the steps to loading ELF files targeting the i386 (32-bi
 
 ## ELF Data Types
 
-```
+```cpp
 # include <stdint.h>
 
 typedef uint16_t Elf32_Half;	// Unsigned half int
@@ -62,7 +62,7 @@ The ELF file format is made to function on a number of different architectures, 
 
 The ELF file format has only one header with fixed placement: the ELF header, present at the beginning of every file. The format itself is extremely flexible as the positioning, size, and purpose of every header (save the ELF header) is described by another header in the file.
 
-```
+```makefile
 # define ELF_NIDENT	16
 
 typedef struct {
@@ -85,7 +85,7 @@ typedef struct {
 
 The ELF header is the first header in an ELF file and it provides important information about the file (such as the machine type, architecture and byte order, etc.) as well as a means of identifying and checking whether the file is valid. The ELF header also provides information about other sections in the file, since they can appear in any order, vary in size, or may be absent from the file altogether. Universal to all ELF files are the first 4 bytes (the magic number) which are used identify the file. When working with the file through the **Elf32\_Ehdr** type defined above, these 4 bytes are accessible from indexes 0 - 3 of the field **e\_ident**.
 
-```
+```cpp
 enum Elf_Ident {
 	EI_MAG0		= 0, // 0x7F
 	EI_MAG1		= 1, // 'E'
@@ -110,7 +110,7 @@ enum Elf_Ident {
 
 The first field in the header consists of 16 bytes, many of which provide important information about the ELF file such as the intended architecture, byte order, and ABI information. Since this tutorial focuses on implementing an x86 compatible loader, only relevant value definitions have been included.
 
-```
+```cpp
 enum Elf_Type {
 	ET_NONE		= 0, // Unkown Type
 	ET_REL		= 1, // Relocatable File
@@ -127,7 +127,7 @@ The file header also provides information about the machine type and file type. 
 
 Before an ELF file can be loaded, linked, relocated or otherwise processed, it's important to ensure that the machine trying to perform the aforementioned is able to do. This entails that the file is a valid ELF file targeting the local machine's architecture, byte order and CPU type, and that any operating system specific semantics are satisfied.
 
-```
+```makefile
 bool elf_check_file(Elf32_Ehdr *hdr) {
 	if(!hdr) return false;
 	if(hdr->e_ident[EI_MAG0] != ELFMAG0) {
@@ -152,7 +152,7 @@ bool elf_check_file(Elf32_Ehdr *hdr) {
 
 Assuming that an ELF file has already been loaded into memory (either by the bootloader or otherwise), the first step to loading an ELF file is checking the ELF header for the magic number that should be present at the begining of the file. A minimal implementation of this could simply treat the image of file in memory as a string and do a comparison against a predefined string. In the example above, the comparision is done byte by byte through the ELF header type, and provides detailed feedback when the method encounters an error.
 
-```
+```makefile
 bool elf_check_supported(Elf32_Ehdr *hdr) {
 	if(!elf_check_file(hdr)) {
 		ERROR("Invalid ELF File.\n");
@@ -186,7 +186,7 @@ The next step to loading an ELF object is to check that the file in question is 
 
 #### Loading the ELF File
 
-```
+```makefile
 static inline void *elf_load_rel(Elf32_Ehdr *hdr) {
 	int result;
 	result = elf_load_stage1(hdr);
@@ -224,7 +224,7 @@ void *elf_load_file(void *file) {
 
 The ELF format defines a lot of different types of section and their relevant headers, not all of which are present in every file, and there's no guarantee on which order they appear in. Thus, in order to parse and process these sections the format also defines section headers, which contain information such as section names, sizes, locations and other relevant information. The list of all the section headers in an ELF image is referred to as the section header table.
 
-```
+```makefile
 typedef struct {
 	Elf32_Word	sh_name;
 	Elf32_Word	sh_type;
@@ -241,7 +241,7 @@ typedef struct {
 
 The section header table contains a number of important fields, some of which have different meanings for different sections. Another point of interest is that the **sh\_name** field does not point directly to a string, instead it gives the offset of a string in the section name string table (the index of the table itself is defined in the ELF header by the field **e\_shstrndx**). Each header also defines the position of the actual section in the file image in the field **sh\_offset**, as an offset from the beginning of the file.
 
-```
+```cpp
 # define SHN_UNDEF	(0x00) // Undefined/Not Present
 # define SHN_ABS    0xFFF1 // Absolute symbol
 
@@ -267,7 +267,7 @@ Above are a number of constants that are relevant to the tutorial (a good deal m
 
 Getting access to the section header itself isn't very difficult: It's position in the file image is defined by **e\_shoff** in the ELF header and the number of section headers is in turn defined by **e\_shnum**. Notably, the first entry in the section header is a NULL entry; that is to say, fields in the header are 0. The section headers are continuous, so given a pointer to the first entry, subsequent entries can be accessed with simple pointer arithmetic or array operations.
 
-```
+```rust
 static inline Elf32_Shdr *elf_sheader(Elf32_Ehdr *hdr) {
 	return (Elf32_Shdr *)((int)hdr + hdr->e_shoff);
 }
@@ -290,7 +290,7 @@ One notable procedure is accessing section names (since, as mentioned before, th
 
 An example of the process is shown in the two convenience methods below.
 
-```
+```rust
 static inline char *elf_str_table(Elf32_Ehdr *hdr) {
 	if(hdr->e_shstrndx == SHN_UNDEF) return NULL;
 	return (char *)hdr + elf_section(hdr, hdr->e_shstrndx)->sh_offset;
@@ -313,7 +313,7 @@ ELF object files can have a very large number of sections, however, it is import
 
 The symbol table is a section (or a number of sections) that exist within the ELF file and define the location, type, visibility and other traits of various symbols declared in the original source, created during compilation or linking, or otherwise present in the file. Since an ELF object can have multiple symbol tables, it is necessary to either iterate over the file's section headers, or to follow a reference from another section in order to access one.
 
-```
+```makefile
 typedef struct {
 	Elf32_Word		st_name;
 	Elf32_Addr		st_value;
@@ -326,7 +326,7 @@ typedef struct {
 
 Each symbol table entry contains a number of notable bits of information such as the symbol name (**st\_name**, may be **STN\_UNDEF**), the symbol's value (**st\_value**, may be absolute or relative address of value), and the field **st\_info** which contains both the symbol type and binding. As an aside, the first entry in each symbol table is a NULL entry, so all of it's fields are 0.
 
-```
+```cpp
 # define ELF32_ST_BIND(INFO)	((INFO) >> 4)
 # define ELF32_ST_TYPE(INFO)	((INFO) & 0x0F)
 
@@ -349,7 +349,7 @@ As mentioned above, **st\_info** contains both the symbol type and biding, so th
 
 Some operation such as linking and relocation require the value of a symbol (or rather, the address thereof). Although the symbol table entries do define a field **st\_value**, it may only contain a relative address. Below is an example of how to compute the absolute address of the value of the symbol. The code has been broken up into multple smaller section so that it is easier to understand.
 
-```
+```makefile
 static int elf_get_symval(Elf32_Ehdr *hdr, int table, uint idx) {
 	if(table == SHN_UNDEF || idx == SHN_UNDEF) return 0;
 	Elf32_Shdr *symtab = elf_section(hdr, table);
@@ -366,7 +366,7 @@ static int elf_get_symval(Elf32_Ehdr *hdr, int table, uint idx) {
 
 The above performs a check against both the symbol table index and the symbol index; if either is undefined, 0 is returned. Otherwise the section header entry for the symbol table at the given index is accessed. It then checks that the symbol table index is not outside the bounds of the symbol table. If the check fails an error message is displayed and an error code is returned, otherwise the symbol table entry at the given index is is retrieved.
 
-```
+```cpp
 	if(symbol->st_shndx == SHN_UNDEF) {
 		// External symbol, lookup value
 		Elf32_Shdr *strtab = elf_section(hdr, symtab->sh_link);
@@ -391,7 +391,7 @@ The above performs a check against both the symbol table index and the symbol in
 
 If the section to which the symbol is relative (given by **st\_shndx**) is equal to **SHN\_UNDEF**, the symbol is external and must be linked to its definition. The string table is retrieved for the current symbol table (the string table for a given symbol table is available in the table's section header in **sh\_link**), and the symbol's name is found in the string table. Next the function **elf\_lookup\_symbol**() is used to find a symbol definition by name (this function is not provided, a minimal implementation always return NULL). If the symbol definition is found, it is returned. If the symbol has the **STB\_WEAK** flag (is a weak symbol) 0 is returned, otherwise an error message is displayed and an error code returned.
 
-```
+```makefile
 	} else if(symbol->st_shndx == SHN_ABS) {
 		// Absolute symbol
 		return symbol->st_value;
@@ -417,7 +417,7 @@ The BSS (the section named ".bss") is in the simplest way of describing it: A bl
 
 While the BSS is one specific example, any section that is of type **SHT\_NOBITS** and has the attribute **SHF\_ALLOC** should be allocated early on during program loading. Since this tutorial is intended to be general and unspecific, the example below will follow the trend and use the simplest example for allocating sections.
 
-```
+```makefile
 static int elf_load_stage1(Elf32_Ehdr *hdr) {
 	Elf32_Shdr *shdr = elf_sheader(hdr);
 
@@ -454,7 +454,7 @@ Relocatable ELF files have many uses in kernel programming, especially as module
 
 Relocation starts with a table of relocation entries, which can be located using the relevant section header. There are actually two different kinds of relocation structures; one with an explicit added (section type **SHT\_RELA**), one without (section type **SHT\_REL**). Relocation entires in the table are continuous and the number of entries in a given table can be found by dividing the size of the table (given by **sh\_size** in the section header) by the size of each entry (given by **sh\_entsize**). Each relocation table is specific to a single section, so a single file may have multiple relocation tables (but all entries within a given table will be the same relocation structure type).
 
-```
+```makefile
 typedef struct {
 	Elf32_Addr		r_offset;
 	Elf32_Word		r_info;
@@ -469,7 +469,7 @@ typedef struct {
 
 The above are the definitions for the different structure types for relocations. Of note if the value stored in **r\_info**, as the upper byte designates the entry in the symbol table to which the relocation applies, whereas the lower byte stores the type of relocation that should be applied. Note that an ELF file may have multiple symbol tables, thus the index of the section header table that refers to the symbol table to which these relocation apply can be found in the **sh\_link** field on this relocation table's section header. The value in **r\_offset** gives the relative position of the symbol that is being relocated, within its section.
 
-```
+```cpp
 # define ELF32_R_SYM(INFO)	((INFO) >> 8)
 # define ELF32_R_TYPE(INFO)	((uint8_t)(INFO))
 
@@ -486,7 +486,7 @@ As previously mentioned, the **r\_info** field in **Elf32\_Rel**(**a**) refers t
 
 Loading a relocatable ELF file entails processing all relocation entries present in the file (Remember to alloc allocate all **SHT\_NOBITS** sections first!). This process starts with finding all the relocation tables in the file, which is done in the example code below.
 
-```
+```makefile
 # define ELF_RELOC_ERR -1
 
 static int elf_load_stage2(Elf32_Ehdr *hdr) {
@@ -521,7 +521,7 @@ Note that the code above only processes **Elf32\_Rel** entries, but it can be mo
 
 As the following function is fairly complex, it's been broken up into smaller manageable chunks and explained in detail. Note that the code shown below assumes that the file being relocated is a relocatable ELF file (ELF executables and shared objects may also contain relocation entries, but are processed somewhat differently). Also note that **sh\_info** for section headers of type **SHT\_REL** and **SHT\_RELA** stores the section header to which the relocation applies.
 
-```
+```rust
 # define DO_386_32(S, A)	((S) + (A))
 # define DO_386_PC32(S, A, P)	((S) + (A) - (P))
 
@@ -534,7 +534,7 @@ static int elf_do_reloc(Elf32_Ehdr *hdr, Elf32_Rel *rel, Elf32_Shdr *reltab) {
 
 The above code defines the macro functions that are used to complete relocation calculations. It also retrieves the section header for the section wherein the symbol exists and computes a reference to the symbol. The variable **addr** denotes the start of the symbol's section, and **ref** is created by adding the offset to the symbol from the relocation entry.
 
-```
+```makefile
 	// Symbol value
 	int symval = 0;
 	if(ELF32_R_SYM(rel->r_info) != SHN_UNDEF) {
@@ -545,7 +545,7 @@ The above code defines the macro functions that are used to complete relocation 
 
 Next the value of the symbol being relocated is accessed. If the symbol table index stored in **r\_info** is undefined, then the value defaults to 0. The code also references a function called **elf\_get\_symval**(), which was implemented previously. If the value returned by the function is equal to **ELF\_RELOC\_ERR**, relocation is stopped and said error code is returned.
 
-```
+```cpp
 	// Relocate based on type
 	switch(ELF32_R_TYPE(rel->r_info)) {
 		case R_386_NONE:
@@ -574,7 +574,7 @@ Finally, this segment of code details the actual relocation process, performing 
 
 The program header is a structure that defines information about how the ELF program behaves once it's been loaded, as well as runtime linking information. ELF program headers (much like section headers) are all grouped together to make up the program header table.
 
-```
+```makefile
 typedef struct {
 	Elf32_Word		p_type;
 	Elf32_Off		p_offset;
@@ -591,7 +591,7 @@ The program header table contains a continuous set of program headers (thus they
 
 For **statically linked ELF's,** the most important segment type is the **PT\_LOAD** type. These denote sections in the ELF file that must be loaded into memory.
 
-```
+```rust
 // mem is the location of the elf header
 void *load_segment_to_memory(void *mem, Elf64_Phdr *phdr, int elf_fd) {
     size_t mem_size = phdr->p_memsz;
@@ -607,7 +607,7 @@ void *load_segment_to_memory(void *mem, Elf64_Phdr *phdr, int elf_fd) {
 
 Note that there are two fields to denote the size. **mem\_size** is the total amount of memory that the segment will occupy in memory, and **file\_size** is the total amount of memory that has to be copied in. Now to actually map the memory to a certain virtual address, you must use *mmap*. *mmap* will require page aligned accesses, so we will need to do some calculations in order to get the right addresses.
 
-```
+```cpp
     off_t page_offset = (uint64_t)vaddr % PAGE_SIZE;
     void *aligned_vaddr = (void *)((uint64_t)vaddr - page_offset);
     size_t aligned_size = mem_size + page_offset;
@@ -615,7 +615,7 @@ Note that there are two fields to denote the size. **mem\_size** is the total am
 
 Now can can call mmap. Note that there are potentially two mmap calls. This will read immediately from the file given that the proper file descriptor is given.
 
-```
+```erlang
     mmap(aligned_vaddr, file_size + page_offset, prot, MAP_PRIVATE | MAP_ANONYMOUS, fd, mem_offset - page_offset);
     // technically we can just have vaddr as the first argument as mmap will 
     // automatically truncate to the start of the page

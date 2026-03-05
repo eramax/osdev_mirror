@@ -38,7 +38,7 @@ Here is some sample code for a kernel that is loaded by GRUB and is mapped in th
 
 This piece of code is taking over control from the Multiboot bootloader. It sets up a page directory with page table entries that identity map the first 4MB, and also map the first 4MB to virtual 3GB. After setting up paging, it unmaps the identity mapping so that the kernel is entirely in the higher half and jumps into the kernel proper.
 
-```
+```cpp
 global _loader                          ; Make entry point visible to linker.
 extern _main                            ; _main is defined elsewhere
 
@@ -137,7 +137,7 @@ stack:
 
 This is a little trickier than it was for the [C kernel tutorial](Bare_bones.md "Bare bones"), since you need to distinguish between virtual addresses (which will be in the higher half) and load addresses, which GRUB needs to decide where to put your kernel.
 
-```
+```asm
 ENTRY(loader)
 OUTPUT_FORMAT(elf32-i386)
 
@@ -190,7 +190,7 @@ I got a page fault (#PF) when accessing my GRUB Multiboot info structure
 
 The address passed by loader.s is physical, you have to make it virtual to add your virtual base to it. For example, in your loader.s:
 
-```
+```asm
    add ebx, KERNEL_VIRTUAL_BASE ; make the address virtual
    push ebx ; push it on the stack for _main()
 ```

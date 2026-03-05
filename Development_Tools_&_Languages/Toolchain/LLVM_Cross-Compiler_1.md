@@ -17,7 +17,7 @@ I noticed the need for using i686-pc-linux-gnu as the target, which essentially 
 
 ## Breaks on Cygwin.
 
-```
+```go
    Scanning dependencies of target intrinsics_gen
    [  7%] Building Intrinsics.gen...
    make[2]: *** [include/llvm/Intrinsics.gen.tmp] Fehler 127

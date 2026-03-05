@@ -10,7 +10,7 @@ UDI Metalanguages can be described succinctly as doing two things:
 
 Metalanguages are used in every UDI driver, since they are essentially APIs. Any API call that you use to call into a UDI driver is defined by a Metalanguage -- Metalanguages *define UDI APIs*. For example, if you were to call udi\_devmgmt\_req() to ask a driver to "Prepare to Suspend", you would be calling a function that is part of the UDI Management Metalanguage API. This Management Metalanguage API has other functions grouped under it as well, and together these functions make up the Management Metalanguage API:
 
-```
+```cpp
 typedef const struct {
   udi_usage_ind_op_t *usage_ind_op;
   udi_enumerate_req_op_t *enumerate_req_op;
@@ -33,7 +33,7 @@ But it is beneficial to allow for the APIs to be broken into sub-groups of funct
 
 A naive implementation of a Network Metalanguage API could kludge all of its function together, regardless of their logical sub-grouping, similarly to this example below, where a naive Network Metalanguage groups all of its control, send and receive operations together indiscriminately:
 
-```
+```makefile
 typedef const struct {
 /* Control and status related functions */
 	udi_nd_bind_req_op_t *nd_bind_req_op;
@@ -52,7 +52,7 @@ typedef const struct {
 
 And it would be fine, and functional -- there is nothing technically wrong with this: the host kernel can call into the driver just fine, and the driver can respond to the requests just fine as well. However, if instead the Metalanguage API was to be redesigned, and all of these functions broken into groups of related logical sub-functions:
 
-```
+```makefile
 typedef const struct {
 	udi_channel_event_ind_op_t *channel_event_ind_op;
 	udi_nd_rx_rdy_op_t *nd_rx_rdy_op;

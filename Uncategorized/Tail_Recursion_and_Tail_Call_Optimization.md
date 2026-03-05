@@ -7,7 +7,7 @@ date: "17 February 2025, at 22:41."
 
 Informally, a tail call is when a function calls another function, then returns immediately. In assembly, it's when a `CALL` and a `RET` instruction are found right next to each other. For example, in the following code:
 
-```
+```yaml
 myFunction:
     CALL foo
     CALL bar
@@ -18,7 +18,7 @@ myFunction:
 
 It's important that there is no operation between `CALL bar` and `RET`. Consider the following example:
 
-```
+```asm
 int foo(x){
   return bar(x) * 2;
 }
@@ -34,7 +34,7 @@ Even though this looks like a tail call, the caller has to modify the return val
 
 However the following is a tail call:
 
-```
+```asm
 int foo(x){
   return bar(x * 2);
 }
@@ -54,7 +54,7 @@ As you can see, there is no operation between `CALL` and `RET` this time.
 
 A tail call can be optimized by simply replacing `CALL` and `RET` with `JMP`. So looking at this example, one more time:
 
-```
+```asm
 int foo(x){
   return bar(x * 2);
 }

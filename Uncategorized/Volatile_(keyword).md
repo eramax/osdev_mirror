@@ -18,7 +18,7 @@ The `volatile` keyword gives an indication to the compiler/optimizer that it sho
 
 The `volatile` keyword can be used in type definitions as well as function arguments, variable definitions and typecasts. Similar to the `const` keyword, it either makes the variable itself or the data it points to `volatile`, or both.
 
-```
+```cpp
 /* Ensures the changes to/reads from x are always performed */
 volatile int x;
 
@@ -43,7 +43,7 @@ int volatile * volatile ptr;
 
 This is an example of a function that is supposed to create a very short delay, but might be optimized away by the compiler entirely because to the optimizer this code seems redundant:
 
-```
+```cpp
 static void some_delay(void)
 {
     int i;
@@ -62,7 +62,7 @@ static void some_delay(void)
 
 This example is supposed to poll a byte until it is `0` (e.g. waiting for a [Spinlock](Spinlock.md "Spinlock") to be released). Obviously another thread is supposed to change that memory, but since the compiler has no clue about this, we need to ensure that the code isn't optimized away in any case:
 
-```
+```cpp
 typedef unsigned char * spin_lock;
 /* Should be defined as '''typedef volatile unsigned char * spin_lock;'''
    to prevent reading/writing to spin_lock variables being cached
@@ -91,7 +91,7 @@ static void poll_spinlock(spin_lock lock)
 
 This is an example of code that is supposed to touch a piece of memory (e.g. to make it become resident or to check if it's valid and doesn't raise a page fault):
 
-```
+```cpp
 static void touch_mem(void *ptr)
 {
     char *data = (char *)ptr;
@@ -109,7 +109,7 @@ Also see the [APIC example code](../OS_Development_&_Theory/Interrupts/APIC.md "
 
 Suppose you have one thread "A" that loops until another thread "B" wants thread "A" to terminate gracefully. They share a structure with a field "terminate" that thread "A" polls to see if another thread wants it to terminate. Unless that field or the entire structure is declared `volatile`, there's no guarantee that the code works as expected because the compiler/optimizer has no clue about that field being touched by someone else while looping. So it could generate code that reads the value once and caches it, resulting in an infinite loop. Use `volatile` to prevent wrong code being generated:
 
-```
+```cpp
 typedef struct {
     int terminate; /* Should be volatile int terminate; */
 } shared_thread_data;

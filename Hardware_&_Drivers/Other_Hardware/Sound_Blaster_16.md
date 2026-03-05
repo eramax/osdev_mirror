@@ -137,7 +137,7 @@ You must write type of sound data after write transfer mode.
 
 ## Code
 
-```
+```asm
   %macro OUTB 2
     mov dx, %1
     mov al, %2

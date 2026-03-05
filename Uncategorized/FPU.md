@@ -49,7 +49,7 @@ The correct order is a bit doubtful. The current official manuals state that att
 
 The common way of testing the presence of an FPU is to have it write it's status somewhere and then check if it actually did.
 
-```
+```bash
 MOV EDX, CR0                            ; Start probe, get CR0
 AND EDX, (-1) - (CR0_TS + CR0_EM)       ; clear TS and EM to force fpu access
 MOV CR0, EDX                            ; store control word
@@ -141,7 +141,7 @@ When reading values from system memory, the extended double format is copied dir
 
 These functions can be used with GCC (or TCC) to perform some FPU operations without resorting to dedicated assembly:
 
-```
+```cpp
 void fpu_load_control_word(const uint16_t control)
 {
     asm volatile("fldcw %0;"::"m"(control)); 

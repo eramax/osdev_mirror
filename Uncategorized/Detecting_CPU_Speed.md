@@ -59,7 +59,7 @@ In order to tell what the CPU speed is, we need two things:
 Once these two sub-problems are solved, one can easily tell the CPU speed
 using the following :
 
-```
+```kotlin
 prepare_a_timer(X milliseconds ahead);
 while (timer has not fired) {
    inc iterations_counter;
@@ -99,7 +99,7 @@ variable timings depending on its surrounding, which makes the timing almost use
 
 It is possible to create code which is exceptionally pipeline hostile such as:
 
-```
+```asm
 xor eax,edx
 xor edx,eax
 xor eax,edx
@@ -136,7 +136,7 @@ Some notes:
 * In this code it's assumed that the [PIT] is programmed to 100 Hz (The formula to calculate a desired Hz is provided in the snippet.)
 * The code assumes that the command CPUID is supported.
 
-```
+```asm
 ;__get_speed__:
    ;first do a cpuid command, with eax=1
    mov  eax,1
@@ -185,7 +185,7 @@ See the Intel manual (see links) for more information.
 
 I'd be tempted to say 'yes', though I haven't gave it a test nor heard of it elsewhere so far. Here is the trick:
 
-```
+```cpp
 disable()     // disable interrupts (if still not done)
 outb(0x43,0x34);   // set PIT channel 0 to single-shot mode
 outb(0x40,0);

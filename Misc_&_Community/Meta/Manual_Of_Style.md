@@ -50,7 +50,7 @@ Code snippets should be readable and understandable:
 
 Code blocks can be marked with a leading space in front of each line or by using the **pre** tags. However, the wiki supports the **source** tags, which are preferred since they provide syntax highlighting for several languages.
 
-```
+```cpp
 // C code formatted using pre tags.
 int main(void)
 {
@@ -58,7 +58,7 @@ int main(void)
 }
 ```
 
-```
+```cpp
 // C code formatted using source tags with lang="c".
 int main(void)
 {
@@ -70,7 +70,7 @@ int main(void)
 
 Tables should be created like this:
 
-```
+```json
 {| {{wikitable}}
 ! Header 1
 ! Header 2
@@ -96,7 +96,7 @@ The table will look like this:
 
 Additionally you can use the {{Yes}} and {{No}} for comparison tables. You can create notes in tables with the following codes (the first to insert a reference, the second is the reference text):
 
-```
+```xml
 <sup>[[#Note1|1]]</sup>
 
 <small id="Note1">Note 1: Some description here.</small>
@@ -106,7 +106,7 @@ Additionally you can use the {{Yes}} and {{No}} for comparison tables. You can c
 
 The layout of additional info sections should be like this:
 
-```
+```markdown
 == See Also ==
 
 === Articles ===

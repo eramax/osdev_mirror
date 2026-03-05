@@ -53,7 +53,7 @@ DS =0010 00000000 000fffff 00c09300 DPL=0 DS   [-WA]
 
 Similar to GDB, `x/Nx [addr]` will show N words starting at address [addr]. For example, to see what is loaded in memory after *0x7C00* (bootloader):
 
-```
+```yaml
 (qemu) x/12x 0x7C00
 00007c00: 0x7d121688 0x898000bd 0x7d13bbec 0xe8000ee8
 00007c10: 0x68bb00e1 0x0005e87d 0xeb008ee8 0x8a0eb4fe
@@ -62,7 +62,7 @@ Similar to GDB, `x/Nx [addr]` will show N words starting at address [addr]. For 
 
 To inspect an instruction at a certain memory location use `i` instead. The format is similar: `x/Ni [addr]`. For example, to see the an instruction at a certain place:
 
-```
+```yaml
 (qemu) x/i 0x7C00
 0x00007c00:  mov    %dl,(%esi)
 ```

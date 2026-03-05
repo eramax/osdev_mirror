@@ -67,14 +67,14 @@ Plus, the values on MS calc after these operations are completely wrong. Not'ing
 
 The Control Register offset in the article code examples appears to be wrong. It suggests the Control Register is at offset 2 from the control base (0x0C-0x0A), but it's actually at offset 0. This code:
 
-```
+```cpp
 else if (reg < 0x0E)
   outb(channels[channel].ctrl  + reg - 0x0A, data);
 ```
 
 should be changed to:
 
-```
+```cpp
 else if (reg < 0x0E)
   outb(channels[channel].ctrl  + reg - 0x0C, data);
 ```

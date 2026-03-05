@@ -21,7 +21,7 @@ There are several registers to communicate with the controller, some of them are
 
 The table above could be represented as a C struct:
 
-```
+```cpp
 // PL050(KMI) bases under Integrator/CP compatible board.
 #define KMI_KB_BASE	            0x18000000	// keyboard
 #define KMI_MS_BASE	            0x19000000	// mouse
@@ -54,7 +54,7 @@ So first, configure the PL050 by enabling it. Let's take a look at control regis
 
 Setting the *KmiEn* will enable KMI. After that it's needed to setup a receiver interrupt, all it's needed is to set *KMIRXINTREn* and configure system's interrupt controller to call the callback which processes the input data.
 
-```
+```cpp
 void kmi_init(device_t* dev)
 {
     mmio->cr = (1 << 2) | (1 << 4);
@@ -74,7 +74,7 @@ The core function to implement is a one to send commands to PS/2 devices, like k
 | 6 | TXEMPTY | This bit indicates that the transmit register is empty and ready to transmit. 0 = transmit register full, 1 = transmit register empty, ready to be written. |
 | 7 | - | Reserved. Read unpredictable. |
 
-```
+```rust
 void kmi_send(uint8 cmd)
 {
     kmi->data = cmd;
@@ -85,7 +85,7 @@ void kmi_send(uint8 cmd)
 
 These functions are base ones to communicate with PS/2 devices. Using this functions you can enable mouse by writing *0xF4*, more information about commands could be found at [PS/2 Keyboard](../Hardware_&_Drivers/Input/2_Keyboard_1.md "PS/2 Keyboard") and [PS/2 Mouse](../Hardware_&_Drivers/Input/2_Mouse_1.md "PS/2 Mouse")
 
-```
+```asm
 int kmi_setup_mouse()
 {
     kmi_send(0xF4);

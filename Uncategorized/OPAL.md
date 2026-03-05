@@ -24,7 +24,7 @@ The OPAL routines use the [SysV ABI](https://refspecs.linuxfoundation.org/ELF/pp
 
 A really simple example of a trampoline routine and a hello world using it would be:
 
-```
+```cpp
 .section .text
 .align 2
 .globl opal_call

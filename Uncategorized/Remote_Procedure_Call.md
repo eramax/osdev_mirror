@@ -15,7 +15,7 @@ An RPC system relies on a compiler that will generate helper code from a high-le
 
 The server will suddenly receive the marshalled packet and pass it to a stub that will recreate the data (unmarshall) and call the real service procedure, retrieving the results and marshall them back in a message to the client.
 
-```
+```rust
  ( client )                                    ( server )
       |                                            ^
       | sayHello("World")                          | serverSayHello("World")

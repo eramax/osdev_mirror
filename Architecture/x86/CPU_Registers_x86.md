@@ -103,7 +103,7 @@ Unlisted bits are reserved.
 
 NOTE: This register is the only control register that can be written and read via 2 ways unlike the other that can be accessed only via the MOV instruction
 
-```
+```asm
 ; First way:
 ; Write:
 mov cr0, reg

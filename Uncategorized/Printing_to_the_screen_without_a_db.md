@@ -7,7 +7,7 @@ date: "27 November 2017, at 00:54."
 
 Note: this macro is designed to be used in [real mode](../Architecture/x86/Real_mode.md "Real mode") only, since it uses [BIOS](../Booting_&_Firmware/Firmware/BIOS.md "BIOS") functions.
 
-```
+```asm
  print_string:      ; Null terminated string in SI.
      pusha          ; Push all registers
      mov ah, 0Eh    ; INT 10h teletype.
@@ -38,7 +38,7 @@ Note: this macro is designed to be used in [real mode](../Architecture/x86/Real_
 
 Now you can use **print** as if it were a function or instruction in your OS like so (note, you don't want to use this in a bootloader, it messes with the data section and I don't know how to place the boot signature at the end of the data section and still pad out to 512 bytes):
 
-```
+```go
  print 'Printing without a db in NASM!',0Dh,0Ah    ; Print out a little message!
 ```
 

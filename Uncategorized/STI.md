@@ -55,14 +55,14 @@ There are actually two PICs on most systems, and each has 8 different inputs, pl
 
 A device sends a PIC chip an interrupt, and the PIC tells the CPU an interrupt occurred (either directly or indirectly). When the CPU acknowledges the "interrupt occurred" signal, the PIC chip sends the interrupt number (between 00h and FFh, or 0 and 255 decimal) to the CPU. When the system first starts up, IRQs 0 to 7 are set to interrupts 08h to 0Fh, and IRQs 8 to 15 are set to interrupts 70h to 77h. Therefore, for IRQ 6 the PIC would tell the CPU to service INT 0Eh, which presumably has code for interacting with whatever device is connected to the master PIC chip's "input #6". Of course, there can be trouble when two or more devices share an IRQ; if you wonder how this works, check out [Plug and Play](Where_Can_I_Find_Info_On_PNP.md "Where Can I Find Info On PNP"). Note that interrupts are handled by priority level: 0, 1, 2, 8, 9, 10, 11, 12, 13, 14, 15, 3, 4, 5, 6, 7. So, if IRQ 8 and IRQ 3 come in simultaneously, IRQ 8 is sent to the CPU. When the CPU finishes handling the interrupt, it tells the PIC that it's OK to resume sending interrupts:
 
-```
+```asm
 mov al,20h
 out 20h,al
 ```
 
 or if the interrupt came from the slave PIC:
 
-```
+```asm
 mov al, 20h
 out A0h, al
 out 20h, al
@@ -83,14 +83,14 @@ The current program can, however, prevent the CPU from being disturbed by interr
 
 When an interrupt comes in, the [IDT](../OS_Development_&_Theory/Interrupts/IDT.md "IDT") (which is setup by the OS in advance) is used to jump to code portion of the OS, which handles the interrupt (and therefore called the "interrupt handler" or "[Interrupt Service Routines](../OS_Development_&_Theory/Interrupts/Interrupt_Service_Routines.md "Interrupt Service Routines")"). Usually the code interacts with the device, then returns to whatever it was doing previously with an iret instruction (which tells the CPU to load the state information it saved, from the stack). Before the iret, this code is executed, to tell the PIC that it's OK to send any new or pending interrupts, because the current one is done. The PIC doesn't send any more interrupts until the cpu acknowledges the interrupt:
 
-```
+```asm
 mov al,20h
 out 20h,al
 ```
 
 In the case of the [keyboard input](../Hardware_&_Drivers/Input/2_Keyboard_1.md "PS/2 Keyboard"), the interrupt handler asks the keyboard which key was pressed, does something with the information, then acknowledges and return:
 
-```
+```asm
 push eax    ;; make sure you don't damage current state
 in al,60h   ;; read information from the keyboard
 

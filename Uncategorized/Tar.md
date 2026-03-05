@@ -11,7 +11,7 @@ Tar is a very simple file format and is well suited for things like ramdisks tha
 
 Tar works by concatenating all files together in one big file where each file gets a header that is padded up to 512 bytes. The headers are each aligned on a 512 byte boundry and the content follows directly afterwards. This is what a tar header in it's simplest form could look like.
 
-```
+```cpp
 struct tar_header
 {
     char filename[100];
@@ -31,7 +31,7 @@ Filename: This actually contains the whole path, not only the file. It ends with
 
 Size: This contains the size of the file. Important to note here is that the size is in base 8 and written using ascii characters so when you try to figure out the size you must keep this in mind. Actually all fields containing numbers uses this not just size. This is a code snippet that calculates this for you:
 
-```
+```cpp
 unsigned int getsize(const char *in)
 {
 
@@ -49,7 +49,7 @@ unsigned int getsize(const char *in)
 
 To parse a tar file is not very hard. Start by creating an array big enough to hold all the files your ramdisk will have. Each entry should contain a pointer to structs of type struct tar\_header like this:
 
-```
+```asm
 struct tar_header *headers[32];
 ```
 
@@ -57,7 +57,7 @@ A better way would of course be to allocate this dynamically by using malloc() b
 
 Starting from the address of the first header loop through them all by reading the size of the current header and the next header should be located at the nearest boundry after the current header's address + 512 + the file size, rounded up to the next 512-byte boundary. Stop when you hit a header that is zero. Here is a simple example that does this and returns the number of files found:
 
-```
+```cpp
 unsigned int parse(unsigned int address)
 {
 

@@ -22,7 +22,7 @@ Depending on the target OS level of POSIX-ness, include and library directories 
 
 Lua depends on the following C standard library functions. Some of them can be just stubs (like the time-related functions).
 
-```
+```cpp
 int isalnum(int c);
 int iscntrl(int c);
 int isgraph(int c);
@@ -136,7 +136,7 @@ int ungetc(int c, FILE *stream);
 
 Finally, to build it, from the root folder (not in the src folder), run the following command:
 
-```
+```go
 make generic
 ```
 

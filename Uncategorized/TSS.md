@@ -105,7 +105,7 @@ In the TSS itself, the members "SS0", "ESP0" and "IOPB offset" are to be set:
 
 The actual loading of the TSS must take place in protected mode and after the GDT has been loaded. The loading is simple as:
 
-```
+```asm
 mov ax, 0x??  ;The descriptor of the TSS in the GDT (e.g. 0x28 if the sixths entry in your GDT describes your TSS)
 ltr ax        ;The actual load
 ```

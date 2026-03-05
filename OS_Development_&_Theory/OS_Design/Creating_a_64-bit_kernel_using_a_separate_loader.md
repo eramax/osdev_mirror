@@ -63,7 +63,7 @@ Your loader will be similar to the kernel made in the [Bare Bones](../../Misc_&_
 It starts with a multiboot header and an assembly routine to set up a stack and call the C code.   
 Additionally it might check eax to see if it contains 0x2BADB002 (which means it was loaded by a multiboot bootloader)
 
-```
+```asm
 _start:
     cli                              ; Clear interrupts, we don't want them as long as we are in the loader
     mov esp, stack_top               ; Set up a valid stack
@@ -78,7 +78,7 @@ _start:
 The loader must now set up its own **32-bit** [GDT](../../Architecture/x86/Global_Descriptor_Table.md "Global Descriptor Table") and parse the multiboot structure given to it by the bootstrap.  
 A header containing useful multiboot structures can be downloaded [here](https://www.gnu.org/software/grub/manual/multiboot/html_node/multiboot_002eh.html)
 
-```
+```cpp
 #include "multiboot.h"
 
 /* This function gets called by the bootloader */
@@ -104,7 +104,7 @@ void lmain(const void* multiboot_struct) {
 Every multiboot module has a command line associated with it, available from the multiboot\_module\_t is a pointer to it.  
 One might load all the modules available into memory at this point, or check them for a specific command line to load only a specific subset.
 
-```
+```cpp
         const char* module_string = (const char*)module->cmdline;
         /* Here I check if module_string is equals to the one i assigned my kernel
            you could skip this check if you had a way of determining the kernel module */
@@ -116,7 +116,7 @@ One might load all the modules available into memory at this point, or check the
 Now, we must parse the kernel ELF file that the bootloader loaded into memory for us.  
 This can be done pretty easily using a helper function and a header I wrote following the ELF64 specification (Available [|here]) and function declarations (Available [|here])
 
-```
+```cpp
         #include "elf64.h" // Also requires elf64.c
 
         char* kernel_elf_space[sizeof(elf_file_data_t)];
@@ -141,7 +141,7 @@ This can be done pretty easily using a helper function and a header I wrote foll
 Finally, we can set up long mode and jump to the 64-bit kernel.  
 We do this by putting 2 assembly functions at the end of the lmain function
 
-```
+```cpp
        extern void setup_longmode();
        extern void enter_kernel(void* entry, uint32_t multiboot_info);
 
@@ -173,7 +173,7 @@ To set up long mode, many things must be done.
 Now we are in Compatibility mode, to enter Long mode we have to set up a 64-bit GDT (This will be the GDT your kernel uses, so you have to set up everything here)  
 **The code below is not optimal in the slightest, and you should try to put together your own alternative.**
 
-```
+```asm
 global enter_kernel
 enter_kernel:
     push     ebp
@@ -217,7 +217,7 @@ If you used GRUB this is an example of how to set up the directory structure:
 
 Your grub.cfg file will contain at least the following
 
-```
+```cpp
 menuentry "Kernel" {
     multiboot /boot/loader.bin                  // Path to the loader executable
     module /boot/kernel.bin "KERNEL_BIN"        // Path to the kernel executable, the string in "" is your command line

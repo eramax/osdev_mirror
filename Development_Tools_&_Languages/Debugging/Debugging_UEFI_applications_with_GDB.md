@@ -30,7 +30,7 @@ QEMU will start and wait for an incoming GDB connection on port 1234. The VM wil
 
 If you're using libvirt, the following can be added to the <domain> section of an XML config file in /etc/libvirt/qemu/ to enable the gdb server for a VM:
 
-```
+```xml
   <qemu:commandline>
     <qemu:arg value='-s'/>
     <qemu:arg value='-S'/>
@@ -44,7 +44,7 @@ One workaround is have your application write its loaded base address to a known
 
 This example is written using [POSIX-UEFI](../../Booting_&_Firmware/Firmware/POSIX-UEFI.md "POSIX-UEFI") in a 64 bit environment though the method should be modifiable to apply to any implementation.
 
-```
+```cpp
 int main(int argc, char **argv){
     efi_loaded_image_protocol_t *loaded_image;
     efi_status_t status;
@@ -77,19 +77,19 @@ When this code is executed, it will write 0xDEADBEEF to address 0x10000 and the 
 
 The next thing required for GDB is executable image with symbols. If you carefully examined build log and Makefiles you should note that when EFI executable is created from ELF shared object file only limited set of sections are copied to the resulted image:
 
-```
+```asm
 .text .sdata .reloc .data .dynamic .dynsym
 ```
 
 For having debug symbols we need additionally these sections (in case you have compiled files with "-ggdb" option):
 
-```
+```bash
 .debug_info .debug_abbrev .debug_loc .debug_aranges .debug_line .debug_macinfo .debug_str etc
 ```
 
 But if you create EFI binary which additionally contains these sections the EFI firmware will be unable to execute it. Fortunately, we do not need the debug symbols on the target machine since we will use remote debugging with gdb anyway. Instead we can create two EFI binaries - one with only required sections to upload it to target system and another one with debug symbols to use it with GDB. In practice, this just requires running objcopy utility a second time with different set of sections, conveniently provided by the --only-keep-debug flag to copy and different output files. Here is an example with modifying the POSIX-UEFI makefile:
 
-```
+```bash
 ifneq ($(USE_GCC),)
     $(OBJCOPY) -j .text -j .sdata -j .data -j .dynamic -j .dynsym  -j .rel -j .rela -j .rel.* -j .rela.* -j .reloc --target $(EFIARCH) --subsystem=10 $^ $(addprefix $(OUTDIR),$@) || echo target: $(EFIARCH)
     $(OBJCOPY) --only-keep-debug $^ $(addprefix $(OUTDIR),$@.debug)
@@ -99,7 +99,7 @@ endif
 
 Now you can launch GDB. Because your image will be relocated by the firmware, you need to let GDB know the correct addresses.
 
-```
+```markdown
 $ gdb
 (gdb) target remote localhost:1234
 
@@ -118,7 +118,7 @@ $ gdb
 (gdb) si
 ```
 
-```
+```cpp
 $ gdb
 GNU gdb (GDB) 16.3
 Copyright (C) 2024 Free Software Foundation, Inc.
@@ -175,7 +175,7 @@ Or if you want to avoid entering in these commands manually each time, you can a
 
 For example:
 
-```
+```asm
 target remote localhost:1234
 watch *(unsigned long long)0x10000 == 0xDEADBEEF
 continue

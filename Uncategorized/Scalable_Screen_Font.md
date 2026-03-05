@@ -31,7 +31,7 @@ The SSFN package comes with a single ANSI C/C++ header file, which has two rende
 
 Designed specially for OS consoles, has only one function. It can render unscaled bitmap fonts directly to the framebuffer. Has absolutely no dependencies, and compiles to less than two kilobytes of code.
 
-```
+```cpp
 #define SSFN_CONSOLEBITMAP_TRUECOLOR        /* use the special renderer for 32 bit truecolor packed pixels */
 #include <ssfn.h>
 
@@ -56,7 +56,7 @@ ssfn_putc('o');
 
 There's another for user space applications. This one can render all three types of fonts, supports gzip compressed fonts, it can scale, anti-alias and kern glyphs. Has minimal libc dependencies (memset, memcmp, realloc, free) and compiles to about 28 kilobytes of code. (Just for completeness, you can compile it in total dependency-free mode if you define SSFN\_MAXLINES, but then there'll be no internal glyph cache and you must provide inflated fonts only to ssfn\_load().)
 
-```
+```cpp
 #define SSFN_IMPLEMENTATION                         /* use the normal renderer implementation */
 #include <ssfn.h>
 

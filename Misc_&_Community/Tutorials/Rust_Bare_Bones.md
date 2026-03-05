@@ -50,7 +50,7 @@ In order to specify how to build the cross compiler and what features to include
 
 An example might be as follows (for an x86\_64 platform):
 
-```
+```json
 {
   "llvm-target": "x86_64-unknown-none",
   "data-layout": "e-m:e-i64:64-f80:128-n8:16:32:64-S128",
@@ -88,7 +88,7 @@ Please note that this depends on which bootloader you are using. For the purpose
 
 First, you must prepare your source. In general, rust tries to avoid command line flags in favour of in-source changes. As such, there is not Cargo or Rust flag to disable the standard library and add a custom panic handler. The below source takes care of that:
 
-```
+```rust
 #![no_std]
 
 #[no_mangle]
@@ -106,7 +106,7 @@ The above code tells the compiler to not include the Rust standard library (the 
 
 Another thing to keep in mind is that Rust uses stack unwinding by default, however, this is dependent on an underlying OS, which we obviously don't have (hey, you're here for a reason). To disable stack unwinding and just abort on panic (after the panic handler is called, of course), modify your Cargo.toml:
 
-```
+```go
 [profile.dev]
 panic = "abort"
 

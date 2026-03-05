@@ -35,7 +35,7 @@ The SIMD extensions (MMX/SSE/AVX...) can perform packed and scalar operations on
 **Example :**
 Here we will use AVX to multiply 8 floats at once, the assembly function Mul8floats will do that, it will multiply 8 values in Dest by Src and store the result in Dest.
 
-```
+```asm
 ; extern void Mul8floats(float* Dest, float* Src)
 Mul8floats:
 ; RCX contains pointer to Src

@@ -42,7 +42,7 @@ Or, you can simply avoid bit reflections this way: take the 8-bit index and cast
 
 ### Example Code
 
-```
+```cpp
 // calculate a checksum on a buffer -- start address = p, length = bytelength
 uint32_t crc32_byte(uint8_t *p, uint32_t bytelength)
 {
@@ -130,7 +130,7 @@ uint32_t poly8_lookup[256] =
 };
 ```
 
-```
+```asm
 ; Note: _poly8_lookup is the symbolic address of the same table from the above example
 ; Note2: to append to a precalculated crc, NOT the crc, then call asm_partial_crc32_byte
 
@@ -161,7 +161,7 @@ crcb_don:
 	ret
 ```
 
-```
+```asm
 ; function input values: esi points to a 256 entry bit reflection table, aligned on a 256 byte boundary
 build_16b_crc_tbl:
 	mov cx, 0xffff
@@ -207,7 +207,7 @@ A table is usually much faster but requires substantially more memory.
 
 If performance is not a concern, the table can be omitted.
 
-```
+```asm
 ; rsi: data base
 ; rcx: data len (in bytes)
 ;

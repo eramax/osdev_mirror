@@ -43,13 +43,13 @@ cargo +dev-x86_64-unknown-myos r --target x86_64-unknown-myos
 
 ### Get sources
 
-```
+```cpp
 git clone https://github.com/rust-lang/rust
 ```
 
 ### Configuration
 
-```
+```bash
 # config.toml
 profile = "compiler"
 change-id = 137215
@@ -68,7 +68,7 @@ Adding a target to the rust compiler takes several files. rustc\_target must be 
 
 In addition, a `_start` symbol must be provided to rustc. This can be done in one of two ways. Either rustc can be given a crt0 object file that provides start, or the standard library can be modified to provide it for our target. The CRT option is done in the target files and thus shown here, while the standard library approach is described in the next section.
 
-```
+```rust
 // compiler/rustc_target/src/spec/base/myos.rs
 // Only if using external CRT to provide _start
 use crate::spec::crt_objects;
@@ -89,7 +89,7 @@ pub(crate) fn opts() -> TargetOptions {
 }
 ```
 
-```
+```asm
 // compiler/rustc_target/src/spec/targets/x86_64_unknown_myos.rs
 use crate::spec::{base, PanicStrategy, Target, TargetMetadata};
 
@@ -117,7 +117,7 @@ pub(crate) fn target() -> Target {
 }
 ```
 
-```
+```rust
 --- a/compiler/rustc_target/src/spec/base/mod.rs
 +++ b/compiler/rustc_target/src/spec/base/mod.rs
 @@ -18,6 +18,7 @@
@@ -130,7 +130,7 @@ pub(crate) fn target() -> Target {
  pub(crate) mod openbsd;
 ```
 
-```
+```diff
 --- a/compiler/rustc_target/src/spec/mod.rs
 +++ b/compiler/rustc_target/src/spec/mod.rs
 @@ -1826,6 +1826,8 @@ fn $module() {
@@ -142,7 +142,7 @@ pub(crate) fn target() -> Target {
  }
 ```
 
-```
+```diff
 --- a/compiler/rustc_target/src/spec/crt_objects.rs
 +++ b/compiler/rustc_target/src/spec/crt_objects.rs
 @@ -106,6 +106,14 @@ pub(super) fn post_mingw() -> CrtObjects {
@@ -159,7 +159,7 @@ pub(crate) fn target() -> Target {
 +
 ```
 
-```
+```diff
 --- a/src/bootstrap/src/core/sanity.rs
 +++ b/src/bootstrap/src/core/sanity.rs
 @@ -40,6 +40,7 @@ pub struct Finder {
@@ -170,7 +170,7 @@ pub(crate) fn target() -> Target {
  ];
 ```
 
-```
+```diff
 --- a/src/bootstrap/src/lib.rs
 +++ b/src/bootstrap/src/lib.rs
 @@ -94,7 +94,7 @@
@@ -183,7 +183,7 @@ pub(crate) fn target() -> Target {
      (Some(Mode::ToolStd), "target_os", Some(&["visionos"])),
 ```
 
-```
+```cpp
 --- a/tests/assembly/targets/targets-elf.rs
 +++ b/tests/assembly/targets/targets-elf.rs
 @@ -561,6 +561,9 @@
@@ -202,7 +202,7 @@ pub(crate) fn target() -> Target {
 
 In addition to rustc, std must also be modified to support the target. By default, std will error on build if the OS isn't explicitly supported, so we must add our OS to the list of supported OSes. In addition, we must provide a PAL (Platform Abstraction Layer) to tell std how to interact with our OS.
 
-```
+```diff
 --- a/library/std/build.rs
 +++ b/library/std/build.rs
 @@ -48,6 +48,7 @@ fn main() {
@@ -217,7 +217,7 @@ In addition to rustc, std must also be modified to support the target. By defaul
 
 Copy `library/std/src/sys/pal/unsupported` to `library/std/src/sys/pal/myos`.
 
-```
+```diff
 --- a/library/std/src/sys/pal/mod.rs
 +++ b/library/std/src/sys/pal/mod.rs
 @@ -61,6 +61,9 @@
@@ -234,7 +234,7 @@ Copy `library/std/src/sys/pal/unsupported` to `library/std/src/sys/pal/myos`.
 
 If using the standard library to provide `_start`, you will need to add a module to the PAL containing a `#[no_mangle]` and `extern "C"` `_start` function. The following file works as a basic template. Note that you will have to add a `mod start;` line to the PAL's `mod.rs` file.
 
-```
+```rust
 // library/std/src/sys/pal/myos/start.rs
 use crate::ffi::{c_char, c_int};
 use crate::ptr;
@@ -268,7 +268,7 @@ Even though both rustc and std know about the target, not even an empty program 
 
 Implementing a memory allocator is done in the PAL's `alloc.rs` file and requires implementing the GlobalAlloc trait. The following bump allocator will work to let the stdlib initialize.`
 
-```
+```rust
 // library/std/src/sys/pal/myos/alloc.rs
 use crate::{
     alloc::{GlobalAlloc, Layout, System},
@@ -314,7 +314,7 @@ unsafe impl GlobalAlloc for System {
 
 If your OS is single-threaded or you don't want to implement full TLS before adding multithreading to your PAL, Rust can implement TLS via global statics.
 
-```
+```diff
 --- a/library/std/src/sys/thread_local/mod.rs
 +++ b/library/std/src/sys/thread_local/mod.rs
 @@ -7,7 +7,7 @@
@@ -336,7 +336,7 @@ This option is slower than the other multi-threaded compatible version, but is e
 
 This option is the fastest way of doing TLS, but requires more complex suport from the OS. To implement it, see the linked wiki article on TLS. Enabling it in rustc is done by adding a target option for your OS.
 
-```
+```diff
 --- a/compiler/rustc_target/src/spec/base/myos.rs
 +++ b/compiler/rustc_target/src/spec/base/myos.rs
 @@ -10,6 +10,7 @@ pub fn opts() -> TargetOptions {
@@ -357,7 +357,7 @@ Adding print support is fairly simple given the architecture of the PAL, and req
 
 Example code is provided below. The given code assumes syscalls are done with interrupt 0x80 with the number in rax and the first parameter in rcx, and syscall 0 takes a byte to write to some text output device. You will probably need to change the syscall number and parameters for your OS, but this should work as a basic starting point.
 
-```
+```rust
 --- a/library/std/src/sys/pal/myos/stdio.rs
 +++ b/library/std/src/sys/pal/myos/stdio.rs
 @@ -1,3 +1,4 @@
@@ -408,7 +408,7 @@ Now you should be able to compile and run the default Rust hello world program f
 
 If you use a crate for the runtime (e.g. `myos_rt`), you can add it as a dependency to the standard library:
 
-```
+```bash
 [target.'cfg(target_os = "myos")'.dependencies]
 myos_rt = { version = "*", features = ["rustc-dep-of-std"] }
 ```
@@ -417,7 +417,7 @@ The `rustc-dep-of-std` feature is necessary since `libcore` et al. don't exist y
 
 Modify the `Cargo.toml` of your runtime library to include the feature and propagate it up, e.g.:
 
-```
+```makefile
 [dependencies]
 cfg-if = "1.0"
 core = { version = "1.0.0", optional = true, package = "rustc-std-workspace-core" }
@@ -439,7 +439,7 @@ Do keep in mind that the same crate with different feature flags are seen as [**
 
 Add `compiler_builtins` as a dependency for the crates you use in stdlib, e.g.:
 
-```
+```bash
 [dependencies]
 core = { version = "1.0.0", optional = true, package = "rustc-std-workspace-core" }
 compiler_builtins = { version = "*", optional = true } # <--

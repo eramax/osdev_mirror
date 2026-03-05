@@ -29,7 +29,7 @@ A PSF file consists of a header, bitmaps for the glyphs and optionally a Unicode
 
 It's a fixed chunk at the beginning of the file. The version must be detected before proceeding into parsing the font file.
 
-```
+```cpp
 #define PSF1_FONT_MAGIC 0x0436
 
 /*
@@ -115,7 +115,7 @@ Although there are lot of PSF editors out there, most of them are broken or hard
 
 As described in [VGA Fonts](../Hardware_&_Drivers/Video/VGA_Fonts.md "VGA Fonts"), there are several options. For simplicity, in this example the font will be embedded into the kernel executable. Here's how to convert PSF into an [ELF](../Development_Tools_&_Languages/Formats/ELF.md "ELF") that can be linked with a kernel executable:
 
-```
+```yaml
 objcopy -O elf64-x86-64 -B i386 -I binary font.psf font.o
 readelf -s font.o
 
@@ -132,7 +132,7 @@ The resulting object exports three symbols that can be referenced as any other v
 
 Before the font can be used, first the Unicode table has to be decoded. This is tricky and dynamic memory allocation is required (`calloc()` here), but the good news it is optional if the "first glyph for character 0, second glyph for character 1, etc." scheme is fine.
 
-```
+```cpp
 /* import the font contained in the object file created above */
 extern char _binary_font_psf_start;
 extern char _binary_font_psf_end;
@@ -191,7 +191,7 @@ void psf_init()
 
 It is assumed that a linear frame buffer has been set up properly and plotting pixels is possible. This example uses 32 bit RGBA format, but can be adapted to other formats easily.
 
-```
+```cpp
 /* the linear framebuffer */
 extern char *fb;
 /* number of bytes in each line, it's possible it's not screen width * bytesperpixel! */

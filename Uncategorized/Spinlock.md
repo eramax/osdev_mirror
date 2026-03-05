@@ -31,7 +31,7 @@ There are a few [Atomic operations](Atomic_operation.md "Atomic operation") on t
 
 The basic lock looks something like this (but typically implemented as macros):
 
-```
+```asm
 acquireLock:
 .retry:
     lock bts [lock],0
@@ -47,7 +47,7 @@ releaseLock:
 
 The basic lock has a few performance problems. The LOCK prefix can grant one CPU exclusive use of the bus, and therefore prevent other CPUs from accessing the bus for a (very short) period of time. This isn't a problem if the LOCK prefix isn't used often, but (when there's contention) the basic lock shown above uses it continuously and can therefore seriously effect other CPU's ability to use the bus and slow them down. To avoid this, it's better to avoid the LOCK unless it's necessary. This can be done by testing if the lock is free before attempting to acquire the lock:
 
-```
+```asm
 acquireLock:
     lock bts [lock],0        ;Attempt to acquire the lock (in case lock is uncontended)
     jc .spin_wait            ;Spin if locked ( organize code such that conditional jumps are typically not taken ) 
@@ -61,7 +61,7 @@ acquireLock:
 
 Or even:
 
-```
+```asm
 .spin_wait:
     test dword [lock],1      ;Is the lock free?
     jnz .spin_wait           ;no, wait
@@ -74,7 +74,7 @@ acquireLock:
 
 In addition, the LOCK prefix can be avoided when the spinlock is released. The CPU guarantees that writes to aligned uint32\_t are atomic, and therefore the code to release the lock could be changed to:
 
-```
+```asm
 releaseLock:
     mov dword [lock],0
     ret
@@ -82,7 +82,7 @@ releaseLock:
 
 There is also an issue on CPUs that support hyper-threading. In this case, the real CPU's resources (pipelines, etc) are shared by 2 (or more) logical CPUs, and if one of these logical CPUs is spinning it can waste resources that could have been used by the other logical CPU. To reduce this problem Intel introduced the PAUSE instruction, which is meant to be used in tight polling loops (like spinlocks). The opcode for the PAUSE instruction was specially chosen so that it behaves like a NOP on older CPUs (it's literally a "REP NOP" on older CPUs, where the "REP" prefix is ignored). To improve performance on CPUs that support hyper-threading, the spinlock would be modified like this:
 
-```
+```asm
 acquireLock:
     lock bts [lock],0        ;Attempt to acquire the lock (in case lock is uncontended)
     jc .spin_with_pause
@@ -101,7 +101,7 @@ releaseLock:
 
 It is also possible to check the state of a spinlock without attempting to acquire it. This can be done without any LOCK (the CPU guarantees that reads from aligned uint32\_t are atomic too):
 
-```
+```asm
     cmp dword [lock],0
     je .free
     jne .locked
@@ -129,7 +129,7 @@ Of course it's possible to use conditional compilation to enable/disable these e
 
 Here is an example implementation of spinlocks in C using standard atomic operations.
 
-```
+```cpp
 #include <stdatomic.h>
 
 atomic_flag example_lock_variable = ATOMIC_FLAG_INIT;

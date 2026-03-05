@@ -19,7 +19,7 @@ Since interrupts (like INT 13h) can't be called easily in protected mode or long
 
 Accessing disk using CHS (cylinder,head,sector) indexes seem to be kinda old type but is the base for LBA access. The following NASM long-mode subroutine reads CH sectors to memory address indicated by RDI register.
 
-```
+```cpp
 ;=============================================================================
 ; ATA read sectors (CHS mode) 
 ; Max head index is 15, giving 16 possible heads
@@ -99,7 +99,7 @@ ata_chs_read:   pushfq
 | --- | --- |
 | [This article is a stub!](../assets/images/Stub.png "This article is a stub!") This page or section is a [stub](Stubs.md "Category:Stubs"). You can help the wiki by *accurately* [contributing](https://wiki.osdev.org/index.php?title=ATA_read/write_sectors&action=edit) to it. |  |
 
-```
+```yaml
 ;=============================================================================
 ; ATA read sectors (LBA mode) 
 ;

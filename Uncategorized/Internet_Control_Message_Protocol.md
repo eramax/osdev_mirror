@@ -29,7 +29,7 @@ Note that all structures in this article are intended to show the layout of a pa
 
 An example C structure for an ICMP packet is:
 
-```
+```asm
 struct icmp_packet {
     uint8_t icmp_type;
     uint8_t icmp_code;
@@ -60,7 +60,7 @@ There are a variety of message types defined for ICMP.
 
 These packets have an additional header after the ICMP header with information related to echo replies and requests:
 
-```
+```asm
 struct icmp_echo_packet {
     uint16_t echo_id;
     uint16_t echo_seq;
@@ -89,7 +89,7 @@ These packets are sent by a host or router to notify another host that the desti
 
 The packet format is as follows:
 
-```
+```asm
 struct dest_unreachable_packet {
     uint16_t empty;
     uint16_t next_mtu;

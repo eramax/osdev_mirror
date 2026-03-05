@@ -15,7 +15,7 @@ No higher resolution available.
 
 based off of this diagram:
 
-```
+```asm
                                    address space
                         _______      ______
   Start--------------->|       |    |  (A) |

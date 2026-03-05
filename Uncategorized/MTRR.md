@@ -98,7 +98,7 @@ Writing to these reserved bits will trigger a General Protection Fault.
 The processor uses the following algorithm to check if an address
 is covered by an MTRR:
 
-```
+```fortran
  MaskBase = PhysMask AND PhysBase
  MaskTarget = PhysMask AND Target_Address[51:12]
  IF MaskBase == MaskTarget

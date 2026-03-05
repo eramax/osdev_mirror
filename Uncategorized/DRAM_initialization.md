@@ -114,7 +114,7 @@ According to the A64 User Manual, the DRAM controller initializes itself automat
 Here's the sequence - just the raw register writes and magic numbers to make the controller work.
 This might be expanded once more is known about the controller. Actually this was distilled down from u-boot, losing a lot of documentation in the process.
 
-```
+```cpp
 // All identifiers and comments in this code were written for the wiki page or based on the A64 manual.
 // It is the author's opinion that this code no longer contains any copyrightable material from u-boot.
 

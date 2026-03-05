@@ -31,7 +31,7 @@ The most obvious approach that would occur to the reader then, is most likely to
 
 ### Key structures
 
-```
+```cpp
 /* The structure used to represent a single named attribute and its value. */
 typedef struct {
 	char attr_name[UDI_MAX_ATTR_NAMELEN];
@@ -99,7 +99,7 @@ Naturally, it would occur to any fast-thinking reader that this means that the k
 
 ### Matching device instance attributes against udiprops
 
-```
+```cmake
 message 1001 Fake driver written by DeceptionCorp Inc.
 message 1002 DeceptionCorp Inc.
 message 1003 PO-BOX #123 Fake Valley, Not Real City, USA; Tel 765-4321;
@@ -145,7 +145,7 @@ The above is an example udiprops which has been constructed on the fly to meet t
 
 Each "device" line in a udiprops configuration describes one set of attribute match values which are meant to be compared against a given device in the kernel's device tree. In most cases, these will describe separate devices, but it is also possible for a device to be configurable on multiple different buses. For example, a VGA graphics controller may be enumerated as part of the ISA bus, or it may be enumerated from the PCI bus. The I/O ports and memory locations will usually remain the same regardless of which bus it is exposed on, but naturally, each device is different, and this may not hold true for every device.
 
-```
+```xml
 device <device_name_string_index> <bus_metalanguage_index> \
    <attribute_name> <attribute_type> <attribute_value>
 ```

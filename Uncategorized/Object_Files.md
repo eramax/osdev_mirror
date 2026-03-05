@@ -40,14 +40,14 @@ On most systems today, libraries come in two types, *static libraries*, which ar
 
 A good part of the object file contains the code and its associated data. In source, code contains references to other functions and storage of data. In the object file such references are converted to instructions and relocation pairs, as the compiler can't tell in advance where the code will end up. As an example a function call on an x86 will look like this (in an object file):
 
-```
+```yaml
  14:   e8 fc ff ff ff          call   15 <sprintf+0x15>
                        15: R_386_PC32  vsnprintf
 ```
 
 The disassembly contains the opcode for call (e8) plus the offset -4 (fc ff ff ff). If this were to be executed it would make a call to address 15, which looks like halfway through the instruction. The second line (the relocation entry) lists that the address at position 15 (the -4) should be fixed with a displacement to the address of vsnprintf. That means it should get the address of the called function minus the address of the relocation. However blankly entering the difference would not work, as the call address is relative to the next instruction, not the start of the offset bytes halfway into an opcode. This is where the -4 comes in: the result of the relocation is added to the field being padded. By subtracting 4 (adding -4) from the address, the displacement becomes relative to the end of the instruction, and the call ends up where it should go. In the executable file:
 
-```
+```yaml
  804a1d4:       e8 07 00 00 00          call   804a1e0 <vsnprintf>
                         804a1d5: R_386_PC32     vsnprintf
  804a1d9:       c9                      leave

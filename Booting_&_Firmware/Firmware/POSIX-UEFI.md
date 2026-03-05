@@ -30,7 +30,7 @@ The concept is, EDK2's API (which gnu-efi tries to comply with) has a reasonably
 
 Download [POSIX-UEFI](https://gitlab.com/bztsrc/posix-uefi) and copy the **uefi** directory into your source tree (about a dozen files, ca. 132K).
 
-```
+```bash
 $ git clone https://gitlab.com/bztsrc/posix-uefi.git
 $ cd (your project)
 $ ln -s ../posix-uefi/uefi
@@ -80,7 +80,7 @@ The traditional "Hello, world" UEFI program is shown below, which we will compil
 
 **main.c**:
 
-```
+```cpp
 #include <uefi.h>
 
 int main (int argc, char **argv)
@@ -98,7 +98,7 @@ Create a minimalistic Makefile for your project:
 
 **Makefile**:
 
-```
+```asm
 TARGET = helloworld.efi
 
 include uefi/Makefile
@@ -114,7 +114,7 @@ As a result, you'll get "helloworld.efi" in your project's directory.
 
 Unlike GNU-EFI, which has many many library functions to cover up the EFI API, POSIX-UEFI is really lightweight and only provides two additional functions, no more. It provides the same globals like GNU-EFI (BS, RT, ST). Furthermore it gives you 'exit\_bs' to leave the UEFI realm, and 'getchar\_ifany' for non-blocking key press reads. Everything else can be accessed just like in EDK2, no need for "uefi\_call\_wrapper":
 
-```
+```rust
 ST->ConOut->OutputString(ST->ConOut, buffer);
 ```
 

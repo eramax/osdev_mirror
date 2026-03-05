@@ -13,7 +13,7 @@ But CPU docs won't suffice. You also need info on the motherboard / chipset / bo
 
 A Linux-on-PPC project exists, and is probably a good place to look for PowerPC info...
 
-```
+```markdown
 /usr/src/linux/arch/ppc/boot/prep/head.S
 /*
 * Boot loader philosophy:

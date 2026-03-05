@@ -38,13 +38,13 @@ Trivially, to map a 24-bit colour onto a smaller colour space, logic and bit-shi
 
 For example, given a 24-bit colour with the bits in the following form
 
-```
+```json
    { R0, R1, R2, R3, R4, R5, R6, R7, G0, G1, G2, G3, G4, G5, G6, G7, B0, B1, B2, B3, B4, B5, B6, B7 }
 ```
 
 (where R0 is the most significant bit in the eight bit Red component and R7 is the least significant bit), this can be made into a 15-bit colour by removing the least significant three bits from each channel, giving the following
 
-```
+```json
    { R0, R1, R2, R3, R4, G0, G1, G2, G3, G4, B0, B1, B2, B3, B4 }.
 ```
 
@@ -54,13 +54,13 @@ Consideration could be given to the value of the sixth bit to be used to "round"
 
 A low bit colour can be converted into a high bit colour in a similar manner to the above by adding in additonal low-significance bits. For example the 15-bit value
 
-```
+```json
    { R0, R1, R2, R3, R4, G0, G1, G2, G3, G4, B0, B1, B2, B3, B4 }
 ```
 
 could be converted into a 24-bit colour by inserting three zero bits into each channel, yielding
 
-```
+```json
    { R0, R1, R2, R3, R4, 0, 0, 0, G0, G1, G2, G3, G4, 0, 0, 0, B0, B1, B2, B3, B4, 0, 0, 0 }.
 ```
 
@@ -74,7 +74,7 @@ The most basic method of colour quantistion is the Euclidean Distance technique.
 
 In pseudo code, the algorithm is as follows:
 
-```
+```sql
    Define C as the source colour
    Define ND as the nearest distance so far
    Define NP as the nearest palette entry so far
@@ -117,7 +117,7 @@ From this table, it would seem that storing 3 bits per channel would seem to be 
 
 As each index entry in the table represents a point within the RGB colourspace, calculating the colour mapping table is straightforward:
 
-```
+```sql
    Allocate the Colour Table
    Loop the number of entries in the Colour table
    	Calculate the colour in the grid that corresponds to this array index
@@ -129,7 +129,7 @@ Once the table is calculated, it can be stored and will not need to be recalcula
 
 When the quantiser is needed to represent an image on the display device, the following algorithm is applied:
 
-```
+```sql
    Loop each pixel in the source image
    	Calculate the equivalent colour in the grid from the source colour by colour contraction (mentioned above)
    	Access the colour table using the grid colour as the index

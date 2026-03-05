@@ -198,7 +198,7 @@ For exFAT the whole boot record was recreated from scratch instead of extending 
 
 To read the filesystem, find out how big a 'sector' and a 'cluster' are. A sector is (1 << sectorshift) bytes, a cluster is (1 << (sectorshift + clustershift)) bytes. Then, find the start of the FAT and the start of the cluster heap (note that the first cluster is \*still\* cluster 2).
 
-```
+```cpp
 // This allows you to zero-index clusters:
 uint64_t clusterArray = clusterheapoffset * sectorsize - 2 * clustersize;
 uint64_t fatOffset = fatoffset * sectorsize;
@@ -215,7 +215,7 @@ The File Allocation Table (FAT) is a table stored on the storage media that indi
 
 FAT 12 uses 12 bits to address the clusters on the disk. Each 12 bit entry in the FAT points to the next cluster of a file on the disk. Given a valid cluster number, here is how you extract the value of the next cluster in the cluster chain:
 
-```
+```cpp
 unsigned char FAT_table[sector_size * 2]; // needs two in case we straddle a sector
 unsigned int fat_offset = active_cluster + (active_cluster / 2);// multiply by 1.5
 unsigned int fat_sector = first_fat_sector + (fat_offset / sector_size);
@@ -246,7 +246,7 @@ The third consequence is that the word bytes might not be \*sector\* aligned. Wh
 
 FAT 16 uses 16 bits to address the clusters on the disk. Because of this, it is much easier to extract the values out of a 16 bit File Allocation Table. Here is how it is done:
 
-```
+```cpp
 unsigned char FAT_table[sector_size];
 unsigned int fat_offset = active_cluster * 2;
 unsigned int fat_sector = first_fat_sector + (fat_offset / sector_size);
@@ -267,7 +267,7 @@ The entries under index 0 and 1 are reserved. The zeroth entry is reserved becau
 
 FAT 32 uses 28 bits to address the clusters on the disk. The highest 4 bits are reserved. This means that they should be ignored when read and unchanged when written. exFAT uses the full 32 bit to encode sector numbers. Similar to the same operation on a 16 bit FAT:
 
-```
+```cpp
 unsigned char FAT_table[sector_size];
 unsigned int fat_offset = active_cluster * 4;
 unsigned int fat_sector = first_fat_sector + (fat_offset / sector_size);
@@ -340,7 +340,7 @@ BIN        ......8.8.....8......
 
 The first line is the long file name entry (the second line is the regular 8.3 entry). The very first byte (41) tells us two important pieces of information. First, the one (01) tells us that this is the first long file name entry for the regular 8.3 entry. Second the forty (40) part tells us that this is also the *last* long file name entry for this regular 8.3 entry. The next 10 bytes spell out the first part of the long file name. In this case they read:
 
-```
+```asm
 b 00 i 00 n 00 00 00 FF FF
 ```
 
@@ -438,7 +438,7 @@ The Boot Sector is always placed at logical sector number zero. You can either r
 
 Here is an example of some boot sector structures in C.
 
-```
+```cpp
 typedef struct fat_extBS_32
 {
 	//extended fat32 stuff
@@ -497,19 +497,19 @@ Important pieces of information that can be extracted from the boot sector inclu
 
 **Total sectors in volume (including VBR):**
 
-```
+```rust
 total_sectors = (fat_boot->total_sectors_16 == 0)? fat_boot->total_sectors_32 : fat_boot->total_sectors_16;
 ```
 
 **FAT size in sectors:**
 
-```
+```rust
 fat_size = (fat_boot->table_size_16 == 0)? fat_boot_ext_32->table_size_16 : fat_boot->table_size_16;
 ```
 
 **The size of the root directory (unless you have FAT32, in which case the size will be 0):**
 
-```
+```rust
 root_dir_sectors = ((fat_boot->root_entry_count * 32) + (fat_boot->bytes_per_sector - 1)) / fat_boot->bytes_per_sector;
 ```
 
@@ -517,25 +517,25 @@ This calculation will round up. 32 is the size of a FAT directory in bytes.
 
 **The first data sector (that is, the first sector in which directories and files may be stored):**
 
-```
+```rust
 first_data_sector = fat_boot->reserved_sector_count + (fat_boot->table_count * fat_size) + root_dir_sectors;
 ```
 
 **The first sector in the File Allocation Table:**
 
-```
+```rust
 first_fat_sector = fat_boot->reserved_sector_count;
 ```
 
 **The total number of data sectors:**
 
-```
+```rust
 data_sectors = total_sectors - (fat_boot->reserved_sector_count + (fat_boot->table_count * fat_size) + root_dir_sectors);
 ```
 
 **The total number of clusters:**
 
-```
+```rust
 total_clusters = data_sectors / fat_boot->sectors_per_cluster;
 ```
 
@@ -543,7 +543,7 @@ This rounds down.
 
 **The FAT type of this file system:**
 
-```
+```cpp
 if (sectorsize == 0) 
 {
    fat_type = ExFAT;
@@ -572,13 +572,13 @@ first_root_dir_sector = first_data_sector - root_dir_sectors;
 
 In FAT32 and exFAT, root directory appears in data area on given cluster and can be a cluster chain. In exFAT it cannot be encoded as extent and will always be present in the FAT.
 
-```
+```rust
 root_cluster_32 = extBS_32->root_cluster;
 ```
 
 For each given cluster number we can calculate the first sector of it (relative to the partition's offset):
 
-```
+```rust
 first_sector_of_cluster = ((cluster - 2) * fat_boot->sectors_per_cluster) + first_data_sector;
 ```
 

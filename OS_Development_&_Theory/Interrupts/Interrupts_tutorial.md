@@ -36,7 +36,7 @@ When an interrupt is fired, the CPU uses the vector as an index into the IDT. Th
 
 This is the structure of a single (32-bit) IDT entry:
 
-```
+```cpp
 typedef struct {
 	uint16_t    isr_low;      // The lower 16 bits of the ISR's address
 	uint16_t    kernel_cs;    // The GDT segment selector that the CPU will load into CS before calling the ISR
@@ -48,7 +48,7 @@ typedef struct {
 
 and this is the structure of a single (64-bit) IDT entry:
 
-```
+```cpp
 typedef struct {
 	uint16_t    isr_low;      // The lower 16 bits of the ISR's address
 	uint16_t    kernel_cs;    // The GDT segment selector that the CPU will load into CS before calling the ISR
@@ -64,14 +64,14 @@ typedef struct {
 
 To create an IDT, simply create a 256-entry array of descriptors:
 
-```
+```cpp
 __attribute__((aligned(0x10))) 
 static idt_entry_t idt[256]; // Create an array of IDT entries; aligned for performance
 ```
 
 You will also need a special IDTR structure, which looks like:
 
-```
+```makefile
 typedef struct {
 	uint16_t	limit;
 	uint32_t	base;
@@ -80,7 +80,7 @@ typedef struct {
 
 for a 32-bit IDT, or like:
 
-```
+```makefile
 typedef struct {
 	uint16_t	limit;
 	uint64_t	base;
@@ -91,7 +91,7 @@ for a 64-bit IDT.
 
 Don't forget to define an IDTR:
 
-```
+```cpp
 static idtr_t idtr;
 ```
 
@@ -99,7 +99,7 @@ static idtr_t idtr;
 
 In a C source file, define a general exception handler:
 
-```
+```cpp
 __attribute__((noreturn))
 void exception_handler(void);
 void exception_handler() {
@@ -111,7 +111,7 @@ This will act as your main exception handler. When you receive a CPU exception, 
 
 Now, in an assembly file (**nasm** **assembler** specifically), define these two macros:
 
-```
+```asm
 %macro isr_err_stub 1
 isr_stub_%+%1:
     call exception_handler
@@ -127,7 +127,7 @@ isr_stub_%+%1:
 
 Then, use these macros to define your 32 exception handlers:
 
-```
+```cpp
 extern exception_handler
 isr_no_err_stub 0
 isr_no_err_stub 1
@@ -167,7 +167,7 @@ Finally, in assembly, define a "stub table". (This is used to prevent excessive 
 
 Using NASM macros:
 
-```
+```python
 global isr_stub_table
 isr_stub_table:
 %assign i 0 
@@ -188,7 +188,7 @@ We need to
 
 To define the entries, it is appropriate to make use of a helper function. That helper function would look like:
 
-```
+```rust
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags);
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
     idt_entry_t* descriptor = &idt[vector];
@@ -203,7 +203,7 @@ void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
 
 for a 32-bit IDT, or like:
 
-```
+```rust
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags);
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
     idt_entry_t* descriptor = &idt[vector];
@@ -222,7 +222,7 @@ for a 64-bit IDT.
 
 Finally, to set the entries at last, this is what the function would look like:
 
-```
+```cpp
 static bool vectors[IDT_MAX_DESCRIPTORS];
 
 extern void* isr_stub_table[];

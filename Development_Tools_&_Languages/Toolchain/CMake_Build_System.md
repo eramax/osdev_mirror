@@ -97,7 +97,7 @@ If you have dependencies you need to resolve, CMake can handle that too. The `FI
 
 You can emit messages back to the console using the `MESSAGE()` command. Note that this is only run at CMake time. You can use this command for debugging your CMake project. Alternately, if you supply `STATUS` as the first parameter to this command, it will print out a specialized status message for you.
 
-```
+```markdown
 # So CMake can tell whether or not it can process this file
 CMAKE_MINIMUM_REQUIRED(VERSION 2.8.0)
 
@@ -115,7 +115,7 @@ ADD_EXECUTABLE(foo ${C_SRCS})
 
 This is enough for a small project to generate an executable. Creating the associated Makefile and starting the build is simple:
 
-```
+```bash
 $ cd project/
 $ mkdir build
 $ cd build/
@@ -149,7 +149,7 @@ Alternately, you can leverage the `INCLUDE()` command to directly insert CMake c
 
 Unless you intend to use somebody else's kernel and write your operating system completely from portable code, it is very likely that you will need an assembler. For the kinds of projects that CMake was designed for, this rarely comes up; as an operating system designer, such support is probably critical to your project. Fortunately, some work has been done to address this issue and in most cases you can get away with not only detecting an assembler, but even specifying the syntax it uses. By using the `ENABLE_LANGUAGE()` command it is possible to turn on support for assembly:
 
-```
+```markdown
 # We want an AT&T Syntax Assembler
 ENABLE_LANGUAGE(ASM-ATT)
 
@@ -189,7 +189,7 @@ So far, so good. We can approach this by writing a function in order to handle l
 
 However, there is a slight problem: we need a way to report our findings to the caller. Remember that variables defined in functions go out of scope as soon as the function ends. We could use a macro here at the risk of polluting the namespace but it would be much better if we could export variables to the parent scope. Fortunately, the `SET()` command accepts `PARENT_SCOPE` as an optional parameter. When this is used, it means that the variable being set should become part of the parent's environment. Let's write a small build profile function now:
 
-```
+```cpp
 FUNCTION(LOAD_PROFILE ISA PLATFORM)
   # Obtain sources for the ISA
   FILE(GLOB ISA_SRCS "${ISA}/*.c" "${ISA}/*.s")
@@ -213,7 +213,7 @@ ENDFUNCTION(LOAD_PROFILE)
 
 Now, all we have to do is call `LOAD_PROFILE()` with the provided parameters, and we should be able to set up our build environment in a sane manner:
 
-```
+```markdown
 FILE(GLOB GENERIC_SRCS "*.c")
 
 # We could also use CMakeCache variables here!
@@ -232,7 +232,7 @@ SET_TARGET_PROPERTIES(kernel PROPERTIES LINK_FLAGS
 Here, we make a reasonable attempt to control the build order, but the truth is, we don't really know exactly what that order should be; it might
 be dependent on the platform. For instance, for i386/pc, we might want a multiboot header, which must come within the first 8K of the kernel image. In that case, we must somehow control the ordering. We could have a place `FIRST_SRCS()` variable present in the platform flags, then use the following loop to extract it from the list:
 
-```
+```markdown
 FOREACH(I ${FIRST_SRCS})
   # Assume path is relative to src/kernel
   LIST(APPEND TMP_FIRST_SRCS "${CMAKE_CURRENT_LIST_DIR}/${I}"

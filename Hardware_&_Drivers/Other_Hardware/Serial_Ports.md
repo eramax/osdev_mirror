@@ -321,7 +321,7 @@ Once you can send and receive bytes with confidence, you probably want to connec
 
 ### Initialization
 
-```
+```cpp
 #define PORT 0x3f8          // COM1
 
 static int init_serial() {
@@ -351,7 +351,7 @@ Notice that the initialization code above writes to [PORT + 1] twice with differ
 
 ### Receiving data
 
-```
+```cpp
 int serial_received() {
    return inb(PORT + 5) & 1;
 }
@@ -365,7 +365,7 @@ char read_serial() {
 
 ### Sending data
 
-```
+```cpp
 int is_transmit_empty() {
    return inb(PORT + 5) & 0x20;
 }

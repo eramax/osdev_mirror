@@ -15,19 +15,19 @@ A special case of waiting is sleeping, which is when a process is set inactive f
 
 A commonly used data structure for tracking sleeping processes is the delta queue, an ordered list of sleeping processes in which each process has a counter which is offset relative to last process in the list before it; for example, if process A is sleeping for 3 ticks, process B for 5 ticks, process C for 5 ticks, and process D for 8 ticks, then the list would be
 
-```
+```json
 {A, 3} -> {B, 2} -> {C, 0} -> {D, 3}
 ```
 
 At each clock tick, the counter for the topmost process is decremented, like so:
 
-```
+```json
 {A, 2} -> {B, 2} -> {C, 0} -> {D, 3}
 ```
 
 If at this point process E is added which is to wait 6 ticks, then it would be inserted before D, and both E and D would be updated appropriately:
 
-```
+```json
 {A, 2} -> {B, 2} -> {C, 0} -> {E, 2} -> {D, 1}
 ```
 

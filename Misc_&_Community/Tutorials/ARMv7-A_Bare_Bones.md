@@ -66,7 +66,7 @@ least [GAS](../../Uncategorized/GAS.md "GAS"), [GCC](../../Development_Tools_&_L
 
 \_start.arm:
 
-```
+```asm
 .global _start
 _start:
     ldr sp, =STACK_TOP
@@ -78,7 +78,7 @@ _start:
 
 start.c:
 
-```
+```cpp
 #include <stdint.h>
 #define UART0_BASE 0x1c090000
 
@@ -89,7 +89,7 @@ void start() {
 
 linker.ld:
 
-```
+```cpp
 ENTRY(_start)
 
 SECTIONS {

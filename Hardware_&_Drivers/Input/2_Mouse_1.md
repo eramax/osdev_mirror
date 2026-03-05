@@ -80,7 +80,7 @@ Each X and Y axis value is relative. The mouse device does not track its locatio
 
 Also, if you simply read the X- or Y-Axis Movement Value fields you will get an 8-bit unsigned value. Which, if used as unsigned will yield incorrect behavior. If you convert it into a signed 8-bit value you will get behavior that is similar to correct, but strange artifacts will appear when the mouse is moved fast. The correct way to produce a 9-bit or greater signed value is as follows:
 
-```
+```makefile
 	state = first_byte
 	d = second_byte
 	rel_x = d - ((state << 4) & 0x100)
@@ -94,7 +94,7 @@ The pseudo code above will cause *((state << 4) & 0x100)* to equal *0x100* only 
 
 To set the sample rate for example, which is a command with a data byte, one would need to do:
 
-```
+```cpp
 outb(0xD4, 0x64);                    // tell the controller to address the mouse
 outb(0xF3, 0x60);                    // write the mouse command code to the controller's data port
 while(!(inb(0x64) & 1) asm("pause"); // wait until we can read
@@ -117,7 +117,7 @@ compatibility mode described above.
 
 To enable the Intellimouse Z-axis extension, you have to set some magic into the sample rate:
 
-```
+```erlang
 set_mouse_rate(200);  // see the example above
 set_mouse_rate(100);
 set_mouse_rate(80);
@@ -140,7 +140,7 @@ The Z-axis Movement Value is in "2's complement" format. Valid values are -8 to 
 
 To enable the 4th and 5th buttons, first you have to try to enable Z-axis, and you can only follow with this if the identification returned *3*.
 
-```
+```erlang
 if(mouseid == 3) {
   set_mouse_rate(200);
   set_mouse_rate(200);
@@ -165,7 +165,7 @@ Here the X-Axis Movement Value is stored only on the low 4 bits and the last byt
 
 Normally bochs does only emulate generic PS/2 mouse. To make bochs to handle Z-axis, you should set the proper mouse type in your bochrc file:
 
-```
+```makefile
 mouse: type=imps2, enabled=1
 ```
 

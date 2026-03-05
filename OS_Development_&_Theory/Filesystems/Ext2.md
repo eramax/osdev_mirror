@@ -247,7 +247,7 @@ Inodes have a fixed size of either 128 for version 0 Ext2 file systems, or as di
 
 From an inode address (remember that they start at 1), we can determine which group the inode is in, by using the formula:
 
-```
+```asm
   block group = (inode – 1) / INODES_PER_GROUP
 ```
 
@@ -257,7 +257,7 @@ where INODES\_PER\_GROUP is a field in the Superblock
 
 Once we know which group an inode resides in, we can look up the actual inode by first retrieving that block group's inode table's starting address (see [Block Group Descriptor](#block-group-descriptor) above). The index of our inode in this block group's inode table can be determined by using the formula:
 
-```
+```sql
   index = (inode – 1) % INODES_PER_GROUP
 ```
 

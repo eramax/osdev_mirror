@@ -47,7 +47,7 @@ You sent your code pointer (EIP) to some uninitialized memory area. This means y
 
 The CPU didn't manage to invoke an exception handler and would normally [triple fault](../../OS_Development_&_Theory/Interrupts/Triple_Fault.md "Triple Fault"). This is probably due to a bad [IDT](../../OS_Development_&_Theory/Interrupts/Interrupt_Descriptor_Table.md "Interrupt Descriptor Table") register content, or a bad IDT descriptor. Sometimes (but less likely), it can also be due to a severe bug in your exception handler code. Check your exception works with "illegal" asm instructions like idiv 0, or
 
-```
+```asm
  push 0xf001
  pop ds                   ; 0xf001 is no valid segment,
  mov ax, ~[ds:0x12345678] ; let's see if we get the GPF
@@ -101,7 +101,7 @@ Bochs' timer is not real time
 
 Adding
 
-```
+```makefile
 clock: sync=realtime, time0=local
 ```
 
@@ -112,7 +112,7 @@ CPU is always Intel/AMD
 
 Newer versions of Bochs allow you to specify the vendor string in the CPU tag:
 
-```
+```makefile
 cpu: vendor_string="test        "
 # must be a twelve-character ASCII string!
 ```
@@ -121,14 +121,14 @@ cpu: vendor_string="test        "
 
 To use Bochs to boot your custom kernel, search for the "floppya" and "boot" lines in the bochsrc configuration file. The following configuration allows you to use, and boot from, the "real" floppy drive of your computer:
 
-```
+```makefile
 floppya: 1_44=/dev/fd0, status=inserted
 boot: floppy
 ```
 
 For Windows users, that should read:
 
-```
+```makefile
 floppya: 1_44=a:, status=inserted
 boot: floppy
 ```
@@ -143,13 +143,13 @@ Bochs has several features that eases debugging. Many of them must be enabled vi
 
 Bochs has a command-line internal debugger, and a graphical interface on top of it. You must compile Bochs with the configuration option and then edit your bochsrc file in order to enable the GUI debugger. I use this line in my bochsrc file to enable graphical debugging in X:
 
-```
+```makefile
  display_library: x, options="gui_debug"
 ```
 
 In a Windows environment, add this line to your bochsrc.bxrc
 
-```
+```makefile
  display_library: win32, options="gui_debug"
 ```
 
@@ -159,7 +159,7 @@ It seems that on Windows, the "option" flag (what the above line used to read) w
 
 Some useful macros when Bochs is compiled with the I/O debug ports enabled (port\_e9\_hack: enabled=1 if Bochs 2.4 or newer, configure --port-e9-hack if not):
 
-```
+```cpp
  //outputs a character to the debug console
  #define BochsConsolePrintChar(c) outportb(0xe9, c)
  //stops simulation and breaks into the debug console
@@ -172,7 +172,7 @@ When you're using Bochs with the [internal debugger](http://bochs.sourceforge.ne
 
 You should put the following line in your Bochs configuration file to have it listen to magic breakpoints:
 
-```
+```makefile
 magic_break: enabled=1
 ```
 
@@ -182,7 +182,7 @@ On older versions, enabling the debugger alone doesn't compile in magic breakpoi
 
 When using the internal debugger, you may use the following command to switch CPUs:
 
-```
+```bash
  set $cpu = <n>
 ```
 

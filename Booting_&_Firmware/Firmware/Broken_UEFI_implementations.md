@@ -25,7 +25,7 @@ This page serves as a repository of information about any aspect of the system f
 
 UEFI boot from CD is controlled using [El Torito](../../Uncategorized/El_Torito.md "El Torito") boot records in the CD headers. Some machines get this wrong. In particular, one common set of known issues stem from early CSM packages which don't correctly interpret multiple El Torito boot catalog entries. The most common failure is the CSM's parser not recognizing the 0xEF platform ID, and instead of interpreting "I don't know this platform ID" correctly as "This is not for my platform" when there are multiple boot entries, some versions present you with a menu:
 
-```
+```sql
 1.
 2.
 Select CD-ROM boot type:
@@ -65,7 +65,7 @@ This particular firmware says it's version 1 but that the data is invalid; this 
 
 The Lenovo ThinkCentre M92p once shipped with a firmware which would only let you select boot entries where the Boot#### variable label was "Microsoft Windows" or "Red Hat Enterprise Linux". This may have been fixed in firmware version 9SKT61A/9SJT61A , which says:
 
-```
+```yaml
 CHANGES for 9SKT61A/9SJT61A
 - Fixes some Linux secure boot issues.
 - Updates Microcode M12306A9 to V17.
@@ -73,7 +73,7 @@ CHANGES for 9SKT61A/9SJT61A
 
 Also the changelog says:
 
-```
+```yaml
 CHANGES for 9SKT51A/9SJT51A
 - Fixes the issue of installing Redhat 6.3.
 - Fixes the issue that sometimes the display cannot be full screen in text mode.

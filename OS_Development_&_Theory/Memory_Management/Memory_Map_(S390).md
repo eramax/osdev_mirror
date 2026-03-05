@@ -7,7 +7,7 @@ The memory map on the S390 is very simple, the first 1024 (or 8192, if on z/Arch
 
 ## Detecting memory
 
-```
+```cpp
 /* We are going to read in pairs of 1MiB and when we hit the memory limit we
  * will instantly catch the program exception and stop counting, then it's just
  * a matter of returning what we could count :) */
@@ -35,7 +35,7 @@ size_t s390_get_memsize(
 
 Now there needs to be a function to "catch" the exceptions recognized by the processor:
 
-```
+```cpp
 /* Check if an address is valid - this only catches program exceptions to
  * determine if it's valid or not */
 int s390_address_is_valid(
@@ -79,7 +79,7 @@ end:
 
 Some C compilers are known to crash or even ABEND during compilation if addresses of labels are taken via the && operator, alternatively using direct high-level assembler syntax:
 
-```
+```markdown
 * HwCheckAddress
 * IN:
 *    pointer to address to probe

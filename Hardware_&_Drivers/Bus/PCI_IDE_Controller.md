@@ -94,14 +94,14 @@ If either IDE channel is in PCI native mode, you must also read the interrupt li
 
 To initialise the IDE driver, we call ide\_initialise:
 
-```
+```cpp
 void ide_initialize(unsigned int BAR0, unsigned int BAR1, unsigned int BAR2, unsigned int BAR3,
 unsigned int BAR4) {
 ```
 
 If you only want to support the parallel IDE, you can use these parameters:
 
-```
+```erlang
 ide_initialize(0x1F0, 0x3F6, 0x170, 0x376, 0x000);
 ```
 
@@ -112,7 +112,7 @@ We will return to ide\_initialize, which searches for drives connected to the ID
 
 The Command/Status Port returns a bit mask referring to the status of a channel when read.
 
-```
+```cpp
 #define ATA_SR_BSY     0x80    // Busy
 #define ATA_SR_DRDY    0x40    // Drive ready
 #define ATA_SR_DF      0x20    // Drive write fault
@@ -127,7 +127,7 @@ The Command/Status Port returns a bit mask referring to the status of a channel 
 
 The Features/Error Port, which returns the most recent error upon read, has these possible bit masks
 
-```
+```cpp
 #define ATA_ER_BBK      0x80    // Bad block
 #define ATA_ER_UNC      0x40    // Uncorrectable data
 #define ATA_ER_MC       0x20    // Media changed
@@ -240,7 +240,7 @@ We can now say that each channel has 13 registers. For the primary channel, we u
 
 The map above is the same with the secondary channel, but it uses BAR2 and BAR3 instead of BAR0 and BAR1.
 
-```
+```cpp
 // Channels:
 #define      ATA_PRIMARY      0x00
 #define      ATA_SECONDARY    0x01
@@ -261,7 +261,7 @@ We have defined everything needed by the driver, now lets move to an important p
 
 So we can make this global structure:
 
-```
+```cpp
 struct IDEChannelRegisters {
    unsigned short base;  // I/O Base.
    unsigned short ctrl;  // Control Base
@@ -272,7 +272,7 @@ struct IDEChannelRegisters {
 
 We also need a buffer to read the identification space into, we need a variable that indicates if an irq is invoked or not, and finally we need an array of 6 words [12 bytes] for ATAPI Drives:
 
-```
+```cpp
 unsigned char ide_buf[2048] = {0};
 volatile unsigned static char ide_irq_invoked = 0;
 unsigned static char atapi_packet[12] = {0xA8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -280,7 +280,7 @@ unsigned static char atapi_packet[12] = {0xA8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 We said the the IDE can contain up to 4 drives:
 
-```
+```cpp
 struct ide_device {
    unsigned char  Reserved;    // 0 (Empty) or 1 (This Drive really exists).
    unsigned char  Channel;     // 0 (Primary Channel) or 1 (Secondary Channel).
@@ -296,7 +296,7 @@ struct ide_device {
 
 When we read a register in a channel, like STATUS Register, it is easy to execute:
 
-```
+```cpp
 ide_read(channel, ATA_REG_STATUS);
 
 unsigned char ide_read(unsigned char channel, unsigned char reg) {
@@ -319,7 +319,7 @@ unsigned char ide_read(unsigned char channel, unsigned char reg) {
 
 We also need a function for writing to registers:
 
-```
+```cpp
 void ide_write(unsigned char channel, unsigned char reg, unsigned char data) {
    if (reg > 0x07 && reg < 0x0C)
       ide_write(channel, ATA_REG_CONTROL, 0x80 | channels[channel].nIEN);
@@ -338,7 +338,7 @@ void ide_write(unsigned char channel, unsigned char reg, unsigned char data) {
 
 To read the identification space, we should read the Data Register as a double word 128 times. We can then copy them to our buffer.
 
-```
+```cpp
 void ide_read_buffer(unsigned char channel, unsigned char reg, unsigned int buffer,
                      unsigned int quads) {
    /* WARNING: This code contains a serious bug. The inline assembly trashes ES and
@@ -366,7 +366,7 @@ When we send a command, we should wait for 400 nanosecond, then read the Status 
 
 After many commands, if the Device Fault bit is set, there is a failure; if DRQ is not set, there is an error. If the ERR bit is set, there is an error which is described in Error port.
 
-```
+```cpp
 unsigned char ide_polling(unsigned char channel, unsigned int advanced_check) {
 
    // (I) Delay 400 nanosecond for BSY to be set:
@@ -407,7 +407,7 @@ unsigned char ide_polling(unsigned char channel, unsigned int advanced_check) {
 
 If there is an error, we have a function which prints errors on screen:
 
-```
+```cpp
 unsigned char ide_print_error(unsigned int drive, unsigned char err) {
    if (err == 0)
       return err;
@@ -437,7 +437,7 @@ unsigned char ide_print_error(unsigned int drive, unsigned char err) {
 
 Now let's return to the initialization function:
 
-```
+```cpp
 void ide_initialize(unsigned int BAR0, unsigned int BAR1, unsigned int BAR2, unsigned int BAR3,
 unsigned int BAR4) {
 
@@ -454,7 +454,7 @@ unsigned int BAR4) {
 
 Then we should disable IRQs in both channels by setting bit 1 (nIEN) in the Control port:
 
-```
+```erlang
    // 2- Disable IRQs:
    ide_write(ATA_PRIMARY  , ATA_REG_CONTROL, 2);
    ide_write(ATA_SECONDARY, ATA_REG_CONTROL, 2);
@@ -464,7 +464,7 @@ Now we need to check for drives which could be connected to each channel. We wil
 
 Notice that if bit 4 in HDDEVSEL is set to 1, we are selecting the slave drive, if set to 0, we are selecting the master drive.
 
-```
+```cpp
    // 3- Detect ATA-ATAPI Devices:
    for (i = 0; i < 2; i++)
       for (j = 0; j < 2; j++) {
@@ -558,7 +558,7 @@ There is 3 ways of addressing a sector:
 
 So we can conclude an algorithm to determine which type of Addressing we are going to use:
 
-```
+```cpp
 if (No LBA support)
    Use CHS.
 else if (the LBA Sector Address > 0x0FFFFFFF)
@@ -575,7 +575,7 @@ We are going to use PIO as it is less complex.
 
 We can conclude also this table:
 
-```
+```markdown
    /* ATA/ATAPI Read/Write Modes:
     * ++++++++++++++++++++++++++++++++
     *  Addressing Modes:
@@ -632,7 +632,7 @@ Also notice that if bit 6 of this register is set, we are going to use LBA, if n
 
 Lets go into the code:
 
-```
+```cpp
 unsigned char ide_ata_access(unsigned char direction, unsigned char drive, unsigned int lba, 
                              unsigned char numsects, unsigned short selector, unsigned int edi) {
 ```
@@ -645,7 +645,7 @@ This function reads/writes sectors from ATA-Drive. If direction is 0 we are read
 * selector is the segment selector to read from, or write to.
 * edi is the offset in that segment. (the memory address for the data buffer)
 
-```
+```cpp
    unsigned char lba_mode /* 0: CHS, 1:LBA28, 2: LBA48 */, dma /* 0: No DMA, 1: DMA */, cmd;
    unsigned char lba_io[6];
    unsigned int  channel      = ide_devices[drive].Channel; // Read the Channel.
@@ -658,13 +658,13 @@ This function reads/writes sectors from ATA-Drive. If direction is 0 we are read
 
 We don't need IRQs, so we should disable it to prevent problems from happening. We said before that if bit 1 of the Control Register (which is called nIEN bit), is set, no IRQs will be invoked from any drives on this channel, either master or slave.
 
-```
+```erlang
 ide_write(channel, ATA_REG_CONTROL, channels[channel].nIEN = (ide_irq_invoked = 0x0) + 0x02);
 ```
 
 Now lets read the parameters:
 
-```
+```cpp
    // (I) Select one from LBA28, LBA48 or CHS;
    if (lba >= 0x10000000) { // Sure Drive should support LBA in this case, or you are
                             // giving a wrong LBA.
@@ -704,14 +704,14 @@ Now lets read the parameters:
 
 Now we are going to choose the way of reading the buffer [PIO or DMA]:
 
-```
+```cpp
    // (II) See if drive supports DMA or not;
    dma = 0; // We don't support DMA
 ```
 
 Lets poll the Status port while the channel is busy:
 
-```
+```cpp
    // (III) Wait if the drive is busy;
    while (ide_read(channel, ATA_REG_STATUS) & ATA_SR_BSY){   
    
@@ -728,7 +728,7 @@ The HDDDEVSEL register now looks like this:
 
 Lets write all these information to the register, while the obsolete bits are set (0xA0):
 
-```
+```cpp
    // (IV) Select Drive from the controller;
    if (lba_mode == 0)
       ide_write(channel, ATA_REG_HDDEVSEL, 0xA0 | (slavebit << 4) | head); // Drive & CHS.
@@ -738,7 +738,7 @@ Lets write all these information to the register, while the obsolete bits are se
 
 Let's write the parameters to registers:
 
-```
+```erlang
    // (V) Write Parameters;
    if (lba_mode == 2) {
       ide_write(channel, ATA_REG_SECCOUNT1,   0);
@@ -756,7 +756,7 @@ If you are using LBA48 and want to write to the LBA0 and LBA3 registers, you sho
 
 Now, we have a great set of commands described in ATA/ATAPI-8 Specification, we should choose the suitable command to execute:
 
-```
+```cpp
    // (VI) Select the command and send it;
    // Routine that is followed:
    // If ( DMA & LBA48)   DO_DMA_EXT;
@@ -769,7 +769,7 @@ Now, we have a great set of commands described in ATA/ATAPI-8 Specification, we 
 
 There isn't a command for doing CHS with DMA.
 
-```
+```cpp
    if (lba_mode == 0 && dma == 0 && direction == 0) cmd = ATA_CMD_READ_PIO;
    if (lba_mode == 1 && dma == 0 && direction == 0) cmd = ATA_CMD_READ_PIO;   
    if (lba_mode == 2 && dma == 0 && direction == 0) cmd = ATA_CMD_READ_PIO_EXT;   
@@ -791,7 +791,7 @@ After sending the command, we should poll, then we read/write a sector, then we 
 
 Notice that after writing, we should execute the CACHE FLUSH command, and we should poll after it, but without checking for errors.
 
-```
+```cpp
    if (dma)
       if (direction == 0);
          // DMA Read.
@@ -836,7 +836,7 @@ An ATAPI drive is different from an ATA drive, as it uses the SCSI command set i
 
 Notice also that ATAPI drives always use IRQs and you can't disable them. We should create a function that waits for an IRQ:
 
-```
+```cpp
 void ide_wait_irq() {
    while (!ide_irq_invoked)
       ;
@@ -846,7 +846,7 @@ void ide_wait_irq() {
 
 When an IRQ happens, the following function should be executed by ISR:
 
-```
+```cpp
 void ide_irq() {
    ide_irq_invoked = 1;
 }
@@ -854,7 +854,7 @@ void ide_irq() {
 
 ide\_wait\_irq will go into a while loop, which waits for the variable ide\_irq\_invoked to be set, then clears it.
 
-```
+```cpp
 unsigned char ide_atapi_read(unsigned char drive, unsigned int lba, unsigned char numsects,
           unsigned short selector, unsigned int edi) {
 ```
@@ -867,7 +867,7 @@ unsigned char ide_atapi_read(unsigned char drive, unsigned int lba, unsigned cha
 
 Let's read the parameters of the drive:
 
-```
+```cpp
    unsigned int   channel  = ide_devices[drive].Channel;
    unsigned int   slavebit = ide_devices[drive].Drive;
    unsigned int   bus      = channels[channel].Base;
@@ -878,14 +878,14 @@ Let's read the parameters of the drive:
 
 We need IRQs:
 
-```
+```cpp
    // Enable IRQs:
    ide_write(channel, ATA_REG_CONTROL, channels[channel].nIEN = ide_irq_invoked = 0x0);
 ```
 
 Let's setup the SCSI Packet, which is 6 words (12 bytes) long:
 
-```
+```cpp
    // (I): Setup SCSI Packet:
    // ------------------------------------------------------------------
    atapi_packet[ 0] = ATAPI_CMD_READ;
@@ -904,7 +904,7 @@ Let's setup the SCSI Packet, which is 6 words (12 bytes) long:
 
 Now we should select the drive:
 
-```
+```cpp
    // (II): Select the drive:
    // ------------------------------------------------------------------
    ide_write(channel, ATA_REG_HDDEVSEL, slavebit << 4);
@@ -912,14 +912,14 @@ Now we should select the drive:
 
 400 nanoseconds delay after this select is a good idea:
 
-```
+```cpp
    // (III): Delay 400 nanoseconds for select to complete:
    // ------------------------------------------------------------------
    for(int i = 0; i < 4; i++)
        ide_read(channel, ATA_REG_ALTSTATUS); // Reading the Alternate Status port wastes 100ns.
 ```
 
-```
+```cpp
    // (IV): Inform the Controller that we use PIO mode:
    // ------------------------------------------------------------------
    ide_write(channel, ATA_REG_FEATURES, 0);         // PIO mode.
@@ -927,7 +927,7 @@ Now we should select the drive:
 
 Tell the controller the size of the buffer
 
-```
+```cpp
    // (V): Tell the Controller the size of buffer:
    // ------------------------------------------------------------------
    ide_write(channel, ATA_REG_LBA1, (words * 2) & 0xFF);   // Lower Byte of Sector Size.
@@ -936,7 +936,7 @@ Tell the controller the size of the buffer
 
 Now that we want to send the packet, we should first send the command "Packet":
 
-```
+```cpp
    // (VI): Send the Packet Command:
    // ------------------------------------------------------------------
    ide_write(channel, ATA_REG_COMMAND, ATA_CMD_PACKET);      // Send the Command.
@@ -952,7 +952,7 @@ Now that we want to send the packet, we should first send the command "Packet":
 
 Here we cannot poll. We should wait for an IRQ, then read the sectors. These two operations should be repeated for each sector.
 
-```
+```cpp
    // (IX): Receiving Data:
    // ------------------------------------------------------------------
    for (i = 0; i < numsects; i++) {
@@ -969,7 +969,7 @@ Here we cannot poll. We should wait for an IRQ, then read the sectors. These two
 
 Now we should wait for an IRQ and poll until the Busy and DRQ bits are clear:
 
-```
+```cpp
    // (X): Waiting for an IRQ:
    // ------------------------------------------------------------------
    ide_wait_irq();
@@ -985,7 +985,7 @@ Now we should wait for an IRQ and poll until the Busy and DRQ bits are clear:
 
 ## Reading from an ATA/ATAPI Drive
 
-```
+```cpp
 void ide_read_sectors(unsigned char drive, unsigned char numsects, unsigned int lba,
                       unsigned short es, unsigned int edi) {
 
@@ -1015,7 +1015,7 @@ void ide_read_sectors(unsigned char drive, unsigned char numsects, unsigned int 
 
 ## Writing to an ATA drive
 
-```
+```cpp
 void ide_write_sectors(unsigned char drive, unsigned char numsects, unsigned int lba,
                        unsigned short es, unsigned int edi) {
 
@@ -1042,7 +1042,7 @@ void ide_write_sectors(unsigned char drive, unsigned char numsects, unsigned int
 
 ## Ejecting an ATAPI Drive
 
-```
+```cpp
 void ide_atapi_eject(unsigned char drive) {
    unsigned int   channel      = ide_devices[drive].Channel;
    unsigned int   slavebit      = ide_devices[drive].Drive;

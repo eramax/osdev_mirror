@@ -52,7 +52,7 @@ I used console video memory as an example here, as practically every OS develope
 
 For example, without double buffering consider a simple game rendering like the following:
 
-```
+```cpp
 void run()
 {
     while(running)
@@ -74,7 +74,7 @@ Now imagine if each of those functions drew directly to the frame buffer. The vi
 
 Now imagine if each of these functions drew to a secondary buffer the size of the frame buffer. Each time you modify a pixel it won't be writing directly to the video card. Instead, after `draw_characters()` you would call:
 
-```
+```erlang
 memcpy(framebuffer, backbuffer, width * height * bytesperpixel);
 ```
 
@@ -125,7 +125,7 @@ To aid in synchronizing, virtually all video cards since the first home computer
 
 An example of vertical synchronization is as follows:
 
-```
+```cpp
 /* handle VBLANK, called by the interrupt handler */
 void vga_handleVBlank()
 {
@@ -178,7 +178,7 @@ Articles with all theory are boring, so here are some examples of how to use dou
 
 #### Buffer creation
 
-```
+```cpp
 /* Supposing the display is 800x600 with 32 bpp (meaning 32/8 = 4 bytes per pixel). */
 uint8_t *BackBuffer = ((uint8_t *) (malloc(800 * 600 * 4)));
 ```
@@ -189,7 +189,7 @@ If 3,66MB does not seem like much then if you imagine a video playing program th
 
 #### Double buffering
 
-```
+```cpp
 uint8_t * VidMem;
 uint8_t * BackBuffer;
 

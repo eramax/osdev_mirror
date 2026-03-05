@@ -40,7 +40,7 @@ some code for our kernel
 
 ### build.zig
 
-```
+```rust
 const std = @import("std");
 
 pub fn build(b: *std.Build) !void {
@@ -94,7 +94,7 @@ pub fn build(b: *std.Build) !void {
 
 ### src/main.zig
 
-```
+```cpp
 const console = @import("console.zig");
 
 const MB_HEADER_MAGIC = 0x1BADB002;
@@ -158,7 +158,7 @@ noinline fn kmain() callconv(.c) noreturn {
 
 ### src/console.zig
 
-```
+```javascript
 const std = @import("std");
 const console = @import("console.zig");
 
@@ -317,7 +317,7 @@ pub fn print(comptime fmt: []const u8, args: anytype) void {
 
 ### src/linker.ld
 
-```
+```cpp
 /* The bootloader will look at kernel and start execution at the symbol
    designated as the entry point. */
 ENTRY(_start)
@@ -374,7 +374,7 @@ SECTIONS {
 Now that our kernel code is done, we'll now build our kernel by running
 the command below:
 
-```
+```bash
 $ zig build
 ```
 
@@ -392,7 +392,7 @@ grub-file --is-x86-multiboot zig-out/bin/kernel.elf
 
 You can easily create a bootable CD-ROM image containing the GRUB bootloader and your kernel using the program `grub-mkrescue`. You may need to install the GRUB utility programs and the program `xorriso` (version 0.5.6 or higher). First you should create a file called `grub.cfg` containing the contents:
 
-```
+```asm
 menuentry "Zig Bare Bones" {
 	multiboot /boot/kernel.elf
 }

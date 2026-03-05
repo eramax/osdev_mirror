@@ -78,7 +78,7 @@ The process is similar to building a cross-GCC or cross-binutils, and you may re
 
 Fetch the latest version of GDB through <https://ftp.gnu.org/gnu/gdb/>. The latest version at the time of writing is 12.1:
 
-```
+```cpp
 export GDB_VERSION="12.1"
 wget https://ftp.gnu.org/gnu/gdb/gdb-${GDB_VERSION}.tar.xz
 ```
@@ -91,20 +91,20 @@ tar xvf gdb-${GDB_VERSION}.tar.xz
 
 Now move into the source directory:
 
-```
+```asm
 pushd gdb-${GDB_VERSION}/
 ```
 
 Create a build directory and move into it:
 
-```
+```asm
 mkdir build
 pushd build/
 ```
 
 Now export a few variables as with building a cross-GCC or cross-binutils:
 
-```
+```javascript
 export PREFIX="$HOME/opt/cross"
 export TARGET=riscv64-elf
 export PATH="$PREFIX/bin:$PATH"
@@ -129,25 +129,25 @@ Configuration options are mostly the same as with building cross-GCC or cross-bi
 
 Now build the source code (this can take a while):
 
-```
+```go
 make -j$(nproc)
 ```
 
 And install:
 
-```
+```go
 make -C gdb install
 ```
 
 If you wish to keep the source tree available for conveniently re-building GDB in the future (e.g. with a different set of options), clean up the build files now:
 
-```
+```go
 make clean
 ```
 
 Move one level up to the project root:
 
-```
+```asm
 popd
 ```
 
@@ -159,13 +159,13 @@ rm -rf build/
 
 Move up one more level:
 
-```
+```asm
 popd
 ```
 
 Double check our cross-debugger is properly installed:
 
-```
+```matlab
 which -- $TARGET-gdb || echo $TARGET-gdb is not in the PATH
 ```
 
@@ -178,7 +178,7 @@ rm gdb-${GDB_VERSION}.tar.xz
 
 If `$PREFIX/bin` is not in your path already, you may wish to persist it by writing it to your profile:
 
-```
+```bash
 echo "export PATH=\"\$HOME/opt/cross/bin:\$PATH\"" >> $HOME/.profile
 source $HOME/.profile
 ```
@@ -201,7 +201,7 @@ The initial project setup is based on [RISC-V from scratch](https://github.com/t
 
 Fetch the source code from the `v0.0.1` release of <https://github.com/DonaldKellett/marvelos> code-named "Meaty Skeleton", using [Git](https://git-scm.com/):
 
-```
+```cpp
 git clone --branch v0.0.1 https://github.com/DonaldKellett/marvelos.git
 ```
 
@@ -230,17 +230,17 @@ The `Makefile` makes extensive use of environment variables for conciseness and 
 
 Run `make $TARGET` with `TARGET` set to your desired target to execute the specified target. For example, to build the kernel image and run it in QEMU:
 
-```
+```go
 make run
 ```
 
 Additionally, the default target is `all` if not specified:
 
-```
+```go
 make
 ```
 
-```
+```markdown
 # Build
 CC=riscv64-elf-gcc
 CFLAGS=-ffreestanding -nostartfiles -nostdlib -nodefaultlibs
@@ -289,7 +289,7 @@ clean:
 
 #### src/common/common.h
 
-```
+```cpp
 #ifndef COMMON_H
 #define COMMON_H
 
@@ -301,7 +301,7 @@ void panic(const char *, ...);
 
 #### src/common/common.c
 
-```
+```cpp
 #include <stdarg.h>
 #include "common.h"
 #include "../uart/uart.h"
@@ -323,7 +323,7 @@ void panic(const char *format, ...) {
 
 #### src/syscon/syscon.h
 
-```
+```cpp
 #ifndef SYSCON_H
 #define SYSCON_H
 
@@ -339,7 +339,7 @@ void reboot(void);
 
 #### src/syscon/syscon.c
 
-```
+```cpp
 #include <stdint.h>
 #include "syscon.h"
 #include "../uart/uart.h"
@@ -357,7 +357,7 @@ void reboot(void) {
 
 #### src/uart/uart.h
 
-```
+```cpp
 #ifndef UART_H
 #define UART_H
 
@@ -378,7 +378,7 @@ void kprintf(const char *, ...);
 
 #### src/uart/uart.c
 
-```
+```cpp
 #include <stddef.h>
 #include <stdint.h>
 #include <stdarg.h>
@@ -604,7 +604,7 @@ void kprintf(const char *format, ...) {
 
 #### src/kmain.c
 
-```
+```cpp
 #include "uart/uart.h"
 #include "syscon/syscon.h"
 #include "common/common.h"

@@ -58,7 +58,7 @@ The PE format begins with a MS-DOS stub (a header plus executable code) which ma
 
 The PE header contains information that concerns the entire file rather than individual pieces that will be coming up later. The bare minimum header contains a 4-byte signature (0x00004550), the machine type/architecture of the executable code inside, a time stamp, a pointer to symbols, as well as various flags (is the file an executable, DLL, can the application handle addresses above 2GB, does the file needed be copy to the swap file if ran from a removable device, etc). Unless you're using a really stripped down statically linked PE file to save memory with a hard coded entry point and no resources, then the PE header alone isn't enough.
 
-```
+```makefile
 // 1 byte aligned
 struct PeHeader {
 	uint32_t mMagic; // PE\0\0 or 0x00004550
@@ -78,7 +78,7 @@ The optional PE header follows directly after the standard PE header. It's size 
 
 Part of the optional header is NT-specific. This include the subsystem (console, driver, or GUI application), how much stack and heap space to reserve, and the minimum required Operating System, subsystem and Windows version. You can use your own values for all of these depending on the needs of your OS.
 
-```
+```makefile
 // 1 byte aligned, 96 bytes
 struct Pe32OptionalHeader {
 	uint16_t mMagic; // 0x010b - PE32
@@ -116,7 +116,7 @@ struct Pe32OptionalHeader {
 
 The PE32+ optional header is similar but slightly different: there is no `mBaseOfData` and `mImageBase` and `mSizeOf{Stack,Heap}{Reserve,Commit}` is 64 instead of 32 bits.
 
-```
+```makefile
 // 1 byte aligned, 112 bytes
 struct Pe32PlusOptionalHeader {
 	uint16_t mMagic; // 0x020b - PE32+ (64 bit)
@@ -191,7 +191,7 @@ The Relative Virtual Base is a phrase that comes up a lot in PE documentation. T
 
 Each section has an entry in section header table.
 
-```
+```makefile
 struct IMAGE_SECTION_HEADER { // size 40 bytes
 	char[8]  mName;
 	uint32_t mVirtualSize;
@@ -217,7 +217,7 @@ Sometimes, especially in early PE files (Windows NT 3.1 era), mVirtualSize is 0.
 
 if in nasm you declare a block of code like this:
 
-```
+```asm
 segment .code
 aAsmFunction:
 ;Do whatever
@@ -239,7 +239,7 @@ Because addresses can point across section borders, relocations should be done a
 
 The export table can be found via the data directory entry with index 0. It starts with the following structure:
 
-```
+```asm
 struct PEExportsTableHeader { // size 40 bytes
 	uint32_t mExportFlags;
     uint32_t mTimeDateStamp;

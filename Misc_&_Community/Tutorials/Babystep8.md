@@ -14,7 +14,7 @@ date: "13 May 2009, at 13:27."
 
 Here is the same non-BIOS screen print AsmExample as before, but adjusted to use 32-bit registers and offsets. The 'complex' string instructions have been replaced.
 
-```
+```asm
 ;----------------------
 dochar:
     call cprint              ; print one character

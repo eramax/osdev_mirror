@@ -72,7 +72,7 @@ You also definitely wish to to read the license for the software and whether it 
 
 You extract the source code somewhere appropriate:
 
-```
+```markdown
 # Use --extract --file if you have a hard time surviving xkcd 1168.
 tar -xf libfoo-4.2.tar.xz
 ```
@@ -81,7 +81,7 @@ tar -xf libfoo-4.2.tar.xz
 
 Libraries increasingly provide pkg-config files that describe where the headers are installed and how to link against the library (and private library dependencies if statically linked). Working with pkg-config is preferable to fighting it (see below on packages rolling their own foo-config program) and it nicely supports system roots and is cross-compile aware. It's possible to compile a custom cross-pkg-config, or you can simply wrap your system one. Make a x86\_64-myos-pkg-config executable shell script and put it somewhere in your path for the duration of the cross-compilation:
 
-```
+```markdown
 #!/bin/sh
 # Fill these in appropriately:
 export PKG_CONFIG_SYSROOT_DIR=$MYOS_SYSROOT
@@ -104,7 +104,7 @@ First you wish to find the config.sub file. The GNU coding conventions usually p
 
 Secondly, you cross-build the package in this manner:
 
-```
+```markdown
 # Potentially unset CC and such here (see configure --help) to prevent local
 # tools from being mistakenly used as cross-tools. Alternatively, set them to
 # your cross-tools unconditionally. Note also the existence of CC_FOR_BUILD in

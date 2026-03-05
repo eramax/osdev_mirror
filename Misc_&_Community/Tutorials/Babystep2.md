@@ -27,7 +27,7 @@ It doesn't matter if you use 0000:7c00 or 07c0:0000, but if you use ORG you need
 
 Asm Example:
 
-```
+```asm
 ; boot.asm
    mov ax, 0x07c0
    mov ds, ax
@@ -53,7 +53,7 @@ msg   db 'Hello World', 13, 10, 0
 
 Here is the ORG version. This time, msg is accessed with segment 0. Note that you still need to tell DS what to be as it can initialize to any value.
 
-```
+```asm
 [ORG 0x7c00]
 
    xor ax, ax ; make it zero
@@ -83,7 +83,7 @@ msg   db 'Hello World', 13, 10, 0
 
 To save on writing space, the typical 'procedures' are often separated from the code using CALL/RET like the following:
 
-```
+```asm
 [ORG 0x7c00]
    xor ax, ax  ;make it zero
    mov ds, ax
@@ -115,7 +115,7 @@ done:
 
 For some inexplicable reason, loading SI **then** jumping to the procedure always bugged me. Fortunately for psychos like me NASM's macros let you pretend that you are passing a parameter (macro definitions has to go before it's being called).
 
-```
+```asm
 %macro BiosPrint 1
                 mov si, word %1
 ch_loop:lodsb
@@ -146,7 +146,7 @@ msg   db 'Hello World', 13, 10, 0
 
 And in case your code is becoming long and unreadable, you can break it up into different files, then include the files at the beginning of you main code. Like so:
 
-```
+```asm
 jmp main
 
 %include "othercode.inc"

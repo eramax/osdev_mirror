@@ -48,7 +48,7 @@ At the end of the 'Mouse Packet Info' header, it says:
 
 This indicates that:
 
-```
+```markdown
  * Bit 0: Left Mouse Button
  * Bit 1: Right Mouse Button
  * Bit 2: Middle Mouse Button

@@ -16,7 +16,7 @@ date: "29 September 2025, at 21:52."
 
 This used to be on the page. I replaced it with a C struct. It should be considered for re-inclusion at a later date.
 
-```
+```yaml
 Byte:
        +---------------+---------------+---------------+---------------+
    0   |  Offset 0:7   |  Offset 8:15  | Selector 0:7  | Selector 7:15 |

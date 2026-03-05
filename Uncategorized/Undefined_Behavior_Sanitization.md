@@ -20,7 +20,7 @@ GCC provides a library called Libsanitizer with a C++ implementation of the ubsa
 
 Compiling a kernel with ubsan support is as simple as adding -fsanitize=undefined to the flags provided to GCC. Note that adding undefined behavior sanitization will bulk up the kernel and result in lots of inefficient runtime checks. However, it's easy to add a debug specific phony target using a Makefile which builds the kernel with debug information and undefined behavior sanitization. To make a normal build, use make all and to build a special debug build use make debug
 
-```
+```yaml
 CFLAGS := -O2 -Werror -Wall
 ASFLAGS := -O2 -Werror -Wall
 CC := x86_64-elf-gcc
@@ -38,7 +38,7 @@ all:
 
 ubsan defines a few data structures for determining the cause and location of the error. One of the most helpful of these is the structure which holds the source location of the original code. It has a pointer to a C string with the file name which caused the error, as well as the exact line and column where it happened. There is also a type descriptor for types which may have been involved in undefined behavior, which includes a C string representing the type name. Each specific type of behavior, such as type mismatches, overflows, or out of bounds errors, has its own structure type which always begins with an embedded source location structure.
 
-```
+```asm
 struct source_location {
     const char *file;
     uint32_t line;
@@ -69,7 +69,7 @@ struct out_of_bounds_info {
 
 One particularly helpful hook is called \_\_ubsan\_handle\_type\_mismatch. As of this writing, this hook handles three different types of errors: NULL pointer access, unaligned memory access, or accessing memory from a pointer whose data is an insufficient size. This also catches non-canonical address dereferences on x86\_64. This function takes two arguments, a pointer to a type mismatch info structure, and a pointer to the original data. We can check the data to diagnose the error, and log it for the user, and kernel panic.
 
-```
+```asm
 // Alignment must be a power of 2.
 #define is_aligned(value, alignment) !(value & (alignment - 1))
 

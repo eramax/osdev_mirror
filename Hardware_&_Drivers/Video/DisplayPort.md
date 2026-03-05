@@ -57,7 +57,7 @@ The last packet must have MOT = 0. All other packets must have MOT = 1.
 
 For example, an I²C transaction to retrieve the EDID may go as follows (> denotes source to sink, < denotes sink to source):
 
-```
+```clojure
 > 0b0_1_00_0000, 0, 0x50 (I2C, MOT = 1, write, address 0x50)
 < 0b00_00_0000 (AUX_ACK, I2C_ACK)
 > 0b0_1_00_0000, 0, 0x50, 0, 0 (I2C, MOT = 1, write, address 0x50, length 1, data 0)

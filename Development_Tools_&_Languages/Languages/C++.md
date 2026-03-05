@@ -43,7 +43,7 @@ Enabling pure virtual functions in GCC is fairly straightforward. All you need t
 
 Below you will find an example of an implementation in respectively GCC.
 
-```
+```cpp
 extern "C" void __cxa_pure_virtual()
 {
     // Do nothing or print an error message.
@@ -52,7 +52,7 @@ extern "C" void __cxa_pure_virtual()
 
 Or, if you happen to use Visual Studio:
 
-```
+```cpp
 int __cdecl _purecall()
 {
     // Do nothing or print an error message.
@@ -71,7 +71,7 @@ TODO: Please unify this information with the newer [Calling\_Global\_Constructor
 
 Global objects must have their constructors called before they are used. Usually, they are called by the start-up code (which you just disabled). So, in order to be able to use them, you have to write your own start-up code for them. All objects have a constructor and a destructor. When an executable is loaded into memory and the program jumps straight to the entry point, the constructors of global objects will not have been called. One solution is to do this manually. You could put this code first when your C++ entry point is called:
 
-```
+```makefile
 	object1.object1();
 	object2.object2();
 	object3.object3();
@@ -88,7 +88,7 @@ According to the [Itanium C++ Application Binary Interface](http://refspecs.free
 
 In the example implementation of **\_\_cxa\_atexit**, the **\_\_atexit\_funcs[ATEXIT\_MAX\_FUNCS]** array acts as the table. This is why the **\_\_cxa\_atexit** function is defined as:
 
-```
+```asm
 int __cxa_atexit(void (*destructor) (void *), void *arg, void *__dso_handle);
 ```
 
@@ -96,7 +96,7 @@ So that the **destructor** function pointer is the handle for a destructor funct
 
 So summarized, you are required to define two functions and one symbol in order to use global objects in your C++ files:
 
-```
+```cpp
 void *__dso_handle;
 
 int __cxa_atexit(void (*destructor) (void *), void *arg, void *dso);
@@ -105,7 +105,7 @@ void __cxa_finalize(void *f);
 
 After you have called the objects constructor GCC automatically calls the function
 
-```
+```asm
 int __cxa_atexit(void (*destructor) (void *), void *arg, void *dso);
 ```
 
@@ -113,7 +113,7 @@ This function should save all three parameters and if successful return zero, on
 
 Since you will be calling this function from your Assembly source right after your kernel exits, you could use the following code:
 
-```
+```asm
 ; This is NASM source, mind you.
 sub esp, 4
 mov [esp], dword 0x0
@@ -127,7 +127,7 @@ The following is tested, working, fully commented source that gives a more detai
 
 **File: icxxabi.h**
 
-```
+```makefile
 #ifndef _ICXXABI_H
 	#define _ICXXABI_H
 
@@ -162,7 +162,7 @@ void __cxa_finalize(void *f);
 
 **File: icxxabi.cpp**
 
-```
+```cpp
 #include "./icxxabi.h"
 
 	#ifdef __cplusplus
@@ -280,7 +280,7 @@ One problem with C++ support is the horrible name-mangling that is impossible to
 
 Below you will find some example code. Simply call **runInit()** if you want to initialize any static objects and then call **runTerm()** if static object destructors are to be run.
 
-```
+```cpp
 typedef void (*_PVFV)(void);
 typedef int  (*_PIFV)(void);
 typedef void (*_PVFI)(int);
@@ -382,7 +382,7 @@ When you declare a local static variable, GCC puts a guard around the variable's
 
 *Note that these are only stubs to get the code compiled, and you should implement them yourself. Simply add a mutex-like guard with a test-and-set primitive.*
 
-```
+```cpp
 namespace __cxxabiv1 
 {
 	/* guard variables */
@@ -413,7 +413,7 @@ namespace __cxxabiv1
 
 The actual code emitted by GCC to call a local static variable's constructor looks something like this:
 
-```
+```makefile
 static <type> guard;
 
 if (!guard.first_byte)
@@ -448,7 +448,7 @@ Before you can properly use **new** and **delete**, you have to implement some s
 
 Every time you call one of the operators **new**, **new[]**, **delete**, or **delete[]**, the compiler inserts a call to them. The most simple implementation would be to map them to your kernel's **malloc** and **free**. For example:
 
-```
+```cpp
 #include <stddef.h>
 
 void *operator new(size_t size)
@@ -480,14 +480,14 @@ An easy malloc implementation you can port to your OS is [liballoc](https://gith
 
 In C++ (especially in OS code where structures can be found at fixed addresses) it can be useful to construct an object in memory obtained elsewhere. This is accomplished through a technique known as 'placement new'. For example, say you wanted to create an APIC object at address **0x09FFF0000**, then this snippet of code will use placement new to do the trick:
 
-```
+```cpp
 void *apic_address = reinterpret_cast<void *>(0x09FFF0000);
 APIC *apic = new (apic_address) APIC;
 ```
 
 In order to use placement new, you need special overloads of the new and delete operators defined in scope. Fortunately, the required definitions are simple and can be inlined in a header file (the C++ standard puts them in a header called **new**).
 
-```
+```cpp
 inline void *operator new(size_t, void *p)     throw() { return p; }
 inline void *operator new[](size_t, void *p)   throw() { return p; }
 inline void  operator delete  (void *, void *) throw() { };

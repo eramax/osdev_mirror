@@ -46,7 +46,7 @@ sudo apt-get install genisoimage grub
 
 We need a place to store the files on the CD image:
 
-```
+```tcl
 cd                            # Go to your home directory.
 mkdir -p isofiles/boot/grub
 ```
@@ -65,7 +65,7 @@ Look at [this article about how to install and use mkisofs](../../Uncategorized/
 
 Get a kernel of your own choosing and copy it to wherever you like inside the isofiles folder. Preferably it should be placed in the boot sub-folder. Now create a menu.lst file. This file controls what menu entries GRUB should provide and how the kernels are booted. It must be placed in the GRUB folder boot/grub and contain something like this:
 
-```
+```cpp
 default 0
 #timeout 30
 
@@ -115,7 +115,7 @@ Sometimes you get a warning about the input character set used. If that is a pro
 
 When you are building your kernel the parts on the .iso image could be located at different paths. Imagine your project files are like this:
 
-```
+```cmake
 project/
 ├── build/
 │   ├── modules/
@@ -134,7 +134,7 @@ project/
 
 You don't want to copy those files around in order to create the .iso image. Just use the **-graft-points** argument, like this:
 
-```
+```asm
 genisoimage -graft-points # ...other arguments here...
             boot/my-kernel.elf=build/my-kernel.elf
             boot/grub/menu.lst=src/grub/menu.lst
@@ -152,7 +152,7 @@ If you don't find a solution to your problem below, please ask in [the forums](h
 
 The output of mkisofs looks like this:
 
-```
+```makefile
 mkisofs: Uh oh, I cant find the boot image 'isofiles/boot/grub/stage2_eltorito' !
 ```
 
@@ -164,7 +164,7 @@ Source: [this thread](http://forum.osdev.org/viewtopic.php?t=20102 "topic:20102"
 
 The output of genisoimage looks like this:
 
-```
+```rust
 Size of boot image is 4 sectors -> No emulation
 genisoimage: Permission denied. Error opening boot image file 'isofiles/boot/grub/stage2_eltorito' for update.
 ```

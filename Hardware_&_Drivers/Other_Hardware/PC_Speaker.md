@@ -57,7 +57,7 @@ When the PIT interrupts you, you need to program PIT timer 2 so that it puts the
 
 This will work on real hardware and in QEMU if it started with `-audiodev pa,id=speaker -machine pcspk-audiodev=speaker`. The code also changes the PIT timer 2 frequency, so you will have to reset that when you're done "beep"ing :)
 
-```
+```cpp
  //Play sound using built-in speaker
  static void play_sound(uint32_t nFrequence) {
  	uint32_t Div;

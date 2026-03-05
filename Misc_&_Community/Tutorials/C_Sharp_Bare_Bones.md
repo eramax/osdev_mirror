@@ -34,7 +34,7 @@ For tysila, you can download pre-compiled binaries from <http://www.tysos.org/fi
 
 This is only required if you have not downloaded the pre-compiled binaries above. Use subversion to get the latest sources 'svn co <http://www.tysos.org/svn/trunk> tysos' (not in Wayback Machine), or download the latest tar ball from <http://www.tysos.org/files/src/tysos-latest.tar.bz2> ([http://web.archive.org/web/\*/http://www.tysos.org/files/src/tysos-latest.tar.bz2](http://web.archive.org/web/*/http://www.tysos.org/files/src/tysos-latest.tar.bz2)). Tysos is a project developing a full OS kernel and drivers in C#, however we only want the compiler from it therefore we only want to compile part of the build tree. Enter the tysos directory and run
 
-```
+```tcl
 cd tybuild && make && cd ..
 cd mono/corlib && make mscorlib.dll && cd ../..
 cd tysila2 && make && cd ..
@@ -52,7 +52,7 @@ We will create a directory to build our OS and ISO file in. Something like mkdir
 
 This is the assembly stub which will contain a Multiboot header.
 
-```
+```cpp
 global sthrow
 
 extern kmain
@@ -79,7 +79,7 @@ sthrow:
 
 This is the actual simple kernel - it just prints a message to the screen.
 
-```
+```cpp
 namespace BareBones
 {
     class Program
@@ -116,7 +116,7 @@ namespace BareBones
 
 The linker script
 
-```
+```json
 ENTRY (_start)
 
 SECTIONS
@@ -150,7 +150,7 @@ SECTIONS
 
 This is a short file to tell grub where to find our kernel
 
-```
+```asm
 multiboot /kernel.bin
 boot
 ```

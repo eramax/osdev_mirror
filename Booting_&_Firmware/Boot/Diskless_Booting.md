@@ -49,7 +49,7 @@ cat pxeboot.img core.img > grub2pxe
 
 The final thing you need to do is setup a DHCP/BOOTP/TFTP server. I used dnsmasq which came preinstalled on my workstations, and seems to be widely available in distributions. It can easily be configured on the command line or in /etc/dnsmasq.conf which uses the same syntax as the long-form command-line options but without the leading dashes. You will need the following options:
 
-```
+```asm
 interface=...                # be careful what interface the dhcp server runs on!
 bind-interfaces              # *really* only bind that interface
 dhcp-range=a.b.c.d,e.f.g.h   # whatever your private network uses
@@ -61,7 +61,7 @@ tftp-root=/tftp              # or wherever
 
 and there are other options to explore as well. Now make sure that you take grub2pxe,\*.lst,\*.mod from the GRUB source and put them in /tftp/boot/grub or equivalent. Also put your grub.cfg file there. The format of that is fairly simple. Here's the essence of what I use:
 
-```
+```bash
 set timeout=0
 set default=0
 menuentry "MY OS" {

@@ -239,7 +239,7 @@ On the surface, these values from the RTC seem extremely obvious. The main diffi
 
 ### Reading from the CMOS
 
-```
+```cpp
 ReadFromCMOS (unsigned char array [])
 {
    unsigned char tvalue, index;
@@ -265,7 +265,7 @@ ReadFromCMOS (unsigned char array [])
 
 ### Writing to the CMOS
 
-```
+```cpp
 WriteTOCMOS(unsigned char array[])
 {
    unsigned char index;
@@ -289,7 +289,7 @@ WriteTOCMOS(unsigned char array[])
 
 ### Reading All RTC Time and Date Registers
 
-```
+```cpp
 #define CURRENT_YEAR        2023                            // Change this each year!
 
 int century_register = 0x00;                                // Set by ACPI table parsing code if possible

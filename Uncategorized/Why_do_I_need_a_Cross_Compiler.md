@@ -136,7 +136,7 @@ You need to overcome a lot of problems to use your system gcc to build your kern
 
 The compiler assumes it is targetting your local system, so you need a lot of options to make it behave. A trimmed down command sequence for compiling a kernel without a cross-compiler could look like this:
 
-```
+```rust
  as -32 boot.s -o boot.o
  gcc -m32 kernel.c -o kernel.o -ffreestanding -nostdinc
  gcc -m32 my-libgcc-reimplemenation.c -o my-libgcc-reimplemenation.o -ffreestanding
@@ -219,7 +219,7 @@ If you create a real operating system and manage to port gcc to it, that gcc wil
 
 * gcc -v\* from my Ubuntu machine gives:
 
-```
+```cpp
 gravaera@gravaera-laptop:/void/cygwin/osdev/zbz$ gcc -v
 Using built-in specs.
 Target: i486-linux-gnu

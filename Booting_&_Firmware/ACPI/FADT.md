@@ -40,7 +40,7 @@ The FADT is pointed to by an entry in the [RSDT](RSDT.md "RSDT"). The signature 
 
 The FADT is a complex structure and contains a lot of data. Here it is:
 
-```
+```asm
 struct FADT
 {
     struct   ACPISDTHeader h;
@@ -114,7 +114,7 @@ struct FADT
 
 Before going to far, keep in mind that the GAS is a structure used by ACPI to describe the position of registers. Its structure is:
 
-```
+```asm
 struct GenericAddressStructure
 {
   uint8_t AddressSpace;

@@ -15,7 +15,7 @@ If you are interested in attempting to use the Visual C++ toolchain for operatin
 
 MinGW32's objcopy should do the job (parameters go something like this: -x -g -X -S -Obinary kernel.bin). But you don't have to strip any information from PE file, the other option is to set section alignment in memory to 0x200 which is generally equal to the section alignment on disk and do some math:
 
-```
+```asm
 mov eax, [es:0x3c]          ; PE header pointer in MZ header
 mov ecx, [es:eax+0x28]      ; AddressOfEntryPoint in PE header
 ```
@@ -143,7 +143,7 @@ The following outlines how you can configure building and debugging your operati
 
 * On the **GDB startup commands** tab, under *The following GDB commands will be run AFTER selecting a target:* enter the following
 
-```
+```asm
  symbol-file kernel.elf
  add-symbol-file boot_sect.elf 0x7c00
  directory $(RemoteSourceDir)/src
@@ -185,7 +185,7 @@ Since you can't use standard C/C++ runtime in your kernel, you'll need to write 
 
 ## Some basic definitions:
 
-```
+```cpp
 #define EXTERN		extern "C"
 #define EXPORT		EXTERN __declspec(dllexport)    // exported from DLL
 #define IMPORT		EXTERN __declspec(dllimport)    // imported from DLL
@@ -369,7 +369,7 @@ Another option is to use a separate linker such as [WLink](../../Uncategorized/W
 To be booted by GRUB, you can make your kernel multiboot. THis involves the embedding of a multiboot header in the first 8K of the image.
 This can be done as follows:
 
-```
+```cpp
 //Entry point goes here
 
 //The good ol' multiboot header
@@ -435,7 +435,7 @@ In the 64 bit compilers you **cannot:**
 
 This is why if you intend to do 64 bit development in MSVC++ you should have an external assembly layer (seperate versions for 32 bit and 64 bit), or use somewhat more limited intrinsics, and for asm if you want to avoid name decoration you need to declare them in a header file like this:
 
-```
+```cpp
 #ifdef __cplusplus //if this is C++
 extern "C" { //declare as C functions
 #endif
@@ -448,7 +448,7 @@ extern "C" { //declare as C functions
 
 And in your asm layer:
 
-```
+```asm
 BITS 32 ;32 bit version
 @disable@0:
 cli
@@ -465,7 +465,7 @@ ret  ;No decoration at all
 
 For intrinsics, #include <intrin.h>. This IS suitable for a kernel, but don't ignore standard headers. An example follows:
 
-```
+```cpp
 //main body of intrinsics
 #include <intrin.h>
 //I/O operations

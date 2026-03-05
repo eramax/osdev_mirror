@@ -48,7 +48,7 @@ The linker is told to use the .\_\_mbHeader section as the first section in the 
 
 **yourLinkerScript.ld**
 
-```
+```cpp
 /*This is the SECTIONS command in your ld script. Locate it.*/
 SECTIONS {
    /* There is a command with the following general form in your linker script:
@@ -68,7 +68,7 @@ In other words, we simply insert the lines for the .\_\_mbHeader section at the 
 
 One or two notes, since the copy/paste horde wouldn't actually notice these points: We assume that your kernel is not virtually linked to a higher address. If it is, then you should edit the first line of the .\_\_mbHeader linker command to look like this:
 
-```
+```bash
 .__mbHeader : AT( ADDR(.__mbHeader) - YOUR_KERNEL\'S_VIRTUAL_OFFSET_HERE ) {
 ```
 

@@ -44,7 +44,7 @@ Early versions of [panaLiX](https://wiki.osdev.org/index.php?title=User:Adek336&
 
 ## Examples
 
-```
+```pascal
     byte x = 0b01001;
     word y;
     dword z;
@@ -53,7 +53,7 @@ Early versions of [panaLiX](https://wiki.osdev.org/index.php?title=User:Adek336&
 
 ### Take over interrupt
 
-```
+```bash
 dword old0x21 = {};
 interrupt int0x21()
 {
@@ -82,7 +82,7 @@ int registerInterrupt0x21()
 }
 ```
 
-```
+```erlang
     ESBYTE[0x1b8003]= 'z';
     //
     $ CLI
@@ -103,7 +103,7 @@ int registerInterrupt0x21()
 
 ### read, write
 
-```
+```bash
 void PRINTF()
 {
     BX = 0x0007;
@@ -151,7 +151,7 @@ byte b1; word ln;
 }
 ```
 
-```
+```cpp
 : void kbrSpeed(byte sped, dly)
   {
    AH = 3;
@@ -164,7 +164,7 @@ byte b1; word ln;
 
 ### Disk IO
 
-```
+```bash
 byte readDisk(byte drive, head, sector, track, howmany; word segm, offs)
 int err;
 {
@@ -274,7 +274,7 @@ byte f[11];
 
 ### Enable Protected Mode
 
-```
+```cpp
  ...
  ?code32 false
  ...

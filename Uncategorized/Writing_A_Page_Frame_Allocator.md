@@ -34,7 +34,7 @@ allocate 20 page frames at a time, so most of the time all that will have been d
 
 First of all, we will need something in the linker script to tell us where the end of our kernel is.
 
-```
+```ld
 ENTRY (loader)
 
 SECTIONS{
@@ -67,14 +67,14 @@ SECTIONS{
 
 The variable endkernel will be declared in the kernel as:
 
-```
+```cpp
 extern uint32_t endkernel;
 ```
 
 The variable itself has no value, it is the address of the variable that we are using. endkernel will be used to calculate the address of the first page frame
 after the kernel. The code for searching through the array is also very simple:
 
-```
+```cpp
 static pageframe_t kalloc_frame_int()
 {
         uint32_t i = 0;
@@ -94,7 +94,7 @@ static pageframe_t kalloc_frame_int()
 
 The last function used calls kalloc\_frame\_int every 20 page frame allocations:
 
-```
+```cpp
 pageframe_t kalloc_frame()
 {
         static uint8_t allocate = 1;//whether or not we are going to allocate a new set of preframes
@@ -123,7 +123,7 @@ pageframe_t kalloc_frame()
 
 Freeing the page frame is simply a matter of reversing the process used to get the page frame.
 
-```
+```cpp
 void kfree_frame(pageframe_t a)
 {
                 a = a - startframe;//get the offset from the first frame

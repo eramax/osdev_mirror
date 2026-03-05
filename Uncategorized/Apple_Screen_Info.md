@@ -9,7 +9,7 @@ Before the introduction of [GOP](../Hardware_&_Drivers/Video/GOP.md "GOP") to Ap
 
 These should be placed in a header file or in the main EFI program.
 
-```
+```cpp
 #define APPLE_SCREEN_INFO_PROTOCOL_GUID {0xe316e100, 0x0751, 0x4c49, {0x90, 0x56, 0x48, 0x6c, 0x7e, 0x47, 0x29, 0x03}}
 
 typedef struct _APPLE_SCREEN_INFO_PROTOCOL APPLE_SCREEN_INFO_PROTOCOL;
@@ -23,7 +23,7 @@ struct _APPLE_SCREEN_INFO_PROTOCOL {
 
 ### Detection
 
-```
+```cpp
 EFI_GUID AppleScreenInfoGuid = APPLE_SCREEN_INFO_PROTOCOL_GUID;
 APPLE_SCREEN_INFO_PROTOCOL *AppleScreenInfo;
 UINT64 BaseAddress, FrameBufferSize;

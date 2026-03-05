@@ -26,7 +26,7 @@ Whether the CPU is in Real Mode or in Protected Mode is defined by the lowest bi
 
 This example loads a descriptor table into the processor's GDTR register, and then sets the lowest bit of CR0:
 
-```
+```asm
 cli            ; disable interrupts
 lgdt [gdtr]    ; load GDT register with start address of Global Descriptor Table
 mov eax, cr0 

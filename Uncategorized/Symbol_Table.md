@@ -9,7 +9,7 @@ A symbol table of a program is basically just a list containing the program's sy
 
 If you want for example to get ALL the global symbols in the Kernel for debugging purposes, just use the *nm* utility as shown here.
 
-```
+```bash
 $ nm mykernel.bin > mykernel.map
 ```
 

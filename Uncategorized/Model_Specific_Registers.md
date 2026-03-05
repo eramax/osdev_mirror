@@ -19,7 +19,7 @@ These **MSRs** are accessed using special instructions such as RDMSR (Read MSR),
 
 Each MSR that is accessed by the RDMSR and WRMSR group of instructions is identified by a 32-bit integer. MSRs are 64-bit wide. The presence of MSRs on your processor is indicated by [CPUID](../Architecture/x86/CPUID.md "CPUID").01h:EDX[bit 5].
 
-```
+```cpp
 const uint32_t CPUID_FLAG_MSR = 1 << 5;
 
 bool cpuHasMSR()

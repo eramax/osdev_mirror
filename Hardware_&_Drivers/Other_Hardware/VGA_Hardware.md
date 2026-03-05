@@ -210,14 +210,14 @@ The Chain-4 bit changes accesses to video mode from a planar mode when clear to 
 
 In bochs + VPC, as well as the hardware tested, Chain4 writes occur to this address:
 
-```
+```cpp
 plane  = addr & 0x0003; // lower bits
 offset = addr & 0xfffb; // rest of the bits. multiples of 4 wont get written
 ```
 
 In qemu writes go here:
 
-```
+```cpp
 plane  = addr & 0x0003; // lower bits
 offset = addr >> 2;     // only the first 16k of each page gets written.
 ```
@@ -230,7 +230,7 @@ Seems to be a Don't Care bit in bochs+qemu
 
 VPC generates some form of echo:
 
-```
+```cpp
 plane1 = addr & 0x0001; // lowest bit
 plane2 = plane1 + 2;    // pick the other odd/even plane
 offset = addr & 0xfffe; // generate the offset
@@ -240,7 +240,7 @@ write (plane2, offset); // write to the other plane
 
 This matches the NVidia card, however my ATI card (and somewhat older, my V2x00 board) behaves slightly different (its pretty close though):
 
-```
+```cpp
 offset = addr & 0xffff; // generate the offset
 ```
 
@@ -467,7 +467,7 @@ These are the register values that can be loaded into the VGA to set a standard 
 
 The pseudocode for changing modes is roughly as follows:
 
-```
+```cpp
 DisableDisplay   // disable output
 UnlockCRTC       // unlock registers
 

@@ -26,7 +26,7 @@ Ada has a number of useful features that are of particular interest for low-leve
 
 In addition to being a strongly typed language, Ada allows for the definition of new scalar, enumerated and record types. Custom primitive types can also be constrained to a predefined range of values. The example below demonstrates the definition of a new integer type based upon Ada's native Natural type, restricted to a predefined range. The use of the subtype directive informs the compiler that other variables of the Natural type are compatible with the newly defined subtype.
 
-```
+```asm
    VGA_COL_COUNT : constant := 80;
    VGA_ROW_COUNT : constant := 24;
 
@@ -36,7 +36,7 @@ In addition to being a strongly typed language, Ada allows for the definition of
 
 The below example illustrates the creation of incompatible custom integer types. While their base type and range constraints are identical, Ada treats both as separate, incompatible types. An assignment of a variable of one type to the value of another is illegal, and will trigger a compile-time error.
 
-```
+```go
    type Integer_1 is range 1 .. 10;
    type Integer_2 is range 1 .. 10;
    A : Integer_1 := 8;
@@ -45,7 +45,7 @@ The below example illustrates the creation of incompatible custom integer types.
 
 The following example demonstrates the creation of a custom enumerated type. It also demonstrates a subtype of an enumerated type with a constrained range of values.
 
-```
+```asm
    type Day_Of_Week is (Monday, Tuesday,
      Wednesday, Thursday, Friday, Saturday, Sunday);
 
@@ -58,7 +58,7 @@ A variable with the type of Work\_Day is restricted to its constrained range. An
 
 Ada allows for explicitly defining the in-memory representation of scalar and compound types. The following example demonstrates the definition of a record type (equivalent to structures in C), as well as its associated representation in memory.
 
-```
+```ada
    ----------------------------------------------------------------------------
    --  The format of the System Table Descriptor pointer used by the processor
    --  to load descriptor tables like the GDT and IDT.
@@ -80,7 +80,7 @@ The Size *aspect specifier* instructs the compiler that the System\_Table\_Descr
 
 The following example demonstrates defining the in-memory representation of an enumerated type.
 
-```
+```go
    ----------------------------------------------------------------------------
    --  The privilege level for a particular descriptor.
    --  These correspond to the 'protection ring' that this descriptor is
@@ -107,7 +107,7 @@ The Size *aspect specifier* instructs the compiler that the Descriptor\_Privileg
 
 The following example, and accompanying comparison with C, demonstrates the configuration of a hypothetical [UART](../../Hardware_&_Drivers/Other_Hardware/UART.md "UART") device by interfacing with an 8-bit memory-mapped configuration register. This example has been adapted from a presentation by AdaCore viewable at: <https://www.youtube.com/watch?v=qvmDqbuQe-M>
 
-```
+```ada
 with System.Storage_Elements; use System.Storage_Elements;
 
 -------------------------------------------------------------------------------
@@ -177,7 +177,7 @@ end Main;
 
 Contrast this with the same functionality implemented in C. Despite being shorter in length, the register cannot be altered without using bitwise operators to manipulate the individual fields. This approach is generally considered more error-prone than using a record in Ada overlaid at the register's memory-mapped address. It is possible to define a struct type in C with bit-fields for the individual elements, however the C standard does not guarantee the layout and order of the individual fields (refer to section 6.7.2.1 paragraph 11 of the C1X standard).
 
-```
+```cpp
 #include <stdint.h>
 
 #define UART_CNTL_REG_ADDR       0x80000040

@@ -34,7 +34,7 @@ Every time the CPU is unable to call some exception handler, it tries to execute
 
 It's quite convenient to have the exception handler showing what kind of exception occurred before anything 'hazardous' is attempted. Displaying, for instance, the (hexadecimal) exception number in a corner of the screen, can save you hours of debugging. :)
 
-```
+```asm
 exc_0d_handler:
     push gs
     mov gs,ZEROBASED_DATA_SELECTOR
@@ -84,7 +84,7 @@ So we know when exceptions occur and which exception occurred. That's better but
 
 In order to avoid recursive exceptions to occur endlessly, you can easily maintain a 'nested exceptions counter' that will be incremented every time you enter an exception handler and decremented just before you leave that handler. If the counter is above a certain threshold of a few units (3 should give interesting enough results), the kernel will abort trying to solve the exception and enter a 'panic' mode (red background, flashing LED, whatever).
 
-```
+```cpp
 int nestexc = 0;
 
 // called by the stub
@@ -108,7 +108,7 @@ Much of your program's state (function arguments, return address, local variable
 
 The stack content is still in memory. The [EBP](https://wiki.osdev.org/index.php?title=EBP&action=edit&redlink=1 "EBP (page does not exist)") value of the erroring process is still in memory, and points to the start of the stack frame for the current function. Everything from this address and up was the current stack. Now, you can use the value in ebp as the source. Just use the following call:
 
-```
+```asm
 stack_dump:
   push ebp
   mov ebp, esp
@@ -125,7 +125,7 @@ In most cases, when your exception handler is called, the address of the faulty 
 
 Once this is done, you (as a human) can inspect the *linker map* and find out in which object file the problem was. You can request a map with ld *<usual options>* -Map *<filename.map>*.
 
-```
+```asm
 .text           0x0000000000005330      0x556 bin/init.o
                 0x0000000000005370                kinit_dsp_buffer
                 0x0000000000005380                kinit_glocal_tag
@@ -146,7 +146,7 @@ Is an example of what a map can look like. If the error address was 0x554f, we c
 
 Now, we can use objdump -drS bin/init.o to get a look at the disassembled output. Note that this step will work properly only if you had enabled debug information in those separated .o files...
 
-```
+```yaml
 #ifdef __DEBUG__
   kprint("kernel in debug-mode(%x) press [SHIFT+SPACE] to bypass anykey()\n",
  216:   83 c4 f8                add    $0xfffffff8,%esp
@@ -167,7 +167,7 @@ Of course, as I picked up a random address, there's nothing wrong to see at +21f
 
 Once you have found the address of the faulty instruction in the previous step, you can identify the corresponding line of source code by running
 
-```
+```asm
 addr2line -e <your_kernel.elf> <address of faulty instruction>
 ```
 
@@ -179,7 +179,7 @@ By analyzing the default way to create a stack frame, you can rip off a stack fr
 
 Each time a function is called it gets the following head/tail: ([GCC](../../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") 3.3.2)
 
-```
+```asm
 push ebp
 mov ebp, esp
 ...
@@ -189,7 +189,7 @@ ret
 
 On the place of the ... the rest of the code is filled in. Now, if you analyze the stack output, it looks something like:
 
-```
+```rust
 0000FFC0 0000FFD0 -> this is the result of a push EBP (which pushes the esp at the start of the previous function)
 0000FFC4 001023A5 -> this was the old EIP, which can be looked up in the function table (map file)
 0000FFC8 01234567 -> this is an argument
@@ -218,7 +218,7 @@ While I program my kernel in C, I actually thought of writing a script that woul
 
 If your function x() wreaks havoc only after 1000 calls it may not suffice to put a panic() statement inside the functions to see where the functions breaks. You may want to know which call is malignant. To do this, one might use a global or static var to count calls and panic() after an amount to see if it managed to crash. If not, you try twice that amount; if it does crash, you try bisection to find the amount.
 
-```
+```cpp
 void scheduler_choose_task() {
     static uint32_t Z=0;
     Z++;
@@ -231,7 +231,7 @@ void scheduler_choose_task() {
 
 ...and then check how far does it go:
 
-```
+```cpp
 Z++;
 uint32_t N = 1000;
                                        //we get here,
@@ -241,7 +241,7 @@ if (Z > N) panic();                    //do we get here to panic() before a cras
 
 However as complexity rises or multithreading is involved, it is less probable that a crash would be consistently occurring at the same point, after the same amount of calls every time. Then it would not be possible to find the number of the call to scheduler\_choose\_talk() that crashes it (because that number changes). Debugging needs some imagination; what if you knew, by tracing the program flow with print(\_\_LINE\_\_) that scheduler\_choose\_task() crashes only when a call to fun1() is in progress? You might use a global var uint32\_t dbg or an array (uint32\_t dbg[20]) of various dbg vars (which are used only in debugging code which is cleaned after the programmer ceases to debug) in a manner such as:
 
-```
+```cpp
 void fun1() {
     dbg[3] = 1;
     ...
@@ -253,7 +253,7 @@ void fun1() {
 
 ...and:
 
-```
+```cpp
 void scheduler_choose_task() {
     //  if (dbg[3]==1) panic();         //check here.. a panic saves the day from crashing!
     if (in_critical_section()) return;
@@ -265,7 +265,7 @@ void scheduler_choose_task() {
 
 Using the \_\_LINE\_\_ aids tracing the program flow:
 
-```
+```python
 print(__LINE__);
 ```
 

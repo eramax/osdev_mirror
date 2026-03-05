@@ -66,7 +66,7 @@ The Bus Master Register is generally a set of 16 sequential IO ports. It can als
 
 Format:
 
-```
+```clojure
 byte offset		function
 (Primary ATA bus)
 0x0			Command (byte)

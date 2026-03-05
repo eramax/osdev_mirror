@@ -33,7 +33,7 @@ One of the options you have is writing an assembly function and calling it, howe
 
 This is the syntax for using the asm() keyword in your C/C++ code:
 
-```
+```erlang
 asm ( assembler template
     : output operands                   (optional)
     : input operands                    (optional)
@@ -43,7 +43,7 @@ asm ( assembler template
 
 Assembler template is basically [GAS](../../Uncategorized/GAS.md "GAS")-compatible code, except when you have constraints, in which case register names must start with %% instead of %. This means that the following two lines of code will both move the contents of the eax register into ebx:
 
-```
+```erlang
 asm ("movl %eax, %ebx");
 asm ("movl %%eax, %%ebx" : );
 ```
@@ -52,7 +52,7 @@ Now, you may wonder why this %% comes in. This is where an interesting feature 
 
 How exactly operands work will be explained in more details in later sections. For now, it is sufficient to say that if you write something like that:
 
-```
+```cpp
 int a=10, b;
 asm ("movl %1, %%eax; 
       movl %%eax, %0;"
@@ -72,7 +72,7 @@ The Assembler Template defines the assembler instructions to inline. The default
 
 As an example, to halt the CPU, you just have to use the following command:
 
-```
+```erlang
 asm( "hlt" );
 ```
 
@@ -82,7 +82,7 @@ The Output Operands section is used in order to tell the compiler / assembler ho
 
 In the constraint, 'a' refers to EAX, 'b' to EBX, 'c' to ECX, 'd' to EDX, 'S' to ESI, and 'D' to EDI (read the GCC manual for a full list), assuming that you are coding for the IA32 architecture. An equation sign indicates that your assembly code does not care about the initial value of the mapped variable (which allows some optimization). With all that in mind, it's now pretty clear that the following code sets EAX = 0.
 
-```
+```asm
 int EAX;
 asm( "movl $0, %0"
    : "=a" (EAX)
@@ -93,7 +93,7 @@ Notice that the compiler enumerates the operand starting with %0, and that you d
 
 Starting with GCC 3.1, you can use more readable labels instead of the error-prone enumeration:
 
-```
+```asm
 int current_task;
 asm( "str %[output]"
    : [output] "=r" (current_task)
@@ -108,7 +108,7 @@ While the Output Operands are generally used for... well... output, the Input Op
 
 If you want to move some value to EAX, you can do it the following way (even though it would certainly be pretty useless to do so instead of directly mapping the value to EAX):
 
-```
+```asm
 int randomness = 4;
 asm( "movl %0, %%eax"
    :
@@ -119,7 +119,7 @@ asm( "movl %0, %%eax"
 
 Note that GCC will always assume that input operands are read-only (unchanged). The correct thing to do when input operands are written to is to list them as outputs, but without using the equation sign because this time their original value matters. Here is a simple example:
 
-```
+```cpp
 asm("mov %%eax,%%ebx": : "a" (amount)); // useless but it gets the idea
 ```
 
@@ -129,7 +129,7 @@ Eax will contain "amount" and be moved into ebx.
 
 It is important to remember one thing: *The C/C++ compiler knows nothing about Assembler*. For the compiler, the asm statement is opaque, and if you did not specify any output, it might even come to the conclusion that it's a no-op and optimize it away. Some third-party docs indicate that using asm volatile will cause the keyword to not be moved. However, according to the GCC documentation, *The volatile keyword indicates that the instruction has important side-effects. GCC will not delete a volatile asm if it is reachable.*, which only indicates that it will not be deleted (i.e. whether it may still be moved is an unanswered question). An approach that should work is to use asm (volatile) and put **memory** in the clobber registers, like so:
 
-```
+```cpp
 __asm__("cli": : :"memory"); // Will cause the statement not to be moved, but it may be optimized away.
 __asm__ __volatile__("cli": : :"memory"); // Will cause the statement not to be moved nor optimized away.
 ```
@@ -162,7 +162,7 @@ asm is not a keyword when using gcc -std=c99. Simply use gcc -std=gnu99 to use C
 
 It is possible to assign so-called ASM labels to C/C++ keywords. You can do this by using the asm command on variable definitions, as seen in this example:
 
-```
+```cpp
 int some_obscure_name asm("param") = 5; // "param" will be accessible in inline Assembly.
 
 void foo()
@@ -173,7 +173,7 @@ void foo()
 
 Here's an example of how you can access these variables if you don't explicitly state a name:
 
-```
+```cpp
 int some_obscure_name = 5;
 
 void foo()
@@ -194,13 +194,13 @@ However, they do offer some interesting code optimization options.
 
 asm goto's are not well documented, but their syntax is as follows:
 
-```
+```cpp
  asm goto( "jmp %l[labelname]" : /* no outputs */ : /* inputs */ : "memory" /* clobbers */ : labelname /* any labels used */ );
 ```
 
 One example where this can be useful, is the CMPXCHG instruction (see [Compare and Swap](https://en.wikipedia.org/wiki/Compare-and-swap)), which the Linux kernel source code defines as follows:
 
-```
+```cpp
 /* TODO: You should use modern GCC atomic instruction builtins instead of this. */
 #include <stdint.h>
 #define cmpxchg( ptr, _old, _new ) { \
@@ -218,7 +218,7 @@ One example where this can be useful, is the CMPXCHG instruction (see [Compare a
 In addition to returning the current value in EAX, CMPXCHG sets the zero flag (Z) when successful. Without asm gotos, your code will have to check the returned value;
 this CMP instruction can be avoided as follows:
 
-```
+```cpp
 /* TODO: You should use modern GCC atomic instruction builtins instead of this. */
 // Works for both 32 and 64 bit
 #include <stdint.h>
@@ -235,7 +235,7 @@ this CMP instruction can be avoided as follows:
 
 This new macro could then be used as follows:
 
-```
+```cpp
 struct Item {
   volatile struct Item* next;
 };
@@ -255,14 +255,14 @@ again:
 
 You can let GCC use intel syntax by enabling it in inline Assembly, like so:
 
-```
+```erlang
 asm(".intel_syntax noprefix");
 asm("mov eax, ebx");
 ```
 
 Similarly, you can switch back to AT&T syntax by using the following snippet:
 
-```
+```erlang
 asm(".att_syntax prefix");
 asm("mov %ebx, %eax");
 ```
@@ -273,7 +273,7 @@ There is also a command-line option -masm=intel to globally trigger Intel syntax
 
 GCC also supports multiple assembler dialects by wrapping text in braces separated by a vertical bar. The two examples above can be combined as follows, where the first version will be emitted when -masm=att is used, or no -masm is provided, and the second will be used when -masm=intel is provided.
 
-```
+```erlang
 asm("{mov %ebx, %eax|mov eax, ebx}");
 ```
 

@@ -116,13 +116,13 @@ The kmalloc function in 6.4.1 only 1-byte aligns or page-aligns its memory addre
 
 Additionally the check if the address is page aligned is wrong.
 
-```
+```cpp
 if (align == 1 && (placement_address & 0xFFFFF000)) // If the address is not already page-aligned
 ```
 
 should be
 
-```
+```cpp
 if (align == 1 && (placement_address & 0x00000FFF)) // If the address is not already page-aligned
 ```
 
@@ -138,13 +138,13 @@ There is an operator precedence bug in find\_smallest\_hole() that will cause ba
 
 To fix the problem, change this:
 
-```
+```cpp
 if ((location+sizeof(header_t)) & 0xFFFFF000 != 0)
 ```
 
 to this:
 
-```
+```cpp
 if ((location+sizeof(header_t) & 0xFFFFF000) != 0)
 ```
 
@@ -166,7 +166,7 @@ It is strongly recommended that you write your own implementation of this and di
 
 As mentioned above, writing Inline Assembly can be tricky. The original Inline Assembly is this:
 
-```
+```asm
    asm volatile("         \
      cli;                 \
      mov %0, %%ecx;       \
@@ -181,7 +181,7 @@ As mentioned above, writing Inline Assembly can be tricky. The original Inline A
 
 Everything works fine when using gcc-4.2.4. However, the gcc-4.8.4 optimizer produces the following assembly (produced with **objdump -d src/kernel**):
 
-```
+```yaml
   10387c:   fa                      cli
   10387d:   89 c1                   mov    %eax,%ecx
   10387f:   89 d4                   mov    %edx,%esp
@@ -224,13 +224,13 @@ perform_task_switch:
 
 Then edit **task.c** and add this to the top of the file:
 
-```
+```cpp
 extern void perform_task_switch(u32int, u32int, u32int, u32int);
 ```
 
 and replace the Inline Assembly with:
 
-```
+```rust
 perform_task_switch(eip, current_directory->physicalAddr, ebp, esp);
 ```
 
@@ -242,7 +242,7 @@ There are several problems. The downloadable code has everything fixed except a 
 
 This code is at fault:
 
-```
+```asm
  %macro ISR_NOERRCODE 1  ; define a macro, taking one parameter
   [GLOBAL isr%1]        ; %1 accesses the first parameter.
   isr%1:
@@ -255,7 +255,7 @@ This code is at fault:
 
 It should be:
 
-```
+```asm
 %macro ISR_NOERRCODE 1  ; define a macro, taking one parameter
   [GLOBAL isr%1]        ; %1 accesses the first parameter.
   isr%1:
@@ -270,7 +270,7 @@ It should be:
 
 Find this comment in chapter 4 and uncomment the code:
 
-```
+```cpp
    // We must uncomment the OR below when we get to using user-mode.
    // It sets the interrupt gate's privilege level to 3.
    idt_entries[num].flags   = flags /* | 0x60 */;
@@ -282,7 +282,7 @@ Various changes are needed.
 
 Change this in page\_fault():
 
-```
+```cpp
 void page_fault(registers_t regs)
 // to
 void page_fault(registers_t *regs)
@@ -291,13 +291,13 @@ void page_fault(registers_t *regs)
 And in
 isr\_handler() and irq\_handler(), change
 
-```
+```erlang
 handler(regs);
 ```
 
 to
 
-```
+```erlang
 handler(&regs);
 ```
 
@@ -307,7 +307,7 @@ This fixes a problem where the syscall hander won't get called.
 
 KERNEL\_STACK\_SIZE needs defining in task.h:
 
-```
+```cpp
 #define KERNEL_STACK_SIZE 2048       // Use a 2kb kernel stack.
 ```
 
@@ -315,25 +315,25 @@ Also, some code needs to be added to four sections in task.c
 
 In initialise\_tasking()
 
-```
+```rust
  current_task->kernel_stack = kmalloc_a(KERNEL_STACK_SIZE);
 ```
 
 In fork()
 
-```
+```rust
 current_task->kernel_stack = kmalloc_a(KERNEL_STACK_SIZE);
 ```
 
 In switch\_task()
 
-```
+```rust
 set_kernel_stack(current_task->kernel_stack+KERNEL_STACK_SIZE);
 ```
 
 In switch\_to\_user\_mode()
 
-```
+```rust
 set_kernel_stack(current_task->kernel_stack+KERNEL_STACK_SIZE);
 ```
 

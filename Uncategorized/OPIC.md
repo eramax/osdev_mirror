@@ -19,7 +19,7 @@ Wayback Machine archives of this specification redirect to a 404 Not Found page 
 
 Many different computer encyclopedias/dictionaries offer this same definition:
 
-```
+```clojure
 (OPEN Programmable Interrupt Controller) An SMP chip architecture endorsed by AMD and Cyrix Corporation that provides symmetric multiprocessing (SMP) for x86 and PowerPC systems. It can support up to 32 processors. See APIC.
 ```
 

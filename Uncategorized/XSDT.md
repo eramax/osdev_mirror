@@ -50,7 +50,7 @@ You only need to sum all the bytes in the table and compare the result to 0.
 The XSDT is the main System Description Table. However there are many kinds of SDT. All the SDT may be split into two parts. One (the header) which is common to all the SDT and another (data) which is different for each table.
 The structure of the header is:
 
-```
+```cpp
 struct ACPISDTHeader {
   char Signature[4];
   uint32_t Length;
@@ -78,7 +78,7 @@ Total size of the table, inclusive of the header.
 
 A 8 bit checksum field of the whole table, inclusive of the header. All bytes of the table summed must be equal to 0 (mod 0x100). You should always do a checksum of the table before using it, even if you found the table linked by other tables.
 
-```
+```cpp
 bool doChecksum(ACPISDTHeader *tableHeader)
 {
     unsigned char sum = 0;
@@ -96,7 +96,7 @@ bool doChecksum(ACPISDTHeader *tableHeader)
 
 The XSDT contains pointers to other tables:
 
-```
+```asm
 struct XSDT {
   struct ACPISDTHeader h;
   uint64_t PointerToOtherSDT[(h.Length - sizeof(h)) / 8];
@@ -111,7 +111,7 @@ The offset to the first pointer from the beginning of the XSDT table is 36 bytes
 Well, suppose you want to find the [FADT](../Booting_&_Firmware/ACPI/FADT.md "FADT"). The FADT, being a SDT has a ACPISDTHeader. It's signature is "FACP".
 You may use this code:
 
-```
+```rust
 void *findFACP(void *RootSDT)
 {
     XSDT *xsdt = (XSDT *) RootSDT;

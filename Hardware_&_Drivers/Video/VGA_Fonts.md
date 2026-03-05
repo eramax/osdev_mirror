@@ -54,7 +54,7 @@ A very simple file format to store these is [PC Screen Font](../../Uncategorized
 
 By reading bits you can display a symbol on the screen:
 
-```
+```cpp
 #include <gfx.h>
 
 // Video mode information (width, height, etc...)
@@ -137,7 +137,7 @@ void gfx_draw_glyph(
 **Note:** this procedure will display a glyph whose bits are written in MSB format. If your glyph(s) are written in LSB format, then you need to replace `0x80 >> (src_x & 7)` with `1 << (src_x & 7)`
 Now we can define a function for each glyph resolution, for example:
 
-```
+```cpp
 #include <gfx.h>
 
 typedef struct _glyph8x8_t {
@@ -199,7 +199,7 @@ Easiest way, but increases your code by 4k. There are several sources that provi
 
 Example:
 
-```
+```cpp
 #include <stdint.h>
 
 typedef struct _glyph8x8_t {
@@ -267,7 +267,7 @@ Most modular way. You can use different fonts if you like. Downside you'll need 
 
 It's a standard BIOS call (no need to check it's persistence). If you're still in real mode, it's quite easy to use.
 
-```
+```asm
 		;in: es:di=4k buffer
 		;out: buffer filled with font
 		push			ds
@@ -290,7 +290,7 @@ It's a standard BIOS call (no need to check it's persistence). If you're still i
 
 Maybe you're already in protected mode, so cannot access BIOS functions. In this case you can still get the bitmap by programming VGA registers. Be careful that the VGA always reserves space for 8x32 fonts so you will need to trim off the bottom 16 bytes of each character during the copy:
 
-```
+```makefile
 		;in: edi=4k buffer
 		;out: buffer filled with font
 		;clear even/odd mode
@@ -349,7 +349,7 @@ Hint: use the same code as above, but swap source and destination for "movsd".
 And finally we came to the point where we can display a character. I'll assume you have a putpixel procedure ready.
 We have to draw 8x16 pixels, one for every bit in the bitmap.
 
-```
+```cpp
 //this is the bitmap font you've loaded
 unsigned char *font;
 
@@ -371,7 +371,7 @@ The arguments are straightforward. You may wonder why to subtract 12 from y. It'
 
 Although it's mostly useful to erase the screen under the glyph, in some cases it could be bad (eg.: writing on a shiny gradiented button). So here's a slightly modificated version, that uses a transparent background.
 
-```
+```cpp
 //this is the bitmap font you've loaded
 unsigned char *font;
 
@@ -393,7 +393,7 @@ As you can see, we have only foreground color this time, and the putpixel call h
 
 Of course the code above will be excruciatingly slow (mostly due to doing one pixel at a time, and repeatedly recalculating the address for each pixel within the "putpixel()" function). For much better performance, the code above can be optimised to use boolean operations and a "mask lookup table" instead. For example (for an 8-bpp mode):
 
-```
+```cpp
 //this is the bitmap font you've loaded
 unsigned char *font;
 
@@ -460,7 +460,7 @@ Example of pixel drawing procedures for modes with different color depths:
 * RGB 888 (24 bpp)
 * ARGB 8888 (32 bpp, `A` - reserved)
 
-```
+```cpp
 #include <gfx.h>
 
 extern video_mode_t GFX_VIDEO_MODE;
@@ -644,7 +644,7 @@ const color_t GFX_PALETTE_I8[256] = {
 Now you can implement functions for reading and copying pixels.
 Like that:
 
-```
+```cpp
 #include <gfx.h>
 
 extern video_mode_t GFX_VIDEO_MODE;
@@ -727,7 +727,7 @@ void gfx_read_pixel888(int x, int y, uint8_t* r, uint8_t* g, uint8_t* b) {
 
 Then, in order not to suffer with so many functions, when initializing the screen/graphics driver, you can define the desired function as a pointer, for example:
 
-```
+```cpp
 #include <gfx.h>
 
 video_mode_t GFX_VIDEO_MODE;

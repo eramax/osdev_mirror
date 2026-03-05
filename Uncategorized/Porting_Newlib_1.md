@@ -28,7 +28,7 @@ To get this to work, I had to apply the patch at <http://thread.gmane.org/gmane.
 
 The rest of the toolchain went together using a procedure modified slightly from the [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") page, and appears to have built and installed correctly.
 
-```
+```javascript
 sudo mkdir /usr/local/arm-elf
 export PREFIX=/usr/local/arm-elf
 export TARGET=arm-elf

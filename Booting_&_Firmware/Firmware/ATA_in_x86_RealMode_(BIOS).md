@@ -156,7 +156,7 @@ Offset	Size	Description
 
 * Reading 16 sectors from LBA #1 to physical address 0x7C00
 
-```
+```makefile
 DAPACK:
 	db	0x10
 	db	0
@@ -175,7 +175,7 @@ d_lba:	dd	1			; put the lba to read in this spot
 
 * Checking presence of EDD extensions
 
-```
+```asm
 check_edd:
 	; Disk number is on DL
    	; Note that AL may destroyed by this service.

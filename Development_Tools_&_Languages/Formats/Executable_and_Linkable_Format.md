@@ -38,7 +38,7 @@ ELF is a format for storing many program types (see ELF Header table) on the dis
 Note that depending on whether your file is a linkable or an executable file, the headers in the ELF file won't be the same:
 process.o, result of gcc -c process.c $SOME\_FLAGS
 
-```
+```makefile
 C32/kernel/bin/.process.o
 architecture: i386, flags 0x00000011:
 HAS_RELOC, HAS_SYMS
@@ -77,7 +77,7 @@ The 'flags' will tell you what's actually available in the ELF file. Here, we ha
 
 /bin/bash, a real executable file
 
-```
+```makefile
 /bin/bash:     file format elf32-i386
 /bin/bash
 architecture: i386, flags 0x00000112:

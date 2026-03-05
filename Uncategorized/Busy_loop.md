@@ -11,7 +11,7 @@ A busy loop is a loop that continuously polls for an event. An alternative to th
 
 Busy loops, while expensive, can be used efficiently in some cases. You can implement a mutex like so, using a busy loop:
 
-```
+```cpp
 int lock(mutex *mutex) {
     // Wait for the mutex to become free.
     while(mutex->in_use);

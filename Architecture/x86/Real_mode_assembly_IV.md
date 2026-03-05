@@ -17,7 +17,7 @@ The IVT is an array of 1024 bytes, arranged in 16-bit words. The address of the 
 
 My style of handler goes like this:
 
-```
+```asm
  inthandler:
    cmp ah,0
    je .ahzero

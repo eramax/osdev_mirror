@@ -41,7 +41,7 @@ QEMU will load an ELF, but I designed this to be used not only with an emulator 
 
 Another trick to maintain a global state. Is to designate an area of memory to serve as a header for instance:
 
-```
+```cpp
 #define KERNEL_HEAP    0x8000
 #define KERNEL_HEAPSZ  0x1000
 
@@ -67,7 +67,7 @@ exist at the beginning. Basically, KERNEL\_STATE becomes your structure of globa
 
 ### Source
 
-```
+```cpp
 #ifdef B64
 typedef unsigned long long  uintptr;
 #else
@@ -298,7 +298,7 @@ void start() {
 
 This is saved in a file named *link.ld* which is referenced by the linker. QEMU loads the image to 0x10000, but on a real piece of hardware it might be different. This load position by QEMU may have something to do with the integrator-cp board, but I am not sure. Most ARM code is actually position independent code because the branch instructions do not address 32-bits and this is because of the 32-bit size of all instructions in ARM mode. But, when your code references symbols in the other sections it will use absolute addressing. It is possible in theory for GCC to emit position independent data references but I have found no standard option. I have heard of patches that add this ability to GCC, but just keep this in mind. I also yank out the text section in the build scripts below to make a flat binary and this is why I place everything into the text section.
 
-```
+```ld
 ENTRY (entry)
 
 SECTIONS

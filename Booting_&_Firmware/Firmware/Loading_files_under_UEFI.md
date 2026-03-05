@@ -21,7 +21,7 @@ UEFI is supposed to provide an easy way of loading files from partitions. Sadly 
 
 There's no common "Open File" function in UEFI. Instead each volume has its own. So the first thing you need to do is locate a volume handle. You probably want to use the same file system that your application was loaded from, so you need to use the image handle provided to your **efi\_main**. Then you need to use the EFI\_LOADED\_IMAGE\_PROTOCOL to figure out the device your application resides on.
 
-```
+```cpp
 EFI_FILE_HANDLE GetVolume(EFI_HANDLE image)
 {
   EFI_LOADED_IMAGE *loaded_image = NULL;                  /* image interface */
@@ -51,7 +51,7 @@ int efi_main(EFI_HANDLE image, EFI_SYSTEM_TABLE *systab)
 
 Here [GNU-EFI](../../Uncategorized/GNU-EFI.md "GNU-EFI")'s libefi.a provides a **LibOpenRoot** function, which can be used instead of IOVolume:
 
-```
+```cpp
   /* get the volume handle */
   return LibOpenRoot(loaded_image->DeviceHandle);
 ```
@@ -62,7 +62,7 @@ Now that we have a **Volume** instance, it's rather easy to use it. It has the c
 
 ### Open
 
-```
+```cpp
   CHAR16              *FileName = L"DATA.TXT";
   EFI_FILE_HANDLE     FileHandle;
 
@@ -74,7 +74,7 @@ Note that the file name passed to **Volume->Open** is a UNICODE16 string, meanin
 
 ### Read
 
-```
+```cpp
   /* read from the file */
   UINT64              ReadSize = FileSize(FileHandle);
   UINT8               *Buffer = AllocatePool(ReadSize);
@@ -84,7 +84,7 @@ Note that the file name passed to **Volume->Open** is a UNICODE16 string, meanin
 
 ### Close
 
-```
+```cpp
   /* close the file */
   uefi_call_wrapper(FileHandle->Close, 1, FileHandle);
 ```
@@ -93,7 +93,7 @@ Note that the file name passed to **Volume->Open** is a UNICODE16 string, meanin
 
 In order to know how much to read (**ReadSize** variable above), you'll need to know the file's size. For that, you should use **FileHandle->GetInfo**. The problem is, there's no way of knowing how big buffer the information structure requires, so you'll have to grow the buffer dynamically if GetInfo fails. GNU-EFI provides a pretty handy wrapper for that, [LibFileInfo](https://sourceforge.net/p/gnu-efi/code/ci/master/tree/lib/hand.c).
 
-```
+```cpp
 UINT64 FileSize(EFI_FILE_HANDLE FileHandle)
 {
   UINT64 ret;

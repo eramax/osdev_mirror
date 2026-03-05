@@ -20,7 +20,7 @@ This board is one of the [Raspberry Pi](Raspberry_Pi.md "Raspberry Pi") models, 
 
 CPU is a BCM2711, containing 4 Cortex-A72 cores. In Linux they appear as
 
-```
+```yaml
    processor	: 0
    model name	: ARMv7 Processor rev 3 (v7l)
    BogoMIPS	: 108.00
@@ -38,7 +38,7 @@ The graphics is done with a Video Core VI. This is backwards-compatible with Vid
 
 Taken from Linux /proc/iomem as root
 
-```
+```yaml
    00000000-3b3fffff : System RAM
    fd500000-fd50930f : pcie@7d500000
    fd580000-fd58ffff : genet@7d580000

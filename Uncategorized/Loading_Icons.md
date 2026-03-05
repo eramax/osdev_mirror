@@ -34,7 +34,7 @@ Simply put, do NOT use. You'll run into strange problems like some editors save 
 
 A much better choice would be Targa format (.tga). It is a very very simple format, used by many game engines (like Quake) too. Essentially you can save uncompressed bitmap images with a 18 bytes header:
 
-```
+```cpp
 typedef struct {
   unsigned char magic1;             // must be zero
   unsigned char colormap:           // must be zero
@@ -52,7 +52,7 @@ typedef struct {
 
 This is followed by the data, each pixel on 4 bytes: blue, green, red, alpha channels in order. This simple. Many image editors support this format (like The GIMP), or you can use [ImageMagick](https://imagemagick.org/index.php) CLI tool to convert any image format into .tga with a simple command (available in all Linux distributions).
 
-```
+```bash
 $ convert image.png image.tga
 ```
 
@@ -60,7 +60,7 @@ When saving with The GIMP, first convert the image to RGB (Image / Mode / RGB). 
 
 If you want to support all TGA options, including palette images and RLE compression, then that's still pretty simple. Just use the following code snippet:
 
-```
+```cpp
 /**
  * Parse TGA format into pixels. Returns NULL or error, otherwise the returned data looks like
  *   ret[0] = width of the image
@@ -160,7 +160,7 @@ Using these is not a simple thing to do. Definitely more complex than those ca. 
 
 Instead, use [stb\_image.h](https://github.com/nothings/stb/blob/master/stb_image.h). This is a single header file (no library linking needed, just libc), which is easy to use, for example the code to load PNG images looks like this:
 
-```
+```markdown
 #define STBI_IMPLEMENTATION
 #define STBI_ONLYPNG
 #include <stb_image.h>

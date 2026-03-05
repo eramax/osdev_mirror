@@ -157,7 +157,7 @@ The variables taking care of this:
 
 ### Example code
 
-```
+```cpp
 void BgaWriteRegister(unsigned short IndexValue, unsigned short DataValue)
 {
     outpw(VBE_DISPI_IOPORT_INDEX, IndexValue);

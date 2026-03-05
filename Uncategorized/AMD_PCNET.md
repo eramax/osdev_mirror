@@ -40,7 +40,7 @@ In the PCI configuration space, the card has vendor ID 0x1022 and device ID 0x20
 
 The first task of the driver should be to enable the IO ports and bus mastering ability of the device in PCI configuration space. This is done by setting bits 0 and 2 of the control register, e.g.
 
-```
+```cpp
 uint32_t conf = pciConfigReadDWord(bus, slot, func, offset);
 conf &= 0xffff0000; // preserve status register, clear config register
 conf |= 0x5;        // set bits 0 and 2
@@ -66,7 +66,7 @@ A further complication exists in that the offsets of the RAP, Reset register and
 
 In addition, the card requires different length data accesses to the registers depending on the setting of DWIO: if DWIO=0, then offsets 0x0 through 0xf are read as single bytes, all others read/written as 16-bit words; if DWIO=1, then all registers (including 0x0 through 0xf) are read/written as 32-bit double words (and with accesses aligned on 32-bit boundaries). We can write functions to access the registers:
 
-```
+```cpp
 void writeRAP32(uint32_t val)
 {
     outd(io_base + 0x14, val);
@@ -106,7 +106,7 @@ and similar functions for BCRs.
 
 Unfortunately it is difficult to determine the current state of DWIO (and therefore know which state the card is in when the driver initializes) as the only way of reporting it is to read BCR18 bit 7, which in turn requires knowledge of the BDP, which requires knowledge of DWIO etc. Fortunately, following a reset (either hard or soft), the card is in a known state with DWIO=0 (16-bit access). Normally, therefore, when your driver takes control of the card, it would expect to assume it is in 16-bit mode. However, it may be the case that firmware or a boot-loader has already initialized the card into 32-bit mode, which you didn't know about. You should, therefore, reset the card when your driver takes control. This is accomplished by a read of the reset register:
 
-```
+```erlang
 ind(io_base + 0x18);
 inw(io_base + 0x14);
 ```
@@ -117,7 +117,7 @@ You should now wait 1 microsecond for the reset to complete (using your OSs timi
 
 Then, if desired, you can program the card into 32-bit mode (the rest of this article assumes this, but you can easily substitute read/writeCSR32 with read/writeCSR16 if you like). To do this, we simply need to perform a 32 bit write of 0 to the RDP. After reset, RAP points to CSR0, so we are effectively writing 0 to CSR0. This will not cause any harm as we completely reprogram CSR0 later anyway.
 
-```
+```erlang
 outd(io_base + 0x10, 0);
 ```
 
@@ -129,7 +129,7 @@ The next section will enable some interrupts on the card. We will flesh out the 
 
 We now need to set the value of SWSTYLE to 2. After reset, it defaults to 0 representing 16-bit legacy compatibility mode. We want the card to be able to access all of the first 4 GiB of (physical) memory for its buffers, so need to set it to 32-bit mode.
 
-```
+```cpp
 uint32_t csr58 = readCSR32(58);
 csr58 &= 0xFF00;  // SWSTYLE is 8 bits (7:0)
 csr58 |= 2;
@@ -140,7 +140,7 @@ writeCSR32(58, csr58);
 
 The card has both 10/100baseT and coaxial outputs. It has functionality to automatically select whichever is attached which is normally enabled by default. This snippet simply ensures this functionality is enabled by setting the ASEL bit in BCR2 just in case firmware has altered this for some reason.
 
-```
+```asm
 uint32_t bcr2 = readBCR32(2);
 bcr2 |= 0x2;
 writeBCR32(2, bcr2);
@@ -158,7 +158,7 @@ You should also have a variable that stores the current 'pointer' into each buff
 
 Thus to initialize the ring buffers you'd want something like:
 
-```
+```cpp
 int rx_buffer_ptr = 0;
 int tx_buffer_ptr = 0;                 // pointers to transmit/receive buffers
 
@@ -269,7 +269,7 @@ Sending packets involves simply writing the packet details to the next available
 
 For example:
 
-```
+```cpp
 int sendPacket(void *packet, size_t len, uint8_t *dest)
 {
     // the next available descriptor entry index is in tx_buffer_ptr
@@ -320,7 +320,7 @@ Note that interrupts can come from many sources (other than new packets). If a n
 
 Once a receive packet interrupt has been received, you need to loop through the receive descriptor entries (starting at rx\_buffer\_ptr) handling each packet until you find an entry which the driver doesn't own, then stop. e.g.
 
-```
+```cpp
 void handleReceiveInterrupt()
 {
     while(driverOwns(rdes, rx_buffer_ptr))

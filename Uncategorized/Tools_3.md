@@ -17,7 +17,7 @@ apt-get install nasm
 
 **Source Code: (get [here](http://404.com) and extract)**
 
-```
+```go
 ./configure
 make
 sudo make install

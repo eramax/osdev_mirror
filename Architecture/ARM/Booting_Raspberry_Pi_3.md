@@ -65,7 +65,7 @@ Firmware is required for the RPi 3 to boot properly. The firmware needed can be 
 
 There is also another file required to boot properly. A config.txt file must be supplied to provide configuration details for the device and the OS. Here are the only entries you need:
 
-```
+```asm
 boot_delay=1
 force_turbo=1
 enable_uart=1
@@ -99,7 +99,7 @@ Linker script allows us to segment, organize, and align our kernel image. More i
 
 **The start address and alignment are for the RPi3. Use whatever is applicable to you.**
 
-```
+```asm
 SECTIONS
 {
     . = 0x80000;
@@ -127,7 +127,7 @@ SECTIONS
 
 For the RPi 3, after the start.elf finishes, the CPU and SRAM have been enabled and control is given to the kernel image. But there are a few things we must do in order to set up a basic C environment. This is known as a bootstrap stage which initializes our OS and programming environment on startup and hands control to the kernel. Keep in mind that this is for a minimalistic development environment on a single core.
 
-```
+```asm
 .section .boot
 
 .global _start
@@ -144,7 +144,7 @@ The mrs instruction loads data from specialty registers into a standard register
 
 If the core ID is 0, we branch to another section that will initialize the environment and will hand control over to the kernel. For now, the C function for our kernel will simply by kern\_main.
 
-```
+```asm
 _init:  ldr     x4, =_start
         mov     sp, x4
         b       kern_main
@@ -152,7 +152,7 @@ _init:  ldr     x4, =_start
 
 Note that with the latest firmware, this is not necessary, as only the primary core runs. It is enough to set up stack and branch to kern\_main.
 
-```
+```asm
 // for latest firmware, after 2020-01-01
 .section .boot
 
@@ -167,7 +167,7 @@ _start: ldr     x4, =_start
 
 The kernel is as simple as creating a kern\_main function for the bootstrap stage to transfer control to. You notice that in start.S we have the program branch into the function. All we need to do is provide one.
 
-```
+```cpp
 #include <stdbool.h>
 
 void

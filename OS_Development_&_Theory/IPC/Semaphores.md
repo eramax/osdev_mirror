@@ -32,7 +32,7 @@ Semaphores are one of the oldest and most widely used methods of ensuring [Mutua
 
 Note that a general semaphore can do much more than just guaranteeing mutual exclusion. Some FIFO queue (single reader and single writer) can for instance be implemented by using one semaphore counting "how many messages are available" and another one counting "how many free slots are available"
 
-```
+```asm
  Message queue[N];
  Semaphore slots=new Semaphore(N);
  Semaphore messages=new Semaphore(0);
@@ -69,7 +69,7 @@ While poorly used spinlocks will lead to severe performance penalty in single-cp
 
 If you are using GCC or Clang, you have access to [the freestanding C11 header stdatomic.h](https://en.cppreference.com/w/c/thread#Atomic_operations), which can be used to implement a spinlock. The following example ensures a "full barrier" and can therefore be used as a simple lock for multiprocessor code. The *atomic\_flag\_test\_and\_set* is an atomic instruction that simply sets a flag and returns the prior value of the flag. If the flag was already set, another processor holds the lock, and our processor keeps spinning.
 
-```
+```makefile
 #include <stdatomic.h>
 
 void acquire_mutex(atomic_flag* mutex)

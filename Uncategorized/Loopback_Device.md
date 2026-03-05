@@ -57,7 +57,7 @@ mount -t ext2 /dev/loop0 /mnt/myfloppy
 
 Create GRUB directory.
 
-```
+```tcl
 cd /mnt/myfloppy
 mkdir grub
 ```
@@ -70,7 +70,7 @@ cp /lib/grub/i386-pc/stage[12] /mnt/myfloppy/grub
 
 Create a device mapping for the GRUB installation. *You need quotations around the first part.*
 
-```
+```bash
 echo "(fd0) /dev/loop0" > /mnt/myfloppy/grub/device.map
 ```
 
@@ -82,7 +82,7 @@ grub --device-map=/mnt/myfloppy/grub/device.map /dev/loop0
 
 In the GRUB console:
 
-```
+```erlang
 root (fd0)
 setup (fd0)
 ```
@@ -449,7 +449,7 @@ vnconfig vnd0 /path/to/floppy.img
 
 Listing configured devices:
 
-```
+```yaml
 vnconfig -l
 
 Output:

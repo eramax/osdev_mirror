@@ -61,7 +61,7 @@ ENDE
 
 Sol\_Asm includes a small resource compiler. This little example will define a dialog box:
 
-```
+```perl
 IDD_DIALOG1 equ 100
 IDD_BUTTON1 equ 101
 

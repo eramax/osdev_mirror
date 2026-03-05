@@ -11,7 +11,7 @@ Yes, just like PCI bios32 calls you can do PNP calls in [pmode](Protected_Mode.m
 
 Once you have the [BIOS32](../../Booting_&_Firmware/Firmware/BIOS32.md "BIOS32") service directory (see PCI example routine) you can call it with the PNP Auto Config magic. Note the Inline Assembly again for registers interfacing.
 
-```
+```cpp
  void bios32_scan_pnp_entry(void)
  {
     uint32_t cseg_size, offset, base_addr;

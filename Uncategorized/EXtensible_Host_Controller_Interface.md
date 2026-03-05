@@ -100,7 +100,7 @@ To switch a port to either the EHC or the xHC registers `USB3_PSSEN` (`0xd0`) an
 
 For example, to switch all available ports to the xHC (make sure the registers are actually present!):
 
-```
+```cpp
 #define USB3_PSSEN 0xd0
 #define XUSB2PR    0xd8
 

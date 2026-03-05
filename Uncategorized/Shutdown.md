@@ -47,25 +47,25 @@ In some cases (such as testing), you may want a poweroff method, but not need it
 
 In Bochs, and older versions of QEMU(than 2.0), you can do the following:
 
-```
+```erlang
 outw(0xB004, 0x2000);
 ```
 
 In newer versions of QEMU, you can do shutdown with:
 
-```
+```erlang
 outw(0x604, 0x2000);
 ```
 
 In Virtualbox, you can do shutdown with:
 
-```
+```erlang
 outw(0x4004, 0x3400);
 ```
 
 In Cloud Hypervisor, you can do shutdown with:
 
-```
+```erlang
 outw(0x600, 0x34);
 ```
 

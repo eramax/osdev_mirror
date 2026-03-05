@@ -162,7 +162,7 @@ Portage uses overlays to store packages that are not part of the original packag
 
 `nixpkgs` provides cross-compiled versions of most packages and their dependencies/compilers, that includes pre-compiled build tools for cross-compilation for every avaliable architecture in `pkgs.pkgsCross`. This code snippet declares a nix shell with `i686-elf-gcc` :
 
-```
+```python
 { pkgs ? import <nixpkgs> {} }:
 
 pkgs.mkShell {
@@ -183,7 +183,7 @@ Install a new version (compile it yourself or use MacPorts) and add --with-libic
 
 The makefiles of Binutils and GCC use the `$(CC)` variable to invoke the compiler. On OS X, this resolves to `gcc` by default, which is actually `clang`. Prior to OS X 10.8, the Clang that came with Xcode's Command Line Tools package was not able to build a working GCC. Users running OS X 10.7 or below may need to find and install GCC, either from [Homebrew](https://brew.sh), or from somewhere on Apple's website. You can try with the old GCC that comes preinstalled on some macOS versions.
 
-```
+```javascript
 # This is only necessary for OS X users running 10.7 or below.
 export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
@@ -247,19 +247,19 @@ Please note that we build everything out of the source directory tree, as is con
 
 As the build can take a long time, it is recommended to make use of make's "-jN" option. This will allow make to use multiple threads to compile the programs, which will speed up things a LOT. Substitute N with a number; a good guideline is the number of core you CPU has, plus one. So for a 4 core CPU, you'll want to use :
 
-```
+```go
 make -j5
 ```
 
 ### Preparation
 
-```
+```javascript
 export PREFIX="$HOME/opt/gcc-x.y.z"
 ```
 
 ### Binutils
 
-```
+```go
 cd $HOME/src
 mkdir build-binutils
 cd build-binutils
@@ -274,7 +274,7 @@ make install
 
 :   *See also the [offical instructions for configuring GCC](http://gcc.gnu.org/install/configure.html).*
 
-```
+```markdown
 cd $HOME/src
 
 # If you wish to build these packages as part of GCC:
@@ -309,13 +309,13 @@ Before you run make install and install the new compiler, if you have some addit
 
 You can now run your new compiler by invoking something like:
 
-```
+```bash
 $HOME/opt/gcc-x.y.z/bin/gcc --version
 ```
 
 To use your new compiler simply by invoking gcc, add $HOME/opt/gcc-x.y.z/bin to your $PATH by typing:
 
-```
+```javascript
 export PATH="$HOME/opt/gcc-x.y.z/bin:$PATH"
 ```
 

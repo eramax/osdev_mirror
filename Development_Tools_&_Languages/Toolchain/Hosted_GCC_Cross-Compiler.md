@@ -59,7 +59,7 @@ For the record and convenience, [here are minimal headers](https://gist.github.c
 
 Your previous i686-elf toolchain was built using the --without-headers configure option. This tells the compiler that there is no standard library and no headers. The libgcc is built with libc support as described above. This requires the standard library headers to be installed into your [system root](../../Misc_&_Community/Tutorials/Meaty_Skeleton.md "Meaty Skeleton") prior to the cross-compiler build.
 
-```
+```tcl
 cd $HOME/myos
 mkdir -p sysroot
 mkdir -p sysroot/usr/include
@@ -71,7 +71,7 @@ cp -RT kernel/include sysroot/usr/include
 
 ## Binutils
 
-```
+```go
 cd $HOME/src
 mkdir build-binutils
 cd build-binutils
@@ -84,7 +84,7 @@ make install
 
 ## GCC
 
-```
+```go
 cd $HOME/src
 mkdir build-gcc
 cd build-gcc
@@ -103,7 +103,7 @@ You can now compile your [C Library](../Languages/C_Library.md "C Library") norm
 
 The libstdc++ library was still not built above as it depends on libc as it needs to perform link tests to know about it. The GCC developers have poorly designed the libstdc++ package and it is tied to GCC and must be built as part of GCC, it can't be built on its own without tricks. If you saved your build-gcc directory from earlier, you can continue the process now (otherwise, it will build a full new cross-compiler for no good reason):
 
-```
+```go
 cd $HOME/src/build-gcc
 make all-target-libstdc++-v3
 make install-target-libstdc++-v3
@@ -113,7 +113,7 @@ make install-target-libstdc++-v3
 
 In case you get an this error (occurs when using newlib):
 
-```
+```erlang
 ./../../../gcc-11.3.0/libstdc++-v3/libsupc++/new_opa.cc:62:1: error: ‘void* aligned_alloc(std::size_t, std::size_t)’ was declared ‘extern’ and later ‘static’ [-fpermissive]
  aligned_alloc (std::size_t al, std::size_t sz)
 ```

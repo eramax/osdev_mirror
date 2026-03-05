@@ -22,7 +22,7 @@ Let's say you decide to use Identity Paging in the lowest 1MB. In this case vadd
 
 You can easily do this with a loop filling the page table:
 
-```
+```cpp
  void idpaging(uint32_t *first_pte, vaddr from, int size) {
     from = from & 0xfffff000; // discard bits we don't want
     for(; size>0; from += 4096, size -= 4096, first_pte++){

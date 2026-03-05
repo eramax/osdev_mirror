@@ -26,7 +26,7 @@ It is very important to highlight that this wiki does not utilize all the featur
 
 To start with, lets state some macro definitions that we are going to use in the code.
 
-```
+```cpp
 #define INTEL_VEND     0x8086  // Vendor ID for Intel 
 #define E1000_DEV      0x100E  // Device ID for the e1000 Qemu, Bochs, and VirtualBox emmulated NICs
 #define E1000_I217     0x153A  // Device ID for Intel I217
@@ -119,7 +119,7 @@ To start with, lets state some macro definitions that we are going to use in the
 
 Now lets define the data structures for the transmit and receive buffers
 
-```
+```cpp
 #define E1000_NUM_RX_DESC 32
 #define E1000_NUM_TX_DESC 8
 
@@ -145,7 +145,7 @@ struct e1000_tx_desc {
 
 And finally some helper static methods for MMIO read/write operations and Ports I/O
 
-```
+```cpp
 class MMIOUtils
 {
     public:
@@ -196,7 +196,7 @@ void MMIOUtils::write64 (uint64_t p_address,uint64_t p_value)
 }
 ```
 
-```
+```cpp
 #ifndef PORTS_H_
 #define PORTS_H_
 
@@ -327,7 +327,7 @@ uint32_t Ports::inportl( uint16_t p_port)
 
 ## The Driver Class Header (Class Definition)
 
-```
+```cpp
 class E1000 : public NetworkDriver
 {
     private:
@@ -370,7 +370,7 @@ class E1000 : public NetworkDriver
 
 First of all we need to be able to send commands and read results from the NIC. It is important to detect the type of BAR0 and based on that the correct communication mechanism should be adopted. The following two methods encapsulate the read/write commands and uses MMIO or IO ports based on the value in BAR0 which is reflected in bar\_type data member flag.
 
-```
+```cpp
 void E1000::writeCommand( uint16_t p_address, uint32_t p_value)
 {
     if ( bar_type == 0 )
@@ -399,7 +399,7 @@ uint32_t E1000::readCommand( uint16_t p_address)
 
 Now we need to detect if the card has an EEPROM or not. The Qemu and Bochs emulate EEPROM, but the I217 and 82577LM do not. The following first method tries to read the status field of the EEPROM, the status field should contain the value 0x10, and based on the result the internal data member eerprom\_exists. The second method performs a 2-bytes read operation from the EEPROM
 
-```
+```cpp
 bool E1000::detectEEProm()
 {
     uint32_t val = 0;
@@ -437,7 +437,7 @@ uint32_t E1000::eepromRead( uint8_t addr)
 
 The first thing you will need to do after detecting the BAR0 type and the existence of the EEPROM is to read the hardware MAC address of the NIC. The following method reads the hardware mac address based. If an EEPROM exists it will read it from the EEPROM else it will read it from address 0x5400 where it should be located in that case. It is very important to detect if an EEPROM exists or not prior to reading the MAC address.
 
-```
+```cpp
 bool E1000::readMACAddress()
 {
     if ( eerprom_exists)
@@ -472,7 +472,7 @@ bool E1000::readMACAddress()
 
 Now, we need to configure the transmit and receive descriptor buffers, here are the implementation of the corresponding methods. The rxinit method is identical to the one I use for my e1000 driver. The difference is in txinit
 
-```
+```cpp
 void E1000::rxinit()
 {
     uint8_t * ptr;
@@ -550,7 +550,7 @@ void E1000::txinit()
 
 To enable interrupts
 
-```
+```erlang
 void E1000::enableInterrupt()
 {
     writeCommand(REG_IMASK ,0x1F6DC);
@@ -564,7 +564,7 @@ As we have defined most of the building blocks and the helper methods lets defin
 
 The constructor is responsible for fetching PCI related data and initialize the object internal state
 
-```
+```cpp
 E1000::E1000(PCIConfigHeader * p_pciConfigHeader) : NetworkDriver(p_pciConfigHeader)
 {
     // Get BAR0 type, io_base address and MMIO base address
@@ -582,7 +582,7 @@ E1000::E1000(PCIConfigHeader * p_pciConfigHeader) : NetworkDriver(p_pciConfigHea
 
 The start method basically detects the EEPROM, reads the MAC addresses, setup rx and tx buffers, register the interrupt handler, and enable NIC interrupts
 
-```
+```erlang
 bool E1000::start ()
 {
     detectEEProm ();
@@ -606,7 +606,7 @@ bool E1000::start ()
 
 Your interrupt handler should eventually call the fire method which handles the NIC's events
 
-```
+```cpp
 void E1000::fire (InterruptContext * p_interruptContext)
 {
     if ( p_interruptContext->getInteruptNumber() == pciConfigHeader->getIntLine()+IRQ0)
@@ -654,7 +654,7 @@ void E1000::handleReceive()
 
 Finally we define the sendPacket method as follows
 
-```
+```rust
 int E1000::sendPacket(const void * p_data, uint16_t p_len)
 {    
     tx_descs[tx_cur]->addr = (uint64_t)p_data;
@@ -671,7 +671,7 @@ int E1000::sendPacket(const void * p_data, uint16_t p_len)
 
 This is an example of how to instantiate an object of this class and startup you driver. I assume that you have scanned your PCI buses and loaded the found devices parameters into some data structures; in our example this is done by the PCIConfigManager class, which is outside the scope of this tutorial
 
-```
+```cpp
         pciConfigHeaderManager.initialize(); // Initialize the PCIConfigHeaderManager Object and scan PCI devices
         if ( e1000PCIConfigHeader == NULL ) e1000PCIConfigHeader = pciConfigHeaderManager.getPCIDevice(INTEL_VEND,E1000_I217);
         if ( e1000PCIConfigHeader == NULL ) e1000PCIConfigHeader = pciConfigHeaderManager.getPCIDevice(INTEL_VEND,E1000_82577LM);

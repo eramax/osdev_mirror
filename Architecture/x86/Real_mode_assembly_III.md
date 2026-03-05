@@ -18,14 +18,14 @@ In installment number three of the real mode assembly bare bones series, we're c
 
 ## Timing: Fun in a Few Interrupts
 
-```
+```asm
  xor ax,ax
  int 1Ah
 ```
 
 That little sprig of code grabs the timer ticks since midnight in CX:DX. It's a great seed for generating random numbers. Think what would happen if you threw in some things like this:
 
-```
+```asm
  ror dx,2
  shr cx,3
  xchg dl,dh

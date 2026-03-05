@@ -63,7 +63,7 @@ Obviously, this is just a bare bones example, and one should always refer to the
 
 This is the kernel "main".
 
-```
+```cpp
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -193,7 +193,7 @@ void kmain(void) {
 
 This is going to be our linker script describing where our sections will end up in memory.
 
-```
+```cpp
 /* Tell the linker that we want an x86_64 ELF64 output file */
 OUTPUT_FORMAT(elf64-x86-64)
 
@@ -278,7 +278,7 @@ In order to build our kernel, we are going to use a Makefile. Since we're going 
 GNU make specific features, we call this file `GNUmakefile` instead, so only
 GNU make will process it.
 
-```
+```markdown
 # Nuke built-in rules.
 .SUFFIXES:
 
@@ -422,7 +422,7 @@ clean:
 
 This file is parsed by Limine and it describes boot entries and other bootloader configuration variables. Further information [here](https://codeberg.org/Limine/Limine/src/branch/trunk/CONFIG.md).
 
-```
+```yaml
 # Timeout in seconds that Limine will use before automatically booting.
 timeout: 5
 
@@ -457,7 +457,7 @@ For this to work, we will need the `xorriso` utility.
 
 These are shell commands. They can also be compiled into a script or Makefile.
 
-```
+```markdown
 # Download the latest Limine binary release for the 10.x branch.
 git clone https://codeberg.org/Limine/Limine.git limine --branch=v10.x-binary --depth=1
 
@@ -498,7 +498,7 @@ This example is more involved and is made up of more steps than creating an ISO 
 
 These are shell commands. They can also be compiled into a script or Makefile.
 
-```
+```markdown
 # Create an empty zeroed-out 64MiB image file.
 dd if=/dev/zero bs=1M count=0 seek=64 of=image.hdd
 

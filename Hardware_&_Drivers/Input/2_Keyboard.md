@@ -32,13 +32,13 @@ The link to the thread about "loading Arabic fonts" takes me to a thread titled 
 
 In the example, shouldn't:
 
-```
+```cpp
 if (escaped) new_scan_code += 256;
 ```
 
 be more something like this ?
 
-```
+```cpp
 if (escaped)
 {
  new_scan_code += 256;

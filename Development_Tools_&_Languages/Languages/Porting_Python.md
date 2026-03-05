@@ -68,13 +68,13 @@ Substituting **i686-myos** with the architecture and name of your OS. If you are
 
 I do not have a working **utimensat()** function in my C library, so I run **sed** to comment it out in the generated **pyconfig.h** file:
 
-```
+```cpp
 sed -i "s~#define HAVE_UTIMENSAT 1~//#define HAVE_UTIMENSAT 1~" ./pyconfig.h
 ```
 
 Now you are ready to build and install:
 
-```
+```go
 make && make install DESTDIR=<install_dir>
 ```
 
@@ -104,7 +104,7 @@ This will build a version of Python using your host compiler.
 
 Now we need to make that the host Python and get ready for the real cross compile:
 
-```
+```go
 mv python hostpython
 mv Parser/pgen Parser/hostpgen
 make distclean
@@ -120,13 +120,13 @@ If things go wrong, you need to make sure your libc and libstdc++ provides the n
 
 At this stage, Python is configured to use your cross toolchain. Now we build Python:
 
-```
+```go
 make python Parser/pgen
 ```
 
 Right, that wasn't so hard, was it? So now you have the Python binary ready to run on your OS. However, it's missing libraries and modules. Let's build them now:
 
-```
+```go
 make HOSTPYTHON=./hostpython HOSTPGEN=./Parser/hostpgen BLDSHARED="i686-myos-gcc -shared" CROSS_COMPILE=yes
 ```
 
@@ -138,7 +138,7 @@ Your modules will now build. Keep track of error messages if you can, there will
 
 To install, run:
 
-```
+```go
 make install prefix=<install_dir> HOSTPYTHON=./hostpython HOSTPGEN=./Parser/hostpgen BLDSHARED="i686-myos-gcc -shared" CROSS_COMPILE=yes
 ```
 
@@ -160,7 +160,7 @@ This is pretty straightforward. If you're going to put anything here, make it '\
 
 Find "def detect\_modules(self)". See at the top how it has those two directories? Let's change that...
 
-```
+```asm
 #       add_dir_to_list(self.compiler.library_dirs, '/usr/local/lib')
 #       add_dir_to_list(self.compiler.include_dirs, '/usr/local/include')
         add_dir_to_list(self.compiler.library_dirs, '/usr/pedigree-cross/lib')
@@ -173,7 +173,7 @@ Of course, you'll update these to the correct paths for your cross-toolchain. Th
 
 Further down there's a block setting "lib\_dirs" to a bunch of folders such as "/lib64", "/usr/lib64", "/lib", and "/usr/lib". Beneath it is a line that sets up the include directories including "/usr/include". Change this to:
 
-```
+```asm
 lib_dirs = self.compiler.library_dirs
 inc_dirs = self.compiler.include_dirs
 ```
@@ -186,7 +186,7 @@ platform = "pedigree"
 
 Halfway there! Find the line "if platform == 'darwin':" and add above it something like this:
 
-```
+```asm
         if platform == 'pedigree':
           lib_dirs += ['/usr/pedigree-cross/lib']
           inc_dirs += ['/usr/pedigree-cross/i686-pedigree/include/ncurses']

@@ -41,7 +41,7 @@ You'll need a few pieces of software:
 
 First, in order to compile for the HiFive-1 Board, you need to download and build the SDK:
 
-```
+```bash
 $ git clone --recursive https://github.com/sifive/freedom-e-sdk.git
 $ cd freedom-e-sdk
 $ make tools
@@ -57,7 +57,7 @@ This Bare Bones tutorial will setup the 16Mhz Crystal for UART timing, then init
 
 First, create a file named main.c which will serve as both the entry point from the firmware and the starting point for the kernel you will be writing.
 
-```
+```cpp
 #include <stdint.h>
 #include <stddef.h>
 
@@ -231,7 +231,7 @@ _start(void)
 
 Next, we need to do some linker script magic to make sure that our code is positioned where it should be. It's worth noting that the firmware seems to perform an unconditional jump to 0x204000000 and expects the application to continue from there. Thus, in the above code we place the \_start() function into a special section (aptly named, ".init") which we will move to the correct address via the linker script:
 
-```
+```erlang
 OUTPUT_ARCH("riscv")
 
 ENTRY(_start)
@@ -321,7 +321,7 @@ Now this linker script also provides a few extra symbols that can come handy whe
 
 Now that we have the kernel source code and we have a linker script, what remains is building our image. First, however, let's setup a few environment variables:
 
-```
+```bash
 $ export SDK=/the/location/where/your/freedom/sdk/lies
 $ export SDK_PREFIX=$(SDK)/work/build/riscv-gnu-toolchain/riscv64-unknown-elf/prefix/bin
 $ export CROSS=$(SDK_PREFIX)/riscv64-unknown-elf-
@@ -332,7 +332,7 @@ Modify the $SDK variable to where your SDK is cloned to.
 
 Finally, we can now proceed to build our image, simply:
 
-```
+```bash
 $ ${CROSS}gcc main.c \
   -g \
   -march=rv32imac \
@@ -366,7 +366,7 @@ Before you can flash the kernel to the board, however, you will need an OpenOCD 
 
 Once you have this, the process of flashing an image to the board is relatively quick:
 
-```
+```bash
 $ ${OPENOCD} \
   -f openocd.cfg \
   -c "flash protect 0 64 last off; \

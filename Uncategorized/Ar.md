@@ -31,7 +31,7 @@ ar -rcs archive.a obj_fil1.o obj_fil2.o obj_fil3.o obj_fil4.o ... obj_filN.o
 
 Then, to link against them:
 
-```
+```vim
 cc example.c archive.a -o example.bin
 ```
 

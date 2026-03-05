@@ -36,7 +36,7 @@ Before enabling the A20 with any of the methods described below it is better to 
 
 The following code performs a check (not like described above -- more directly).
 
-```
+```bash
 ; The following code is public domain licensed
 
 [bits 16]
@@ -102,7 +102,7 @@ check_a20__exit:
 
 **Note:** The above code may seem confusing to you, if so, below is the simplified code.
 
-```
+```asm
 ;	out:
 ;		ax - state (0 - disabled, 1 - enabled)
 get_a20_state:
@@ -154,7 +154,7 @@ get_a20_state:
 
 When in Protected Mode it's easier to test A20 because you can access A20's set memory addresses using any odd megabyte address and compare it to it's even megabyte neighbor.
 
-```
+```asm
 [bits 32]
 
 ; Check A20 line
@@ -186,7 +186,7 @@ There are several sources that enable A20, commonly each of the inputs are or'ed
 
 For the original method to enable the A20 line, some hardware IO using the Keyboard Controller chip (8042 chip) is necessary.
 
-```
+```erlang
 void init_A20(void)
 {
    uint8_t   a;
@@ -217,7 +217,7 @@ void init_A20(void)
 
 or in [assembly](../../Development_Tools_&_Languages/Languages/Assembly.md "Assembly")
 
-```
+```bash
 ;;
 ;; NASM 32bit assembler
 ;;
@@ -273,7 +273,7 @@ a20wait2:                       ; wait until response byte has arrived
 
 On most newer computers starting with the IBM PS/2, the chipset has a FAST A20 option that can quickly enable the A20 line. To enable A20 this way, there is no need for delay loops or polling, just 3 simple instructions.
 
-```
+```ada
 in al, 0x92
 or al, 2
 out 0x92, al
@@ -281,7 +281,7 @@ out 0x92, al
 
 As mentioned at [the see also site](http://www.win.tue.nl/~aeb/linux/kbd/A20.html), it would be best to do the write only when necessary, and to make sure bit 0 is 0, as it is used for fast reset. An example follows:
 
-```
+```asm
 in al, 0x92
 test al, 2
 jnz after
@@ -297,7 +297,7 @@ However, the Fast A20 method is not supported everywhere and there is no reliabl
 
 Another way is to use the BIOS.
 
-```
+```asm
 ;FASM
 use16
 mov     ax,2403h                ;--- A20-Gate Support ---
@@ -339,13 +339,13 @@ FAST A20 GATE EEh N/A 82360SL 8
 
 Enable A20:
 
-```
+```rust
 in al,0xee
 ```
 
 Disable A20:
 
-```
+```ada
 out 0xee,al
 ```
 
@@ -366,7 +366,7 @@ Because there are several different methods that may or may not be supported, an
 
 ### Final code example
 
-```
+```asm
 ;	out:
 ;		ax - state (0 - disabled, 1 - enabled)
 get_a20_state:

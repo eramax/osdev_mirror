@@ -17,7 +17,7 @@ date: "10 July 2023, at 22:03."
 
 The first step is, naturally, to actually get the data. This is done through the BIOS - INT 0x10, AX=4F15h, BL=01h, CX = Controller Unit, DX = EDID block, ES:DI = 128-Byte Buffer.
 
-```
+```asm
 mov ax, 0x4f15
 mov bl, 0x01
 xor cx, cx
@@ -138,7 +138,7 @@ Note that this code will only run in [Real Mode](../../Architecture/x86/Real_Mod
 
 ## Get preferred resolution
 
-```
+```cpp
 void get_preferred_resolution(uint8_t *edid, int *x, int *y) {
     *x = edid[0x38] | ((int) (edid[0x3A] & 0xF0) << 4);
     *y = edid[0x3B] | ((int) (edid[0x3D] & 0xF0) << 4);

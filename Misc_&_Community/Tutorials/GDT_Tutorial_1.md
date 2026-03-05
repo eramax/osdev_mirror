@@ -5,7 +5,7 @@ date: "12 November 2025, at 07:29."
 
 ### Bit shifting error in second code sample
 
-```` ```
+```` ```cpp
  // Create the high 32 bit segment
  descriptor  =  limit       & 0x000F0000;
  descriptor |= (flag <<  8) & 0x00F0FF00;

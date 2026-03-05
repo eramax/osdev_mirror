@@ -18,7 +18,7 @@ This example prints a string and the contents of a memory location (which is the
 
 A [stack](../../Uncategorized/Stack.md "Stack") is included, but only used by call and ret.
 
-```
+```asm
 ;=====================================
 ; nasmw boot.asm -f bin -o boot.bin
 ; partcopy boot.bin 0 200 -f0

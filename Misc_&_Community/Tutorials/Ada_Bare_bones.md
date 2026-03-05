@@ -67,7 +67,7 @@ The first step is to set up the directory structure to hold the runtime library.
 
 The following code demonstrates setting up a directory structure for the RTS:
 
-```
+```tcl
 mkdir -p bare_bones/src/pc
 cd bare_bones
 mkdir -p rts/boards/i386/adalib
@@ -80,7 +80,7 @@ The best way to begin creating a new run-time library is to base it upon the exi
 
 The following code demonstrates copying the required files from the host system's GNAT installation's run-time library into rts/src and then creating symbolic links to rts/boards/${arch}/adainclude. Where ${arch} is i386, armv6, etc. The source location will need to be modified to reflect the location of the system compiler.
 
-```
+```bash
 system_compiler_dir="/usr/lib/gcc/x86_64-linux-gnu/8"
 rts_dir="${PWD}/rts"
 
@@ -103,7 +103,7 @@ These pragma directives can alternatively be placed at the start of the runtime 
 
 Additionally, it is possible to apply additional global configuration files by appending the following line to the Builder package in a GNAT project file:
 
-```
+```ada
    package Builder is
       --  ...
       for Global_Configuration_Pragmas use "kernel.adc";
@@ -116,7 +116,7 @@ More information on configuration files can be found in the GNAT documentation: 
 The GNAT Reference Manual and the Ada Reference Manual provide information on the various configuration pragmas.
 See below for a list of restriction pragmas useful for a bare bones kernel and runtime:
 
-```
+```ada
 pragma Discard_Names;
 pragma Restrictions (No_Enumeration_Maps);
 pragma Normalize_Scalars;
@@ -154,7 +154,7 @@ Below is an explanation of these configuration pragmas:
 
 Passing the -r flag to the binder instructs it to emit a list of further restrictions that are possible to apply to the project.
 
-```
+```ada
    package Binder is
       for Default_Switches ("Ada") use ("-r");
    end Binder;
@@ -180,7 +180,7 @@ For more information on these options, see gcc-<version>/gcc/ada/targparm.ads.
 
 Also, add the following line in the private part of the package:
 
-```
+```cpp
 private
 
    Run_Time_Name : constant String := "Bare Bones Run Time";
@@ -198,7 +198,7 @@ Create the following files in the rts/boards/${arch}/adainclude:
 
 #### last\_chance\_handler.ads
 
-```
+```ada
 with System;
 
 procedure Last_Chance_Handler
@@ -208,7 +208,7 @@ pragma Export (C, Last_Chance_Handler, "__gnat_last_chance_handler");
 
 #### last\_chance\_handler.adb
 
-```
+```ada
 procedure Last_Chance_Handler
   (Source_Location : System.Address; Line : Integer) is
    pragma Unreferenced (Source_Location, Line);
@@ -226,7 +226,7 @@ The contents of the Last\_Chance\_Handler procedure will need to be tailored to 
 
 Create a file called gnat.gpr in the root directory with the following contents:
 
-```
+```vhdl
 library project gnat is
    type Arch_Name is ("i386", "arm");
    type Board_Name is ("pc", "rpi");
@@ -285,7 +285,7 @@ This is the main system bootstrapping code. This version is PC specific, so plac
 
 *Note: This source file is written using GAS syntax.*
 
-```
+```bash
 .global startup                         # Make the startup entry point symbol visible to the linker
 
 # Set up the Multiboot header (see GRUB docs for details)
@@ -350,7 +350,7 @@ The following 2 files give you access to the VGA console at 80x25 characters. As
 
 #### console.ads
 
-```
+```ada
 with System;
 
 package Console is
@@ -473,7 +473,7 @@ end Console;
 
 #### console.adb
 
-```
+```ada
 package body Console is
    procedure Put
      (Char       : in Character;
@@ -518,7 +518,7 @@ end Console;
 
 This is platform independent and therefore goes into the src directory.
 
-```
+```ada
 with Console; use Console;
 
 procedure Bare_Bones is
@@ -536,7 +536,7 @@ pragma No_Return (Bare_Bones);
 
 This is a PC specific script so goes into the src/pc directory.
 
-```
+```cpp
 OUTPUT_FORMAT(elf32-i386)
 
 /* Tell the linker which startup code to use, we do this as there is no way to do this (well not easily) from the GNAT tools. */
@@ -578,7 +578,7 @@ SECTIONS
 
 Place this file in the root directory.
 
-```
+```erlang
 ARCH		=	i386
 RTS_DIR		=	`pwd`/rts/boards/$(ARCH)
 
@@ -612,7 +612,7 @@ clean:
 
 Place this file in the root directory.
 
-```
+```go
 project Bare_Bones is
    type Arch_Name is ("i386", "arm");
    type Board_Name is ("pc", "rpi");
@@ -690,7 +690,7 @@ Seems you need serial access to the board to do this, so I won't be atempting th
 
 By following the information starting on the [FreeBSD](http://kernelnomicon.org/?p=92) porting page, we can build u-boot for RPi.
 
-```
+```cpp
 git clone git://github.com/gonzoua/u-boot-pi.git
 
 cd u-boot-pi
@@ -701,7 +701,7 @@ make rpi_b_config
 
 Make sure you have built the RTS above before this next stage otherwise you won't be able to compile the kernel.
 
-```
+```go
 make qemu
 ```
 

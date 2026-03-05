@@ -20,7 +20,7 @@ I will not go into the hows and whys of reading the ports involved in a key pres
 
 I will point out the turning the keyboard on/off through port 0x61 is given in its complete form, some of which might not be needed, depending on the system.
 
-```
+```asm
 ;==========================================
 ; nasmw boot.asm -f bin -o boot.bin
 ; partcopy boot.bin 0 200 -f0
@@ -85,7 +85,7 @@ port60   dw 0
 
 Just in case it wasn't clear, we have moved the printing routines from part 4 (*dochar*, *sprint*, *cprint*, and *printreg16*) into an include file, which we will name **print.inc**.
 
-```
+```asm
 ;==========================================
 ; print.inc
 ;----------------------

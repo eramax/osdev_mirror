@@ -50,7 +50,7 @@ There are only three processor vendors so far who have made processors that are 
 
 Main article: [CPUID](../x86/CPUID.md "CPUID")
 
-```
+```asm
 ; it may be preferrable to put this in a separate file to be included,
 ; along with any other EFLAGS bits you may want to use
 EFLAGS_ID equ 1 << 21           ; if this bit can be flipped, the CPUID
@@ -93,7 +93,7 @@ checkCPUID:
 
 The presence of long mode can only be detected using the extended functions of CPUID, which aren't supported on every processor. Because of this, it's necessary to check if the extended function that checks long mode support is available:
 
-```
+```asm
 CPUID_EXTENSIONS equ 0x80000000 ; returns the maximum extended requests for cpuid
 CPUID_EXT_FEATURES equ 0x80000001 ; returns flags containing long mode support among other things
 
@@ -110,7 +110,7 @@ CPUID_EXT_FEATURES equ 0x80000001 ; returns flags containing long mode support a
 
 Now the extended function can be used to check for long mode support:
 
-```
+```asm
 CPUID_EDX_EXT_FEAT_LM equ 1 << 29   ; if this is set, the CPU supports long mode
 
 ; ...
@@ -131,7 +131,7 @@ Before anything, it is highly recommended to enable the [A20 Line](../x86/A20_Li
 
 Before 64-bit paging can be set up, 32-bit paging needs to be disabled (this can be skipped if paging was never set up in the first place).
 
-```
+```asm
 CR0_PAGING equ 1 << 31
 
 ; disables 32 bit paging
@@ -155,7 +155,7 @@ Virtual memory can be set up in many different ways, each with varying amounts o
 
 First step is to clear the tables:
 
-```
+```asm
 PML4T_ADDR equ 0x1000
 SIZEOF_PAGE_TABLE equ 4096
 
@@ -194,7 +194,7 @@ PT_READABLE equ 2                ; marks the entry as r/w
 
 Now all that's left to do is fill the page table:
 
-```
+```asm
 ENTRIES_PER_PT equ 512
 SIZEOF_PT_ENTRY equ 8
 PAGE_SIZE equ 0x1000
@@ -212,7 +212,7 @@ PAGE_SIZE equ 0x1000
 
 Now PAE can be enabled using the cr4 register
 
-```
+```asm
 CR4_PAE_ENABLE equ 1 << 5
 
     mov eax, cr4
@@ -226,7 +226,7 @@ Now paging is set up, but it isn't enabled yet.
 
 In November 2016, Intel released a white paper [[1]](https://cdrdv2-public.intel.com/671442/5-level-paging-white-paper.pdf) about 5-level paging, and started supporting it with Ice Lake processors in 2019. These processors support a 128 PiB address space, and furthermore up to 4 PiB of physical memory (far above the 4-level 256 TiB/64 TiB limits). Support for this is detected as follows:
 
-```
+```asm
 CPUID_GET_FEATURES equ 7
 CPUID_FEATURE_PML5 equ 1 << 16
 
@@ -239,7 +239,7 @@ CPUID_FEATURE_PML5 equ 1 << 16
 
 The paging structures are identical to the 4 level versions, there's just an added layer of indirection. recursive addresses will change. 5 level paging is enabled if CR4.LA57=1, and EFER.LMA=1.
 
-```
+```asm
 CR4_LA57 equ 1 << 12
 
 BITS 32
@@ -254,7 +254,7 @@ Note that attempting to set CR4.LA57 while EFER.LMA=1 causes a #GP general prote
 
 First set the LM-bit:
 
-```
+```asm
 EFER_MSR equ 0xC0000080
 EFER_LM_ENABLE equ 1 << 8
 
@@ -266,7 +266,7 @@ EFER_LM_ENABLE equ 1 << 8
 
 Enable paging and protected mode (if it is not set already):
 
-```
+```asm
 CR0_PM_ENABLE equ 1 << 0
 CR0_PG_ENABLE equ 1 << 31
 
@@ -322,7 +322,7 @@ GDT:
 
 A 4GiB limit for code is needed because the processor will make a last limit check before the jump, and having a limit of 0 will cause a #GP (tested in bochs). After that, the limit will be ignored. Now the only thing left to do is load it and make the jump to 64-bit:
 
-```
+```asm
     lgdt [GDT.Pointer]
     jmp GDT.Code:Realm64
 ```
@@ -331,7 +331,7 @@ A 4GiB limit for code is needed because the processor will make a last limit che
 
 The next step would probably be to load kernel code written in C, or some simpler code to test everything out. Clearing the screen would look like:
 
-```
+```asm
 bits 64
 
 VGA_TEXT_BUFFER_ADDR equ 0xb8000

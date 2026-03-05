@@ -295,7 +295,7 @@ To read the current count using the "lobyte only" or "hibyte only" access modes,
 
 For the "lobyte/hibyte" access mode you need to send the latch command (described above) to avoid getting wrong results. If any other code could try set the PIT channel's reload value or read its current count after you've sent the latch command but before you've read the highest 8 bits, then you have to prevent it. Disabling interrupts works for single CPU computers. For example, to read the count of PIT channel 0 you could use something like:
 
-```
+```makefile
 unsigned read_pit_count(void) {
 	unsigned count = 0;
 	
@@ -318,7 +318,7 @@ To set the reload value, just send the value/s to the corresponding data port. F
 
 For the "lobyte/hibyte" access mode you need to send the low 8 bits followed by the high 8 bits. You must prevent other code from setting the PIT channel's reload value or reading its current count once you've sent the lowest 8 bits. Disabling interrupts works for single CPU computers. For example:
 
-```
+```makefile
 void set_pit_count(unsigned count) {
 	// Disable interrupts
 	cli();
@@ -344,7 +344,7 @@ Hopefully, everyone is familiar with fixed point mathematics. For example, with 
 
 To begin with, this following code contains all of the data used by this example. It is assumed that the ".bss" section is filled with zeros.
 
-```
+```makefile
 section .bss
 system_timer_fractions:  resd 1          ; Fractions of 1 ms since timer initialized
 system_timer_ms:         resd 1          ; Number of whole ms since timer initialized
@@ -357,7 +357,7 @@ section .text
 
 Next is the handler for IRQ 0. It's fairly simple (all it does it add 2 64 bit fixed point values and send an EOI to the PIC chip).
 
-```
+```asm
 IRQ0_handler:
 	push eax
 	push ebx
@@ -379,7 +379,7 @@ Now for the tricky bit – the initialization routine. The PIT can't generate so
 
 For some extra accuracy, I also use "3579545 / 3" instead of 1193182 Hz. This is mostly pointless due to inaccurate hardware (I just like being correct).
 
-```
+```asm
  ;Input
  ; ebx   Desired PIT frequency in Hz
  
@@ -488,13 +488,13 @@ Of course it's easier to configure the PIT to a fixed value, but where's the fun
 
 The PIT's generating a hardware interrupt every *n* milliseconds allows you to create a simple timer. Start with a global variable that contains the delay:
 
-```
+```cpp
 volatile uint32_t CountDown;
 ```
 
 Next, every time the timer interrupt is called, decrement this variable until 0 is stored.
 
-```
+```asm
  section .text
  global TimerIRQ
  TimerIRQ:
@@ -511,7 +511,7 @@ Next, every time the timer interrupt is called, decrement this variable until 0 
 
 Finally, create a function sleep that waits the interval, in milliseconds.
 
-```
+```cpp
 void sleep(uint32_t millis) {
     CountDown = millis;
     while (CountDown > 0) {
@@ -522,7 +522,7 @@ void sleep(uint32_t millis) {
 
 In a multitasking system, consider using a linked list or array of these CountDown variables. If your multitasking system supports interprocess communication, you can also store the semaphore/exchange where two processes can talk to, have the interrupt send a message to the waiting process when the timer is done, and have the waiting process block all execution until that message comes:
 
-```
+```cpp
 #define COUNTDOWN_DONE_MSG 1
 struct TimerBlock {
     EXCHANGE e;

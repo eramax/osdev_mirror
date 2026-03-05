@@ -19,7 +19,7 @@ UDI Core Specification, Vol 1, Section 28.4: "MEI Stubs".
 
 Documentation for the following service call:
 
-```
+```cpp
 void udi_mei_call (
    udi_cb_t *gcb,
    udi_mei_init_t *meta_info,
@@ -30,7 +30,7 @@ void udi_mei_call (
 
 Documentation surrounding the following UDI abstract types:
 
-```
+```makefile
 typedef udi_ubit8_t udi_layout_t;
 
 typedef const struct {
@@ -84,7 +84,7 @@ If the receiving (callee) end of the IPC/RPC transaction is also UDI compliant, 
 
 If a function looks like this:
 
-```
+```makefile
 void udi_enumerate_ack(
 	udi_enumerate_cb_t *cb,
 	udi_ubit8_t enumeration_result,
@@ -93,7 +93,7 @@ void udi_enumerate_ack(
 
 And its control block looks like this:
 
-```
+```makefile
 typedef struct {
 	udi_cb_t gcb;
 	udi_ubit32_t child_ID;
@@ -108,7 +108,7 @@ typedef struct {
 
 The Environment might marshal the call as follows: it would calculate the amount of memory required to hold all of the parameters for the IPC/RPC call, then allocate a block of memory, or an IPC message that could hold all of the parameters. The marshalled call would end up looking like this, if the environment that marshalled it is UDI compliant:
 
-```
+```makefile
 struct
 {
 	udi_cb_t gcb;
@@ -151,7 +151,7 @@ struct
 
 The key UDI data type that will be discussed in this section is [udi\_layout\_t](http://uw714doc.sco.com/en/man/html.3udi/udi_layout_t.3udi.html):
 
-```
+```cpp
 typedef udi_ubit8_t udi_layout_t;
 ```
 
@@ -167,7 +167,7 @@ We will continue using the example from above, with the udi\_enumerate\_ack call
 
 We saw how these were marshalled into the designated memory above. In the metalanguage library that defines the function "udi\_enumerate\_ack", there is an array of descriptors that gives the environment the layout of the parameters taken by udi\_enumerate\_ack. It looks something like this:
 
-```
+```makefile
 static udi_layout_t		udi_enumerate_ack_visible_layout[] =
 {
 	UDI_DL_UBIT32_T, UDI_DL_INLINE_UNTYPED,

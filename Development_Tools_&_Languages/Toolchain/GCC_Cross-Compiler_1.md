@@ -34,7 +34,7 @@ WSL has been non-beta for a while now and I'd suggest it as the go-to method for
 
 I got a chance to have a play with my cross-compilers today (as you do...) and had a go at following the tutorial on the 64 bit version of Cygwin on Windows 8.1. Binutils version is 2.24 and GCC is 4.9.1, target is x86\_64-elf. On "make install-gcc", I get the error:
 
-```
+```javascript
 Verify that you have permission to grant a GFDL license for all
 new text in tm.texi, then copy it to ../../gcc-4.9.0/gcc/doc/tm.texi.
 ```
@@ -138,7 +138,7 @@ Quote: "Cygwin users should use the default Windows 'terminal'. Else you may get
 
 I was building a cross-compiler (binutils 2.22, gcc 4.6.2) for i386-elf on Mac OS X 10.7.2 with Xcode 4.1 using this tutorial (from memory at first, but I double checked to make sure that I wasn't screwing things up), when I came across a rather peculiar issue. The toolchain would successfully compile and install, but when I went to use it, it would start spewing out internal compiler errors. Below are the commands I used when building the toolchain, as well as a reduction for reproducing the errors.
 
-```
+```cpp
 export PREFIX=/usr/local/cross
 export TARGET=i386-elf
 export MAKEFLAGS="-j 16"
@@ -164,7 +164,7 @@ sudo make install-gcc
 
 Source file (reduction.c):
 
-```
+```cpp
 void _start()
 {
 }
@@ -178,7 +178,7 @@ i386-elf-gcc -ffreestanding -c reduction.c
 
 Diagnostics:
 
-```
+```cpp
 reduction.c:3:1: internal compiler error: in execute_ipa_pass_list, at passes.c:1921
 Please submit a full bug report,
 with preprocessed source if appropriate.
@@ -187,7 +187,7 @@ See <http://gcc.gnu.org/bugs.html> for instructions.
 
 Preprocessed source:
 
-```
+```markdown
 # 1 "reduction.c"
 # 1 "<built-in>"
 # 1 "<command-line>"
@@ -199,7 +199,7 @@ void _start()
 
 After researching for a bit, I discovered that the issue is caused by Xcode 4.1's side-by-side installation of gcc, clang, and llvm-gcc.
 
-```
+```bash
 $ readlink /usr/bin/gcc /usr/bin/g++
 llvm-gcc-4.2
 llvm-g++-4.2
@@ -207,7 +207,7 @@ llvm-g++-4.2
 
 By default, "gcc" will invoke llvm-gcc, which triggers some sort of bug in gcc's code (I didn't bother figuring out what specifically). To work around this, I set these variables at the beginning (along with PREFIX, TARGET, and MAKEFLAGS):
 
-```
+```javascript
 export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
 export CPP=/usr/bin/cpp-4.2

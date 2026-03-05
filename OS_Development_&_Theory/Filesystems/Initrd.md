@@ -43,7 +43,7 @@ If you are using a [Multiboot](../../Booting_&_Firmware/Boot/Multiboot.md "Multi
 
 A [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB") script would look similar to this:
 
-```
+```makefile
 menuentry "myos" {
 	multiboot /boot/myos.bin
 	module  /boot/myos.initrd

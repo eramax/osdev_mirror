@@ -87,7 +87,7 @@ The Sample Rate Converter is programmed using the Sample Rate Controller registe
 
 The following pseudo-code is used to program the Sample Rate Converter to a specific sample rate.
 
-```
+```cpp
 void SetPlayback2SampleRate(short rate)
 {
     long frequency = (rate << 16) / 3000;

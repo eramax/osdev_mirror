@@ -48,7 +48,7 @@ Example code, to get button status. Uses polling to detect status. You can also 
 
 **WARNING!** this code has not been tested!
 
-```
+```cpp
 /* Simple joystick port controller. hextakatt 2019, public domain. Improvements are welcome, send me an PM (in the forum) if you have any. */
 #include <stdint.h>
 #include <stdbool.h>

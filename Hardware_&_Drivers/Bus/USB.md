@@ -810,7 +810,7 @@ An apprehensive reader may have noticed that some terms like SETUP and DATA are 
 
 Under [Basics of USB Transfers](#basics-of-usb-transfers), USB transactions were mentioned only briefly as has been reproduced below:
 
-```
+```markdown
 Most USB transactions consist of three packets:
 * A token packet indicates the type and direction of the transaction, the device address, and an
   endpoint number.

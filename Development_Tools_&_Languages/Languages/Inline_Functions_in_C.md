@@ -12,7 +12,7 @@ Here is a possible solution that does not require defining the functions twice, 
 
 **File: example1.h**
 
-```
+```cpp
 inline long something(long i)
 {
   return i + 2;
@@ -21,7 +21,7 @@ inline long something(long i)
 
 **File: example1.c**
 
-```
+```cpp
 #include "example1.h"
 extern inline long something(long i);
 ```
@@ -32,7 +32,7 @@ This way, the compiler inlines the function if possible, but additionally alloca
 
 **File: example2.h**
 
-```
+```cpp
 static inline long something(long i)
 {
   return i + 2;

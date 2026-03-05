@@ -18,7 +18,7 @@ date: "16 August 2023, at 14:43."
 
 In ACPI Version 1.0 it has this structure:
 
-```
+```cpp
 struct RSDP_t {
  char Signature[8];
  uint8_t Checksum;
@@ -30,7 +30,7 @@ struct RSDP_t {
 
 since Version 2.0 it has been extended:
 
-```
+```cpp
 struct XSDP_t {
  char Signature[8];
  uint8_t Checksum;

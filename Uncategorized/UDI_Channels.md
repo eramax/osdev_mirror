@@ -27,7 +27,7 @@ The specific underlying behaviour of IPC messaging "channels" is implementation 
 
 ## Key structures
 
-```
+```cpp
 /* The opaque type used to refer to a channel. Channels are refered to via opaque handles,
  * and the underlying kernel implementation is hidden from drivers.
  */
@@ -49,7 +49,7 @@ typedef struct {
 
 ## Key service calls
 
-```
+```cpp
 /* Used to spawn new channels. */
 void udi_channel_spawn(
 	udi_channel_spawn_call_t *callback,

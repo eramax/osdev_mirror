@@ -21,7 +21,7 @@ you'll need the following:
 
 First, lets go to the directory where your floppy image (floppy.img) is located:
 
-```
+```tcl
 cd ~/myosname
 ```
 
@@ -33,7 +33,7 @@ mkdir cdcontents
 
 Next we copy everything we want on the cd into here
 
-```
+```cpp
 cp files/* cdcontents
 ```
 

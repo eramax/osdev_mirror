@@ -132,7 +132,7 @@ The FATAlignment and Cluster Heap Alignment sections appear to be filler to ensu
 
 ### Filesystem Header
 
-```
+```cpp
 struct bootsector {
 	char jump[3];
 	char fsid[8];
@@ -157,7 +157,7 @@ Block bitmap is cluster 2, upcase tbl is cluster 3.
 
 ### Boot Checksum Calculation
 
-```
+```cpp
 UInt32 BootChecksum (UCHAR * Sectors, USHORT BytesPerSector)
 {
   /*
@@ -185,7 +185,7 @@ UInt32 BootChecksum (UCHAR * Sectors, USHORT BytesPerSector)
 
 32-byte entries. Entries contain one of a few possible entry types, first byte identifies which type it is. The second byte identifies how many subsequent entries are part of this entry. All bytes after are dependent on the type of entry. Any entry with the highest bit of entrytype set is not used.
 
-```
+```cpp
 struct {
         uint8_t entrytype = 0x85;
         uint8_t entrycount; // This is the number of subsequent entries that also belong to this "file" entry. Should be at least 2, one 0xC0 and one 0xC1 for info and filename.
@@ -197,7 +197,7 @@ struct {
 } fileEntry;
 ```
 
-```
+```asm
 struct {
         uint8_t entryType = 0xC0;
         uint8_t flags;
@@ -212,7 +212,7 @@ struct {
 } fileInfoEntry;
 ```
 
-```
+```asm
 struct {
         uint8_t entrytype = 0xC1, entrycount = 0x00;
         uint16_t name[15];

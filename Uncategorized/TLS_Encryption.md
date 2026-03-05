@@ -11,7 +11,7 @@ Once the [TLS Handshake](TLS_Handshake.md "TLS Handshake") has been completed, t
 
 At this point, any TLS packet -as sent on top of TCP- is of type Application Data (save TLS Alert messages) and looks like:
 
-```
+```cpp
 typedef struct __attribute__((packed)) {
 	uint8_t content_type;  // 0x17 for Application Data
 	uint16_t version;      // 0x0303 for TLS 1.2
@@ -38,7 +38,7 @@ The following steps needs to be implemented:
 * Encrypt the final plaintext using the client/server\_write\_key and this IV
 * The ciphertext is the concatenation of IV + ciphertext
 
-```
+```python
 from Crypto.Hash import *
 from Crypto.Cipher import AES
 
@@ -96,7 +96,7 @@ The Galois Counter Mode is basically the regular [Counter Mode](https://en.wikip
 
 As a result, the GCM does not require MAC keys, and needs less data from the key expansion:
 
-```
+```asm
 keys = PRF(master_secret, "key expansion", server_random + client_random, 40)
 
 # We assume a 128-bit AES key
@@ -126,7 +126,7 @@ The output sent by TLS is the concatenation of:
 
 Here is some pseudo Python code which encrypts a plaintext using the AES-CBC mode (you will need to implement your own GHASH function)
 
-```
+```python
 def encrypt(plaintext, key_AES, seq_num, content_type):
     iv = client_IV + os.urandom(8)
 

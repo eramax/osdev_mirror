@@ -30,7 +30,7 @@ The [Flatboot](https://github.com/udos-project/flatboot) bootloader is an easy s
 
 The central controlling part of the system (runs in an LPAR for any S/390 or z/Arch system):
 
-```
+```cpp
 // Source: https://github.com/limine-bootloader/limine-barebones/blob/master/stivale2-barebones/kernel/kernel.c
 #include <stdint.h>
 #include <stddef.h>
@@ -105,7 +105,7 @@ void _start(struct stivale2_struct *stivale2_struct) {
 
 The kernel needs to be loaded above 0x20000 due to Flatboot's strict no-low-64K rule for kernels.
 
-```
+```ld
 ENTRY(_start);
 SECTIONS {
     . = 0x20000;
@@ -166,7 +166,7 @@ KERNEL.ELF   SEQ kernel              CYL  1 1 0 PS FB 1 18452
 
 ## Running the mainframe
 
-```
+```cpp
 #!/usr/bin/bash
 
 # Download headers required for the stivale2 structs

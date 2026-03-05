@@ -50,7 +50,7 @@ Here are a few key things to look for, when moving to AT&T syntax:
 
 The AT&T syntax format for macros:
 
-```
+```bash
 .macro <name> <args>
 <operations>
 .endm
@@ -58,7 +58,7 @@ The AT&T syntax format for macros:
 
 Example:
 
-```
+```asm
 .macro write string
    movw string, %si
    call printstr
@@ -67,7 +67,7 @@ Example:
 
 This would be equivalent to the NASM macro:
 
-```
+```asm
 %macro write 1
    mov si, %1
    call printstr
@@ -80,7 +80,7 @@ Additionally, the cpp and [M4](https://wiki.osdev.org/index.php?title=M4&action=
 
 You can use the following script to convert short snippets of code (one liners) from Intel syntax to AT&T syntax:
 
-```
+```bash
 #!/bin/bash
 set -e
 

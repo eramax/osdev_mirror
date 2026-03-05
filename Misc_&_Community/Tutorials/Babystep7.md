@@ -26,7 +26,7 @@ When this register given a "selector", a "segment descriptor cache register" is 
 
 Finally, note that IP is unaffected by all this, so the code itself is still limited to 64k.
 
-```
+```asm
 AsmExample:
 
 ;==========================================

@@ -23,7 +23,7 @@ This is quite easy. The text screen video memory for colour monitors resides at 
 
 Text mode memory takes two bytes for every "character" on screen. One is the *ASCII code* byte, the other the *attribute* byte. so the text "HeLlo" would be stored as:
 
-```
+```yaml
 0x000b8000: 'H', colour_for_H
 0x000b8002: 'e', colour_for_e
 0x000b8004: 'L', colour_for_L
@@ -64,7 +64,7 @@ When you print to any other page than 0, it will *not* appear on screen until th
 
 If you have a pointer to video memory and want to write a string, here is how you might do it;
 
-```
+```cpp
 // note this example will always write to the top
 // line of the screen
 void write_string( int colour, const char *string )
@@ -100,7 +100,7 @@ As this algorithm retrieves the digits in the "wrong" order (last-to-first), you
 
 Here is an example implementation of the itoa() function (which is not standard, but provided by many libraries):
 
-```
+```cpp
 char * itoa( int value, char * str, int base )
 {
     char * rc;
@@ -156,7 +156,7 @@ Another common mistake, e.g. in numerous tutorials spread across the net, is to 
 
 While in Protected Mode, try a simple command like:
 
-```
+```asm
 // C
 *((int*)0xb8000)=0x07690748;
 

@@ -73,7 +73,7 @@ The ADDRESS port is an 8-bit port that takes two bytes. The first byte send is t
 
 Cards in PnP mode are disabled on startup and are in a "Wait for Key" state. Once configured, they should be returned to this state. The Initiation Key is a 32-byte sequence sent to the ADDRESS port that will put the cards in configuration mode. Send zero twice to clear any previous address before sending this key.
 
-```
+```asm
 ; Warning: not tested
 SendKey:
  pushfd            ; Save IF
@@ -89,7 +89,7 @@ SendKey:
 
 The key is defined as:
 
-```
+```yaml
 Key:
  ; Zero bytes to clear ADDRESS
  DW     0
@@ -137,7 +137,7 @@ If it is not clear, writing to the Wake[CSN] port sets the actual CSN to perform
 
 The Set READ\_DATA register (also referred to as RD\_DATA) is an 8-bit value that relocates the READ\_DATA port to the range specified above. This value is practically shifted left by three and or'ed with "11" in binary (Page 15) to create a 10-bit address slanted by 3. The value written to this register would be:
 
-```
+```cpp
 Set_READ_DATA = (PhysicalPort & 0x3F8) >> 3 /* Make sure first bits are 11 */
 ```
 

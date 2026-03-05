@@ -347,7 +347,7 @@ Unfortunately, there is one problem to worry about. If you send a command to the
 
 To trigger a CPU Reset, regardless of what state the CPU is in, write the value 0xFE to the Output port.
 
-```
+```asm
  ;Wait for a empty Input Buffer
  wait1:
  in   al, 0x64

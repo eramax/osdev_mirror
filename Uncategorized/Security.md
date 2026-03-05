@@ -74,7 +74,7 @@ Many operating systems around the OSDev community trust user input completely. W
 
 Also note that ELF parsers and network stack implementations can pose a large threat. Many OSDev projects trust integers and offsets loaded from ELF files and freely execute and store data at these addresses. Similarly, network protocol parsers are riddled with security-related bugs (mostly integer over-and underflows) that are often used to cause real security problems due to heap-based ramifications. Take a look at the following piece of code:
 
-```
+```cpp
 int size = int_from_user();
 char *buf = malloc(size + 1);
 memcpy(buf, data_from_user, size);
@@ -94,7 +94,7 @@ Heap-based overflows are fundamentally different from stack-based ones and are s
 
 Integer Overflows do not cause a direct impact such as stack-based or heap-based overflows do. Instead they lead to these types of bugs (usually heap-based) later on in the code. For instance, let's say we have an application parsing data from a protocol or file format:
 
-```
+```cpp
 int size = read_int_from_network();
 char *buffer = malloc(size + 1);            // leave room for NULL.
 memcpy(buffer, data_from_network(), size);  // copies 2^32-1 bytes into buffer.

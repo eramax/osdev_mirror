@@ -24,13 +24,13 @@ ACPI 2.0+ defines a "reset register" that can be used to reset the PC. According
 In the FADT, there are several General Address Structures. Take a look at the [FADT](../ACPI/FADT.md "FADT") page for details. The FADT structure contains a generic address structure called ResetReg, followed by a byte called ResetValue. This is an optional feature and software must check support for it by checking if the FADT is version 2 or newer, and then testing if bit 10 of the Flags field in the FADT is set.
 After that, software can reset the system by writing the value in ResetValue into the area pointed to by ResetReg. ACPI says the ResetReg can only be located in I/O bus, PCI bus or memory-mapped. If it is in the I/O bus, simply do:
 
-```
+```rust
 outportb(FADT->ResetReg.Address, FADT->ResetValue);
 ```
 
 If it is memory-mapped, simply map the memory pointed by ResetReg->Address somewhere in the virtual address space, and write ResetValue there as an 8-bit operation. Like:
 
-```
+```rust
 vmm_map(FADT->ResetReg.Address, 1); // Map 1 byte
 uint8_t *reg = (uint8_t *)((uintptr_t)FADT->ResetReg.Address);
 *reg = FADT->ResetValue;
@@ -46,13 +46,13 @@ But if it is on the PCI Configuration Space, you need to write ResetValue as a b
 
 That operation in C looks like:
 
-```
+```rust
 pci_writeb(0, 0, (FADT->ResetReg.Address >> 32) & 0xFFFF, (FADT->ResetReg.Address >> 16) & 0xFFFF, FADT->ResetReg.Address & 0xFFFF, FADT->ResetValue);
 ```
 
 ## Short code to do a 8042 reset
 
-```
+```erlang
 void reboot()
 {
     uint8_t good = 0x02;
@@ -65,7 +65,7 @@ void reboot()
 
 ## Annotated code for reboot()
 
-```
+```cpp
 /* keyboard interface IO port: data and control
    READ:   status port
    WRITE:  control register */

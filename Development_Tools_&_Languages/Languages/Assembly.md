@@ -32,7 +32,7 @@ The source code written for any assembler is defined to be "Assembly language." 
 
 In assembly, every instruction (or operation/operator/opcode) is followed by a comma-separated list of parameters (or operands). These operands can be either immediate values (i.e. numbers such as 1, 2, [0x](../../Uncategorized/Hexadecimal_Notation.md "Hexadecimal Notation")16, 0101[b](../../Uncategorized/Binary_Notation.md "Binary Notation")), or registers, or a memory location. For example,
 
-```
+```asm
 mov eax, 123
 ```
 
@@ -44,7 +44,7 @@ There are two main syntaxes for assembly: the Intel syntax, and the AT&T syntax.
 
 Generally speaking, the first operand of an operation is the destination operand, and the other operand (or operands) is the source operand. For example:
 
-```
+```asm
 mov eax, 123
 ```
 
@@ -54,7 +54,7 @@ The mov instruction takes a value from the source operand, and places it in the 
 
 AT&T syntax is the reverse of Intel syntax. The data operated on moves from left to right. Here is the same statement as above in AT&T syntax.
 
-```
+```asm
 mov $123, %eax
 ```
 

@@ -11,7 +11,7 @@ date: "10 July 2023, at 14:40."
 | --- |
 | This page or section refers to its readers or editors using *I*, *my*, *we* or *us*. It should be [edited](https://wiki.osdev.org/index.php?title=Library_Calls&action=edit) to be in an encyclopedic tone. |
 
-```
+```cpp
 #include <stdio.h>
 int answer = 42;
 printf("The answer is %d!\n", answer);
@@ -41,7 +41,7 @@ For some, when starting their own OS project, there are some surprises. This pag
 
 Let us have a look at the above code fragment, again. You could just as well write:
 
-```
+```cpp
 int printf(const char * format, ...);
 char * msg = "World";
 printf("Hello %s!\n", msg);
@@ -95,7 +95,7 @@ So what do you do? The answer is easy. Just tell the linker that the \_system li
 
 So you provide a lightweight printf() for kernel space. You don't even have to bother to call it kprintf() or something as your kernel binary will never be **linked** with userspace code. Using some preprocessor *#ifdef* magic, you can even use the very same *<stdio.h>* header file as for userspace code, reducing redundancy and potential error sources: The preprocessor symbol \_\_STDC\_HOSTED\_\_ (with two leading and trailing underscores that the Wiki stubbornly interprets as boldface markup) is undefined when you set *-ffreestanding*...
 
-```
+```cpp
 #ifdef __STDC_HOSTED__
 // Userspace declarations
 #else

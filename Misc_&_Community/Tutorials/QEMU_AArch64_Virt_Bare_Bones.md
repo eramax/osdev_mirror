@@ -31,7 +31,7 @@ Now we'll need to write some code for our little kernel.
 
 ### boot.s
 
-```
+```asm
 .global _start
 _start:
     ldr x30, =stack_top
@@ -42,7 +42,7 @@ _start:
 
 ### kernel.c
 
-```
+```cpp
 #include <stdint.h>
 
 volatile uint8_t *uart = (uint8_t *) 0x09000000;
@@ -65,7 +65,7 @@ void kmain(void) {
 
 ### linker.ld
 
-```
+```ld
 ENTRY(_start)
 SECTIONS {
     . = 0x40100000; /* RAM starts at 0x40000000 but if we ask to load the kernel there, QEMU will not load a DTB */
@@ -83,7 +83,7 @@ SECTIONS {
 
 Now, we'll need to compile our kernel so we can boot it.
 
-```
+```bash
 $ aarch64-elf-as boot.s -o boot.o
 $ aarch64-elf-gcc -ffreestanding -c kernel.c -o kernel.o
 $ aarch64-elf-ld -nostdlib -Tlinker.ld boot.o kernel.o -o kernel.elf
@@ -93,7 +93,7 @@ $ aarch64-elf-ld -nostdlib -Tlinker.ld boot.o kernel.o -o kernel.elf
 
 Since our kernel is now compiled, we'll boot it with QEMU
 
-```
+```bash
 $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -kernel kernel.elf -nographic
 Hello world!
 ```

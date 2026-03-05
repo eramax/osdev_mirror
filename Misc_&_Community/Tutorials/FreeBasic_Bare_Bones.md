@@ -61,7 +61,7 @@ This one points to the first of 4 bytes of memory, which together form the numbe
 You can not use pointers straight away. Consider sending a letter with no address on it will not do any good. So we must first put an address in there. That leads to the question: how do we get an address. Some things have fixed addresses, like the video card.
 You can also ask variables for their addresses.
 
-```
+```fortran
  Dim variable as Byte
  Dim pointer as Byte Ptr
  pointer = @variable
@@ -69,7 +69,7 @@ You can also ask variables for their addresses.
 
 The @ returns the address of the variable that follows it.
 
-```
+```asm
  Dim pointer as Byte Ptr
  Dim address as Long
  address = 12345
@@ -88,7 +88,7 @@ Be careful when you do so: a byte occupies one location in memory, a long occupi
 
 You can access pointers with an index:
 
-```
+```fortran
  Dim value as Long
  Dim pointer as Long Pointer
  pointer = @value
@@ -99,7 +99,7 @@ when we want to know what is behind the pointer, we ask for the memory at its lo
 
 Strings are useful, but tedious. A string is stored as a series of bytes in consecutive addresses. You can build a pointer to a string as well:
 
-```
+```fortran
  Dim s as String
  Dim pointer as String Ptr
  pointer = @s
@@ -107,7 +107,7 @@ Strings are useful, but tedious. A string is stored as a series of bytes in cons
 
 But since we do not have the Runtime, we have to use something that does not use it.
 
-```
+```fortran
  Const s = "Text"
  Dim pointer as Byte Ptr
  pointer = CPtr(Byte Ptr, @s)
@@ -122,7 +122,7 @@ The first example uses the Runtime which will not compile. The second example sh
 
 Basic uses an borrowed trick to tell us the end of the string. After the last character, there will always be a 0. So if we read a string in order, we can tell when it has ended.
 
-```
+```cpp
  Sub PrintString(src As Byte Ptr, x As Long, y As Long)
  
     Dim dst as Byte Ptr
@@ -157,7 +157,7 @@ Here is the entire project for reference
 
 ### kernel.bas
 
-```
+```bash
 Declare Sub PrintString(src As Byte Ptr, x As Long, y As Long)
 Declare Sub main ()
 
@@ -221,7 +221,7 @@ End Sub
 
 ### link.ld
 
-```
+```ld
 OUTPUT_FORMAT("elf32-i386")
 ENTRY (loader)
 

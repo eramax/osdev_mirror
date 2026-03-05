@@ -33,7 +33,7 @@ The basic form of error diffusion is to take the error from the first pixel and 
 
 In pseudo-code, this can be implemented as the following:
 
-```
+```sql
    Define E as the carried error
    For Each Source Pixel As P
    	Define Colour C as { P.R - E.R, P.G - E.G, P.B - E.B }

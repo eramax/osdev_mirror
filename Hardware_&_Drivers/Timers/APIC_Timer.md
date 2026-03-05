@@ -137,7 +137,7 @@ If you've already changed this, modify accordingly.
 
 Here's a possible way to initialize APIC timer in fasm syntax assembly:
 
-```
+```asm
 		;you should read MSR, get APIC base and map to "apic"
 		;you should have used lidt properly
 
@@ -247,7 +247,7 @@ Here's a possible way to initialize APIC timer in fasm syntax assembly:
 
 This code is an example of how to initialize the APIC timer so that it ticks every 10 milliseconds. This is done by letting the APIC timer run, waiting for 10ms using the PIT and then getting the number of ticks that were done from the APIC timer. It assumes that you have functions to "write"/"read" the APIC's registers and "pit\_prepare\_sleep"/"pit\_perform\_sleep" to perform an as accurate as possible measurement of the timer's frequency.
 
-```
+```cpp
 void apic_start_timer() {
         // Tell APIC timer to use divider 16
         write(APIC_REGISTER_TIMER_DIV, 0x3);

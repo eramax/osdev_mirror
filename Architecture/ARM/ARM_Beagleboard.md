@@ -86,7 +86,7 @@ We will be using ARM development tools from the Emdebian project.
 
 Append:
 
-```
+```cpp
 deb http://www.emdebian.org/debian/ squeeze main
 ```
 
@@ -113,7 +113,7 @@ We'll basically take the one from the stackoverflow.com link, No.1 in the ref li
 
 Take note of what it does. It's pretty simple. Refer to docs if necessary.
 
-```
+```cpp
 /* rammap */
 MEMORY
 {
@@ -130,7 +130,7 @@ SECTIONS
 
 This is the basic makefile I use. It's similar to the one on the stackoverflow link.
 
-```
+```makefile
 ARMGNU = arm-linux-gnueabi
 
 AOPS = --warn --fatal-warnings
@@ -152,7 +152,7 @@ You are free to branch to C code after following this tutorial, but remember, yo
 
 #### boot.asm
 
-```
+```asm
 #UART base locations from the TRM
 .equ UART1.BASE, 		0x4806A000
 .equ UART2.BASE, 		0x4806C000
@@ -195,7 +195,7 @@ Reset your BeagleBoard (hit the reset button).
 
 You should see:
 
-```
+```makefile
 U-Boot 2011.03-rc1-00000-g9a3cc57-dirty (Apr 04 2011 - 12:36:16)                
                                                                                 
 OMAP36XX/37XX-GP ES2.1, CPU-OPP2, L3-165MHz, Max CPU Clock 1 Ghz                
@@ -229,7 +229,7 @@ Now it's time to load our code into RAM. To do this, we will use 'loady' and the
 
 Just type 'loady'. Don't worry about being fast on your first go, you'll miss it anyway.
 
-```
+```markdown
 OMAP3 beagleboard.org # loady                                                   
 ## Ready for binary (ymodem) download to 0x80200000 at 115200 bps...
 ```
@@ -254,13 +254,13 @@ Be patient, ymodem can take a few seconds to 'sync'.
 
 After the file is loaded into RAM,
 
-```
+```makefile
 READY: Press any key.
 ```
 
 and
 
-```
+```markdown
 Cm - CRC mode, 9(SOH)/0(STX)/0(CAN) packets, 3 retries                          
 ## Total Size      = 0x00000350 = 848 Bytes                                     
 OMAP3 beagleboard.org #
@@ -278,7 +278,7 @@ OMAP3 beagleboard.org # go 0x80200000
 
 and we should get:
 
-```
+```markdown
 ## Starting application at 0x80200000 ...                                       
 !
 ```
@@ -313,7 +313,7 @@ TODO: Add this
 
 It's probably just a matter of linking in your C program and doing
 
-```` ```
+```` ```asm
   bx _main
 ``` ````
 

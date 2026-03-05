@@ -56,7 +56,7 @@ The following section of this guide details the build instructions for creating 
 
 The following sets up the base variables used within our build script. The BUILD\_TARGET variable specifies the [target triplet](../../Uncategorized/Target_Triplet.md "Target Triplet") for our build. This is a specific string format used by GNU tools to specify the target system for a build. The BUILD\_PREFIX variable provides the installation directory prefix for our cross-compiler installation. ${HOME}/opt/cross/ is a common location for installing cross-compilers. Any sensible location can be used here, however sticking to established conventions is recommended for new developers. The HOST variable provides the target triplet that identifies our host system.
 
-```
+```markdown
 #!/usr/bin/env bash
 
 # Recipe for building and installing a GNAT capable GCC cross-compiler from `x86-64-linux-elf`
@@ -88,7 +88,7 @@ local_lib_dir="/usr/local"
 
 This guide assumes that the source for the build prerequisites is stored in the location ${HOME}/src with another directory ${HOME}/src/build used as an intermediate build directory prior to installation. If necessary, these directories can be substituted for others in the scripts below by modifying these variables.
 
-```
+```markdown
 # The directory where the source directories are located.
 source_dir="${HOME}/src"
 # The directory to use as storage for the intermediate build dirs.
@@ -97,7 +97,7 @@ build_dir="${HOME}/src/build"
 
 The below variables define the version of each dependency to build. These correspond to the source directories contained within the parent source directory listed above. These are defined here to facilitate easily changing the versions of the various dependencies in a single place.
 
-```
+```asm
 # The versions of each dependency to build.
 binutils_version="2.32"
 gcc_version="8.3.0"
@@ -107,7 +107,7 @@ gcc_version="8.3.0"
 
 The following code details the process for building [GNU binutils](https://www.gnu.org/software/binutils/), which is a required component in the cross-compiler build. Binutils provides utilities such as as, ld, and objdump built for the target architecture.
 
-```
+```tcl
 binutils_dir="binutils-${binutils_version}"
 
 cd "${build_dir}" || exit 1
@@ -151,7 +151,7 @@ Additional configuration information can be found by calling the autoconf script
 
 In order to successfully create a build of GCC with Ada support, an initial GCC cross-compiler for the target architecture is required. This initial bootstrapping build will be built with only C support. This will be used to bootstrap our final GCC build with GNAT support.
 
-```
+```tcl
 gcc_dir="gcc-${gcc_version}"
 
 cd "${build_dir}" || exit 1
@@ -195,7 +195,7 @@ Additional configuration information can be found [here](https://gcc.gnu.org/ins
 
 The code below shows the recipe for the final GCC build which will add Ada support.
 
-```
+```tcl
 gcc_dir="gcc-${gcc_version}"
 
 cd "${build_dir}" || exit 1
@@ -237,7 +237,7 @@ Detailed explanations for the configuration options specific to this step be see
 
 In order to use the newly built cross-compiler its binaries must be visible on the system's PATH. On a Linux system this can be facilitated by adding the following line to the current user's ~/.bashrc file, or the equivalent file on the host system:
 
-```
+```javascript
 # Adjust the following to reflect the location of the installed cross-compiler build.
 export PATH="${HOME}/opt/cross/i686-elf:$PATH"
 ```
@@ -252,7 +252,7 @@ GPRbuild will not automatically recognise the existence of the new cross-compile
 
 A truncated example of the new configuration entries can be seen below:
 
-```
+```xml
   <configuration>
     <targets>
        <!-- ... -->

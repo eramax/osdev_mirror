@@ -100,7 +100,7 @@ For more information, see **Section 7.11: IDT Descriptors** and **Figure 7-2: ID
 
 C Struct:
 
-```
+```cpp
 struct InterruptDescriptor32 {
    uint16_t offset_1;        // offset bits 0..15
    uint16_t selector;        // a code segment selector in GDT or LDT
@@ -167,7 +167,7 @@ For more information, see **Section 6.14.1: 64-Bit Mode IDT** and **Figure 6-8: 
 
 C Struct:
 
-```
+```cpp
 struct InterruptDescriptor64 {
    uint16_t offset_1;        // offset bits 0..15
    uint16_t selector;        // a code segment selector in GDT or LDT

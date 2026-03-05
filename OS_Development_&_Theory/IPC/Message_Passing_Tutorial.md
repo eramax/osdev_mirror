@@ -25,7 +25,7 @@ It's always a problem to decide if you use asynchronous or synchronous message p
 
 You should have a structure to be sent to another process. I'll refer to this as the message, and I will assume you have these fields:
 
-```
+```cpp
 struct message {
   src //the source process that sends the message
   dst //the destination process that receives
@@ -39,7 +39,7 @@ Blocking and non blocking: the sender can be blocked upon sending a message, but
 
 You should maintain a queue for every process to record blocked waiting processes. This queue must not be a circular buffer, you can implement it as a simple chained list. I assume you have written the following functions already (they will be required by the tutorial):
 
-```
+```asm
  block(processid)               //function to block a process
  awake(processid)               //function to unblock a process
  isblocked(processid)           //returns true if process is blocked
@@ -52,7 +52,7 @@ Now a few words on synchronization: if it's asynchronous, it means the sender is
 
 Finally, [circular buffer](https://wiki.osdev.org/index.php?title=Circular_buffer&action=edit&redlink=1 "Circular buffer (page does not exist)"). It's a FIFO (First In, First Out) buffer. It's implemented by pointers (or indeces) head and tail. If you push something in a FIFO, it will be stored at the memory pointed to by head, and head will be adjusted. On pop, the item will be read from the memory pointed to by tail, and tail will be adjusted. If head or tail reaches the end of the buffer, they will wrap around.
 
-```
+```cpp
 struct circbuff {
   int head;  //index to queue start within buffer
   int tail;  //index to queue end within buffer
@@ -69,7 +69,7 @@ You could calculate the number of items in the buffer using the head and tail va
 
 Now let's start with sending a message, and not care about. This could lead to losing a message, which we can't afford, so we'll do a trick here. Despite of being asynchronous, we will block if receiver buffer is full, and we'll continue only after there's space for our message.
 
-```
+```cpp
 void async_send(msg)
 {
   disable_task_switch();
@@ -90,7 +90,7 @@ void async_send(msg)
 
 Doesn't matter whether it's synchronized or not, receiver must block if it's message queue is empty, and there's nothing to process.
 
-```
+```cpp
 circbuff buff;
 message async_recv()
 {
@@ -106,7 +106,7 @@ message async_recv()
 
 It's possible that under very rare circumstances you want a non-blocking receive that returns NULL if there's no message waiting. I highly discourage, because it leads to a polling busy loop, but just in case, here you are:
 
-```
+```erlang
 message async_recvpoll()
 {
   message tmp=NULL;
@@ -128,7 +128,7 @@ Note that we count on recv being blocking to implement synchronous transfer. If 
 
 Okay, now that we have primitives for asynchronous sending and receiving, it's rather easy to implement synchronous transfer on top of them.
 
-```
+```cpp
 message sync_send(msg)
 {
   async_send(msg); //we send the message
@@ -140,7 +140,7 @@ message sync_send(msg)
 
 Likewise,
 
-```
+```cpp
 message consume(message); //function to do something with the message
 void sync_recv()
 {

@@ -83,7 +83,7 @@ Inline functions save the clock cycles involved in actually calling a function (
 
 It is best to only use the **inline** keyword on small functions, where it is known to work best and to provide the largest speed boost. An example of small function is an accessor or a mutator inside a C++ class, or a function that simply sets the value. The inline keyword is simply specified before the function type, just like the **static** keyword:
 
-```
+```cpp
 inline int max_of_three(int x, int y, int z)
 {
     if ( x > y && x > z )

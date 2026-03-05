@@ -28,7 +28,7 @@ date: "9 July 2023, at 04:00."
 
 This is where things get fun. We're going to convert a value in al to two characters and print them out. The following code snippet from <http://www.df.lth.se/~john_e/gems/gem003a.html> shows how to convert the low nybble of al to an ASCII character.
 
-```
+```asm
  cmp al,10
  sbb al,69h
  das
@@ -36,7 +36,7 @@ This is where things get fun. We're going to convert a value in al to two charac
 
 Simple, but doesn't do that much. After all, it only converts the low nybble and can do weird things occasionally. So we need to shift (and rotate for the low nybble). Here's how I do it:
 
-```
+```asm
  shr al,4        ; Shift right four places to put upper nybble in lower spot
  cmp al,10
  sbb al,69h
@@ -48,19 +48,19 @@ Simple, but doesn't do that much. After all, it only converts the low nybble and
 
 Sure, it works, but it's only printing out the upper nybble and the low nybble disappears! Oh noes! So we have to store a copy of al in a variable first:
 
-```
+```asm
  mov [.temp],al
 ```
 
 And restore it after to do the second:
 
-```
+```asm
  mov al,[.temp]
 ```
 
 Now we rotate and shift to do the conversion for the low nybble:
 
-```
+```asm
  ror al,4
  shr al,4
  cmp al,10
@@ -75,7 +75,7 @@ Now we rotate and shift to do the conversion for the low nybble:
 
 Now put that all together:
 
-```
+```asm
  print_hex_byte: 
    mov [.temp],al
    shr al,4
@@ -117,7 +117,7 @@ You can use %1, %2, etc. to represent the contents of arguments passed to your m
 
 Even simpler macros are the single-line macros, or %define statements. They create assemble-time statements to be inserted, but they are more like constants than functions.
 
-```
+```asm
  %define D_SIGNATURE 0xCAFEF00D
  %define D_INFO 0x29A3B83D
  

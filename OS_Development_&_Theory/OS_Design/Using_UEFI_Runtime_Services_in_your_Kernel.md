@@ -30,7 +30,7 @@ In order to obtain the Runtime Services pointer you will need an info structure 
 
 You will need to simply add a member to the structure.
 
-```
+```cpp
 typedef struct s_boot_info 
 {
     // A pointer to the EFI runtime services structure
@@ -43,7 +43,7 @@ In order to pass the pointer to the kernel, you need to define the EFI\_RUNTIME\
 
 You need to define the Runtime Services header and structure.
 
-```
+```makefile
 typedef struct s_efi_table_header {
 	uint64_t                     signature;
 	uint32_t                     rev;
@@ -53,7 +53,7 @@ typedef struct s_efi_table_header {
 } Efi_Table_Header;
 ```
 
-```
+```makefile
 // A structure replicating that of the EFI_RUNTIME_SERVICES structure in UEFI
 typedef struct s_efi_runtime_service_handle {
 	Efi_Table_Header header;
@@ -76,7 +76,7 @@ typedef struct s_efi_runtime_service_handle {
 
 You will also need to declare the methods as well as dependent structures and enums yourself.
 
-```
+```makefile
 typedef enum {
 	EfiResetCold,
 	EfiResetWarm,
@@ -107,7 +107,7 @@ This definition is not a type, it is a macro that specifies that a function must
 
 Now that you have a pointer, you can now start calling UEFI functions.
 
-```
+```cpp
 void kmain(boot_info *info)
 {
     // Shuts down the system

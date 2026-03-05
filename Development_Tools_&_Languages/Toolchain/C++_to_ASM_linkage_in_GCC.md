@@ -58,7 +58,7 @@ In C and C++, you make a symbol global by defining it *outside* of any function.
 
 In assembly, (NASM, specifically; the author does not use GAS. Anyone who knows how GAS works may add to this article as they see fit.) all symbols are automatically local to the particular assembly file in which they appear. To make a symbol global, you must use the 'global \_SYMBOL\_NAME\_' directive. If I remember right, in GAS, that's '.globl \_SYMBOL\_NAME'.
 
-```
+```yaml
 ;-------------------------------------
 ; I usually like to place all my directives in a section above the code:
 ;-------------------------------------
@@ -82,7 +82,7 @@ ret
 
 To clarify, technically, the linker can 'see' all symbols. It just chooses to ignore linkage between files for symbols not exclusively declared global. If you were to write a second file:
 
-```
+```cpp
 ;--------------------------------------
 ; Extern directives here
 ;--------------------------------------
@@ -138,7 +138,7 @@ So what does "extern "C++"" tell the compiler? It means: "Do your thing."
 
 If you do the following:
 
-```
+```cpp
 class foo {
    public:
       int bar(void);

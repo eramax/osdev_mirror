@@ -54,7 +54,7 @@ Our final project will consist of the following files:
 
 ## boot.asm
 
-```
+```makefile
 MBALIGN  equ  1 << 0            ; align loaded modules on page boundaries
 MEMINFO  equ  1 << 1            ; provide memory map
 MBFLAGS  equ  MBALIGN | MEMINFO ; this is the Multiboot 'flag' field
@@ -94,7 +94,7 @@ nasm -felf32 boot.asm -o boot.o
 
 ## kernel.rave
 
-```
+```cpp
 namespace terminal {
     (volatile) ushort* memory = 0xB8000;
 
@@ -150,7 +150,7 @@ rave kernel.rave -o kernel.o -c --noStd --noEntry --noChecks -ffreestanding -t i
 
 ## linker.ld
 
-```
+```cpp
 OUTPUT_FORMAT(elf32-i386)
 
 /* The bootloader will look at this image and start execution at the symbol

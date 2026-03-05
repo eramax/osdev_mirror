@@ -25,7 +25,7 @@ It is important to mention that encoding a NULL value to indicate an end is not 
 
 In C, the null terminator is automatically attached at the end of a string when you create it with double quotation marks ("Hello, OSDev!" is an array of 14 characters, as after the '!', there is a '\0' or null byte). The standard library uses this to detect the length of strings and operate consequentially with them, but behind the header files, the code that detects the null terminator is quite easy but important to understand.
 
-```
+```cpp
 size_t strlen(const char *str)
 {
     size_t n = 0;
@@ -46,7 +46,7 @@ We talked about the null terminator in C, but not in assembly.
 In most of the dialects of assembly, strings variables (or more accurately, labels) can be defined to be null terminated when created. Some assemblers accept the tag `.asciiz` followed by an string between double quotation marks to create (usually in the data section) a string, that then you can treat as a normal C-like string.
 Example under 64 bit Intel assembly, with [NASM](NASM.md "NASM"):
 
-```
+```asm
 bits 64
 
 global main

@@ -30,7 +30,7 @@ NOTE: UEFI uses its own ABI. You can either configure your build environment to 
 
 As with other UEFI protocols, you have to locate a structure with the function pointers first using the protocol's GUID.
 
-```
+```rust
   EFI_GUID gopGuid = EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID;
   EFI_GRAPHICS_OUTPUT_PROTOCOL *gop;
 
@@ -43,7 +43,7 @@ GOP is the default protocol, so you should be able to locate it on all UEFI firm
 
 If your kernel uses GRUB, you need to insert a module called "all\_video" before loading the kernel to add UEFI GOP compatibility. Not doing so will display a message saying "WARNING: no console will be available to OS".
 
-```
+```asm
 insmod all_video
 
 menuentry "Example OS" {
@@ -56,7 +56,7 @@ menuentry "Example OS" {
 
 In order to get the mode code for the current video mode, you must set the mode as well to circumvent some buggy UEFI firmware. Otherwise this is done using the QueryMode function, and then gop->Mode->Mode will contain the code.
 
-```
+```rust
   EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *info;
   UINTN SizeOfInfo, numModes, nativeMode;
 
@@ -76,7 +76,7 @@ In order to get the mode code for the current video mode, you must set the mode 
 
 Similarly to VESA, there's no standard mode codes, rather you have a function to query the available modes. Now you know how many modes there are (numModes above), and which one is currently set (nativeMode). You can iterate on the modes and query the information structure for each:
 
-```
+```rust
 for (i = 0; i < numModes; i++) {
   status = uefi_call_wrapper(gop->QueryMode, 4, gop, i, &SizeOfInfo, &info);
   PrintLn(L"mode %03d width %d height %d format %x%s",
@@ -93,7 +93,7 @@ for (i = 0; i < numModes; i++) {
 
 This is pretty easy. The mode argument is between 0 and numModes.
 
-```
+```rust
   status = uefi_call_wrapper(gop->SetMode, 2, gop, mode);
   if(EFI_ERROR(status)) {
     PrintLn(L"Unable to set mode %03d", mode);
@@ -111,7 +111,7 @@ This is pretty easy. The mode argument is between 0 and numModes.
 
 To get the same value as scanline in VESA (also commonly called pitch in many graphics libraries), you have to multiply PixelsPerScanLine by the number of bytes per pixel. That can be detected by examining the gop->Mode->Info->PixelFormat field. For example with 32 bit packed pixel formats,
 
-```
+```rust
   pitch = 4 * gop->Mode->Info->PixelsPerScanLine;
 ```
 
@@ -122,7 +122,7 @@ To get the same value as scanline in VESA (also commonly called pitch in many gr
 Now you can use the returned framebuffer exactly the same way as you would with VESA, there's absolutely no difference.
 To calculate the offset for an (X,Y) coordinate on screen, do pitch\*Y+pixelbytes\*X. For example for 32 bit true-color (where pixelbytes is 4):
 
-```
+```rust
 static inline void PlotPixel_32bpp(int x, int y, uint32_t pixel)
 {
    *((uint32_t*)(gop->Mode->FrameBufferBase + 4 * gop->Mode->Info->PixelsPerScanLine * y + 4 * x)) = pixel;
@@ -143,7 +143,7 @@ An alternative approach might be to frankenstein the GOP driver (which typically
 
 Acceleration is provided through one function, **Block Transfer**. It has several modes.
 
-```
+```cpp
 typedef
 EFI_STATUS
 (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT) (

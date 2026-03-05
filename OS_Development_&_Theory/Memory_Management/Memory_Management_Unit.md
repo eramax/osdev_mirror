@@ -37,7 +37,7 @@ I'd like to move directly into the idea of a [TLB](TLB.md "TLB"), and how "pagin
 
 To clarify: A processor with a MMU that provides virtual memory has an on-chip cache of "translations". Each "translation record/entry" tells the CPU the mapping of one virtual address to one physical address. Let us imaging this on-chip cache as a big lookup array of entries that are of this form:
 
-```
+```cpp
 // Abstract model of a TLB.
 
 typedef uintptr_t vaddr_t;
@@ -59,7 +59,7 @@ struct tlb_cache_record_t   hw_tlb[CPU_MODEL_MAX_TLB_ENTRIES];
 
 Your processor's TLB is essentially a hash lookup table of entries that tell what physical address each page refers to. When you enable paging, every address reference is sent out to the TLB for lookup. The CPU does something like this internally:
 
-```
+```cpp
 // Model routine for a TLB lookup.
 
 int tlb_lookup(vaddr_t v, paddr_t *p)
@@ -86,7 +86,7 @@ asm volatile ("TLBFLSH   %0\n\t"::"r" (virtual_address));
 
 And on to our model:
 
-```
+```cpp
 // Modelled function for a flush of the TLB modelled earlier on.
 
 void tlb_flush_single(vaddr_t v)
@@ -135,7 +135,7 @@ Take the following example, then: You have a page directory at physical address 
 
 That is, pdir[1023] == 0x12345xxx, where 'xxx' represents the permission bits. Let us also imagine that pdir[0] points to a frame at 0x12344000, which the processor would interpret as a page table. This table has of course, it own 1024 page table entries. They map of course, the virtual addresses 0x0 to 0x3FFFFF to various frames in RAM. So right now, our example page directory looks like this:
 
-```
+```ada
 [Page directory at 0x12345000]:
 entry 0000 | phys: (0x12344 << 12) | perms 0bxxxxxxxxxxxx |
 entry ...

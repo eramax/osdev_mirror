@@ -25,7 +25,7 @@ First you will need to sign up at [CircleCI](https://circleci.com/). Navigate to
 
 The first step towards building your project should be building the toolchain, and thus in particular a [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler"). The most convenient way to do this is to create a small script that will download the sources for binutils and gcc (and optionally additional sources, such as newlib or gdb), configure them for your chosen target and build the tools. The following script is an example, which builds a toolchain suitable for using a subset of C++ (only the freestanding part):
 
-```
+```bash
 #!/bin/sh
 set -e
 
@@ -118,7 +118,7 @@ Note that this is only an example script. You will most likely have to modify it
 
 Now we need to tell CircleCI which actions it should perform when you push to your repository. By default, CircleCI uses a virtual machine running Ubuntu 14.04 for your build. This is configured using a file called **circle.yml** in the root of your repository. The following example explains the sections in this file.
 
-```
+```yaml
 dependencies:
     pre:
         # Install a few packages which will be needed for building the cross compiler.
@@ -162,14 +162,14 @@ Ones you have created a custom file of this type, save it as **circle.yml** in t
 
 Both on CircleCI and on the commits page or your GitHub project you should now see whether your build was successful. If you would also like to show the build status on your project homepage, you can use a link of one of these forms:
 
-```
+```cpp
 https://circleci.com/gh/<your_user_name>/<your_project_name>.svg?style=svg
 https://circleci.com/gh/<your_user_name>/<your_project_name>.svg?style=shield
 ```
 
 You can also create links to the files you save in the $CIRCLE\_ARTIFACTS folder in your build. Here the link should look like this:
 
-```
+```cpp
 https://circleci.com/api/v1/project/<your_user_name>/<your_project_name>/latest/artifacts/0/$CIRCLE_ARTIFACTS/<your_file_name>
 ```
 

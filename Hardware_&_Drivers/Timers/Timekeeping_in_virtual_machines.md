@@ -21,7 +21,7 @@ This hypercall is used to get the parameters to calculate a host's clock (KVM\_C
 
 The host copies the following structure to a physical address given by the guest:
 
-```
+```asm
 struct kvm_clock_pairing {
     s64 sec;
     s64 nsec;
@@ -35,7 +35,7 @@ A hypercall is performed with the `vmcall` instruction. On KVM, RBX, RCX, RDX an
 
 For example, calling KVM\_HC\_CLOCK\_PAIRING can be done as follows on x86\_64:
 
-```
+```asm
 ; rdi: physical address to copy structure to
 ; rsi: clock type (KVM_CLOCK_PAIRING_WALLCLOCK = 0)
 kvm_hc_clock_pairing:
@@ -55,7 +55,7 @@ The presence of this MSR is indicated by bit 3 in EAX from leaf 0x4000\_0001 of 
 
 The host will write the following structure to this address:
 
-```
+```asm
 struct pvclock_vcpu_time_info {
     u32 version;
     u32 pad0;
@@ -72,7 +72,7 @@ The host will automatically update this structure when necessary (e.g. when fini
 
 The system time **in nanoseconds** is calculated as such:
 
-```
+```vhdl
 time = rdtsc() - tsc_timestamp
 if (tsc_shift >= 0)
     time <<= tsc_shift;
@@ -87,7 +87,7 @@ If the version is odd an update is in progress and the guest must not read the o
 
 ## Hyper-V TSC page
 
-```
+```cpp
 struct ms_hyperv_tsc_page {
     volatile u32 tsc_sequence;
     u32 reserved1;

@@ -39,7 +39,7 @@ To enable Windows Subsystem for Linux, follow these steps:
     - Open PowerShell
     - Run
 
-```
+```powershell
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
 ```
 

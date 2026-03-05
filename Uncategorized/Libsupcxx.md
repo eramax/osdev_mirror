@@ -40,7 +40,7 @@ This tutorial assumes it is entitled 'i686-elf-gcc'
 
 Enter the gcc source directory, run
 
-```
+```tcl
    ./configure --target=i686-elf --prefix=/usr/local/cross --enable-languages=c,c++ \
        --without-headers --disable-nls
    cd libstdc++-v3
@@ -50,7 +50,7 @@ Enter the gcc source directory, run
 
 Now you need to edit the configure file in the libstdc++-v3 directory. Open it up in the editor of your choice (which preserves unix style line endings) and find a section similar to (it is around line 108,000 in gcc 4.2.1, searching for 'combination' is probably the easiest way to find it):
 
-```
+```json
    { { echo "$as_me:$LINENO: error: No support for this host/target combination." >&5
    echo "$as_me: error: No support for this host/target combination." >&2;}
    { (exit 1); exit 1; }; }
@@ -59,7 +59,7 @@ Now you need to edit the configure file in the libstdc++-v3 directory. Open it u
 
 and alter the third line so that it reads:
 
-```
+```bash
    { { echo "$as_me:$LINENO: error: No support for this host/target combination." >&5
    echo "$as_me: error: No support for this host/target combination." >&2;}
    }
@@ -68,7 +68,7 @@ and alter the third line so that it reads:
 
 ### Configure and make libsupc++
 
-```
+```go
    CPP=i686-elf-cpp ./configure --host=i686-elf --prefix=/usr/local/cross --disable-hosted-libstdcxx \
        --disable-nls
    cd include
@@ -116,7 +116,7 @@ Please note that you still have to call the constructors/destructors by yourself
 
 You can use your libsupc++ to get exception handling and RTTI in a C++ kernel (no more passing -fno-exceptions -fno-rtti to g++!) so you can use things like throw and dynamic\_cast<>. Libsupc++ depends upon [libgcc](Libgcc.md "Libgcc") for stack unwinding support. Passing the -nostdlib option to gcc when linking caused libgcc.a and libsupc++.a to not be included, so you need to specify -lgcc -lsupc++ on the command line (no need to specify the directories; gcc knows where it installed them to). In addition, you need to include a .eh\_frame section in your linker script and terminate it with 32 bits of zeros (QUAD(0) is a useful linker script command). The symbol start\_eh\_frame should point to the start of the eh\_frame section, and it should be aligned by 4. In addition you need to include your constructors and destructors in the link (see [C++](../Development_Tools_&_Languages/Languages/C++.md "C++") for details). You also need to provide \_\_register\_frame() (or call the function provided by libgcc with the start of your .eh\_frame section), void \*\_\_dso\_handle;, \_\_cxa\_atexit() and \_\_cxa\_finalize (again see [C++](../Development_Tools_&_Languages/Languages/C++.md "C++")). Something along the lines of
 
-```
+```cpp
  #include <reent.h>
  static struct _reent global_reent;
  struct _reent *_impure_ptr = &global_reent;

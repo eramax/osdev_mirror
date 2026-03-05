@@ -85,7 +85,7 @@ For an example, an implementation could load a self-contained kpanic() routine t
 
 A few notes to consider:
 
-```
+```yaml
 - make sure that this memory allocated for this module does not rely upon any part of the kernel.
 - make sure it is not part of the paging process.  i.e: it is identity mapped as physical memory outside the paging system.
 - save such information as the current video mode's frame buffer, pixel depth, bytes per scan line, etc.

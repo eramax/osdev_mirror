@@ -76,7 +76,7 @@ Each Pi Model requires different set up. In general, you must distinguish AArch3
 
 The environment is set up and execution to \_start transferred from [armstub.s](https://github.com/raspberrypi/tools/blob/master/armstubs/armstub.S#L35).
 
-```
+```cpp
 // AArch32 mode
 
 // To keep this in the first portion of the binary.
@@ -138,7 +138,7 @@ With newer versions of the Pi, there's a bit more to be done. Raspberry Pis 2 an
 
 The environment is set up and execution to \_start transferred from [armstub7.s](https://github.com/raspberrypi/tools/blob/master/armstubs/armstub7.S#L167).
 
-```
+```cpp
 // AArch32 mode
 
 // To keep this in the first portion of the binary.
@@ -207,7 +207,7 @@ With the latest firmware, only the primary core runs (core 0), and the secondary
 
 The environment is set up and execution to \_start transferred from [armstub8.s](https://github.com/raspberrypi/tools/blob/master/armstubs/armstub8.S#L154).
 
-```
+```cpp
 // AArch64 mode
 
 // To keep this in the first portion of the binary.
@@ -262,7 +262,7 @@ If you have done C or C++ programming in user-space, you have used a so-called H
 
 The following shows how to create a simple kernel in C. Please take a few moments to understand the code. To set the value for "int raspi" in run-time, see [detecting the board type](Detecting_Raspberry_Pi_Board.md "Detecting Raspberry Pi Board").
 
-```
+```cpp
 #include <stddef.h>
 #include <stdint.h>
 
@@ -468,7 +468,7 @@ To create the full and final kernel we will have to link these object files into
 
 The linker script for 64 bit mode looks exactly the same, except for the starting address.
 
-```
+```cpp
 ENTRY(_start)
 
 SECTIONS
@@ -530,7 +530,7 @@ The "." denotes the current address so the first line tells the linker to set th
 
 After that sections are defined for text (code), read-only data, read-write data and BSS (0 initialized memory). Other than the name the sections are identical so lets just look at one of them:
 
-```
+```ld
     __text_start = .;
     .text : {
         KEEP(*(.text.boot))
@@ -576,7 +576,7 @@ Do you still have the SD card with the original Raspbian image on it from when y
 
 Now mount the first partition from the SD card and look at it:
 
-```
+```asm
 bootcode.bin  fixup.dat     kernel.img            start.elf
 cmdline.txt   fixup_cd.dat  kernel_cutdown.img    start_cd.elf
 config.txt    issue.txt     kernel_emergency.img
@@ -607,7 +607,7 @@ Check that your QEMU install has qemu-system-arm and that it supports the option
 
 With QEMU you do not need to objcopy the kernel into a plain binary; QEMU also supports ELF kernels:
 
-```
+```bash
 $YOURINSTALLLOCATION/bin/qemu-system-arm -m 256 -M raspi2 -serial stdio -kernel kernel.elf
 ```
 

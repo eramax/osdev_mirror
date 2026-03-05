@@ -82,21 +82,21 @@ ML.EXE maintains the historical distinction between transient stack addressing a
 
 ML.EXE does not require the addition of square brackets around a named variable but will tolerate such notation deviation by ignoring the notation. This notation difference has at time been a source of confusion for programmers familiar with other assemblers that use the square brackets to denote an address.
 
-```
+```asm
    mov eax, local_var     ; Standard ML.EXE notation
    mov eax, [local_var]   ; Square brackets are ignored by ML.EXE in this context.
 ```
 
 There is no Intel mnemonic that will produce the extra level of indirection implied by placing un-necessary square brackets around a named variable and the practice leads to confusion of programmers who are experienced in using other x86 assemblers that use the square bracket notation differently. ML.EXE uses square brackets around direct mnemonic code to perform the dereferencing operation as in the following example.
 
-```
+```asm
    lea eax, variable_name   ; load the address of a stack variable into the EAX register
    mov eax, [eax]           ; dereference the CONTENT of the variable and copy it into the EAX register
 ```
 
 ML.EXE will allow the following.
 
-```
+```asm
    mov eax, [eax+ebx]
    mov eax, [eax][ebx]
 ```
@@ -107,7 +107,7 @@ In this context the second pair of square brackets perform the **ADDITION** func
 
 Over a long period a form of shorthand notation developed as the parsers in early versions improved and generally if the assembler can determine the size of the data the data size specifier is not necessary although it still can be used. This shorthand has confused some users who have used other assemblers which are not by default data size specified tools. It can lead to problems when the user is not familiar with the default data size specifiers while using the shorthand notation.
 
-```
+```asm
    movzx eax, [esi]            ; generates an error - data SIZE cannot be determined by the assembler
    movzx eax, BYTE PTR [esi]   ; zero extend a BYTE into the 32 bit EAX register
 ```
@@ -131,7 +131,7 @@ The code to call this function using the **INVOKE** notation is as follows.
 
 Which is translated exactly to,
 
-```
+```asm
    push lParam
    push wParam
    push WM_COMMAND
@@ -152,7 +152,7 @@ ML.EXE supports a number of different calling conventions on both the 16 bit rea
 ML.EXE provides a notation to emulate a variety of high level control and loop structures.  
 It supports the **.IF** block structure,
 
-```
+```bash
  .if
    -
  .elseif
@@ -164,7 +164,7 @@ It supports the **.IF** block structure,
 
 It also supports the **.WHILE** loop structure,
 
-```
+```asm
  .while eax > 0
    sub eax, 1
  .endw
@@ -172,7 +172,7 @@ It also supports the **.WHILE** loop structure,
 
 And the **.REPEAT** loop structure.
 
-```
+```asm
  .repeat
    sub eax, 1
  .until eax < 1
@@ -190,7 +190,7 @@ The Microsoft assembler has a very powerful pre-processor that has considerable 
 
 At their simplest macros written for the ML.EXE pre-processor are useful for automating many different simple tasks.
 
-```
+```asm
    ; ----------------------------
    ; memory to memory assignment
    ; ----------------------------
@@ -200,7 +200,7 @@ At their simplest macros written for the ML.EXE pre-processor are useful for aut
      ENDM
 ```
 
-```
+```asm
    ; --------------------------------------------------
    ; memory to memory assignment using the EAX register
    ; --------------------------------------------------
@@ -212,7 +212,7 @@ At their simplest macros written for the ML.EXE pre-processor are useful for aut
 
 Using the **EXITM <return item>** notation a macro can return a value or register in a way that can used similar to a high level function call. Using a very simple example,
 
-```
+```asm
    addregs32 MACRO reg1, reg2
      add reg1, reg2
      EXITM <reg1>
@@ -221,7 +221,7 @@ Using the **EXITM <return item>** notation a macro can return a value or registe
 
 In the **.CODE** section.
 
-```
+```asm
    mov ecx, 16
    mov edx, 8
    
@@ -239,7 +239,7 @@ Which disassembles exactly to the following mnemonics.
 
 At a slightly more complex level the pre-processor can be used to emulate higher level languages which allows non-critical code to be simplified for higher programming throughput.
 
-```
+```rust
    fn MessageBox,0,str$(eax),"Title",MB_OK
 ```
 

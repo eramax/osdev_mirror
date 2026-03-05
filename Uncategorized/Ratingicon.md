@@ -7,7 +7,7 @@ date: "3 November 2008, at 16:24."
 
 Usage:
 
-```
+```json
 {{Ratingicon|3}}
 ```
 

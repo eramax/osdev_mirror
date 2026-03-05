@@ -13,7 +13,7 @@ The goal is to get the point across. To that extent intel assembly is easier to 
 
 I use the following code to read and sanitize the RTC:
 
-```
+```cpp
 char time[10];
 void out_byte(int port, int value);
 int in_byte(int port);

@@ -63,7 +63,7 @@ The file header exists at the beginning of a COFF file (except in Microsoft PE/C
 
 The structure of this header can be found in filehdr.h, and is 20 bytes longs.
 
-```
+```cpp
 {
 	unsigned short 	f_magic;	/* Magic number */	
 	unsigned short 	f_nscns;	/* Number of Sections */
@@ -95,7 +95,7 @@ This header is only present in the file if the File header field f\_opthdr is no
 
 The structure of this header can be found in aouthdr.h, and is 28 bytes long.
 
-```
+```cpp
 {
 	unsigned short 	magic;          /* Magic Number                    */
 	unsigned short 	vstamp;         /* Version stamp                   */
@@ -118,7 +118,7 @@ Unlike most other tables, the Section table is 1-based, meaning that the first S
 
 The structure of this header can be found in scnhdr.h, and is 40 bytes long.
 
-```
+```cpp
 {
 	char		s_name[8];	/* Section Name */
 	long		s_paddr;	/* Physical Address */
@@ -167,7 +167,7 @@ The Relocation table for a section has its location and length stored in the Sec
 
 The structure of this header can be found in reloc.h, and is 10 bytes long.
 
-```
+```cpp
 {
 	long		r_vaddr;	/* Reference Address */
 	long		r_symndx;	/* Symbol index */
@@ -193,7 +193,7 @@ Like the Relocation table, the Line Number table for a section has its location 
 
 The structure of this header can be found in linenum.h, and is 6 bytes long.
 
-```
+```cpp
 {
 	union
 	{
@@ -216,7 +216,7 @@ The Symbol table location is given in the File Header f\_symptr field, and its l
 
 The structure of this header can be found in syms.h, and is 18 bytes long.
 
-```
+```cpp
 {
 	char		n_name[8];	/* Symbol Name */
 	long		n_value;	/* Value of Symbol */
@@ -263,7 +263,7 @@ The String Table contains string names for any sections or symbols that are long
 
 The String Table immediately follows the Symbol Table, and can be located by using the following formula:
 
-```
+```makefile
 String Table Offset = File Header.f_symptr + File Header.f_nsyms * sizeof( Symbol Table Entry )
 	            = File Header.f_symptr + File Header.f_nsyms * 18
 ```
@@ -272,7 +272,7 @@ The first four bytes of the String Table are an integer indicating the overall s
 
 The Section Table name field and the Symbol Table name field are actually more complicated than was detailed above, they in fact look more like this:
 
-```
+```makefile
 {
 	union
 	{
@@ -296,7 +296,7 @@ NOTE: Some tools (like GCC) use a different format for the section name field. I
 
 This is an example of a Symbol table and the source code to help illustrate some of the information above. (This was compiled with DJGPP.)
 
-```
+```bash
 Symbols
       e_zeroes     e_offset     e_value      e_scnum       e_sclass 
                                                     e_type     e_numaux
@@ -329,7 +329,7 @@ Symbols
 [1A]  00 00 00 00  DD 00 00 00  10 00 00 00  00 00  00 00  02  00   ....Ý.............  _mGlobalChar
 ```
 
-```
+```cpp
 int mGlobalInt;
 short mGlobalShort;
 char mGlobalChar;

@@ -61,7 +61,7 @@ See [[1]](http://www.tinyvga.com/vga-timing) and the [Video Signals And Timing](
 
 These timings are in pixels, and should be usable across different video adapters (as long as they are supported by the video card and the monitor, an exercise left to the reader). Video cards will be limited mostly by their maximum pixel clock and memory size.
 
-```
+```cpp
 typedef struct {
     uint16 hRes;
     uint16 vRes;
@@ -106,7 +106,7 @@ const VideoMode videoMode640x480 = {
 
 First we determine a number of intermediate variables. For the Rage 128, most horizontal measurements are done in 'characters', blocks of 8 pixels.
 
-```
+```cpp
 // Pick our video mode.
 VideoMode mode = videoMode640x480;
 
@@ -137,7 +137,7 @@ switch(mode.depth) {
 
 Next we write these values to the CRTC registers. Note that the two sync pulse registers are ignored by QEMU, but are very much required by real hardware.
 
-```
+```cpp
 regs[ATIRAGE128_REGOFFSET_CRTC_H_TOTAL_DISP] = hTotal | (hEnd << 16);
 regs[ATIRAGE128_REGOFFSET_CRTC_V_TOTAL_DISP] = vTotal | (vEnd << 16);
 
@@ -155,7 +155,7 @@ TODO. The pixel clock is completely ignored by QEMU, only used by real hardware.
 
 ### Enabling the CRTC
 
-```
+```cpp
 // Enable, 32bpp, extended.
 regs[ATIRAGE128_REGOFFSET_CRTC_GEN_CTRL] = (depth << 8) | (1 << 24) | (1 << 25);
 ```

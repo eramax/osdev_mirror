@@ -62,7 +62,7 @@ There is also a BAR that will contain an I/O base address, this can be detected 
 
 When using MMIO, reading/writing to/from registers is very straight-forward.
 
-```
+```cpp
 uint64_t ioaddr = BAR_GOES_HERE;
 
 void write_register(uint16_t register, uint32_t value){
@@ -78,7 +78,7 @@ When using IO, reading/writing to/from registers is a little more complicated as
 The register at offset 0x00 is the "IOADDR" window. The register at offset 0x04 is the "IODATA" window.
 IOADDR holds the IO address that the IODATA window operates on. So, basic operation is to set the IOADDR window and then the desired action using the IODATA window.
 
-```
+```cpp
 uint16_t ioaddr = IO_BAR_GOES_HERE;
 
 void write_register(uint16_t register, uint32_t value){
@@ -373,7 +373,7 @@ The kernel should wait until the EEPROM read operation is finished by checking u
 
 After that the EERD.START bit must be cleared.
 
-```
+```cpp
 static uint16_t eeprom_read(uint8_t addr) {
     uint32_t tmp;
     uint16_t data;
@@ -424,7 +424,7 @@ After the card has been reset, you should enable the CTRL.ASDE, the CTRL.SLU bit
 
 The entire procedure looks something like this:
 
-```
+```cpp
 uint8_t MAC_ADDRESS[6];
 void reset_nic(){
     uint32_t device_control = read_register(I8254_REG_CTRL);
@@ -499,7 +499,7 @@ The TDLEN/RDLEN registers contain the size in bytes of the ring.
 * Set **TDH** and **TDT** to 0, **TDBAL** to the lower 32 bits of the ring's physical address, **TDBAH** to the higher 32 bits and TDBAL to the total length of the ring buffer (number of descriptors \* 16)
 * Set your preferred bits in the **TCTL** registger.
 
-```
+```cpp
 // Assumes 1:1 memory mapping for simplicity
 #define NUM_OF_TX_DESCRIPTORS 8
 #define SIZE_OF_TX_DESCRIPTOR_BUFFER 4096
@@ -533,7 +533,7 @@ void setup_transmit_ring(){
 * Set **RDH** to 0 (the first descriptor), **RDT** to the last descriptor (number of descriptors - 1), **RDBAL** to the lower 32 bits of the ring's physical address, **RDBAH** to the higher 32 bits and **RDLEN** to the total length of the ring buffer (number of descriptors \* 16).
 * Set your preferred bits in the **RCTL** register (You must set the **EN** bit to enable the dma engine. **LPE** and **BAM** are recommended).
 
-```
+```cpp
 // Assumes 1:1 page mapping for simplicity
 #define NUM_OF_RX_DESCRIPTORS 32
 #define SIZE_OF_RX_DESCRIPTOR_BUFFER 4096
@@ -567,7 +567,7 @@ Well, If you want to receive packets, you need a way of knowing when to read the
 
 To enable Interrupts, simply set the corresponding bit in the **Interrupt Mask Set/Read (IMS)** register. Recommended interrupts are: **RXT0** (to receive interrupts about incoming packets), **RXO** (to get notified about overruns) and **LSC** (to get notified about link status changes, e.g. if the user (un)plugs the ethernet cable. In such cases, you should redo the **DHCP** handshake to connect to that network).
 
-```
+```cpp
 void enable_interrupts(){
     uint32_t ims = E1000_IMS_RXT | E1000_IMS_RXO | E1000_IMS_LSC;
     write_register(REG_IMS, ims);
@@ -577,7 +577,7 @@ void enable_interrupts(){
 To check why an interrupt was caused, you can check the **Interrupt Cause Read (ICR)** register. The **ICR** register is self clearing, meaning it will get cleared when you read it.
 A simple interrupt handler may look something like this:
 
-```
+```cpp
 void _handle_interrupt(){
         uint32_t cause = read_register(REG_ICR); // Cleared uppon read
 
@@ -603,7 +603,7 @@ To transmit a packet, all you have to do is load the data in a free descriptor (
 
 In this example we are using preallocated buffers, but you could use dynamically allocated ones. Just remember to free it after the packet is transmitted.
 
-```
+```cpp
 void send_data(void* data, uint32_t size, bool EOP){
     uint32_t tail = read_register(REG_TDT);
     transmit_descriptor_t* tx = transmit_ring + tail; // Get the descriptor the tail is pointing at (next available descriptor)
@@ -633,7 +633,7 @@ size_t send(void* data, size_t length){
 
 To receive packets after an interrupt, all you have to do is loop, from the first non-received (by the driver) packet, to the last one. To do that, its a good idea to keep track of the last descriptor the driver read. (You should do this, to reconstruct the packets in the correct order)
 
-```
+```cpp
 uint8_t rx_next = 0;
 
 void receive_packets(){

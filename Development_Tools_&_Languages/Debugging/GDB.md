@@ -29,7 +29,7 @@ For remote debugging, a remote stub should be implemented in the remote program 
 
 To debug (using GDB) a kernel running on a real machine, the kernel needs to contain a GDB stub. For the i386 platform, GDB source includes a reference implementation of gdb-stub.c. It requires the following three functions from the kernel to read/write from a serial port and to set up the exception handlers.
 
-```
+```cpp
    getDebugChar(); // to read a character from serial port
    putDebugChar(int); // to write a character to serial port
    exceptionHandler(int exception_number, void *exception_address); // to set exception handler
@@ -37,7 +37,7 @@ To debug (using GDB) a kernel running on a real machine, the kernel needs to con
 
 Implement the above functions in your kernel, include the gdb-stub.c in the compilation, and also call the following functions during kernel start to connect to the gdb host.
 
-```
+```cpp
    InitSerialPort(sys_gdb_port, 9600, UART_DATA_BIT_8, UART_PARITY_NONE, UART_STOP_BIT_1);   /*set up the serial port*/
    set_debug_traps();   /*setup exception handlers*/
    kprintf("Waiting for GDB(0x%X) : ", sys_gdb_port );
@@ -57,7 +57,7 @@ The bochssrc (or whatever configuration script is being used) will need to have 
 
 After an emulator/kernel is configured it will then wait for a connection from GDB. GDB on the host machine can be started like this:
 
-```
+```bash
 $ gdb YOUR-KERNEL
 .
 .
@@ -78,7 +78,7 @@ If you are using a 64-bit kernel, you may need to set up the address size using 
 
 Put commonly-used commands in a .gdbinit file in your working directory. For example:
 
-```
+```fortran
  file kernel.bin
  target remote localhost:1234
 ```

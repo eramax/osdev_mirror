@@ -28,7 +28,7 @@ Listed below are a selection of significant keywords used within linker scripts.
 
 #### ENTRY
 
-```
+```ld
 ENTRY(main)
 ENTRY(MultibootEntry)
 ```
@@ -72,7 +72,7 @@ This will add a path to your library search directory. The -nostdlib flag will c
 
 #### INPUT
 
-```
+```makefile
 INPUT(File1.o File2.o File3.o ...)
 INPUT
 (
@@ -95,7 +95,7 @@ The OUTPUT command specifies the file to be generated as the output of the linki
 
 #### MEMORY
 
-```
+```json
 MEMORY
 {
     ROM (rx) : ORIGIN = 0, LENGTH = 256k
@@ -111,7 +111,7 @@ b) "RAM" starts at address 0x00100000, is 1MB in length, can be written, read an
 
 #### SECTIONS
 
-```
+```asm
 SECTIONS
 {
   .text.start (_KERNEL_BASE_) : {
@@ -151,7 +151,7 @@ The KEEP statement within a linker script will instruct the linker to keep the s
 
 This statement is commonly seen in linker scripts targeting the [ARM](../../Architecture/ARM/ARM_1.md "Category:ARM") architecture for placing the interrupt vector table at offset 0x00000000. Without this directive the table, which might not be referenced explicitly in code, would be pruned out.
 
-```
+```makefile
 SECTIONS
 {
 	.text :
@@ -171,7 +171,7 @@ It is possible to define arbitrary symbols within a linker script. These symbols
 
 An example script showing three different places that symbol assignment may be used can be seen below:
 
-```
+```asm
 floating_point = 0;
 SECTIONS
 {
@@ -189,7 +189,7 @@ In the above example, the symbol floating\_point has been defined as zero. The s
 
 An example usage of these symbols in C code can be seen below:
 
-```
+```cpp
 /** Externally linked symbol */
 extern uintptr_t _etext;
 // ...

@@ -78,7 +78,7 @@ If you started minicom only after the RPi has booted then simply press **return*
 
 Like me you are probably using a x86 PC as main machine and want to edit and compile the source on that and the RPi is an ARM CPU so you absolutely need a cross compiler. But even if you are developing on an ARM system it is still a good idea to build a cross compiler to avoid accidentally mixing stuff from your developement system with your own kernel. Follow the steps from [GCC Cross-Compiler](../../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") to build your own cross compiler but use:
 
-```
+```javascript
 export TARGET=arm-none-eabi
 ```
 
@@ -100,7 +100,7 @@ Do you still have the SD card with the original Raspian image on it from when yo
 
 Now mount the first partition from the SD card and look at it:
 
-```
+```asm
 bootcode.bin  fixup.dat     kernel.img            start.elf
 cmdline.txt   fixup_cd.dat  kernel_cutdown.img    start_cd.elf
 config.txt    issue.txt     kernel_emergency.img
@@ -160,7 +160,7 @@ When configuring some peripheral to send an interrupt it is a useful thing to ha
 
 To be able to use any floating point operations, such as storing or loading floating point numbers, you need to enable the FPU before using it. To do this, you have to enable access to the coprocessor to whoever should be able to use it, and you have to enable the FPU itself.
 
-```
+```asm
 # enable FPU in coprocessor enable register - this gives everybody access to both locations of coprocessor.
 ldr r0, =(0xF << 20)
 mcr p15, 0, r0, c1, c0, 2
@@ -168,7 +168,7 @@ mcr p15, 0, r0, c1, c0, 2
 
 And then enable the FPU itself:
 
-```
+```markdown
 # enable FPU in FP exception register
 MOV r3, #0x40000000
 #  VMSR FPEXC, r3    # assembler bug

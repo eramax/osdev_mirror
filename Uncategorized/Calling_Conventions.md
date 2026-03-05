@@ -53,31 +53,31 @@ The System V ABI is one of the major ABIs in use today and is virtually universa
 
 In order to call a foreign function from C, it must have a correct C prototype. Thus, is if the function fee() takes the arguments fie, foe, and fum, in C calling order, and returns an integer value, then the corresponding header file should have the following prototype:
 
-```
+```asm
 int fee(int fie, char foe, double fum);
 ```
 
 Similarly, an global variables in the assembly code must be declared extern:
 
-```
+```cpp
 extern int frotz;
 ```
 
 C functions in assembly or other languages must be declared as appropriate for the language. For example, in NASM, the C function
 
-```
+```asm
 int foo(int bar, char baz, double quux);
 ```
 
 would be declared
 
-```
+```cpp
 extern foo
 ```
 
 Also, in most assembly languages, a function or variable that it to be exported must be declared global:
 
-```
+```python
 global foo
 global frotz
 ```
@@ -98,7 +98,7 @@ GCC/x86 passes function arguments on the stack. These arguments are pushed in re
 
 To pass arguments to a C function, the calling function must push the argument values as described above. Thus, to call foo() from a [NASM](NASM.md "NASM") assembly program, you would do something like this
 
-```
+```asm
 push eax   ; low 32-bit of quux
 push edx   ; high 32-bit of quux
 push bl    ; baz
@@ -114,7 +114,7 @@ To access arguments passed by a C function, you need to use the EBP an offset eq
 
 Thus, in function fee, to move fie into EAX, foe into BL, and fum into EAX and EDX, you would write (in NASM):
 
-```
+```asm
 mov ecx, [ebp + 8]  ; fie
 mov bl,  [ebp + 12] ; foe
 mov edx, [ebp + 16] ; low 32-bit of fum

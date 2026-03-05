@@ -82,7 +82,7 @@ SysLinux uses a configuration file called **syslinux.cfg**. It searches for the 
 
 The configuration file is common to all variants, and uses the following format:
 
-```
+```dockerfile
 DEFAULT Name
 LABEL Name
    SAY Now Booting Your kernel

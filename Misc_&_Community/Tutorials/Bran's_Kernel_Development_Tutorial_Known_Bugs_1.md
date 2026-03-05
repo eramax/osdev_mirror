@@ -14,7 +14,7 @@ I'm at lost why the linked script uses these strange AT placements, combined wit
 `SECTIONS
 {`
 
-```` ```
+```` ```asm
  .text phys : AT(phys)
  {
    code = .;

@@ -16,7 +16,7 @@ On some platform (e.g. x86), the compiler does not necessary save the EBP on the
 
 The following C++ code shows how (given the existence of a Trace function) this can be used to walk up the stack:
 
-```
+```asm
 /* Assume, as is often the case, that EBP is the first thing pushed. If not, we are in trouble. */
 struct stackframe {
   struct stackframe* ebp;
@@ -38,7 +38,7 @@ void Debug::TraceStackTrace(unsigned int MaxFrames)
 
 Note that the above code and GDB backtracing require a NULL %ebp, to know when to stop. Otherwise the traces will run off into garbage. To account for this, set up a NULL stack frame before you jump to your C entry point:
 
-```
+```asm
 mov $stack_end, %esp ; Initialize %esp
 ...
 xor %ebp, %ebp       ; Set %ebp to NULL
@@ -51,7 +51,7 @@ With this, stack tracers will see the NULL %ebp as the end of the trace.
 
 This assembly implementation for x86 uses the same algorithm as above and similarly relies on a NULL base pointer to be placed near the top of the stack. Rather than print the contents of the stack, however, it builds an array of addresses which can then be resolved into symbol names.
 
-```
+```asm
 ; Walks backwards through the call stack and builds a list of return addresses.
 ; Args:
 ;  * Array of 32-bit addresses.

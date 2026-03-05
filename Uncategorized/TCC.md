@@ -48,7 +48,7 @@ skip this step if you aren't using Windows.
 
 4. Open Notepad or another text editor, and enter this:
 
-```
+```bash
 @echo off
 
 set \p VERSION = < .VERSION
@@ -138,7 +138,7 @@ This little example builds a small kernel in ELF format, which can be booted by 
 
 ### start32.asm
 
-```
+```fortran
 ;  Tutorial: A small kernel with Fasm & TCC
 ;  By Tommy.
  
@@ -178,7 +178,7 @@ _start:
 
 ### kernel.c
 
-```
+```cpp
 /*  Tutorial: A small kernel with Fasm & TCC
  *  By Tommy.
  */
@@ -240,7 +240,7 @@ __asm__ __volatile__("hlt");
 
 You can use this to your benefit for many things, such as debugging in [Bochs](../Development_Tools_&_Languages/Debugging/Bochs.md "Bochs"):
 
-```
+```makefile
 #define breakpoint() __asm__ __volatile__("xchg %bx, %bx");
 
 void bochs_print (char *string) {
@@ -254,7 +254,7 @@ void bochs_print (char *string) {
 
 Then adding this to your bochsrc.bxrc file in a text editor:
 
-```
+```makefile
 port_e9_hack: enabled=1
 magic_break: enabled=1
 ```
@@ -267,7 +267,7 @@ According to Fabrice Bellard, the creator of TCC, and (painfully) tested to be t
 So if you use structs to store your [GDT](../OS_Development_&_Theory/Memory_Management/GDT.md "GDT") entries or [GDTR](../OS_Development_&_Theory/Memory_Management/GDT.md "GDT"), beware, you will encounter issues loading your GDT if you don't specify the packing of structures correctly.
 When creating structures, use something like this:
 
-```
+```cpp
 // We use the attribute 'packed' to tell TCC not to change any of the alignment in the structure.
 struct some_struct {
    unsigned char a __attribute__((packed));
@@ -279,7 +279,7 @@ struct some_struct {
 
 Instead of this:
 
-```
+```cpp
 // We use the attribute 'packed' to tell GCC not to change any of the alignment in the structure.
 struct some_struct {
    unsigned char a;
@@ -296,7 +296,7 @@ TCC doesn't support function inlining, because the 'inline' keyword is ignored, 
 TCC doesn't include stdint.h, but all typedefs required are provided in stddef.h.
 To use stdint.h place the following code in your kernels include path as stdint.h. This will make your code compatible with both [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") and TCC.
 
-```
+```cpp
 /* stdint.h */
 
 #ifdef __TINYC__

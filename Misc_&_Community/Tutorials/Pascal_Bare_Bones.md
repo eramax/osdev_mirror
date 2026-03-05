@@ -34,7 +34,7 @@ Tools needed to build the project:
 
 ### stub.asm
 
-```
+```cpp
 ;/////////////////////////////////////////////////////////
 ;//                                                     //
 ;//               Freepascal barebone OS                //
@@ -118,7 +118,7 @@ KERNEL_STACK:
 
 ### kernel.pas
 
-```
+```cpp
 {
 /////////////////////////////////////////////////////////
 //                                                     //
@@ -193,7 +193,7 @@ end.
 
 ### console.pas
 
-```
+```cpp
 {
 /////////////////////////////////////////////////////////
 //                                                     //
@@ -345,7 +345,7 @@ end.
 
 ### multiboot.pas
 
-```
+```pascal
 unit multiboot;
 
 interface
@@ -407,7 +407,7 @@ end.
 
 Since fpc-3.2.0 there was added necessary parts (in code block that part was highlighted by comment lines), because without them developer could met error like:
 
-```
+```makefile
 system.pas(18,1) (system)   Parsing implementation of SYSTEM
 system.pas(18,1) Fatal: Internal type "TEXCEPTADDR" was not found. Check if you use the correct run time library.
 Fatal: Compilation aborted
@@ -415,7 +415,7 @@ Fatal: Compilation aborted
 
 Valid version of **system.pas** on 2022/12/29:
 
-```
+```pascal
 unit system;
 
 {$MODE FPC}
@@ -502,7 +502,7 @@ end.
 
 linker.script
 
-```
+```asm
 ENTRY(kstart)
 SECTIONS
 {
@@ -582,7 +582,7 @@ i686-elf-ld -A elf-386 --gc-sections -s -Tlinker.script -o kernel.obj stub.o ker
 
 **Special situation**: last time after building **binutils** I've got error
 
-```
+```makefile
 i386-linux-ld --gc-sections -s -Tlinker.script -o kernel.obj stub.o kernel.o multiboot.o console.o system.o
 ld: i386 architecture of input file `stub.o' is incompatible with i386:x86-64 output
 ld: i386 architecture of input file `kernel.o' is incompatible with i386:x86-64 output
@@ -594,7 +594,7 @@ make: *** [Makefile:27: _LD] Error 1
 
 That type of error can encounter if *i386-linux-ld* have wrong content. In my situation file content edited to:
 
-```
+```bash
 #!/bin/bash
 /full/path/to/compiled/cross/binutils/ld-new -A elf32-i386 $@
 ```
@@ -603,7 +603,7 @@ That type of error can encounter if *i386-linux-ld* have wrong content. In my si
 
 Also a good option is create a bootable ISO file to make run it with VirtualBox or qemu:
 
-```
+```bash
 #!/bin/sh
 TMPISO=iso
 TMPBOOT=${TMPISO}/boot
@@ -635,7 +635,7 @@ qemu-system-i386 pascal-kernel.iso
 
 Accumulating the lines from previous part we can make a **Makefile**:
 
-```
+```markdown
 # Freepascal BareboneOS 
 # Makefile 
 # 			2019

@@ -60,7 +60,7 @@ To detect whether an MZ executable is also an NE executable, the following must 
 
 The NE header is a relatively large structure.
 
-```
+```cpp
 struct NE_Header {
     char sig[2];                 // {'N', 'E'}
     uint8_t MajLinkerVersion;    //The major linker version
@@ -175,7 +175,7 @@ The segment table is similar to a section table in newer executable formats. Eac
 
 It is found at neHeader.SegTableOffset from the beginning of neHeader and occupies neHeader.SegCount entries, each 8 bytes long.
 
-```
+```cpp
 // The type is a 3-bit integer or'ed together with the other flags.
 #define SEGFLAGS_TYPE_CODE  0
 #define SEGFLAGS_TYPE_DATA  1
@@ -204,7 +204,7 @@ It is found at neHeader.ResTableOffset from the beginning of neHeader. Its lengt
 
 It begins with a short header:
 
-```
+```cpp
 typedef struct {
     uint16_t    AlignmentShiftCount;
 } NE_ResourceTableHeader;
@@ -212,7 +212,7 @@ typedef struct {
 
 Then follows a table of resource types and resources.
 
-```
+```cpp
 typedef struct {
     uint16_t    TypeID;
     uint16_t    ResourceCount;
@@ -259,7 +259,7 @@ It is found at neHeader.ResidNamTable from the beginning of neHeader. Its length
 
 The structure of a resident-name table entry is roughly this:
 
-```
+```cpp
 typedef struct {
     uint8_t  NameLength;
     char     Name[NameLength];
@@ -288,7 +288,7 @@ The imported name table contains the names of modules and procedures that are be
 
 It is found at neHeader.ImportNameTable from the beginning of neHeader. Its entries are all Pascal strings:
 
-```
+```cpp
 typedef struct {
     uint8_t  NameLength;
     char     Name[NameLength];
@@ -305,7 +305,7 @@ The entry table contains information about the entry points in the executable an
 
 It is found at neHeader.EntryTableOffset from the beginning of neHeader. Its format differs depending on the segment indicator of each bundle. Let's begin with a few definitions:
 
-```
+```cpp
 #define ENTRY_FLAGS_EXPORTED   0x01
 #define ENTRY_FLAGS_GLOBALDATA 0x02
 
@@ -345,7 +345,7 @@ If a segment has the SEGFLAGS\_HAS\_RELOCS in SegFlags set, its content is follo
 
 To access a segment's relocation data, seek to segEnt.SectorBase \* (1 << neHeader.FileAlnSzShftCnt) + segEnt.SegBytes. The structure is as follows:
 
-```
+```cpp
 #define ENTRY_FLAGS_EXPORTED   0x01
 #define ENTRY_FLAGS_GLOBALDATA 0x02
 

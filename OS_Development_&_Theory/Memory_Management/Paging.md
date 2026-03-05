@@ -94,7 +94,7 @@ The first item, is once again, a 4-KiB aligned physical address. Unlike previous
 
 Say the kernel is loaded to 0x100000. However, it needed to be remapped to 0xC0000000. After loading the kernel, it'll initiate paging, and set up the appropriate tables. (See [Higher Half Kernel](../OS_Design/Higher_Half_Kernel.md "Higher Half Kernel")) After [Identity Paging](Identity_Paging.md "Identity Paging") the first megabyte, it'll need to create a second table (ie. at entry #768 in the paging directory.) to map 0x100000 to 0xC0000000. The code may be like:
 
-```
+```asm
  mov eax, 0x0
  mov ebx, 0x100000
  .fill_table:
@@ -145,7 +145,7 @@ If process context ids (PCID) are supported, then bits 0-11 of CR3 specify the p
 
 Enabling paging is actually very simple. All that is needed is to load CR3 with the address of the page directory and to set the paging (PG) and protection (PE) bits of CR0.
 
-```
+```asm
  mov eax, page_directory
  mov cr3, eax
  
@@ -160,7 +160,7 @@ If you want to set pages as read-only for both userspace and supervisor, replace
 
 To enable PSE (4 MiB pages) the following code is required.
 
-```
+```asm
  mov eax, cr4
  or eax, 0x00000010
  mov cr4, eax
@@ -170,7 +170,7 @@ To enable PSE (4 MiB pages) the following code is required.
 
 Enabling paging in long mode requires a few more additional steps. Since it is not possible to enter long mode without paging with PAE active, the order in which one enables the bits are important. Firstly, paging must not be active (i.e. CR0.PG must be cleared.) Then, CR4.PAE (bit 5) and EFER.LME (bit 8 of MSR 0xC0000080) are set. If 57-bit virtual addresses are to be enabled, then CR4.LA57 (bit 12) is set. Finally, CR0.PG is set to enable paging.
 
-```
+```asm
   ; Skip these 3 lines if paging is already disabled
   mov ebx, cr0
   and ebx, ~(1 << 31)
@@ -249,7 +249,7 @@ The CR3 value, that is, the value containing the address of the page directory, 
 
 Many prefer to map the last PDE to itself. The page directory will look like a page table to the system. To get the physical address of any virtual address in the range 0x00000000-0xFFFFF000 is then just a matter of:
 
-```
+```cpp
 void *get_physaddr(void *virtualaddr) {
     unsigned long pdindex = (unsigned long)virtualaddr >> 22;
     unsigned long ptindex = (unsigned long)virtualaddr >> 12 & 0x03FF;
@@ -266,7 +266,7 @@ void *get_physaddr(void *virtualaddr) {
 
 To map a virtual address to a physical address can be done as follows:
 
-```
+```cpp
 void map_page(void *physaddr, void *virtualaddr, unsigned int flags) {
     // Make sure that both addresses are page-aligned.
 
@@ -332,13 +332,13 @@ INVLPG is an instruction available since the i486 that invalidates a single page
 
 NASM example:
 
-```
+```asm
  invlpg [0]
 ```
 
 Inline assembly for GCC (from Linux kernel source):
 
-```
+```cpp
 static inline void __native_flush_tlb_single(unsigned long addr) {
    asm volatile("invlpg (%0)" ::"r" (addr) : "memory");
 }

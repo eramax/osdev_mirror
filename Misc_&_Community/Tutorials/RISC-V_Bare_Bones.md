@@ -26,7 +26,7 @@ You can obtain a [riscv64 gcc toolchain](https://mirrors.edge.kernel.org/pub/too
 
 The thing we will make here is a simple serial port output/reader.
 
-```
+```cpp
 #include <stdint.h>
 #include <stddef.h>
  
@@ -60,7 +60,7 @@ This will print a simple "Hello world!" and a newline following, after that it w
 
 Be wary we are just setting up stack and jumping into kernel. It's the kernel's job to set up IRQs and other system stuff
 
-```
+```bash
 .section .init
 
 .option norvc
@@ -106,7 +106,7 @@ Take in account that you need to implement a type of locking if you want to supp
 
 We need to specify where our kernel will be loaded at. For this example we will use the start of the RAM as our load address.
 
-```
+```makefile
 ENTRY(start);
  
 . = 0x80000000;

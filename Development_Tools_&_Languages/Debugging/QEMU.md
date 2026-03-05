@@ -225,7 +225,7 @@ Starting QEMU with the -gdb or -s <dev> command-line options will instruct QEMU 
 
 For convenience, it is also possible to create a file containing commands for GDB to automatically execute. GDB will read and execute the contents of a file with the name .gdbinit in the current working directory. Alternatively, a different file may be specified by the use the -command=file command-line argument. An example file can be seen below:
 
-```
+```markdown
 file <my-kernel-binary>
 target remote localhost:1234
 
@@ -258,7 +258,7 @@ It is possible to enable the output of additional debugging information to stdou
 
 Some files within the QEMU source code have commented lines of the form:
 
-```
+```cpp
 // #define DEBUG_*
 ```
 

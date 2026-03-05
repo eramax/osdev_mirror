@@ -77,7 +77,7 @@ The first four bytes of the *FW\_CFG\_FILE\_DIR* selector will be a 32-bit big-e
 
 Following the count, there is a sequence of entries with the following structure:
 
-```
+```cpp
   struct FWCfgFile {		/* an individual file entry, 64 bytes total */
       uint32_t size;		/* size of referenced fw_cfg item, big-endian */
       uint16_t select;		/* selector key of fw_cfg item, big-endian */
@@ -102,7 +102,7 @@ The information provided earlier in this article is sufficient to use fw\_cfg. T
 
 Without DMA, you would be writing an I/O port to select a file then repeating I/O to read each byte. DMA replaces that with a more efficient operation, you put a 16 byte descriptor in memory for an operation, then write the physical address of that descriptor to the DMA register. The command descriptors must have the following memory layout:
 
-```
+```cpp
 // fw_cfg DMA commands
 typedef enum fw_cfg_ctl_t {
     fw_ctl_error = 1,
@@ -155,7 +155,7 @@ Currently QEMU will immediately complete every command (whether it succeeds or f
 
 The value written to the DMA port must be in big-endian byte order. The upper 32 bits of the command descriptor physical address must be written to the DMA port if the value is nonzero. Then, the lower 32 bits of the address must be written to (DMA port + 4). For example:
 
-```
+```cpp
         FWCfgDmaAccess cmd;
 
         cmd.control = htonl(fw_ctl_read);

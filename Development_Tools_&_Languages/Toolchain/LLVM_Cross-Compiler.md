@@ -33,7 +33,7 @@ date: "9 July 2023, at 15:53."
 
 # Introduction
 
-```
+```makefile
 NOTE: This article is not complete yet.
 Having working and production ready llvm/clang cross-compiler involves much more work than just what is explained here
 (such that having llvm/clang use correct target associated sysroot, static linker, C/C++ libraries, etc.)
@@ -64,7 +64,7 @@ Clang/LLVM sources can be checked out either with GIT or SVN.
 
 For GIT, in bash:
 
-```
+```cpp
 mkdir crossllvm
 cd crossllvm
 git clone http://llvm.org/git/llvm.git
@@ -76,7 +76,7 @@ git clone http://llvm.org/git/compiler-rt.git
 
 For SVN, in bash:
 
-```
+```cpp
 mkdir crossllvm
 cd crossllvm
 svn co http://llvm.org/svn/llvm-project/llvm/trunk llvm
@@ -90,7 +90,7 @@ svn co http://llvm.org/svn/llvm-project/compiler-rt/trunk compiler-rt
 
 After having checked out the sources (see above), in bash, from the "crossllvm" directory:
 
-```
+```go
 mkdir build
 cd build
 ../llvm/configure --enable-optimized
@@ -102,7 +102,7 @@ Note: This Autoconf build has been removed from current versions of the LLVM bui
 
 Or with CMake (adjust the source path as needed):
 
-```
+```go
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE:STRING=Release ../llvm/
@@ -128,7 +128,7 @@ Note, you might have to disable host functionality. See Useful Flags
 
 ## Building libc++
 
-```
+```bash
 $ git clone http://llvm.org/git/libcxx.git
 $ export TRIPLE=-apple-
 $ cd libcxx/lib
@@ -189,7 +189,7 @@ Due to Clang's dependency on ld, you may get the error message "/usr/bin/ld: thi
 
 ## TODO
 
-```
+```makefile
 TODO: describe non-svn build from released tarballs.
 TODO: EmbToolkit project recently added support to clang/llvm based cross compiler, ddd note about how it works.
 ```

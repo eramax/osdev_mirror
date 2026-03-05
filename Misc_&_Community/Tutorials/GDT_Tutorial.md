@@ -140,7 +140,7 @@ If they're enabled, *be absolutely sure* to turn them off or you could run into 
 
 The above structure of the **GDT** doesn't show you how to write entries in the correct format. The actual structure of descriptors is a little messy for backwards compatibility with the 286's **GDT**. Base address are split across three different fields and you cannot encode any limit you want.
 
-```
+```cpp
 void encodeGdtEntry(uint8_t *target, struct GDT source)
 {
     // Check the limit to make sure that it can be encoded
@@ -177,7 +177,7 @@ Some assembly is required here. While you could use [inline assembly](../../Deve
 
 The linear address should here be computed as segment \* 16 + offset. GDT and GDT\_end are assumed to be symbols in the current data segment.
 
-```
+```yaml
 gdtr DW 0 ; For limit storage
      DD 0 ; For base storage
 
@@ -198,7 +198,7 @@ setGdt:
 
 "Flat" meaning the base of your Data Segment is 0 (regardless of whether **[Paging](../../OS_Development_&_Theory/Memory_Management/Paging.md "Paging")** is enabled). This is the case if your code has just been booted by [GRUB](../../Booting_&_Firmware/Bootloaders/GRUB.md "GRUB"), for instance. In the **[System V ABI](../../Uncategorized/System_V_ABI.md "System V ABI")**, arguments are passed on reverse order in the stack, so a function that can be called as setGdt(limit, base) might look like the following example code.
 
-```
+```yaml
 gdtr DW 0 ; For limit storage
      DD 0 ; For base storage
 
@@ -215,7 +215,7 @@ setGdt:
 
 If your data segment has a non-zero base, you'll have to adjust the instructions of the sequence above to include the ability to add the base offset of your data segment, which should be a known value to you. You can pass it in as an argument and call this function as setGdt(limit, base, offset).
 
-```
+```yaml
 gdtr DW 0 ; For limit storage
      DD 0 ; For base storage
 
@@ -233,7 +233,7 @@ setGdt:
 
 In **[Long Mode](../../Architecture/x86_64/Long_Mode.md "Long Mode")**, the length of the **Base** field is 8 bytes, rather than 4. As well, the **[System V ABI](../../Uncategorized/System_V_ABI.md "System V ABI")** passes the first two arguments via the **RDI** and **RSI** registers. Thus, this example code can be called as setGdt(limit, base). As well, only a flat model is possible in long mode, so no considerations have to be made otherwise.
 
-```
+```yaml
 gdtr DW 0 ; For limit storage
      DQ 0 ; For base storage
 
@@ -252,7 +252,7 @@ Whatever you do with the **GDT** has no effect on the CPU until you load new **S
 
 In this case, reloading **CS** is as simple as performing a far jump to the required segment, directly after the jump instruction:
 
-```
+```bash
 reloadSegments:
    ; Reload CS register containing code selector:
    JMP   0x08:.reload_CS ; 0x08 is a stand-in for your code segment
@@ -273,7 +273,7 @@ An explanation of the above code can be found [here](http://stackoverflow.com/qu
 
 In **[Long Mode](../../Architecture/x86_64/Long_Mode.md "Long Mode")** the process of changing **CS** is not simple as far jumps cannot be used. Using a far return is recommended instead:
 
-```
+```bash
 reloadSegments:
    ; Reload CS register:
    PUSH 0x08                 ; Push code segment to stack, 0x08 is a stand-in for your code segment
@@ -297,7 +297,7 @@ Much like the GDT (global descriptor table), the LDT (*local* descriptor table) 
 
 Since its content may be different in each task, the LDT is not a suitable place to put system stuff such as TSS or other LDT descriptors: Those are the sole property of the GDT. Since it is meant to change often, the command used for loading an LDT is a bit different from the GDT and IDT loading. Rather than giving directly the LDT's base address and size, those parameters are stored in a descriptor of the GDT (with proper "LDT" type) and the selector of that entry is given.
 
-```
+```rust
                GDTR (base + limit)
               +-- GDT ------------+
               |                   |
@@ -320,7 +320,7 @@ The IDT will be one of the first things to be enabled in your kernel sequence, s
 
 Tool for easily creating GDT entries.
 
-```
+```cpp
 // Used for creating GDT segment descriptors in 64-bit integer form.
  
 #include <stdio.h>

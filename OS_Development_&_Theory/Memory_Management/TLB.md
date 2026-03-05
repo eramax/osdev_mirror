@@ -21,7 +21,7 @@ Like a regular CPU cache, the TLB is *mostly* transparent. There are two cases w
 
 The TLB is not transparently informed of changes made to paging structures. Therefore the TLB has to be flushed upon such a change. On x86 systems, this can be done by writing to the page directory base register (CR3):
 
-```
+```asm
 	movl	%cr3,%eax
 	movl	%eax,%cr3
 ```
@@ -32,11 +32,11 @@ An alternate (and better) method is to use the `invlpg` instruction, which shoul
 
 However, please note that the `invlpg` instruction was introduced in the i486 ISA and is not part of the i386 ISA, thereby requiring a properly written i386-compatible kernel to use conditional inclusion of relevant code at compilation time depending on the target machine. An example routine declaration and source code follow:
 
-```
+```cpp
 void vm_page_inval(void *);
 ```
 
-```
+```asm
 #include <kconfig.h>
 
 	.globl	vm_page_inval

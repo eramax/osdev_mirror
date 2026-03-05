@@ -36,14 +36,14 @@ c:\os\harddrive.vhd shows the location of the VHD file used.
 
 Script for attaching (Saved as VHDScriptAttach.txt) :
 
-```
+```go
 select vdisk file=c:\os\harddrive.vhd
 attach vdisk
 ```
 
 Script for detaching (Saved as VHDScriptDetach.txt) :
 
-```
+```go
 select vdisk file=c:\os\harddrive.vhd
 detach vdisk
 ```

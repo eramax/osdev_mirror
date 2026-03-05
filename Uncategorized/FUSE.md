@@ -27,7 +27,7 @@ Once you have a FUSE driver for your own file system, then you can mount a file 
 
 In it's simplest form, a FUSE driver looks like this:
 
-```
+```cpp
 #define FUSE_USE_VERSION 29
 #include <fuse.h>
 #include <stdlib.h>
@@ -91,7 +91,7 @@ fusermount -u somedir
 
 First and most important part of the file system driver is to get the attributes of a file (or directory). This hook is called when the user opens the file, lists a directory or calls stat(). It receives a path and an empty stat buffer which you have to fill in according to your file system. If everything was ok, the function returns 0, otherwise a **negative** errno, like "return -ENOENT;".
 
-```
+```cpp
 int myfs_getattr(const char *path, struct stat *st)
 {
   if (!strcmp(path, "/")) {
@@ -115,7 +115,7 @@ This is a very minimal example, you should open *devfile*, read and parse your f
 
 Of course, we have to tell FUSE that we have implemented a hook by adding it to myfs\_opts:
 
-```
+```cpp
 static struct fuse_operations myfs_ops = {
   .getattr = myfs_getattr
 };
@@ -125,7 +125,7 @@ static struct fuse_operations myfs_ops = {
 
 Very similar to the first hook, but this time we got a function as argument:
 
-```
+```cpp
 int myfs_readdir(const char *path, void *buffer, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info *fi)
 {
   filler(buffer, ".", NULL, 0);       // current directory reference
@@ -139,7 +139,7 @@ If you also implement the "opendir" hook, then *fi->fh* will hold the file handl
 
 Of course, we have to tell FUSE that we have implemented a hook by adding it to myfs\_opts:
 
-```
+```bash
 static struct fuse_operations myfs_ops = {
   .getattr = myfs_getattr,
   .readdir = myfs_readdir

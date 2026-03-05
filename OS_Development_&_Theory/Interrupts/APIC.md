@@ -58,7 +58,7 @@ To enable the Local APIC to receive interrupts it is necessary to configure the 
 
 Here are some code examples on setting up the APIC:
 
-```
+```cpp
 #define IA32_APIC_BASE_MSR 0x1B
 #define IA32_APIC_BASE_MSR_BSP 0x100 // Processor is a BSP
 #define IA32_APIC_BASE_MSR_ENABLE 0x800
@@ -206,7 +206,7 @@ The interrupt command register is made of two 32-bit registers; one at 0x300 and
 The IO APIC uses two registers for most of its operation - an address register at IOAPICBASE+0 and a data register at
 IOAPICBASE+0x10. All accesses must be done on 4 byte boundaries. The address register uses the bottom 8 bits for register select. Here is some example code that illustrates this:
 
-```
+```cpp
 uint32_t cpuReadIoApic(void *ioapicaddr, uint32_t reg)
 {
    uint32_t volatile *ioapic = (uint32_t volatile *)ioapicaddr;

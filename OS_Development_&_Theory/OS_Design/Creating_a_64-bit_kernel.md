@@ -59,7 +59,7 @@ The kernel should run in a uniform environment. Let's make this simple for now..
 
 ### kernel.c
 
-```
+```cpp
 void kernel_main(void)
 {
     /* What goes here is up to you */
@@ -87,7 +87,7 @@ The kernel will be linked as an x86\_64 executable, to run at a virtual higher-h
 
 ### link.ld
 
-```
+```ld
 ENTRY(_start)
 SECTIONS
 {
@@ -190,7 +190,7 @@ Also remember to set the text section to start at 0x100000 (-Ttext 0x100000) whe
 
 Set up GRUB to boot your loader as a kernel in its own right, and your actual kernel as a module. Something like this in menu.lst:
 
-```
+```ruby
 title My Kernel
 kernel --type=multiboot <loader executable>
 module <kernel executable>
@@ -205,7 +205,7 @@ First, create an assembly file like the following, which will set up virtual add
 
 #### bootstrap.S
 
-```
+```asm
 .section .text
 .code32
 
@@ -221,7 +221,7 @@ Then, add the following to your original linker file:
 
 #### link.ld
 
-```
+```json
 ...
 ENTRY(bootstrap)
 ...
@@ -254,7 +254,7 @@ Compile and link as usual, just remember to compile the bootstrap code as well!
 
 Set up GRUB2 to boot your kernel (depends on your bootloader) with grub.cfg:
 
-```
+```asm
 menuentry "My Kernel" {
     multiboot <kernel executable>
 }

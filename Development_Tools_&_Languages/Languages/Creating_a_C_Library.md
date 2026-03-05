@@ -47,7 +47,7 @@ The crt0.o object file will contain the \_start function that initializes the pr
 
 Below is a simple implementation of crt0.s for x86\_64. It assumes that the program loader has put \*argv and \*envp on the stack, and that %rdi contains argc, %rsi contains argv, %rdx contains envc, and %rcx contains envp
 
-```
+```asm
 .section .text
 
 .global _start
@@ -97,7 +97,7 @@ The crtbegin.o and crtend.o files contain the necessary instructions that call g
 
 Hence an crti.s implementation will simply be (x86\_64):
 
-```
+```asm
 .section .init
 .global _init
 _init:
@@ -115,7 +115,7 @@ _fini:
 
 and a simple implementation of crtn.s will be (x86\_64):
 
-```
+```asm
 .section .init
    /* gcc will nicely put the contents of crtend.o's .init section here. */
    popq %rbp
@@ -149,7 +149,7 @@ Fortunately, you can find plenty of the relevant standards online. For instance,
 
 C library headers conventionally use include guards to prevent multiple declarations. It may be wise to use the same format as GNU's libc as some programs (and GCC fixincludes) may erroneously rely on these macros to detect whether a given header has been included. GNU libc's headers usually follow this simple scheme:
 
-```
+```cpp
 #ifndef _STDIO_H
 #define _STDIO_H 1
 
@@ -170,7 +170,7 @@ Traditionally C++ programs can use the C headers, even though such headers are w
 
 **For GCC versions < 9**, telling GCC that your headers understand C++ is done by having the following in your OS-specific gcc/gcc/config/myos.h:
 
-```
+```cpp
 /* Don't assume anything about the header files.  */
 #undef  NO_IMPLICIT_EXTERN_C
 #define NO_IMPLICIT_EXTERN_C	1
@@ -182,7 +182,7 @@ If, instead, your system headers indeed *do not* support C++ (why?), you can #de
 
 Adding support for C++ in your C header files (such as stdio.h) is very simple. Previously GCC automatically added extern "C" around all headers if compiling C++, but now we'll need to do it ourselves. The key feature is that we don't need to do this on C++-only headers, meaning that C++ headers will now actually work, instead of GCC assuming they have C-linkage. For instance, you can change your stdio.h to be of this form:
 
-```
+```cpp
 #ifndef _STDIO_H
 #define _STDIO_H 1
 

@@ -399,7 +399,7 @@ Note on the "magic bits" sent to port 0x1f6: Bit 6 (value = 0x40) is the LBA bit
 
 (Using a Software Reset -- adapted from PypeClicker)
 
-```
+```cpp
 /* on Primary bus: ctrl->base =0x1F0, ctrl->dev_ctl =0x3F6. REG_CYL_LO=4, REG_CYL_HI=5, REG_DEVSEL=6 */
 int detect_devtype (int slavebit, struct DEVICE *ctrl)
 {
@@ -426,7 +426,7 @@ int detect_devtype (int slavebit, struct DEVICE *ctrl)
 A complete singletasking (polling) PIO mode driver for reading a hard disk
 (Note: the following routines should all include some form of OS-specific timeout.)
 
-```
+```asm
 ; do a singletasking PIO ATA read
 ; inputs: ebx = # of sectors to read, edi -> dest buffer, esi -> driverdata struct, ebp = 4b LBA
 ; Note: ebp is a "relative" LBA -- the offset from the beginning of the partition

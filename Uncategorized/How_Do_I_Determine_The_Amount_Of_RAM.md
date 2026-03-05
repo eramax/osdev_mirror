@@ -68,7 +68,7 @@ i.e. the IVT or BDA).
 
 Usage:
 
-```
+```asm
     ; Clear carry flag
     clc
 
@@ -189,7 +189,7 @@ on the values in the registers that you use before you trust the results. (GRUB 
 
 Linux Usage:
 
-```
+```makefile
 	XOR CX, CX
 	XOR DX, DX
 	MOV AX, 0xE801
@@ -221,7 +221,7 @@ memory than that. It may also report up to 64M. It only reports contiguous (usab
 
 Usage:
 
-```
+```makefile
 	CLC			; CF bug workaround
 	MOV AH, 0x88
 	INT 0x15		; request upper memory size
@@ -277,7 +277,7 @@ assume that this memory hole exists. Of course, it also has no information about
 
 Usage:
 
-```
+```cpp
     unsigned short total;
     unsigned char lowmem, highmem;
 
@@ -360,7 +360,7 @@ To get a complete memory map, check bit 6 of mbd->flags and use mbd->mmap\_addr 
 
 Taking this into account, our example code would look like the following. Note that if you prefer a version that does not require the multiboot.h header downloaded from the link above, there is a version listed in the code examples section of this article.
 
-```
+```cpp
 #include "multiboot.h"
 void _main(multiboot_info_t* mbd, uint32_t magic)
 {
@@ -403,7 +403,7 @@ void _main(multiboot_info_t* mbd, uint32_t magic)
 
 Alternatively, you can modify the multiboot header, specifically the multiboot\_mmap\_entry struct, to the following to get the correct values:
 
-```
+```asm
 struct multiboot_mmap_entry
 {
   multiboot_uint32_t size;
@@ -449,7 +449,7 @@ that does not exactly match your expectations.
 
 On UEFI, you have 'BootServices->GetMemoryMap'. This function is similar to E820 and is the only solution on new UEFI machines. Basically, to use, first you call it once to get the size of the memory map. Then you allocate a buffer of that size, and then call again to get the map itself. Watch out, by allocating memory you could increase the size of the memory map. Considering that a new allocation can split a free memory area into two, you should add space for 2 additional memory descriptors. It returns an array of EFI\_MEMORY\_DESCRIPTORs. They have the following format (taken from GNU EFI):
 
-```
+```cpp
 typedef struct {
     UINT32                          Type;           // EFI_MEMORY_TYPE, Field size is 32 bits followed by 32 bit pad
     UINT32                          Pad;
@@ -464,7 +464,7 @@ To traverse them, you can use the NEXT\_MEMORY\_DESCRIPTOR macro.
 
 Memory types are different to the E820 codes. For converting, see [CSM E820 compatibility](https://github.com/tianocore/edk2/blob/70d5086c3274b1a5b099d642d546581070374e6e/OvmfPkg/Csm/LegacyBiosDxe/LegacyBootSupport.c#L1601).
 
-```
+```cpp
 typedef enum {
   EfiReservedMemoryType,
   EfiLoaderCode,
@@ -491,7 +491,7 @@ typedef enum {
 
 Declare the appropriate structure, get the pointer to the first instance, grab whatever address and length information you want, and finally skip to the next memory map instance by adding size+sizeof(mmap->size) to the pointer, because mmap->size does not take itself into account and because GRUB treating base\_addr\_low as offset 0 in the structure. You must also use mmap\_length to make sure you don't overshoot the entire buffer.
 
-```
+```cpp
 typedef struct multiboot_memory_map {
 	unsigned int size;
 	unsigned int base_addr_low,base_addr_high;
@@ -517,7 +517,7 @@ int main(multiboot_info* mbt, unsigned int magic) {
 
 ### Getting an E820 Memory Map
 
-```
+```asm
 ; use the INT 0x15, eax= 0xE820 BIOS function to get a memory map
 ; note: initially di is 0, be sure to set it to a value so that the BIOS code will not be overwritten. 
 ;       The consequence of overwriting the BIOS code will lead to problems like getting stuck in `int 0x15`
@@ -573,7 +573,7 @@ do_e820:
 
 Sample in C (assuming we are in a bootloader environment, real mode, DS and CS = 0000):
 
-```
+```cpp
 // running in real mode may require:
 __asm__(".code16gcc\n");
 
@@ -635,7 +635,7 @@ int __attribute__((noinline)) __attribute__((regparm(3))) detectMemory(SMAP_entr
 
 ### Getting an UEFI Memory Map
 
-```
+```cpp
   EFI_STATUS                  Status;
   EFI_MEMORY_DESCRIPTOR       *EfiMemoryMap;
   UINTN                       EfiMemoryMapSize;
@@ -690,7 +690,7 @@ Notes:
 * the interrupt disable and the cache invalidation keep memory consistent.
 * the assembly language manual probing code that follows this example is better
 
-```
+```markdown
  /*
   * void count_memory (void)
   *
@@ -782,7 +782,7 @@ Notes:
 * don't make any assumptions about the "top of memory". Just because the last byte of RAM is at 0x0020FFFF doesn't mean that there's 2176 KB of RAM installed, and just because there's 2 MB of RAM installed doesn't mean that the last byte of RAM will be at 0x001FFFFF.
 * it's better to assume that memory holes are present (and risk skipping some RAM) than to assume that memory holes aren't present (and risk crashing). This means assuming that the area from 0x00F00000 to 0x00FFFFFF can't be used and not probing this area at all (it's possible that some sort of ISA device is in this area, and that any write to this area can cause problems).
 
-```
+```rust
 ;Probe to see if there's RAM at a certain address 
 ;
 ; note: "dummy" -> a known good memory address that has nothing important in it

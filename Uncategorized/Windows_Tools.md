@@ -67,7 +67,7 @@ This isn't your usualy command-line utiliy: you run it from the command prompt, 
 
 In order to create a VHD image that is 10 MiB in size, you can use the following command:
 
-```
+```sql
 create vdisk file="C:\foo.vhd" maximum=10 type=expandable
 ```
 
@@ -80,7 +80,7 @@ There are a few things worth noting:
 
 Most operations require one to shift focus to the virtual disk beforehand. Creating a VHD automatically shifts focus to it but when working with multiple images, the **select** command is useful:
 
-```
+```go
 select vdisk file="C:\foo.vhd"
 ```
 
@@ -106,14 +106,14 @@ attach vdisk
 
 After attaching a virtual disk, you need to create a partition for it and then mount it (i.e., assign it a letter):
 
-```
+```sql
 create partition primary
 assign letter=E
 ```
 
 Finally, the following unmounts and then detaches the selected VHD:
 
-```
+```clojure
 remove letter=E
 detach vdisk
 ```

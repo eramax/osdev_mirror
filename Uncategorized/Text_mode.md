@@ -93,7 +93,7 @@ A heavily documented and easy to understand example of a text console class is t
 
 The following C code will print a character at X and Y coordinates:
 
-```
+```cpp
 void WriteCharacter(unsigned char c, unsigned char forecolour, unsigned char backcolour, int x, int y)
 {
      uint16_t attrib = (backcolour << 4) | (forecolour & 0x0F);

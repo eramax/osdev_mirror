@@ -47,7 +47,7 @@ XFS is a 64-bit file system. It supports a maximum file system size of 8 EiB, th
 
 ### On disk Header Info
 
-```
+```cpp
 struct xfs_ondisk_hdr {
 __be32 magic; /* magic number */
 __be32 crc; /* CRC, not logged */
@@ -68,7 +68,7 @@ __be64 lsn; /* last modification in log, not logged */
 
 ### Allocation Group B+ Tree Blocks
 
-```
+```cpp
 struct xfs_btree_sblock {
 __be32 bb_magic;
 __be16 bb_level;
@@ -99,7 +99,7 @@ Short blocks use 32-bit pointers for the filesystem blocks.
 
 [[2]](XFS.md)
 
-```
+```cpp
 struct xfs_btree_lblock {
 __be32 bb_magic;
 __be16 bb_level;
@@ -132,7 +132,7 @@ Long format B+trees are given 64-bit filesystem block numbers instead of 32-bit 
 
 ### Block Headers
 
-```
+```cpp
 struct xfs_da3_blkinfo {
 /* these values are shared with xfs_da_blkinfo */
 __be32 forw;

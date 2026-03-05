@@ -7,7 +7,7 @@ date: "30 May 2012, at 09:54."
 
 I just removed the following interjection from the page:
 
-```
+```sql
 The PIT isn't emulated properly on QEMU/VirtualBox. 
 Use real machines or Bochs to test it (if you delay 
 function works well on QEMU this doesn't mean it will 

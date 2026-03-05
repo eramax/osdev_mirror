@@ -44,7 +44,7 @@ While the 390 documentation lists the PSW in Most-Significant-Bit order, the PSW
 
 ### Structure (S390)
 
-```
+```asm
 struct s390_psw {
     uint32_t flags;
     uint32_t address;
@@ -53,7 +53,7 @@ struct s390_psw {
 
 ### Structure (z/Arch)
 
-```
+```cpp
 struct s390x_psw {
     uint32_t hi_flags;
     uint32_t lo_flags; /* It's all zero except for the MSB (in S/390 order) */
@@ -64,7 +64,7 @@ struct s390x_psw {
 
 ### Portable PSW declaration
 
-```
+```markdown
 /* Helper function to create a PSW adjusted to the current machine */
 #if (MACHINE >= M_ZARCH)
 #   define S390_PSW_DEFAULT_TYPE struct s390x_psw
@@ -89,7 +89,7 @@ const S390_PSW_DECL(
 
 ### Service Interrupt handler
 
-```
+```asm
 .globl s390_supervisor_call_handler_stub
 s390_supervisor_call_handler_stub:
     stm %r0, %r15, S390_FLCGRSAV

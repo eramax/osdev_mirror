@@ -65,7 +65,7 @@ But it's not the actual "inline" assembly now. What the [inline assembly project
 
 The collection of assembly instructions can look like this:
 
-```
+```asm
 mov.x32(EAX,EDX);
 ```
 
@@ -77,7 +77,7 @@ The code line above tells us that we have the 32 bit move assembly instruction w
 
 Next it is required to understand how the instruction above can be executed. For it to be possible the translation phase is required. But before the translation step it is usually a good idea to have the actual program. The program actually is just a number of text strings in the form described above. It can be good to separate code fragments intended for different purposes in separate methods like this:
 
-```
+```asm
 protected void writeBootCodeInitialization(short stackAddress, short bootLoaderAddress)
 {
 	eflags.cld(); // eflags here is the common place for a number of flag manipulaton related instructions
@@ -92,7 +92,7 @@ protected void writeBootCodeInitialization(short stackAddress, short bootLoaderA
 
 And the class, where code fragments are supposed to be, can look like this:
 
-```
+```makefile
 public class AnAssemblyWriter extends AssemblerProgram
 {
 	public AnAssemblyWriter(Mode mode, DebugStream debugStream)
@@ -104,7 +104,7 @@ public class AnAssemblyWriter extends AssemblerProgram
 
 Here we see the class's constructor with two parameters, the mode parameter can be one of the following:
 
-```
+```cpp
  	CODE16 // Generate 16-bit code
  	CODE32 // Generate 32-bit code
  	CODE64 // Generate 64-bit code
@@ -114,7 +114,7 @@ And the debugStream is just a wrapper around an arbitrary OutputStream. It can b
 
 Next you can add a particular code to the bootloader for it to be able to actually load something. You can write a method like this:
 
-```
+```makefile
 protected void loadImageUsingInt13x42(String problemLabel, String diskAddressPacketLabel, int imageSizeInDiskSectors)
 {
 	String startTransfer="startTransfer", done="doneInt13x42";
@@ -150,7 +150,7 @@ protected void loadImageUsingInt13x42(String problemLabel, String diskAddressPac
 
 The the final program (it's main method) can look like this:
 
-```
+```makefile
 private void createBootCode(int imageStartAbsoluteBlockNumber, int imageSizeInDiskSectors,
 		short memoryAddressToPlaceBootstrapImageAt, short bootLoaderNewAddress,
 		short bootLoaderInitialAddress, short bootLoaderSize)
@@ -173,7 +173,7 @@ private void createBootCode(int imageStartAbsoluteBlockNumber, int imageSizeInDi
 
 And here you can see how helper procedures and data structures are written together with the actual bootloader's code.
 
-```
+```makefile
 private void writeProceduresAndData(String diskReadProblemLabel, String diskAddressPacketLabel,
 		int imageSizeInDiskSectors, int imageStartAbsoluteBlockNumber, short memoryAddressToPlaceBootstrapImageAt)
 {

@@ -16,7 +16,7 @@ I had a couple of questions regarding SFS; thing that AFAIK aren't (explicitely)
     * The index area is indeed grown when it is too small. The free space is designed so that it can be eaten away from both the front side (file data) and the rear side (index data). A similar description is in the specification.
     * Since the data section is block-aligned, you can't sensibly use the partial block leading the index. Doing so would result in an overlap: the last block of the file would use the same space as the index does, and you can't write out single blocks without having a special case everywhere. Similarly, the specification elaborates as follows: (emphasis mine)
 
-```
+```matlab
 The end of the free space area is determined by subtracting the size of the index 
 area from the total size of the media and rounding it down to the nearest block size.
 ```

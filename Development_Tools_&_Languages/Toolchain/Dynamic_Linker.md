@@ -29,7 +29,7 @@ I suppose you have created a new, empty address space, and you've already loaded
 
 As your executable was loaded by you, you should know the virtual address of ELF magic bytes in the memory. Use that for start.
 
-```
+```rust
 Elf64_Ehdr *ehdr = (Elf64_Ehdr *)(ptr);
 
 if(!kmemcmp(ehdr->e_ident, ELFMAG,SELFMAG) &&
@@ -49,7 +49,7 @@ Now let's see what the GNU toolchain does for us to find printf.
 
 In order to figure that out, first we should know how a segment local call works. For that we'll use a very minimal source.
 
-```
+```cpp
 void localfunction()
 {
 }
@@ -62,7 +62,7 @@ int main(int,char**)
 
 That compiles to:
 
-```
+```yaml
 $ objdump -d test
 000000000020016f <localfunction>:
   20016f:	55                   	push   %rbp
@@ -87,7 +87,7 @@ That's trivial, a rip relative addressing is used at 20017f.
 
 Now let's modify the source a bit to use a libc call:
 
-```
+```asm
 int main(int,char**)
 {
     printf("Hello World");
@@ -96,7 +96,7 @@ int main(int,char**)
 
 Compile and see what's generated.
 
-```
+```yaml
 000000000020016f <main>:
   20016f:	55                   	push   %rbp
   200170:	48 89 e5             	mov    %rsp,%rbp
@@ -141,7 +141,7 @@ To proceed we'll have to locate the GOT in memory and figure out what entries it
 
 Time to peek on what's in the object file.
 
-```
+```bash
 $ readelf -a test
 Section Headers:
   [Nr] Name              Type             Address           Offset
@@ -170,7 +170,7 @@ We already know that
 
 But what about the rest, starting at 201060 in our example? Here we have only one reference so it's obvious, but what if we have more references? How should we know which symbol is associated to which entry?
 
-```
+```bash
 $ readelf -a test
 Section Headers:
   [Nr] Name              Type             Address           Offset
@@ -189,7 +189,7 @@ How convenient that another table is also recorded in the section headers. It's 
 
 So far we assumed that shared libraries are already loaded. It's the case with libc, but how do we know what other shared libraries the executable wants?
 
-```
+```bash
 $ readelf -a test
 Section Headers:
   [Nr] Name              Type             Address           Offset
@@ -208,7 +208,7 @@ Not surprising that the answer lies in the section header again. There's a table
 
 To find out printf's address we should locate it's symbol first in the shared library.
 
-```
+```json
 $ readelf -a libc.so 
 Section Headers:
   [Nr] Name              Type             Address           Offset
@@ -231,7 +231,7 @@ I've put all the above together in a very simple example, see [elftool.c](https:
 
 When I run it on the executable it gives:
 
-```
+```bash
 $ gcc elftool.c -o elftool
 $ ./elftool -d mytestelf.o
 Stringtable 000003f0 (118 bytes), symbols 000002b8 (312 bytes, one entry 24)
@@ -257,7 +257,7 @@ GOT 00002000 (104 bytes), Rela 000004d0 (240 bytes, one entry 24):
 
 As you can see here we have an import section, but nothing to be exported. Now let's see a shared library!
 
-```
+```bash
 $ ./elftool -d /lib/libc.so.6
 Stringtable 00011038 (23041 bytes), symbols 00003d90 (53928 bytes, one entry 24)
 

@@ -43,7 +43,7 @@ The PXE Specification promises that the boot file is loaded at the address 0x000
 
 The structure of the PXENV+ structure is as follows:
 
-```
+```cpp
     // The Signature of the PXENV+ structure - contains "PXENV+".
     uint8_t  Signature[6];
 
@@ -93,7 +93,7 @@ If the structure is good, the Version number should be checked. If it is higher 
 
 The structure of the !PXE structure is as follows:
 
-```
+```cpp
     // The Signature of the !PXE structure - contains "!PXE".
     uint8_t  Signature[4];
 
@@ -138,7 +138,7 @@ To access the API, a generic CallAPI function can be created, which eases out th
 
 A example generic call function is as follows:
 
-```
+```asm
 ; Calls the PXE API, and abstracts things such that it works on both old and new APIs.
 ; @ds:di          The address of the input buffer.
 ; @bx             The opcode.
@@ -169,7 +169,7 @@ The PXE API's Get Cached Information function, with opcode 0x0071, requires a "t
 
 The "t\_PXENV\_CACHED\_INFO" follows the following structure:
 
-```
+```bash
 ; Note - due to comfort reasons, the author has decided to provide the following snippet
 ; in Intel (NASM) Assembly. If someone wishes to change it to a more generic format, he is welcome.
 t_PXENV_GET_CACHED:
@@ -191,7 +191,7 @@ t_PXENV_GET_CACHED:
 
 To do a call, put the address of the above structure in ES:DI, put the opcode, 0x0071, in BX, and call the generic call function. A example call to the above function is, as follows:
 
-```
+```asm
     mov di, t_PXENV_GET_CACHED
     mov bx, GET_CACHED_INFO           ; 0x0071.
     
@@ -218,7 +218,7 @@ PXE offers "TFTP Open", "TFTP Read" and "TFTP Close", which could be used like o
 
 PXENV\_TFTP\_OPEN, with opcode 0x0020 is required to open a file via TFTP. It takes a t\_PXENV\_TFTP\_OPEN structure as a parameter, which has the following format:
 
-```
+```bash
 t_PXENV_TFTP_OPEN:
     .Status       dw 0
     .SIP          dd 0
@@ -246,7 +246,7 @@ The PXENV\_TFTP\_READ function, with opcode 0x0022, reads a single packet from t
 
 The t\_PXENV\_TFTP\_READ has the following structure:
 
-```
+```bash
 t_PXENV_TFTP_READ:
     .Status       dw 0
     .PacketNumber dw 0
@@ -267,7 +267,7 @@ What you want to do here is to keep reading packets from the file by increasing 
 
 With the above point in mind, the following pseudo code can be used to read a file:
 
-```
+```cpp
 while (bytes_left > 0)
 {
     call_api();
@@ -287,7 +287,7 @@ while (bytes_left > 0)
 
 The PXENV\_TFTP\_CLOSE, with opcode 0x0021, is perhaps the simplest function. It requires a input buffer, with the following format, to be passed to it:
 
-```
+```bash
 t_PXENV_TFTP_CLOSE:
     .Status       dw 0
 ```

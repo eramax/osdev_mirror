@@ -18,7 +18,7 @@ BIOS variables, in CMOS or otherwise, were not standardised. Accessing their loc
 
 Under the UEFI system table, under runtime services, there are 3 variable services provided.
 
-```
+```cpp
 typedef
 EFI_STATUS
 GetVariable (

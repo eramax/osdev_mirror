@@ -47,7 +47,7 @@ You may want to use newer ACPI instead of MP Table. If so, please see the next s
 Some information (which may not be present on newer machines) dedicated for multiprocessing is available. First one must find the MP Floating Pointer Structure. It is aligned on a 16 byte boundary, and contains a signature at the start "\_MP\_" or 0x5F504D5F. The OS must search in the EBDA, the BIOS ROM space, and last kilobyte of "base memory"; the size of base memory is specified in a 2 byte value at 0x413 in kilobytes, minus 1K.
 Here is what the structure looks like:
 
-```
+```cpp
 struct mp_floating_pointer_structure {
     char signature[4];
     uint32_t configuration_table;
@@ -63,7 +63,7 @@ struct mp_floating_pointer_structure {
 
 Here is what the configuration table, pointed to by the floating pointer structure looks like:
 
-```
+```cpp
 struct mp_configuration_table {
     char signature[4]; // "PCMP"
     uint16_t length;
@@ -83,7 +83,7 @@ struct mp_configuration_table {
 
 After the configuration table, there are entry\_count entries describing more information about the system, then after that there is an extended table. The entries are either 20 bytes to represent a processor, or 8 bytes for something else. Here are what the processor and IO APIC entries look like.
 
-```
+```cpp
 struct entry_processor {
     uint8_t type; // Always 0
     uint8_t local_apic_id;
@@ -98,7 +98,7 @@ struct entry_processor {
 
 Here is an IO APIC entry.
 
-```
+```cpp
 struct entry_io_apic {
     uint8_t type; // Always 2
     uint8_t id;
@@ -145,7 +145,7 @@ You can get these from the PCMP table above, or see the example code on the [MAD
 
 ### BSP Initialization Code
 
-```
+```cpp
 volatile uint8_t aprunning = 0;  // count how many APs have started
 uint8_t bspid, bspdone = 0;      // BSP id and spinlock flag
 // get the BSP's Local APIC ID
@@ -184,7 +184,7 @@ bspdone = 1;
 
 As the application processors start up in real mode, a little Assembly is needed to enter protected mode. Modify this example to your kernel's needs.
 
-```
+```bash
 ; this code will be relocated to 0x8000, sets up environment for calling a C function
     .code16
 ap_trampoline:
@@ -235,7 +235,7 @@ _L8060:
     ljmp    $8, $ap_startup
 ```
 
-```
+```cpp
 // this C code can be anywhere you want it, no relocation needed
 void ap_startup(int apicid) {
 	// do what you want to do on the AP

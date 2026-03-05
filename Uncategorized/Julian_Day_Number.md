@@ -35,7 +35,7 @@ To calculate leap years: if a year is a multiple of 4 then it's a leap year, unl
 
 ## Code Examples
 
-```
+```cpp
 uint32_t days2years[401];
 
 #define LEAP_FLAG		0x80000000

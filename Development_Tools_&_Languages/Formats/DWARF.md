@@ -22,7 +22,7 @@ date: "18 June 2025, at 04:03."
 
 When debugging, chances are you will need debugging information. For instance, you can use GCC utility **addr2line** to convert an address into an actual location in your code, but it is much more convenient if your OS can display a stack trace with as much debugging information as possible, e.g.
 
-```
+```bash
 [0x00106F39] process_command (utils/shell.c at line 270)
 [0x001077F3] process_char (utils/shell.c at line 477)
 [0x001079ED] shell (utils/shell.c at line 526)
@@ -61,7 +61,7 @@ The **.debug\_line** section allows to determine the source code file and line n
 
 Each CU has a header:
 
-```
+```asm
 typedef struct __attribute__((packed)) {
     uint32_t length;
     uint16_t version;
@@ -77,7 +77,7 @@ typedef struct __attribute__((packed)) {
 
 followed by a list of directories, a list of files (referencing what directory they are in), and a series of line number statements, e.g.
 
-```
+```yaml
   Offset:                      0x11f
   Length:                      103
   DWARF Version:               2
@@ -184,7 +184,7 @@ The **.debug\_info**, allows -among others- to determine the address range occup
 
 the **.debug\_info** section is a series of Compilation Units (CU). Each compilation unit starts with a header followed by Debugging Information Entries (DIEs):
 
-```
+```yaml
 Contents of the .debug_info section:
 
   Compilation Unit @ offset 0x0:
@@ -235,7 +235,7 @@ So you need to:
 
 This section contains the schema for all the DIE types from the **.debug\_info** section.
 
-```
+```kotlin
 Contents of the .debug_abbrev section:
 
   Number TAG (0x0)
@@ -299,7 +299,7 @@ The above is encoded as follows:
 
 DWARF is sometimes storing data using LEB128 (Little-Endian Base 128), a variable-length compression algorithm. You can find multiple implementations online, whose functions will typically look like this:
 
-```
+```asm
 uint32_t decodeULEB128(const uint8_t *p, uint32_t *n);
 int32_t decodeSLEB128(const uint8_t *p, uint32_t *n);
 ```

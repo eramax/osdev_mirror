@@ -21,7 +21,7 @@ NOTE: osdever.net, the site that contains Bran's tutorial, went down for an exte
 
 The linker script from Bran's tutorial does not add the rodata sections to the binary, which is where the compiler puts static strings. Use this one instead:
 
-```
+```asm
 OUTPUT_FORMAT("binary")
 ENTRY(start)
 phys = 0x00100000;
@@ -57,7 +57,7 @@ The provided method to wait a number of timer ticks never returns because the `t
 
 Also, instead of busy waiting, the processor could be put into sleep in order to save power. It can be done like this:
 
-```
+```cpp
 void timer_wait(int ticks)
 {
     unsigned int eticks;
@@ -83,7 +83,7 @@ To allow the code to link on a cross-compiler you must first remove all leading 
 
 After implementing the IDT and ISRs, the tutorial explains that dividing by zero will now raise the exception 'divide by zero' and consequently execute the fault handler. The tutorial provides the following C code:
 
-```
+```asm
 int i = 10 / 0;
 ```
 
@@ -97,7 +97,7 @@ __asm__  ("div %0" :: "r"(0));
 
 GCC produces the following errors: *unknown type name 'X'*. The tutorial source code doesn't include any standard definitions for types like *size\_t* or *uint32\_t*. Including the following headers in each source file:
 
-```
+```cpp
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

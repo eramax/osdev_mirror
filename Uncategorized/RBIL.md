@@ -19,7 +19,7 @@ Most of the entries are specific to very particular pieces of software or hardwa
 
 Some of the most important included files and their contents are:
 
-```
+```makefile
 	INTERRUP.A	INT 00 through INT 10/BE  \
 	INTERRUP.B	INT 10/BF through INT 15/0F\
 	INTERRUP.C	INT 15/10 through INT 15/E7 \

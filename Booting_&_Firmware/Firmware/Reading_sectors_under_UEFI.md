@@ -17,7 +17,7 @@ Note that you don't necessarily need to access raw block devices, because UEFI p
 
 If you already have a handle for a block device, then your job is easy. However more often you don't, which means first you must query the list of block devices in the system. Because you don't know in advance how many devices there are, you must locate the BLOCK\_IO\_PROTOCOL twice.
 
-```
+```cpp
 EFI_GUID bioGuid = BLOCK_IO_PROTOCOL;
 EFI_BLOCK_IO *bio;
 EFI_HANDLE *handles = NULL;
@@ -43,7 +43,7 @@ Now "handles" is an array that has a handle for each and every block device in t
 
 We should iterate on that array, and use ith handle to get the block IO interface for a device.
 
-```
+```cpp
 for (i = 0; i < handle_size / sizeof(EFI_HANDLE); i++) {
     status = uefi_call_wrapper(BS->HandleProtocol, 3, handles[i], &bioGuid, (void **) &bio);
     /* if unsuccessful, skip and go over to the next device */
@@ -57,7 +57,7 @@ for (i = 0; i < handle_size / sizeof(EFI_HANDLE); i++) {
 
 The "bio" interface inside the iteration above refers to one particular device. You can use that interface to load sectors from that device quite easily:
 
-```
+```cpp
 UINT8 mbr[512];
 
 status = uefi_call_wrapper(bio->ReadBlocks, 5, bio, bio->Media->MediaId, 1, 512, &mbr);

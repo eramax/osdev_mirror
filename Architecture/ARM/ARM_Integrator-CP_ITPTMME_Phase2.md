@@ -33,7 +33,7 @@ In this phase we are going to improve our exception handling, rework out tasking
 
 I make a few minor changes and one or two major changes. You can find the full source with:
 
-```
+```cpp
     git clone http://kmcg3413.net/armthin.git
     git checkout origin/bPHASE1
 ```
@@ -42,7 +42,7 @@ This should give you the source with all the changes below. If you have been fol
 
 ### New Define For Timer Support
 
-```
+```cpp
 /* max number of ticks for a task */
 #define KTASKTICKS 10000
 ```
@@ -55,7 +55,7 @@ higher the frequency or maximum time a thread can execute.
 I like these functions because they can work with *any* data structure that has the fields
 at the top. It can be cast to type *LL* and used that way.
 
-```
+```makefile
 typedef struct _LL {
 	struct _LL			*next;
 	struct _LL			*prev;
@@ -107,7 +107,7 @@ void ll_rem(void **p, void *i) {
 
 I have added support for sleeping threads, and a wake up flag. This is by no means a correct design, but rather just a demonstration of how you could put threads to sleep and wake them up. It also supports a timeout which allows a thread to not only wake up with an external signal but also after a specified amount of time.
 
-```
+```makefile
 void ksched() {
 	KSTATE			*ks;
 	KTHREAD			*kt;
@@ -295,7 +295,7 @@ Here we have the basic save thread state and load thread state blocks. These pos
 
 I added an *idle* thread that does nothing but yield, and a kernel work thread. The idle thread keeps the scheduler with something to switch too when no other threads are running (supposed to be), but in reality in the current code it just switches to it and it yields. Needs some improvement, but it is simple for now.
 
-```
+```makefile
 int ksleep(uint32 timeout) {
 	int			result;
 	
@@ -326,7 +326,7 @@ The ''kidle'' immediantly yields. The scheduler could be coded differently where
 
 ### Creation Of Kernel And Idle Thread
 
-```
+```makefile
         .... in main ....
 	process = (KPROCESS*)kmalloc(sizeof(KPROCESS));
 	memset(process, 0, sizeof(KPROCESS));
@@ -361,7 +361,7 @@ Here both the kernel thread and *idle* thread are created under the same process
 
 ### New Exception Handlers
 
-```
+```makefile
 void k_exphandler(uint32 lr, uint32 type) {
 	uint32			*t0mmio;
 	uint32			*picmmio;
@@ -492,7 +492,7 @@ The biggest difference here is the addition of systems call and the termination 
 
 I added a useful utility function *memset*.
 
-```
+```makefile
 void memset(void *p, uint8 v, uintptr sz) {
 	uint8			*_p;
 	uintptr			x;
@@ -507,7 +507,7 @@ void memset(void *p, uint8 v, uintptr sz) {
 
 ### Changes In kelfload
 
-```
+```makefile
 int kelfload(KPROCESS *proc, uintptr addr, uintptr sz) {
 	ELF32_EHDR			*ehdr;
 	ELF32_SHDR			*shdr;
@@ -590,7 +590,7 @@ Here we simple allocate memory for the sections and then copy them into memory. 
 
 ### Changed To Creation Of Process From Modules
 
-```
+```makefile
         .... 
 	#define KMODTYPE_ELFUSER			1
 	/*
@@ -618,7 +618,7 @@ I simply changed from creating of a task to the creation of a process, and *kelf
 These were changed to push *SPSR* so it can be saved and restored easily from inside
 our new *sched()* function.
 
-```
+```makefile
 #define KEXP_TOPSWI \
 	uint32			lr; \
 	asm("mov sp, %[ps]" : : [ps]"i" (KSTACKEXC)); \
@@ -648,7 +648,7 @@ The *SWI* entry and exit assembly now saves everything the same way as the other
 
 ### New KPROCESS And Updated KTHREAD
 
-```
+```cpp
 typedef struct _KTHREAD {
 	struct _KTHREAD		*next;
 	struct _KTHREAD		*prev;
@@ -672,7 +672,7 @@ address space.
 
 ### Changes To KSTATE
 
-```
+```cpp
  typedef struct _KSTATE {
 -	/* process/thread support */
 -	KTHREAD			threads[0x10];
@@ -701,7 +701,7 @@ The old thread/task structures removed and the new field added. A pointer to the
 
 ### Second Module Added
 
-```
+```makefile
 int _start(unsigned int *smmio) {
 	int		x;
 	int		y;
@@ -720,7 +720,7 @@ int _start(unsigned int *smmio) {
 
 This module demonstrates going to sleep.
 
-```
+```makefile
 unsigned int getTicksPerSecond() {
 	unsigned int			out;
 	asm("	swi #103 \n\
@@ -755,7 +755,7 @@ This module demonstrates going to sleep instead of busy looping which wastes CPU
 
 ### Change In Timer Initialization
 
-```
+```makefile
 	t0mmio = (uint32*)0x13000100;
 	t0mmio[REG_LOAD] = KTASKTICKS;
 	t0mmio[REG_BGLOAD] = KTASKTICKS;			

@@ -45,7 +45,7 @@ While the hardware specifications for IDE and SATA (and even between different d
 
 Following code defines different kinds of FIS specified in Serial ATA Revision 3.0.
 
-```
+```cpp
 typedef enum
 {
 	FIS_TYPE_REG_H2D	= 0x27,	// Register FIS - host to device
@@ -63,7 +63,7 @@ typedef enum
 
 A host to device register FIS is used by the host to send command or control to a device. As illustrated in the following data structure, it contains the IDE registers such as command, LBA, device, feature, count and control. An ATA command is constructed in this structure and issued to the device. All reserved fields in an FIS should be cleared to zero.
 
-```
+```cpp
 typedef struct tagFIS_REG_H2D
 {
 	// DWORD 0
@@ -103,7 +103,7 @@ typedef struct tagFIS_REG_H2D
 
 A device to host register FIS is used by the device to notify the host that some ATA register has changed. It contains the updated task files such as status, error and other registers.
 
-```
+```cpp
 typedef struct tagFIS_REG_D2H
 {
 	// DWORD 0
@@ -143,7 +143,7 @@ typedef struct tagFIS_REG_D2H
 
 This FIS is used by the host or device to send data payload. The data size can be varied.
 
-```
+```cpp
 typedef struct tagFIS_DATA
 {
 	// DWORD 0
@@ -163,7 +163,7 @@ typedef struct tagFIS_DATA
 
 This FIS is used by the device to tell the host that it’s about to send or ready to receive a PIO data payload.
 
-```
+```cpp
 typedef struct tagFIS_PIO_SETUP
 {
 	// DWORD 0
@@ -204,7 +204,7 @@ typedef struct tagFIS_PIO_SETUP
 
 **6) DMA Setup – Device to Host**
 
-```
+```cpp
 typedef struct tagFIS_DMA_SETUP
 {
 	// DWORD 0
@@ -244,7 +244,7 @@ This example illustrates the steps to read the Identify data from a device. Erro
 
 To issue an ATA Identify command to the device, the FIS is constructed at follows.
 
-```
+```cpp
 FIS_REG_H2D fis;
 memset(&fis, 0, sizeof(FIS_REG_H2D));
 fis.fis_type = FIS_TYPE_REG_H2D;
@@ -280,7 +280,7 @@ An AHCI controller can support up to 32 ports. HBA memory registers can be divid
 
 [![HBA registers.jpg](../../assets/images/HBA_registers.jpg)](File/HBA_registers.jpg)
 
-```
+```cpp
 typedef volatile struct tagHBA_MEM
 {
 	// 0x00 - 0x2B, Generic Host Control
@@ -344,7 +344,7 @@ There are four kinds of FIS which may be sent to the host by the device as indic
 
 Data FIS – Device to Host is not copied to this structure. Data payload is sent and received through PRDT (Physical Region Descriptor Table) in Command List, as will be introduced later.
 
-```
+```makefile
 typedef volatile struct tagHBA_FIS
 {
 	// 0x00
@@ -380,7 +380,7 @@ How many slots a Command List holds can be got from the Host capability register
 
 [![Command list.jpg](../../assets/images/Command_list.jpg)](File/Command_list.jpg)
 
-```
+```cpp
 typedef struct tagHBA_CMD_HEADER
 {
 	// DW0
@@ -420,7 +420,7 @@ An AHCI controller acts as a PCI bus master to transfer data payload directly be
 
 [![Command table.jpg](../../assets/images/Command_table.jpg)](File/Command_table.jpg)
 
-```
+```cpp
 typedef struct tagHBA_CMD_TBL
 {
 	// 0x00
@@ -461,7 +461,7 @@ The Port Implemented register (HBA\_MEM.pi) is a 32 bit value and each bit repre
 
 There are four kinds of SATA devices, and their signatures are defined as below. The Port Signature register (HBA\_PORT.sig) contains the device signature, just read this register to find which kind of device is attached at the port. Some buggy AHCI controllers may not set the Signature register correctly. The most reliable way is to judge from the Identify data read back from the device.
 
-```
+```cpp
 #define	SATA_SIG_ATA	0x00000101	// SATA drive
 #define	SATA_SIG_ATAPI	0xEB140101	// SATAPI drive
 #define	SATA_SIG_SEMB	0xC33C0101	// Enclosure management bridge
@@ -548,7 +548,7 @@ Before rebasing Port memory space, OS must wait for current pending commands to 
 
 The following example assumes that the HBA has 32 ports implemented and each port contains 32 command slots, and will allocate 8 PRDTs for each command slot. (Note: unlike in the above struct definitions, this is using 8 instead of 1)
 
-```
+```cpp
 #define	AHCI_BASE	0x400000	// 4M
 
 #define HBA_PxCMD_ST    0x0001
@@ -632,7 +632,7 @@ The documentation regarding using the AHCI interface to access an ATAPI device (
 
 The code example shows how to read "count" sectors from sector offset "starth:startl" to "buf" with LBA48 mode from HBA "port". Every PRDT entry contains 8K bytes data payload at most.
 
-```
+```cpp
 #define ATA_DEV_BUSY 0x80
 #define ATA_DEV_DRQ 0x08
 

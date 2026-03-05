@@ -78,7 +78,7 @@ Leave the auxiliary disk in the drive, and boot from that floppy.
 
 GRUB will boot into its command shell. (If your system does boot from hard drive instead, check your BIOS boot drive settings.) When the `grub >` prompt appears, remove the auxiliary disk from the drive and replace the boot disk. From the GRUB shell, you can now complete the installation on the boot disk:
 
-```
+```erlang
 install (fd0)/boot/stage1 (fd0) (fd0)/boot/stage2 (fd0)/boot/menu.cfg
 ```
 
@@ -99,7 +99,7 @@ The configuration file tells GRUB where to look for the actual kernel image(s). 
 
 Add an entry like this to the configuration file:
 
-```
+```erlang
 title   MyOS
 root    (fd0)
 kernel  /boot/kernel.bin
@@ -160,7 +160,7 @@ sudo grub
 
 Enter the following commands:
 
-```
+```erlang
 root (hd1,1)
 setup (hd1)
 quit
@@ -196,7 +196,7 @@ Run
 
 to see a list of options. In my case, I use Netgear tulip cards, so I execute:
 
-```
+```go
 ./configure --enable-tulip
 make
 make install
@@ -220,7 +220,7 @@ On your target machine install the GRUB binary you just built as documented abov
 
 I use the following entry in my `menu.lst` to boot my kernel.
 
-```
+```markdown
 title Network Boot
 # Obtain an IP address for this card
 dhcp

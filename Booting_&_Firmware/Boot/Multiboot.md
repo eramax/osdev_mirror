@@ -32,7 +32,7 @@ grub-file --is-x86-multiboot myos.bin
 
 You can boot a multiboot v1 kernel with the following command in your menuentry:
 
-```
+```asm
 multiboot /boot/kernel-file
 ```
 
@@ -54,7 +54,7 @@ GNU GRUB is compatible with the Multiboot2 specification as of version 2.02.
 
 You can boot a multiboot v2 kernel with the following command in your menuentry:
 
-```
+```asm
 multiboot2 /boot/kernel-file
 ```
 
@@ -70,7 +70,7 @@ The available tags and their structure vary by platform and are documented in th
 
 A Multiboot2-compliant bootloader provides an [information structure](https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html#Boot-information-format) when the kernel boots. On x86, a physical pointer is stored in EBX, while the magic number is stored in EAX. It's a well-known practice to check the magic number to verify the bootloader passed the correct information. This physical pointer information structure is 8-byte aligned, and contains tags. These tags may contain useful information about the system, for example: [the memory map](https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html#Memory-map), [ELF sections of the image](https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html#ELF_002dSymbols) and [information about the framebuffer](https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html#Framebuffer-info).
 
-```
+```asm
 struct multiboot_tag {
     uint32_t type;
     uint32_t size;
@@ -97,7 +97,7 @@ GRUB may support decompressing modules before loading them, this seems to be dri
 
 As said before, the struct must be 8 byte aligned and placed in the first 8K of the executable. The simplest solution to assure this is to create a new section for the struct with an attribute:
 
-```
+```asm
 struct multiboot_header {
   ...
 } __attribute__((section(".multiboot")));
@@ -105,7 +105,7 @@ struct multiboot_header {
 
 Then tell the [linker](../../Development_Tools_&_Languages/Toolchain/LD.md "LD") in the [linker script](../../Development_Tools_&_Languages/Toolchain/Linker_Scripts.md "Linker Scripts") to start the file with this section with proper alignment:
 
-```
+```cpp
 ...
 .text: {
   /* link the multiboot struct here */

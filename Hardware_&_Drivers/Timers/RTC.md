@@ -54,7 +54,7 @@ and to disable NMI. Port 0x71 is used to read or write from/to that byte of CMOS
 CMOS RAM are used to control the RTC periodic interrupt function. They are called RTC Status Register A, B, and C. They are
 at offset 0xA, 0xB, and 0xC in the CMOS RAM. To write 0x20 to Status Register A you would do this:
 
-```
+```cpp
 disable_ints();		// important that no interrupts happen (perform a CLI)
 outportb(0x70, 0x8A);	// select Status Register A, and disable NMI (by setting the 0x80 bit)
 outportb(0x71, 0x20);	// write to CMOS/RTC RAM
@@ -73,7 +73,7 @@ ticks may fail for that reason, because an IRQ of higher number will not preempt
 
 To turn on the periodic interrupt, all you have to do is:
 
-```
+```cpp
 disable_ints();			// disable interrupts
 outportb(0x70, 0x8B);		// select register B, and disable NMI
 char prev=inportb(0x71);	// read the current value of register B
@@ -98,7 +98,7 @@ frequency =  32768 >> (rate-1);
 generates interrupts of .81 mS and 3.91 mS, rather than the expected interrupts of 61.0 uS or 30.5 uS. So, the fastest
 rate you can select is 3. This will generate interrupts of 8 kHz or 122 uS. To change the rate:
 
-```
+```cpp
 rate &= 0x0F;			// rate must be above 2 and not over 15
 disable_ints();
 outportb(0x70, 0x8A);		// set index to register A, disable NMI
@@ -115,7 +115,7 @@ The RTC is capable of producing a periodic interrupt (what this article describe
 **What is important is that if register C is not read after an IRQ 8, then the interrupt will not happen again.** So, even if you don't care about what type of interrupt
 it is, just attach this code to the bottom of your IRQ handler to be sure you get another interrupt. If you're using Bochs, it is also recommended to read Status Register C after initialising the RTC, to make sure any RTC interrupts that were pending before/while the RTC was initialised are acknowledged (not doing this has lead to the RTC timer not sending any interrupts after rebooting in at least one case, observed on Bochs 2.6.6, [see this thread](http://forum.osdev.org/viewtopic.php?f=1&t=30091)).
 
-```
+```cpp
 outportb(0x70, 0x0C);	// select register C
 inportb(0x71);		// just throw away contents
 ```

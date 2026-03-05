@@ -71,13 +71,13 @@ Under Linux, you can also install these with your distro's package manager, for 
 
 **Debian / Ubuntu**
 
-```
+```markdown
 # apt-get install ovmf
 ```
 
 **RedHat / CentOS**
 
-```
+```markdown
 # yum install ovmf
 ```
 
@@ -200,7 +200,7 @@ One option to compile UEFI applications on POSIX like systems is POSIX-UEFI. It 
 It uses POSIX style typedefs (like *uintn\_t* instead of *UINTN*), and it does not ship with the standard EFI headers. You can still get interfaces not covered by POSIX-UEFI (such as GOP) by installing the EFI headers from GNU-EFI or EDK2. Also, it compiles with the MS ABI, meaning that UEFI services can be called natively (i.e., without uefi\_call\_wrapper) so long as your apps are compiled with it as well.
 The traditional "Hello, world" UEFI program goes like this.
 
-```
+```cpp
 #include <uefi.h>
  
 int main (int argc, char **argv)
@@ -212,7 +212,7 @@ int main (int argc, char **argv)
 
 Makefile looks like this:
 
-```
+```asm
 TARGET = main.efi
 include uefi/Makefile
 ```
@@ -238,7 +238,7 @@ At a bare minimum, a 64-bit UEFI application will need to link against *crt0-efi
 
 The traditional "Hello, world" UEFI program is shown below.
 
-```
+```cpp
 #include <efi.h>
 #include <efilib.h>
 
@@ -260,7 +260,7 @@ A few notes:
 
 This program is compiled and linked as below.
 
-```
+```bash
 $ gcc main.c                             \
       -c                                 \
       -fno-stack-protector               \
@@ -306,7 +306,7 @@ Any recent version of QEMU with a recent version of OVMF will be sufficient to r
 
 The recommended way to use OVMF (for QEMU 1.6 or newer) is with a `pflash` parameter. The instructions below assume you have an OVMF image split into separate CODE and VARS sections.
 
-```
+```bash
 $ qemu-system-x86_64 -cpu qemu64 \
   -drive if=pflash,format=raw,unit=0,file=path_to_OVMF_CODE.fd,readonly=on \
   -drive if=pflash,format=raw,unit=1,file=path_to_OVMF_VARS.fd \
@@ -327,7 +327,7 @@ You can find a list of shell commands [here](https://web.archive.org/web/2017050
 
 To launch a UEFI application you will need to create a disk image and present it to QEMU. UEFI firmware expects UEFI applications to be stored in a FAT12, FAT16, or FAT32 file system on a [GPT](GPT.md "GPT") or [MBR](MBR.md "MBR")-partitioned disk. Many firmwares only support FAT32, so that's what you'll want to use. Depending on your platform, there are several different ways to create a disk image containing your UEFI application, but they all start by creating a zeroed disk image file. The minimum FAT32 partition size is 33,548,800 bytes, plus you will need space for the primary and secondary GPT tables, plus some slack space so the partition can be aligned correctly. Throughout these examples we will be creating a 48,000,000 byte (93750 512-byte sectors, or 48 MB) disk image.
 
-```
+```bash
 $ dd if=/dev/zero of=/path/to/uefi.img bs=512 count=93750
 ```
 
@@ -335,14 +335,14 @@ $ dd if=/dev/zero of=/path/to/uefi.img bs=512 count=93750
 
 QEMU can automatically create a virtual FAT disk image from a specified directory tree. To use this feature, simply create a directory and copy any UEFI applications you want to test into it.
 
-```
+```bash
 $ mkdir esp
 $ cp /path/to/main.efi esp
 ```
 
 After that, you can invoke QEMU as below.
 
-```
+```bash
 $ qemu-system-x86_64 -cpu qemu64 \
   -drive if=pflash,format=raw,unit=0,file=path_to_OVMF_CODE.fd,readonly=on \
   -drive if=pflash,format=raw,unit=1,file=path_to_OVMF_VARS.fd \
@@ -354,7 +354,7 @@ $ qemu-system-x86_64 -cpu qemu64 \
 
 The uefi-run application is useful for quick testing. It creates a temporary FAT image containing your EFI application and starts qemu.
 
-```
+```bash
 $ uefi-run -b /path/to/OVMF.fd -q /path/to/qemu app.efi -- <extra_qemu_args>
 ```
 
@@ -364,7 +364,7 @@ uefi-run is not currently packaged for any distribution. You can install it usin
 
 This approach requires root privileges and uses **gdisk**, **losetup**, and **mkdosfs**. First, use gdisk to create a GPT partition table with a single [EFI System Partition](EFI_System_Partition.md "EFI System Partition").
 
-```
+```yaml
 $ gdisk /path/to/uefi.img
 GPT fdisk (gdisk) version 0.8.10
 
@@ -422,14 +422,14 @@ mount /dev/loop0 /mnt
 
 Copy any UEFI applications you want to test to the file system.
 
-```
+```bash
 $ cp /path/to/main.efi /mnt/
 $ ...
 ```
 
 Finally, unmount the partition and free the loopback device.
 
-```
+```bash
 $ umount /mnt
 $ losetup -d /dev/loop0
 ```
@@ -440,7 +440,7 @@ $ losetup -d /dev/loop0
 
 This approach uses **parted**, **mformat**, and **mcopy** and can be performed with user privileges. First, use parted to create primary and secondary GPT headers, and a single EFI partition spanning the same range as the approach above.
 
-```
+```bash
 $ parted /path/to/uefi.img -s -a minimal mklabel gpt
 $ parted /path/to/uefi.img -s -a minimal mkpart EFI FAT16 2048s 93716s
 $ parted /path/to/uefi.img -s -a minimal toggle 1 boot
@@ -455,14 +455,14 @@ mformat -i /tmp/part.img -h 32 -t 32 -n 64 -c 1
 
 Use mcopy to copy any UEFI applications you want to test to the file system.
 
-```
+```bash
 $ mcopy -i /tmp/part.img /path/to/main.efi ::
 $ ...
 ```
 
 Finally, write the partition image into the main disk image.
 
-```
+```bash
 $ dd if=/tmp/part.img of=/path/to/uefi.img bs=512 count=91669 seek=2048 conv=notrunc
 ```
 
@@ -472,28 +472,28 @@ $ dd if=/tmp/part.img of=/path/to/uefi.img bs=512 count=91669 seek=2048 conv=not
 
 This approach requires root privileges and uses **mdconfig**, **gpart**, **newfs\_msdos**, and **mount\_msdosfs**. First, create a device node that presents the zeroed disk image as a block device. This will let us work on it using standard partitioning and formatting tools.
 
-```
+```bash
 $ mdconfig -f /path/to/uefi.img
 md0
 ```
 
 In this example the new block device is *md0*. Now create the empty primary and secondary GPT tables on the device.
 
-```
+```bash
 $ gpart create -s GPT md0
 md0 created
 ```
 
 Now we can add a partition to the disk. We'll specify an "EFI" partition, which just means that GPT will set that partition's GUID to the special "EFI" type. Not all BIOSs require this, and the partition will still be able to be mounted and browsed normally on Linux, FreeBSD, and Windows.
 
-```
+```bash
 $ gpart add -t efi md0
 md0p1 added
 ```
 
 Next, create a FAT16 file system on the new partition. You can specify various parameters for the file system if you'd like, but it isn't necessary. Ideally you would create a FAT32 partition for best firmware compatibility but FreeBSD seems to create FAT32 partitions that OVMF can't read.
 
-```
+```bash
 $ newfs_msdos -F 16 md0p1
 newfs_msdos: trim 2 sectors to adjust to a multiple of 9
 /dev/md2p1: 93552 sectors in 11694 FAT16 clusters (4096 bytes/cluster)
@@ -502,20 +502,20 @@ BytesPerSec=512 SecPerClust=8 ResSectors=1 FATs=2 RootDirEnts=512 Media=0xf0 FAT
 
 The partition can now be mounted, so that we can copy files to it. In this example we use the */mnt* directory, but you could also create a local directory for temporary use.
 
-```
+```bash
 $ mount_msdosfs /dev/md0p1 /mnt
 ```
 
 Copy any UEFI applications you want to test to the file system.
 
-```
+```bash
 $ cp /path/to/main.efi /mnt/
 $ ...
 ```
 
 Finally, unmount the partition and free the block device.
 
-```
+```bash
 $ umount /mnt
 $ mdconfig -d -u md0
 ```
@@ -530,19 +530,19 @@ Let's say that you're creating a UEFI boot for x86\_64. By definition the file n
 
 First, let's create a temporary folder that will contains all files and folders required for booting UEFI.
 
-```
+```bash
 $ mkdir -p diskImage/EFI/BOOT
 ```
 
 Secondly, let's copy the boot application to the required location:
 
-```
+```bash
 $ cp bootx64.efi diskImage/EFI/BOOT/BOOTX64.EFI
 ```
 
 Finally, let's create a disk image partitioned with GPT, formatted with fat32 (-fs fat32), overriding destination file if needed (-ov), define disk size (-size 48m), define volume name (-volname NEWOS), the file format which the disk will be encoded (-format UDTO - the same used for DVDs/CDs) and the source folder containing the files that will be copied to the new disk:
 
-```
+```bash
 $ hdiutil create -fs fat32 -ov -size 48m -volname NEWOS -format UDTO -srcfolder diskImage uefi.cdr
 ```
 
@@ -552,7 +552,7 @@ uefi.cdr should be ready to be used by QEMU.
 
 Once your disk image is ready, you can invoke QEMU as below.
 
-```
+```bash
 $ qemu-system-x86_64 -cpu qemu64 -bios /path/to/OVMF.fd -drive file=uefi.disk,if=ide
 ```
 
@@ -662,7 +662,7 @@ However, memory used by the runtime drivers must **never** be touched - the runt
 
 One way to see a breakdown of a PE file containing a UEFI application is by
 
-```
+```bash
 $ objdump --all-headers /path/to/main.efi
 ```
 
@@ -693,7 +693,7 @@ For [POSIX-UEFI](../Booting_&_Firmware/Firmware/POSIX-UEFI.md "POSIX-UEFI"), whi
 
 For developer convenience, both POSIX-UEFI and GNU-EFI provides the "EFIAPI" macro, which expands to "cdecl" when targeting x86 and "\_\_attribute\_\_(ms\_abi))" when targeting x86-64. Additionally, the "uefi\_call\_wrapper" thunk will simply pass the call through on x86. This allows the same source code to target x86 and x86-64. For example, the following main function will compile with the correct calling convention on both x86 and x86-64 and the call through the "uefi\_call\_wrapper" thunk will select the correct calling convention to use when calling the UEFI function (in this case, printing a string).
 
-```
+```rust
 EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 {
   EFI_STATUS status = uefi_call_wrapper(SystemTable->ConOut->OutputString,
@@ -708,7 +708,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 
 UEFI applications are typically written in C, although bindings could be written for any other language that compiles to machine code. Assembly is also an option; a [uefi.inc](../Booting_&_Firmware/Firmware/Uefi.inc.md "Uefi.inc") is available for [FASM](FASM.md "FASM") that allows UEFI applications to be written as below.
 
-```
+```fortran
 format pe64 dll efi
 entry main
 
@@ -746,7 +746,7 @@ UEFI also includes a virtual machine specification based on a byte code format c
 
 When control is handed to your UEFI application by firmware, it sets a watchdog timer for 5 minutes, after which the firmware is reinvoked as it assumes your application has hung. The firmware in this case will normally try to reset the system (although the OVMF firmware in VirtualBox simply causes the screen to go black and hang). To counteract this, you are required to refresh the watchdog timer before it times out. Alternatively, you can disable it completely with code like
 
-```
+```rust
 SystemTable->BootServices->SetWatchdogTimer(0, 0, 0, NULL);
 ```
 

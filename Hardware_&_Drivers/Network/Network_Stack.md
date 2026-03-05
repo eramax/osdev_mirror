@@ -103,7 +103,7 @@ Note that networking protocols are by definition asynchronously i.e. you send a 
 
 By convention, any message encoded on the Internet is using big endian (the most significant byte goes first). This is something to always keep in mind for people developing on Intel and AMD processors as x86 processors encode numbers using little endian. As a result, you will have to often convert numbers. Here are two functions to convert the endian for 16 and 32-bit integers:
 
-```
+```asm
    uint16_t switch_endian16(uint16_t nb) {
        return (nb>>8) | (nb<<8);
    }

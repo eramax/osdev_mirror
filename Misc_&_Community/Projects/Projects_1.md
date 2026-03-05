@@ -43,7 +43,7 @@ User (rejected wiki license) asked for projects to be dated - [Combuster](https:
 
 I wrote two templates for the entries into the list. One is the major and the second is a sub template. The first works like this:
 
-```
+```json
  {{OSProjectEntry
  |OSName=<The project name>
  |OSDescription=<A description of the project>

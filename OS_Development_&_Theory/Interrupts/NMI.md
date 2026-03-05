@@ -25,7 +25,7 @@ Be careful about disabling the NMI and the PIC for extended periods of time (min
 
 On the XT the NMI can be masked by setting bit 7 on I/O port 0xA0. On the AT the NMI can be masked by setting bit 7 on I/O port 0x70. This port is shared with the CMOS RAM index register using bits 0 through 6 of I/O port 0x70. The CMOS RTC expects a read from or write to the data port 0x71 after any write to index port 0x70 or it may go into an undefined state. There may also need to be an [I/O delay](../../Uncategorized/Examples_1.md "Inline Assembly/Examples") between accessing the index and data registers. The index port 0x70 may be a write-only port and always return 0xFF on read. Hence the bit masking below to preserve bits 0 through 6 of the CMOS index register may not work, nor may it be possible to retrieve the current state of the NMI mask from port 0x70.
 
-```
+```erlang
  void NMI_enable() {
     outb(0x70, inb(0x70) & 0x7F);
     inb(0x71);

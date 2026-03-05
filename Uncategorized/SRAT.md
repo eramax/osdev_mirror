@@ -36,7 +36,7 @@ The SRAT table associates each processor and blocks of memory to a plain ol' int
 
 The SRAT table follows this structure:
 
-```
+```cpp
 struct SRAT
 {
     char signature[4];   // Contains "SRAT"
@@ -65,7 +65,7 @@ This header structure (48 bytes) is then followed by a list of Static Resource A
 
 This structure (whose name is too long to repeat) gives us the association of a processor's APIC ID (or SAPIC ID/EID) and the proximity domain (in ACPI jargon) in which it belongs to. Here goes nothing:
 
-```
+```cpp
 struct SRAT_proc_lapic_struct
 {
     uint8_t type;      // 0x0 for this type of structure
@@ -93,7 +93,7 @@ The Memory Affinity structure contains:
 * A range of memory and the unexciting integer (proximity domain) to which it belongs
 * Information about whether the range of memory is hot-pluggable
 
-```
+```cpp
 struct SRAT_mem_struct
 {
     uint8_t type;         // 0x1 for this type of structure
@@ -125,7 +125,7 @@ Flags:
 
 The x2APIC structure is basically the APIC structure but for x2APIC.
 
-```
+```cpp
 struct SRAT_proc_lapic2_struct
 {
     uint8_t type;         // 0x2 for this type of structure

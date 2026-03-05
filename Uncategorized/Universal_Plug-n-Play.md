@@ -21,7 +21,7 @@ These messages will contain HTTP-like requests and headers containing URLs that 
 
 An example of a NOTIFY message sent by a device every few minutes may look like:
 
-```
+```makefile
 NOTIFY * HTTP/1.1
 HOST: 239.255.255.250:1900
 LOCATION: http://100.100.100.100/Device.xml
@@ -37,7 +37,7 @@ Each service listed in this document will have a link (SCPDURL) to a service def
 
 An example device definition document is shown below:
 
-```
+```makefile
 <root xmlns="urn:schemas-upnp-org:device-1-0" xmlns:pnpx="http://schemas.microsoft.com/windows/pnpx/2005/11" xmlns:df="http://schemas.microsoft.com/windows/2008/09/devicefoundation">
 	<specVersion>
 		<major>1</major>
@@ -98,7 +98,7 @@ Further information concerning a service can be retrieved by sending an HTTP GET
 
 The Action List section lists all of the methods that can be invoked on the service, along with the IN and OUT parameters to each method. The type of each parameter is listed in the Serivce State Table section.
 
-```
+```makefile
 <scpd xmlns="urn:schemas-upnp-org:service-1-0">
 	<specVersion>
 		<major>1</major>
@@ -212,7 +212,7 @@ Actions listed in the service definition XML document can be invoked by sending 
 
 An example SOAP request is shown below. The actual path, action and arguments will vary depending on the action being invoked.
 
-```
+```yaml
 POST /Service/Control HTTP/1.0
 HOST: 100.100.100.100:9000
 CONTENT-LENGTH: 321

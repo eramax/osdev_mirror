@@ -7,7 +7,7 @@ Detecting whether a user has a colour or monochrome video card is a trivial task
 
 ## The Function
 
-```
+```cpp
 #include <stdint.h>
 
 enum video_type

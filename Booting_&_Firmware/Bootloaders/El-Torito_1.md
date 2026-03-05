@@ -68,7 +68,7 @@ devices (e.g. USB sticks).
 Example of combined BIOS and EFI via El-Torito,
 MBR, and GPT as was done for debian-7.1.0-amd64-netinst.iso:
 
-```
+```asm
  xorriso -as mkisofs
  ...
  -c isolinux/boot.cat

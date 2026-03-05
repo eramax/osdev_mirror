@@ -11,7 +11,7 @@ Vagrant puts standard operating system installs into a container. Vagrant integr
 
 ## Example
 
-```
+```markdown
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 

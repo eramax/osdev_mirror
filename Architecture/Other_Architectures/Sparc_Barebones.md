@@ -41,7 +41,7 @@ OpenFirmware's boot sequence will try to load an application from either a gener
 
 For demonstration purposes, we grab our load address, calculate a pointer offset and then issue a print call to the firmware.
 
-```
+```asm
 .section .text
 .align 16
 .global _start
@@ -72,7 +72,7 @@ dataptr:
 
 There's two problems now: binutils wants to make a demand-loaded binary by default, which is something qemu's default bios really does not like. Which means we have to work around that by setting the header type manually. Since a.out is such a dumb format, we only need 8 lines of code to have ld figure out the rest. We first tell it to kick out all headers, add the a.out signature we need, then the size of .text (no location needed, it comes directly after the header), followed by the size of the headers we are not using:
 
-```
+```json
 OUTPUT_FORMAT(binary)
 ENTRY(_start)
  
@@ -124,7 +124,7 @@ qemu-system-sparc -cdrom helloworld.iso
 
 Which gives you the firmware prompt, after which entering
 
-```
+```asm
 boot cdrom
 ```
 

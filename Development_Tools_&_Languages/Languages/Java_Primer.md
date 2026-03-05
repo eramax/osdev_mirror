@@ -73,7 +73,7 @@ The Java bytecode uses a stack for operations, and a list of locals. These need 
 
 The fact that getting the number of arguments is convoluted to perform on the caller's side, we do callee-cleanup using RET imm instead of the regular RET. Locals is a convoluted issue as well, so we just reserve room for 8 because you're not meant to copy this code anyway.
 
-```
+```java
 // File: compiler/nl/combuster/minijava/Compiler.java
 package nl.combuster.minijava;
 
@@ -339,7 +339,7 @@ Yes, that's a compiler in a magic 256 lines of code. The result is Intel syntax 
 
 Almost no programming language has standard constructs for all the things a processor can do, in particular not languages that were designed to be portable and memory-safe. For that reason we are required to add support for that outside of the language. Fortunately, Java does come with one construct specifically design to wrap the language to platform specifics: native
 
-```
+```cpp
 // File: os/nl/combuster/minijavaos/Hal.java
 package nl.combuster.minijavaos;
 
@@ -353,7 +353,7 @@ At some point the OS needs to access memory unsafely, and this is the method we'
 
 There are more things that might be difficult to do in straight Java: this example omits memory management in its entirety, but there is still a quirk: Every object subclasses from java.lang.Object. To make matters more complicated, the compiler does not allow us to write java.lang classes in Java. In this case it's a particular chicken-and-egg problem: how would we even compile a class that extends itself? We are in some way forced to treat java.lang.Object special, and basically use its constructor as a terminator for a constructor chain. At a later stage, we might even want to do something more in there, but for now we don't need to. The first piece of native support code deals with these problems:
 
-```
+```python
 ; File: os/hal.asm
 section .text
 
@@ -374,7 +374,7 @@ nl_combuster_minijavaos_Hal__poke:
 
 "Hello world!" is a very overrated thing. Or is it? Strings are a full-blown object in Java, and passing objects safely is one of the things skipped in the compiler itself. Instead, we can count our numbers to show what we have actually works:
 
-```
+```java
 package nl.combuster.minijavaos;
 
 public class Kernel
@@ -448,7 +448,7 @@ _start:
 
 Linking also happens with the same script as [Bare Bones](../../Misc_&_Community/Tutorials/Bare_Bones.md "Bare Bones")
 
-```
+```cpp
 /* File: os/linker.ld */
 /* The bootloader will look at this image and start execution at the symbol
    designated as the entry point. */
@@ -500,7 +500,7 @@ SECTIONS
 
 Some configuration files for GRUB legacy. Doing this with a CD is the easiest way, really:
 
-```
+```markdown
 # 
 # File: os/grub.cfg
 #
@@ -519,7 +519,7 @@ To simplify things, here's the Makefile that glues all the steps together. This 
 
 In this example, GRUB is assumed to be preinstalled in /boot where it resides by default on a linux system that has it installed. We also need mkisofs and the binutils step from the [GCC Cross-Compiler](../Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler"). Of course, at some point in time you can decide to write these tools in Java as well
 
-```
+```yaml
 COMPILER_J=$(shell find -L compiler -iname '*.java')
 COMPILER_C=$(addprefix build/,$(patsubst %.java,%.class,$(COMPILER_J)))
 
@@ -572,7 +572,7 @@ build/image.iso: build/kernel os/grub.cfg Makefile
 
 If you paid attention, you'll notice that the JAR step requires a manifest at compiler/compiler.manifest. It only really marks it as runnable so that we can use it easily:
 
-```
+```yaml
 Main-Class: nl.combuster.minijava.Compiler
 ```
 

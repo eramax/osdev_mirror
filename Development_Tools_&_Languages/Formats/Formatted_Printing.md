@@ -18,7 +18,7 @@ Your first step towards a reliable *printf()* function is the understanding of i
 ‎General principles and goals - ‎Localising - ‎Translation tools - ‎Babel
 Manual:Language - or similitar technics? It surely won't work! You **must** use the *va\_list* provided in the freestanding version of *<stdarg.h>* (or and equivalent implementation) in order to be able to use variadic functions. Assuming the use of *<stdarg.h>*, this is the prototype for *printf()*
 
-```
+```asm
 int printf(const char *format, ...);
 ```
 
@@ -52,7 +52,7 @@ Before you begin writing any useful code that processes anything, decide on the 
 
 It might also be beneficial to decide where your output is going to go. Do you want the caller to supply a buffer? Should the function return a pointer to an allocated buffer? Should the caller provide a struct with a pointer to a buffer, the size of said buffer, and a function pointer that accepts that buffer? The last is more flexible and really isn't that hard to implement. You could implement a Writer like the below:
 
-```
+```cpp
 typedef int (*pfnStreamWriteBuf)(char*);
 
 struct Stream {
@@ -73,7 +73,7 @@ The other option is focusing on looking ahead once you encounter a specific char
 
 For the first option, initially, you should loop through the format string, looking for the character that triggers your format specifier. Once you encounter one, store that you are currently in "format specifier" mode. If you have a character to end a format specifier, add that code to which switches to "normal" mode.
 
-```
+```cpp
 char current = format_string[i];
 
 switch (current) {
@@ -88,7 +88,7 @@ case '}':
 
 You might want to be able to escape the character which enters you into "format specifier" mode:
 
-```
+```perl
 case '{':
     if (state == NORMAL) {
         state = FORMAT_SPECIFIER;
@@ -101,7 +101,7 @@ case '{':
 
 If your format has a way to specify which type of data should be printed there, you should add this now:
 
-```
+```cpp
 case 'd':
     // Print a digit.
 case 's':

@@ -88,7 +88,7 @@ That does not mean your own PC will 100% boot it, due to BIOS bugs - so you need
 
 If it is not started try to check:
 
-```
+```yaml
  - that the boot order in the BIOS is set to boot USB devices first
  - try the different USB devices if your BIOS has switchable items.
  - try to tell the Gujin installer to use the Extended BIOS instead by typing (--disk=EBIOS:0x00,auto is the default):
@@ -111,7 +111,7 @@ By now you should know a lot more about your BIOS, and have a bootable USB stick
 Then, we want to generate this ELF kernel - let's try to generate a "hello world":
 Create a file with that content:
 
-```
+```cpp
 const char msg1[] = "Hello protected-mode text world! please reboot ..."; 
 #define STACKSIZE 64 * 1024 
 static unsigned stack[STACKSIZE / 4] __attribute__ ((aligned(32))); 
@@ -165,7 +165,7 @@ There is a limit of 64 Kbytes for real mode ELF file.
 
 Just create a file which [contains](http://www.mirrorservice.org/sites/download.sourceforge.net/pub/sourceforge/g/project/gu/gujin/gujin/2.8.2/gujin-2.8.2.tar.gz/gujin/hello_bios.c?extract=true):
 
-```
+```cpp
 /* hello_bios.c - public domain - no support whatsoever */
 
 /* Constant entry block, max 64 KB code+data+stack, do not touch: */

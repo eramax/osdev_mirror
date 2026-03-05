@@ -33,7 +33,7 @@ All VESA functions return 0x4F in AL if they are supported and use AH as a statu
 INT 0x10, AX=0x4F00
 :   Get Controller Info. This is the one that returns the array of all supported video modes.
 
-```
+```cpp
 struct VbeInfoBlock {
    char     VbeSignature[4];         // == "VESA"
    uint16_t VbeVersion;              // == 0x0300 for VBE 3.0
@@ -51,7 +51,7 @@ if (out.ax!=0x004f) die("Something wrong with VBE get info");
 
 In assembly(nasm):
 
-```
+```bash
 struc VesaInfoBlock				;	VesaInfoBlock_size = 512 bytes
 	.Signature		resb 4		;	must be 'VESA'
 	.Version		resw 1
@@ -104,7 +104,7 @@ ALIGN(4)
 
 :   Get Mode Info. Call this for each member of the mode array to find out the details of that mode. The 256 byte buffer will be filled by the mode info block.
 
-```
+```makefile
 struct vbe_mode_info_structure {
 	uint16_t attributes;		// deprecated, only bit 7 should be of interest to you, and it indicates the mode supports a linear frame buffer.
 	uint8_t window_a;			// deprecated
@@ -146,7 +146,7 @@ struct vbe_mode_info_structure {
 
 In assembly(nasm):
 
-```
+```bash
 struc VesaModeInfoBlock				;	VesaModeInfoBlock_size = 256 bytes
 	.ModeAttributes		resw 1
 	.FirstWindowAttributes	resb 1
@@ -240,7 +240,7 @@ VESA stopped assigning codes for video modes long ago -- instead they standardiz
 
 Here's a sample code, assuming you have a VirtualMonitor already ... Basically, you will scan the 'modes list' referenced by the VbeInfoBlock.videomodes[] and then call 'get mode info' for each mode. You can then compare width, height and colordepth of each mode with the desired one.
 
-```
+```asm
 uint16_t findMode(int x, int y, int d)
 {
   struct VbeInfoBlock *ctrl = (VbeInfoBlock *)0x2000;

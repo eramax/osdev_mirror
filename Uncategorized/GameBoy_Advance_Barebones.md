@@ -56,7 +56,7 @@ Here I'm going to show you two ways to do it: One using Assembly(that it's bette
 
 **ARM Assembly**
 
-```
+```asm
 .arm
 .text
 .global main
@@ -84,7 +84,7 @@ infin:
 
 **C**
 
-```
+```cpp
 int main()
 {
     *(unsigned int*)0x04000000 = 0x0403;
@@ -110,7 +110,7 @@ arm-elf-objcopy -O binary a.out a.gba
 
 To compile the C source, just use this Makefile:
 
-```
+```yaml
 PATH := $(DEVKITARM)/bin:$(PATH)
 
 # --- Project details -------------------------------------------------

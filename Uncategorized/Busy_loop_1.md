@@ -5,7 +5,7 @@ date: "31 May 2021, at 12:35."
 
 Doesn't the sample code introduce a race condition between the while loop and the update? If two processes are attempting to lock the same mutex, and a switch occurs just after the first has seen mutex->in\_use become false, but before it has set it to 1, then the second could also see it as false, set it to 1, and continue followed by the first doing the same thing once it's active again.
 
-```
+```cpp
 int lock(mutex *mutex) {
     // Wait for the mutex to become free.
     while(mutex->in_use);

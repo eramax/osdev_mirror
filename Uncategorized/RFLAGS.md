@@ -134,7 +134,7 @@ Limit checks are disabled for all segments.
 
 NOTE that this register is the only control register that can be written and read via 2 ways unlike the other that can be accessed only via the MOV instruction
 
-```
+```asm
 ;way 1:
 ;write:
 mov cr0,reg32(64)

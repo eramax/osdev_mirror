@@ -44,13 +44,13 @@ libgcc\_eh is more difficult.
 
 There is a generated file "gthr-default.h", most of the time it contains only one line:
 
-```
+```cpp
 #include "gthr-posix.h"
 ```
 
 . If you don't need multi-thread support, change it to
 
-```
+```cpp
 #include "gthr-single.h"
 ```
 
@@ -76,7 +76,7 @@ If you don't have some of the needed funtions, try some of these stubs
 
 ### malloc
 
-```
+```makefile
 void* malloc(size_t size) {
 	static char* freeMemoryBase = SOME_BASE_ADDRESS;
 	size = (size + 7) / 8 * 8;
@@ -89,7 +89,7 @@ void* malloc(size_t size) {
 
 You may use the following stub for pthread, or you can just define LIBCXXRT\_WEAK\_LOCKS for libcxxrt, which will make libcxxrt treat all pthread functions as weak symbol, so you do not actually need to provide these functions, but only a single pthread.h with only declarations.
 
-```
+```cpp
 namespace { void* threadDataTable[64]; int freeEntry = 0;}
 int pthread_key_create(pthread_key_t* key, void (*)(void*)) {
 	assert(freeEntry < 64);
@@ -146,7 +146,7 @@ int pthread_cond_signal(pthread_cond_t*) {
 
 This function is used for debugging by libcxxrt, not a big problem to simply return an error.
 
-```
+```asm
 int dladdr(void*, Dl_info*) {
 	return 0;
 }

@@ -37,7 +37,7 @@ The end goal of writing a kernel is to get to **userspace**, or, in other words,
 
 Following is an example of a GDT entry structure in C, utilizing bit-fields:
 
-```
+```cpp
 struct gdt_entry_bits {
 	unsigned int limit_low              : 16;
 	unsigned int base_low               : 24;
@@ -59,7 +59,7 @@ struct gdt_entry_bits {
 
 Using this structure, two ring 3 segments, both with base of 0 and limit of 0xFFFFFFFF, can be added, as follows:
 
-```
+```rust
 static gdt_entry_bits gdt[6]; // one null segment, two ring 0 segments, two ring 3 segments, TSS segment
 // (ring 0 segments)
 
@@ -102,7 +102,7 @@ The TSS can be used for multitasking, though it is recommended to use software m
 
 This guide will use software multitasking. Because of this the 32-bit TSS will contain a lot of junk we don't need. Here is the structure of the TSS:
 
-```
+```makefile
 struct tss_entry_struct {
 	uint32_t prev_tss; // The previous TSS - with hardware task switching these form a kind of backward linked list.
 	uint32_t esp0;     // The stack pointer to load when changing to kernel mode.
@@ -139,7 +139,7 @@ typedef struct tss_entry_struct tss_entry_t;
 
 To setup this TSS structure, give it an initial esp0 stack with the correct ss0 segment.
 
-```
+```makefile
 // Note: some of the GDT entry struct field names may not match perfectly to the TSS entries.
 tss_entry_t tss_entry;
 
@@ -180,7 +180,7 @@ void set_kernel_stack(uint32_t stack) { // Used when an interrupt occurs
 
 Finally, the implementation of the flush\_tss function (Intel syntax):
 
-```
+```asm
 ; C declaration: void flush_tss(void);
 global flush_tss
 flush_tss:
@@ -203,7 +203,7 @@ The x86 is a tricky CPU. No matter how you approach it, there is no easy way to 
 
 One of the ways to get to ring 3 is to make the processor think it was already in ring 3 to start with. This can be accomplished with an iret. Following is a simple example of this trick:
 
-```
+```asm
 global jump_usermode
 extern test_user_function
 jump_usermode:
@@ -229,7 +229,7 @@ This will call test\_user\_function and it will be operating in user mode! Have 
 
 The second way is to use the sysexit instruction as follows:
 
-```
+```asm
 global jump_usermode
 extern test_user_function
 jump_usermode:
@@ -255,7 +255,7 @@ jump_usermode:
 
 The other way is to use the sysret instruction as follows:
 
-```
+```asm
 ; note: this code is for 64-bit long mode only.
 ;       it is unknown if it works in protected mode.
 ;       using intel assembly style

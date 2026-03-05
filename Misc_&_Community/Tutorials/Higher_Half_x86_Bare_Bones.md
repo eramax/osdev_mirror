@@ -47,7 +47,7 @@ This example makes many assumptions:
 
 After GRUB passes control to the kernel, this piece of code is executed, starting from \_start. This essentially bootstraps the kernel by performing the aforementioned steps required and calling main().
 
-```
+```bash
 # Declare constants for the multiboot header.
 .set ALIGN,    1<<0             # align loaded modules on page boundaries
 .set MEMINFO,  1<<1             # provide memory map
@@ -174,7 +174,7 @@ _start:
 
 This is a little trickier than it was for the  [bare bones tutorial](Bare_Bones.md "Bare Bones"), since you need to distinguish between virtual addresses (which will be in the higher half) and physical addresses (which GRUB needs to decide where to put your kernel).
 
-```
+```cpp
 ENTRY (_start)
 
 SECTIONS

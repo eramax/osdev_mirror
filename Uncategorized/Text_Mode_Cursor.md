@@ -70,7 +70,7 @@ Enabling the cursor also allows you to set the start and end scanlines, the rows
 
 **Source in C**
 
-```
+```makefile
 void enable_cursor(uint8_t cursor_start, uint8_t cursor_end)
 {
 	outb(0x3D4, 0x0A);
@@ -85,7 +85,7 @@ void enable_cursor(uint8_t cursor_start, uint8_t cursor_end)
 
 **Source in C**
 
-```
+```makefile
 void disable_cursor()
 {
 	outb(0x3D4, 0x0A);
@@ -95,7 +95,7 @@ void disable_cursor()
 
 **Source in Assembly**
 
-```
+```asm
 disable_cursor:
 	pushf
 	push eax
@@ -121,7 +121,7 @@ Keep in mind that you don't need to update the cursor's location every time a ne
 
 **Source in C**
 
-```
+```makefile
 void update_cursor(int x, int y)
 {
 	uint16_t pos = y * VGA_WIDTH + x;
@@ -135,7 +135,7 @@ void update_cursor(int x, int y)
 
 **Source in Assembly**
 
-```
+```asm
 Cursor:
 VGA.Width equ 80
 
@@ -175,7 +175,7 @@ With this code, you get: pos = y \* VGA\_WIDTH + x. To obtain the coordinates, j
 
 **Source in C**
 
-```
+```erlang
 uint16_t get_cursor_position(void)
 {
     uint16_t pos = 0;
@@ -207,7 +207,7 @@ It is important to use box drawing characters, because normally VGA displays fon
 
 Although the arrow size is the same as one character (typically 8x16 or 8x8), as the pointer can be moved with pixel precision it can overlap with the next character both horizontally and vertically, thus giving the total 4 bytes requirement:
 
-```
+```cpp
 char 1   attr 1   char 2   attr 2 
 ........|????????|........|????????       first line
 ........|????????|........|????????       (note attribute bytes are untouched)

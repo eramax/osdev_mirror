@@ -29,7 +29,7 @@ This tutorial will cover the creation of a co-operative (not pre-emptive) kernel
 
 This header defines the function and types used in here. It's code is
 
-```
+```cpp
 #ifndef __TASK_H__
 #define __TASK_H__
 
@@ -59,7 +59,7 @@ extern void switchTask(Registers *old, Registers *new); // The function which ac
 
 This file defines the actual wrappers that *switchTask()* uses, *createTask()* and *yield()*:
 
-```
+```cpp
 #include "task.h"
 
 static Task *runningTask;
@@ -108,13 +108,13 @@ void yield() {
 
 This is the file that actually changes between tasks. It defines a function, *switchTask()*, which does all the magic. It saves all registers to *from* and loads them from *to*. It is trickier than you might think. Its function prototype is
 
-```
+```cpp
 void switchTask(Registers *from, Registers *to);
 ```
 
 Its code is
 
-```
+```asm
 .section .text
 .global switchTask
 switchTask:
@@ -170,7 +170,7 @@ switchTask:
 
 Put this on some source file
 
-```
+```erlang
 #include "task.h"
 
 void doIt() {

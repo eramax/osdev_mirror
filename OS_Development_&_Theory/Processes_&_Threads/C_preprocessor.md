@@ -30,7 +30,7 @@ Lines with preprocessor directives can be "continued" by placing a backslash ('\
 
 The most familiar use of the preprocessor is to include header files (containing function declarations, definition of constants etc.):
 
-```
+```cpp
 #include <stdio.h>
 #include "myheader.h"
 ```
@@ -57,7 +57,7 @@ Most compilers also allow the definition of preprocessor tokens on the command l
 
 The preprocessor can *conditionally* select which parts of source code to compile, depending on whether a given token is defined or not (see above).
 
-```
+```cpp
 #define MYTOKEN
 
 #ifdef MYTOKEN
@@ -79,7 +79,7 @@ Non-trivial projects face the problem that a header file includes other header f
 
 The solution are *header guards*, a combination of conditional compilation and token definition:
 
-```
+```cpp
 /* abc.h */
 
 #ifndef ABC_H_
@@ -98,7 +98,7 @@ The preprocessor will replace any occurrence of a defined token in the source co
 
 The *#if* statement can be used to base conditional compilation on token values. Note that the preprocessor can only work with compile-time constants. Compiler-evaluated code like `sizeof()` cannot be used in preprocessor directives. On the upside, the preprocessor can natively handle non-numerical values.
 
-```
+```cpp
 #define MYTOKEN foo
 #define OTHERTOKEN 42
 
@@ -119,7 +119,7 @@ The *#if* statement can be used to base conditional compilation on token values.
 
 The *#if* directive also allows for a simple construct to disable a region of code without having to worry about nested */\* ... \*/* style comments:
 
-```
+```cpp
 #if 0
 /* disabled code */
 #endif
@@ -153,7 +153,7 @@ Different compilers may define extra preprocessor tokens. Visual C++ for example
 
 Assertions are used to catch situations which should never happen, even under error circumstances. If the condition given in the parantheses does not evaluate to "true", a diagnosis is printed which contains source file name, line number, and (since C99) name of the current function; the program then calls abort().
 
-```
+```python
 #include <assert.h>
 
 assert( sizeof(struct free_memory_block) == 8 );
@@ -169,7 +169,7 @@ gcc -DNDEBUG ...
 
 Note that <assert.h> does not have (or need) a header guard, i.e. can be included multiple times in a source file, and that whether NDEBUG is defined or not is evaluated anew *at every inclusion of <assert.h>*. You can thus enable / disable assertions at a very fine-grained level if necessary:
 
-```
+```cpp
 #include <assert.h>
 
     /* assert() at this point only fails-on-false if NDEBUG is not defined */

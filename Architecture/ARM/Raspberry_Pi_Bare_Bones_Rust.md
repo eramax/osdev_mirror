@@ -35,7 +35,7 @@ We will use [rustup](https://rustup.rs) to manage Rust.
 
 In the C tutorial, you created a reference to a symbol "kernel\_main" in boot.S.
 
-```
+```asm
 	// Call kernel_main
 	ldr r3, =kernel_main
 ```
@@ -48,7 +48,7 @@ We will create a Rust library (.rlib) which defines the symbol kernel\_main inst
 
 For brevity we will assume our environment has no Rust installation.
 
-```
+```cpp
  curl https://sh.rustup.rs -sSf | sh
 ```
 
@@ -66,7 +66,7 @@ We will need to recompile some of the Rust language later, so we need this compo
 
 We will use [xargo](https://github.com/japaric/xargo) to build our project, which works just like a drop-in replacement for Cargo. xargo automatically handles the significant task of compiling and linking in components of the Rust language we will need (such as libcore.rs) for our target.
 
-```
+```tcl
 xargo new kernel
 cd kernel
 rustup override set nightly
@@ -76,7 +76,7 @@ This creates our crate and tells rustup to use the nightly Rust toolchain for it
 
 In this directory create a file called arm-none-eabihf.json with this content:
 
-```
+```json
 {
     "llvm-target": "arm-none-eabihf",
     "target-endian": "little",
@@ -100,7 +100,7 @@ Rust uses LLVM as a backend, which expects this kind of specification file for n
 
 In your Cargo.toml, add
 
-```
+```go
 [profile.dev]
 panic = "abort"
 ```
@@ -109,7 +109,7 @@ This tells rustc not to compile in stack unwinding. This allows recovery from pa
 
 Edit src/lib.rs to contain
 
-```
+```rust
 #![no_std]
 
 #[no_mangle]
@@ -136,7 +136,7 @@ This is it! You've built Rust code for bare metal arm that will run on the Raspb
 
 The C tutorial used the UART to say hello. The code below accomplishes the same in Rust. It does not configure the UART like the C code does because QEMU's raspi2 machine has a default state that will work. To work on real hardware, take care to configure the UART to your use case. You can read about this in the [bcm2835 manual](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2835/README.md). Put the following in src/lib.rs and rebuild your ELF:
 
-```
+```rust
 #![no_std]
 #![feature(core_intrinsics, lang_items)]
 

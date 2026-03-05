@@ -87,7 +87,7 @@ In protected mode, the IRQs 0 to 7 conflict with the CPU exception which are res
 
 This is just a set of definitions common to the rest of this section. For the outb(), inb() and io\_wait() functions, see [this page](../../Uncategorized/Examples_1.md "Inline Assembly/Examples").
 
-```
+```cpp
 #define PIC1		0x20		/* IO base address for master PIC */
 #define PIC2		0xA0		/* IO base address for slave PIC */
 #define PIC1_COMMAND	PIC1
@@ -100,7 +100,7 @@ This is just a set of definitions common to the rest of this section. For the ou
 
 Perhaps the most common command issued to the PIC chips is the *end of interrupt* (EOI) command (code 0x20). This is issued to the PIC chips at the end of an IRQ-based interrupt routine. If the IRQ came from the Master PIC, it is sufficient to issue this command only to the Master PIC; however if the IRQ came from the Slave PIC, it is necessary to issue the command to both PIC chips.
 
-```
+```cpp
 #define PIC_EOI		0x20		/* End-of-interrupt command code */
 
 void PIC_sendEOI(uint8_t irq)
@@ -120,7 +120,7 @@ When you enter protected mode (or even before hand, if you're not using [GRUB](.
 * Tell it how it is wired to master/slaves. (ICW3)
 * Gives additional information about the environment. (ICW4)
 
-```
+```cpp
 /* reinitialize the PIC controllers, giving them specified vector offsets
    rather than 8h and 70h, as configured by default */
 
@@ -176,7 +176,7 @@ void PIC_remap(int offset1, int offset2)
 
 If you are going to use the processor local APIC and the IOAPIC, you must first disable the PIC. This is done by masking every single interrupt.
 
-```
+```erlang
 void PIC_disable(void) {
     outb(PIC1_DATA, 0xff);
     outb(PIC2_DATA, 0xff);
@@ -189,7 +189,7 @@ The PIC has an internal register called the IMR, or the Interrupt Mask Register.
 
 Here is an example of how to mask an IRQ:
 
-```
+```cpp
 void IRQ_set_mask(uint8_t IRQline) {
     uint16_t port;
     uint8_t value;
@@ -227,7 +227,7 @@ The ISR and IRR can be read via the OCW3 command word. This is a command sent to
 
 The ISR and IRR are each 8 bits. Here is an example of how to read 16 bits worth of ISR and IRR data from two cascaded PICs:
 
-```
+```cpp
 #define PIC_READ_IRR                0x0a    /* OCW3 irq ready next CMD read */
 #define PIC_READ_ISR                0x0b    /* OCW3 irq service next CMD read */
 

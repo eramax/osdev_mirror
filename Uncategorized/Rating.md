@@ -9,7 +9,7 @@ date: "6 June 2024, at 17:18."
 
 Usage:
 
-```
+```json
 {{Rating|3}}
 {{Rating|3|}}
 ```

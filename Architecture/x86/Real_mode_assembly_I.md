@@ -53,7 +53,7 @@ The system will have a string printing call (of course), keyboard input, and a s
 
 Here you go, go wild.
 
-```
+```asm
  org 0x7C00   ; add 0x7C00 to label addresses
  bits 16      ; tell the assembler we want 16 bit code
 

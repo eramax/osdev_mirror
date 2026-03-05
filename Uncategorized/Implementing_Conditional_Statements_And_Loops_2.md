@@ -24,7 +24,7 @@ Examples below are given for [Intel x86-64](https://en.wikipedia.org/wiki/X86_as
 
 A naive implementation of a basic **if** statement will generally consist of a conditional branch to the code for the when the condition is true (the *consequent*), an unconditional branch past the end of the consequent, and the consequent itself:
 
-```
+```cpp
 if (a == b)
 {
     /* do something */
@@ -44,7 +44,7 @@ Note that the compiler has to generate a unique label or target table listing fo
 
 Thus, for nested **if**s, such as
 
-```
+```cpp
 if (a == b)
 {
     if (b <= c)
@@ -68,7 +68,7 @@ it might produce:
 
 For compound conditionals, such as logical AND or logical OR, there naive implementation would be to first perform the tests, then use the logical ligatures to produce a testable outcome.
 
-```
+```cpp
 if (!(a <= b && b < c))
     /* do something */
 }

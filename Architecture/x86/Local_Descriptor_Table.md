@@ -52,7 +52,7 @@ An LDT is a block of (linear) memory up to 64K in size, just like the [GDT](../.
 
 In Protected Mode, a Segment Selector (CS,DS,ES,FS,GS,SS) is used to index a Descriptor from a Descriptor Table. The 16-bit Segment Selector is made of three fields:
 
-```
+```sql
  Selector
 +=============+=+==+
 | Index       |T|PL|

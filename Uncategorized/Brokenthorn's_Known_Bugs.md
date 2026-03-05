@@ -20,7 +20,7 @@ In OSDev8, CR0.PE (bit 0) is incorrectly described as setting the processor to 3
 
 In OSDev15, the provided ISR handler uses inline asm to iretd from a C function:
 
-```
+```makefile
 void int_handler_5 () {
  
 	_asm add esp, 12

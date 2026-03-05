@@ -49,7 +49,7 @@ Extract and prepare the [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md 
 
 Create the following file and save it as t-x86\_64-elf inside *gcc/config/i386/* under your [GCC](../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") sources.
 
-```
+```markdown
 # Add libgcc multilib variant without red-zone requirement
 
 MULTILIB_OPTIONS += mno-red-zone
@@ -68,7 +68,7 @@ Open gcc/config.gcc in your favorite editor and search for case block like this:
 This is the target configuration used when creating a [GCC Cross-Compiler](../Development_Tools_&_Languages/Toolchain/GCC_Cross-Compiler.md "GCC Cross-Compiler") for x86\_64-elf.
 Modify it to include the new [multilib](https://wiki.osdev.org/index.php?title=Multilib&action=edit&redlink=1 "Multilib (page does not exist)") configuration:
 
-```
+```makefile
  x86_64-*-elf*)
 	tmake_file="${tmake_file} i386/t-x86_64-elf" # include the new multilib configuration
 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h"

@@ -36,7 +36,7 @@ When (in protected mode) a segment register is loaded with a "selector", a "segm
 This won't touch CS.   
 Therefore IP is unaffected by all this, and the code itself is still limited to 64KiB.
 
-```
+```asm
 ; Assembly example
 
 ; nasm boot.asm -o boot.bin
@@ -96,7 +96,7 @@ gdt_end:
 
 Huge Unreal Mode enables code over 64KiB. However, it is more difficult to implement as real mode interrupts do not automatically save the high 16 bits of EIP. Initialization is simple though, you just load a code segment with a 4GiB limit:
 
-```
+```makefile
 ; Assembly example
 
 ; nasm boot.asm -o boot.bin

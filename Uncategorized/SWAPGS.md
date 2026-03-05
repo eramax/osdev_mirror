@@ -42,7 +42,7 @@ To facilitate using GS to store kernel data (its 'original' intention was to be 
 
 The typical use of SWAPGS is to keep the 'user' GS (which likely has a base address of 0) in the GSBase MSR, and the address of the kernel's per-CPU structure in KernelGSBase. Upon entry to Ring 0 (through a system call, software interrupt, or some other method), the kernel will use SWAPGS so accessing `[GS:0]` will get the pointer to the kernel data. Upon leaving Ring 0, SWAPGS will be called again, to switch GS back to the 'user' GS. For instance:
 
-```
+```asm
 interrupt_entry:
     swapgs
     push %r15
@@ -56,7 +56,7 @@ interrupt_entry:
 
 Then, in kernel code somewhere:
 
-```
+```asm
 get_cpu_struct:
     mov %gs:0, %rax
     ret
@@ -70,7 +70,7 @@ A problem should start to become apparent after studying how SWAPGS behaves -- i
 
 When the CPU is interrupted, it helpfully pushes a couple of things to the stack, notably CS. (see page 252 of the AMD manual volume 2 for a helpful diagram). By looking at the value of CS on the stack, one can determine the CPL of the interrupted context. The code snippet above can be modified as such to swap GS when the interrupted context was in Ring 3, and not to swap when it was in Ring 0:
 
-```
+```asm
 .macro swapgs_if_necessary
 	cmp $0x08, 0x8(%rsp)
 	je 1f

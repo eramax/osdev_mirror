@@ -21,7 +21,7 @@ The **Stack Smashing Protector** (**SSP**) compiler feature helps detect stack b
 
 Compilers implement this feature by selecting appropriate functions, storing the stack canary during the function prologue, checking the value in the epilogue, and invoking a failure handler if it was changed. For instance, consider the code:
 
-```
+```asm
 void foo(const char* str)
 {
 	char buffer[16];
@@ -31,7 +31,7 @@ void foo(const char* str)
 
 SSP automatically illustratively transforms that code into this:
 
-```
+```cpp
 /* Note how buffer overruns are undefined behavior and the compilers tend to
    optimize these checks away if you wrote them yourself, this only works
    robustly because the compiler did it itself. */
@@ -111,7 +111,7 @@ supply your own implementation. For user-space, you have two options:
 
 It should also be noted that with the optimisations enabled via -O<n> in GCC, the compiler may or may not "inline" a function. If a function has been inlined, then **stack smash protection will not work for that function.** To prevent this, one must use the noinline attribute like so:
 
-```
+```cpp
 void __attribute__ ((noinline)) foo( /* args */ )
 {
     // Code goes here
@@ -127,7 +127,7 @@ If any tests do not work when trying to trip the protective mechanism, this may 
 Run-time support needs only two components: A global variable and a check
 failure handler. For instance, a minimal implementation could be:
 
-```
+```cpp
 #include <stdint.h>
 #include <stdlib.h>
 

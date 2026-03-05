@@ -44,7 +44,7 @@ I am working on some modifications to this guide that will allow initializers (\
 
 As suggested on [the forum](http://www.osdev.org/phpBB2/viewtopic.php?p=111217#111217), I am submitting a successful configuration for following this tutorial. Perhaps once there are enough of these, we can sort out how to format the information. For my part:
 
-```
+```yaml
 cygwin-based:
 i586-pc-caracal - based strictly on the tutorial using binutils 2.18 and GCC (with g++) 4.2.2.
 x86_64-pc-caracal - same version of GCC and binutils using x86_64 as a template.
@@ -55,7 +55,7 @@ Thanks for the excellent tutorial and help on the forum!
 
 The following quokos targets now exist as patches in the QuokOS svn repo:
 
-```
+```yaml
  i[3-7]86-pc-quokos - Loosely based on this tutorial with other additions.
    emulations: elf32_i386, efi_app_ia32
    64-bit emulations: elf64_x86_64
@@ -86,7 +86,7 @@ Even when adding --enable-gold --enable-lto --enable-plugins to the Binutils con
 
 It appears that in newer versions of Newlib (I'm trying to use 2.1.0), if you create the Makefile.am for your system as suggested below:
 
-```
+```fortran
  if MAY_SUPPLY_SYSCALLS
    extra_objs = syscalls.o
  else

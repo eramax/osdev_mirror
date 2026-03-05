@@ -150,7 +150,7 @@ From there, you can see the actual C source code as it runs line per line! (Use 
 
 Example :
 
-```
+```bash
 $ qemu -s -S c.img
 warning: could not open /dev/net/tun: no virtual network emulation
 Waiting gdb connection on port 1234 
@@ -209,7 +209,7 @@ qemu -s -S <harddrive.img>
 
 ...will setup QEMU to listen on port 1234 and wait for a GDB connection to it. Then, from a remote or local shell:
 
-```
+```yaml
 lldb kernel.elf
 (lldb) target create "kernel.elf"
 Current executable set to '/home/user/osdev/kernel.elf' (x86_64).
@@ -247,7 +247,7 @@ asm volatile ("xchg %bx, %bx");
 
 Then when you run the virtual machine, it will stop execution and drop you at debugger prompt. To single step from there, use
 
-```
+```asm
 bochs:1> s
 ```
 
@@ -294,7 +294,7 @@ VBoxDbg> p
 
 While GDB provides a text-based user interface (available via the `-tui` command line option or by entering `wh` at the GDB prompt), you might want to use one of the available GUI frontents to GDB. These include but are not limited to:
 
-```
+```markdown
 * KDbg
 * Insight
 * DDD

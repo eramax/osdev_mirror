@@ -125,7 +125,7 @@ The segment is described by its base address and limit. Remember in real-mode wh
 
 So the range of physical addresses in our protected mode segment is:
 
-```
+```rust
  Segment Base -> Segment Base + Segment Limit
 ```
 

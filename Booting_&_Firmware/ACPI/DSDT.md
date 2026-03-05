@@ -49,7 +49,7 @@ You can use an ASL (ACPI Source Language) compiler to generate DSDT AML (ACPI Ma
 
 For example here's the description of the [Real Time Clock](../../Hardware_&_Drivers/Timers/RTC.md "RTC"):
 
-```
+```cpp
 	/* PIIX3 ISA bridge */
         Device (ISA) {
             Name (_ADR, 0x00010000)
@@ -72,7 +72,7 @@ For example here's the description of the [Real Time Clock](../../Hardware_&_Dri
 
 and what's it became after compilation:
 
-```
+```cpp
     0x00,0xA4,0x00,0x5B,0x82,0x42,0x23,0x49,  /* 00000270    "...[.B#I" */
     0x53,0x41,0x5F,0x08,0x5F,0x41,0x44,0x52,  /* 00000278    "SA_._ADR" */
     0x0C,0x00,0x00,0x01,0x00,0x5B,0x80,0x50,  /* 00000280    ".....[.P" */

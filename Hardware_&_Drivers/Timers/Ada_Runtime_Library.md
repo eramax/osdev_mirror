@@ -33,7 +33,7 @@ As with other systems programming languages the program being compiled is static
 
 The GNAT compiler offers a facility for configuring the runtime-library used during the compilation process. This is done by either using the --RTS=example command-line switch, or by using the
 
-```
+```cpp
 for Runtime ("Ada") use "example";
 ```
 
@@ -60,7 +60,7 @@ The best approach to creating a run-time library for a new platform is to start 
 
 Shown below is an example directory structure for a run-time library GNAT project:
 
-```
+```yaml
 - runtime
     - build             ( The build directory. Contains the final built run-time library. )
         - adainclude    ( Contains the run-time sources to be included in applications. )
@@ -72,7 +72,7 @@ Shown below is an example directory structure for a run-time library GNAT projec
 An example GNAT project configuration file for creating a run-time library can be seen below. The comment annotations will explain the relevant options.  
 For more information regarding GNAT project configuration refer to the AdaCore documentation: [[1]](https://docs.adacore.com/gprbuild-docs/html/gprbuild_ug/gnat_project_manager.html)
 
-```
+```r
 library project Runtime is
    --  Tells Gprbuild to create any missing directories in the build process.
    for Create_Missing_Dirs use "True";
@@ -149,7 +149,7 @@ As noted in the source code comments above, in this setup the run-time sources a
 
 *Please note that this makefile may not be fit for all projects and purposes.*
 
-```
+```yaml
 RUNTIME_BINARY := ${LIB_DIR}/libgnat.a
 RUNTIME_PROJ   := runtime
 
@@ -229,7 +229,7 @@ Detailed below are the necessary changes required to convert the System package 
 
 Also, add the following line in the private part of the package:
 
-```
+```cpp
 private
    Run_Time_Name : constant String := "Bare Bones Run Time";
 ```
@@ -247,7 +247,7 @@ One example of useful platform support code for x86 would be to implement functi
 
 **x86.ads**
 
-```
+```ada
 -------------------------------------------------------------------------------
 --  X86
 --
@@ -261,7 +261,7 @@ end x86;
 
 **x86-port\_io.ads**
 
-```
+```python
 with Interfaces;
 with System;
 
@@ -307,7 +307,7 @@ end x86.Port_IO;
 
 **x86-port\_io.adb**
 
-```
+```ada
 with System.Machine_Code;
 
 package body x86.Port_IO is
@@ -362,7 +362,7 @@ GNAT/Gprbuild is capable of building Asm/C files bundled inside a GNAT project, 
 
 A practical usage of this would be to define a runtime.xml file, placed within the final adainclude directory of the run-time library. This is used to automatically use a linker script for the target platform when the kernel is linked against the library.
 
-```
+```xml
 <?xml version="1.0" ?>
 <gprconfig>
 <configuration>
@@ -407,7 +407,7 @@ For operating-system development, arguably the most important types to be able t
 
 **s-imguns.ads**
 
-```
+```scala
 with System.Unsigned_Types;
 
 -------------------------------------------------------------------------------
@@ -456,7 +456,7 @@ end System.Img_Uns;
 
 **s-imguns.adb**
 
-```
+```yaml
 with System.Unsigned_Types; use System.Unsigned_Types;
 
 package body System.Img_Uns is

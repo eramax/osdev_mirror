@@ -39,7 +39,7 @@ An ISR is called directly by the CPU, and the protocol for calling an ISR differ
 
 When the CPU calls the interrupt handlers, the CPU pushes these values onto the stack in this order:
 
-```
+```rust
 EFLAGS -> CS -> EIP
 ```
 
@@ -53,7 +53,7 @@ The CPU will load the segment-selector value from the associated IDT descriptor 
 
 When the CPU calls the interrupt handlers, it changes the value in the RSP register to the value specified in the IST, and if there is none, the stack stays the same. Onto the new stack, the CPU pushes these values in this order:
 
-```
+```rust
 SS:RSP (original RSP) -> RFLAGS -> CS -> RIP
 ```
 
@@ -69,7 +69,7 @@ The CPU will load the segment-selector value from the associated IDT descriptor 
 
 Many people shy away from assembly, and want to do as much as possible in their favorite high-level language. [GCC](../../Development_Tools_&_Languages/Toolchain/GCC.md "GCC") (as well as other compilers) allow you to add inline assembly, so many programmers are tempted to write an ISR like this:
 
-```
+```cpp
 /* How NOT to write an interrupt handler */
 void interrupt_handler(void)
 {
@@ -82,7 +82,7 @@ void interrupt_handler(void)
 
 This cannot work. The compiler doesn't understand what is going on. It doesn't understand that the registers and stack are required to be preserved between the asm statements; the optimizer will likely corrupt the function. Additionally, the compiler adds stack handling code before and after your function, which together with the iret results in assembly code resembling this:
 
-```
+```asm
 push   %ebp
 mov    %esp,%ebp
 sub    $<size of local variables>,%esp
@@ -107,7 +107,7 @@ Learn enough about assembly to write your interrupt handlers in it. ;-)
 
 Write an assembly wrapper calling the C function to do the real work, and then doing the iret.
 
-```
+```asm
 ; filename: isr_wrapper.s
 .globl   isr_wrapper
 .align   4
@@ -120,7 +120,7 @@ isr_wrapper:
     iret
 ```
 
-```
+```cpp
 /* filename: interrupt_handler.c */
 void interrupt_handler(void)
 {
@@ -136,7 +136,7 @@ Some compilers for some processors have directives allowing you to declare a rou
 
 Using a nightly compiler and the [`abi\_x86\_interrupt` feature](https://doc.rust-lang.org/unstable-book/language-features/abi-x86-interrupt.html)(note that at the moment, April 28th 2025, there is no information on this page except a link to the tracking issue), Rust supports this. Note this is still experimental and has some known issues(read [the tracking issue thread](https://github.com/rust-lang/rust/issues/40180).
 
-```
+```yaml
 #![feature(abi_x86_interrupt)]
 
 struct InterruptStackFrame {
@@ -156,7 +156,7 @@ pub unsafe extern "x86-interrupt" fn interrupt_handler(stack_frame: InterruptSta
 
 As of version 3.9 it supports [interrupt attribute](https://clang.llvm.org/docs/AttributeReference.html#interrupt-x86) for x86/x86-64 targets.
 
-```
+```asm
 struct interrupt_frame
 {
     uword_t ip;
@@ -175,7 +175,7 @@ void interrupt_handler(struct interrupt_frame *frame)
 
 #### Borland C
 
-```
+```cpp
 /* Borland C */
 void interrupt interrupt_handler(void)
 {
@@ -185,7 +185,7 @@ void interrupt interrupt_handler(void)
 
 #### Watcom C/C++
 
-```
+```cpp
 /* Watcom C/C++ */
 void _interrupt interrupt_handler(void)
 {
@@ -203,7 +203,7 @@ If you intend to use local variables, you must set up the stack frame in the man
 
 Visual C++ also supplies the \_\_LOCAL\_SIZE assembler macro, which notifies you how much space is required by the objects on the stack for the function.
 
-```
+```cpp
 /* Microsoft Visual C++ */
 void _declspec(naked) interrupt_handler()
 {
@@ -222,7 +222,7 @@ void _declspec(naked) interrupt_handler()
 
 [The online docs](https://gcc.gnu.org/onlinedocs/gcc/x86-Function-Attributes.html#x86-Function-Attributes) say that by using GCC's function attributes, they have added the ability to write interrupt handlers in C interface by using \_\_attribute\_\_((interrupt)). So instead of:
 
-```
+```cpp
 /* BLACK MAGIC – strongly discouraged! */
 void interrupt_handler() {
     __asm__("pushad");
@@ -233,7 +233,7 @@ void interrupt_handler() {
 
 You can have the correct (GCC) form:
 
-```
+```cpp
 struct interrupt_frame;
 
 __attribute__((interrupt)) void interrupt_handler(struct interrupt_frame* frame)
@@ -248,7 +248,7 @@ The documentation for GCC states that if the interrupt attribute is used, the ir
 
 Look at the faulty code [above](Interrupt_Service_Routines.md "Interrupt Service Routines"), where the proper C function exit code was skipped, screwing up the stack. Now, consider this code snippet, where the exit code is added manually:
 
-```
+```cpp
 /* BLACK MAGIC – strongly discouraged! */
 void interrupt_handler() {
     __asm__("pushad");
@@ -259,7 +259,7 @@ void interrupt_handler() {
 
 The corresponding output would look somewhat like this:
 
-```
+```asm
 push   %ebp
 mov    %esp,%ebp
 sub    $<size of local variables>,%esp

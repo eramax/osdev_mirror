@@ -121,7 +121,7 @@ For instance, you may be tempted to hard-code the path to the cross-compiler dir
 
 An Easy Build System is responsible for as much as possible, avoiding any user effort. Degrees of this exist, of course. The ultimate easy build system is when the user blindly pipes an URL into an administrative shell:
 
-```
+```cpp
 download-to-stdout http://example.com/myos.sh | sudo sh
 ```
 

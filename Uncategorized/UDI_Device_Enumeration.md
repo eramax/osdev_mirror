@@ -17,7 +17,7 @@ date: "9 July 2023, at 16:04."
 
 ## Key structures
 
-```
+```makefile
 typedef struct {
 	udi_cb_t gcb;
 	udi_ubit32_t child_ID;
@@ -32,7 +32,7 @@ typedef struct {
 
 ## Key Service Calls
 
-```
+```cpp
 void udi_enumerate_req(udi_enumerate_cb_t *cb, udi_ubit8_t enumeration_level);
 
 /* Values for enumeration_level */
@@ -72,7 +72,7 @@ The purpose of the udi\_enumerate\_req() and udi\_enumerate\_ack() pair is to en
 
 ### Key structures
 
-```
+```makefile
 udi_enumerate_cb_t (See above).
 
 typedef struct {

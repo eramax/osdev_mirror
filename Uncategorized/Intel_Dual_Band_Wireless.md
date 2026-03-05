@@ -36,23 +36,23 @@ These notes are meant to provide an overview of the driver, so developers may im
 
 Lots of work seems to be handled by the firmware
 
-```
+```yaml
 - 0x000 : CSR_HW_IF_CONFIG_REG	:
    - PREPARE = 0x08000000
    - NIC_READY = 0x00400000
 ```
 
-```
+```yaml
 - 0x008 : CSR_INT:
    - Interrupt Status, same bits as CSR_INT_MASK
 ```
 
-```
+```yaml
 - 0x010 : FH_INT_STS:
    - FH interrupt status
 ```
 
-```
+```yaml
 - 0x00c : CSR_INT_MASK:
    - FW_ALIVE =    0x00000001
    - WAKEUP =      0x00000002
@@ -64,17 +64,17 @@ Lots of work seems to be handled by the firmware
    - FH_RX =       0x80000000
 ```
 
-```
+```yaml
 - 0x020 : CSR_RESET:
    - SW_RESET =    0x00000080
 ```
 
-```
+```yaml
 - 0x024 : CSR_GP_CNTRL:
    - HW_RF_KILL_SW = 0x08000000
 ```
 
-```
+```yaml
 - 0x028 : 32-bit Hardware Revision Register, used to identify specific version:
    - 7000 Series Chips:
        - 31-16: Reserved
@@ -88,12 +88,12 @@ Lots of work seems to be handled by the firmware
        - 3-0: Revision step (A,B,C,D,...)
 ```
 
-```
+```yaml
 - 0x088 : CSR_MBOX_SET_REG:
        - OS_ALIVE = 0x20
 ```
 
-```
+```yaml
 - 0x0A8 : CSR_MAC_SHADOW_REG_CTRL
 ```
 
@@ -105,11 +105,11 @@ Lots of work seems to be handled by the firmware
 
 3. Start allocating the various DMA buffers
 
-```
+```yaml
        - A buffer for firmware transfers, 0x20000 byte region, 16-byte aligned
 ```
 
-```
+```yaml
        - A buffer for the tx scheduler, 1024-byte aligned
        - A 'keep warm' page (4096 bytes) for internal use by the device, 4096-byte aligned
        - An rx ring - 256-byte aligned
@@ -118,14 +118,14 @@ Lots of work seems to be handled by the firmware
 
 4. Startup the hardware (iwm\_start\_hw)
 
-```
+```yaml
    - Reset the device by setting the SW_RESET bit of CSR_RESET and waiting 10us
    - Setup and enable the associated HW_KILL interrupt.
 ```
 
 5. Start the firmware (iwm\_run\_init\_mvm\_ucode)
 
-```
+```yaml
    - Stop if RF kill
    - Set iwm_wait_phy_db_entry to be called on notification of both IWM_INIT_COMPLETE_NOTIF and IWM_CALIB_RES_NOTIF_PHY_DB
        - Parses and stores some information regarding the PAPD (?) and TXP (?)
@@ -158,7 +158,7 @@ Lots of work seems to be handled by the firmware
                - Enable MAC shadow registers by writing 0x800fffff to CSR_MAC_SHADOW_REG_CTRL
 ```
 
-```
+```yaml
            - Disable all interrupts besides FH_TX
            - Ensure rfkill handshake is still clear
            - Load the firmware (WIP, iwm_pcie_load_given_ucode, iwm_pcie_load_given_ucode_8000)
@@ -191,7 +191,7 @@ Lots of work seems to be handled by the firmware
 
 6. Initialize the channel map (WIP, iwm\_init\_channel\_map)
 
-```
+```yaml
    - Parse nvm data to determine the supported channels and wifi bands supported by the device
 ```
 
@@ -231,7 +231,7 @@ See iwm\_pcie\_load\_firmware\_chunk for more information on how to program the 
 
 Each TX scheduler entry takes the following format:
 
-```
+```asm
 struct tx_scheduler_entry {
    struct {
        uint16_t tx_cmd_byte_count : 12;
@@ -248,7 +248,7 @@ Each TFD queue has a max size of 256 entries, freebsd driver adds 64 'BC\_DUP' e
 
 There are 256 TX rings, each ring has the following structure:
 
-```
+```asm
 struct tx_ring_entry {
    uint32_t lo_addr;
    uint16_t hi_addr : 4;
@@ -256,7 +256,7 @@ struct tx_ring_entry {
 } PACKED
 ```
 
-```
+```makefile
 lo_addr : lo component of the DMA buffer address
 hi_addr : hi component of the DMA buffer address 
 tx_buf_len : length of the DMA buffer
@@ -266,14 +266,14 @@ Additionally, each ring has a command buffer to submit commands to the firmware.
 
 There are two command formats:
 
-```
+```asm
 struct tx_cmd {
    struct cmd_hdr hdr;
    uint8_t data[320];
 }
 ```
 
-```
+```asm
 struct tx_cmd_wide {
    struct cmd_hdr_wide hdr;
    uint8_t data[316];
@@ -282,7 +282,7 @@ struct tx_cmd_wide {
 
 ### Command Headers
 
-```
+```asm
 struct cmd_hdr {
    uint8_t opcode;
    uint8_t flags;
@@ -291,7 +291,7 @@ struct cmd_hdr {
 }
 ```
 
-```
+```asm
 struct cmd_hdr_wide {
    uint8_t opcode;
    uint8_t group_id;
@@ -311,7 +311,7 @@ There are up to 4096 RX rings (only power of two sizes supported), represented b
 
 This is a single region, that takes the following format:
 
-```
+```asm
 struct rx_status {
    uint16_t closed_rb_num;
    uint16_t closed_frame_num;
@@ -345,7 +345,7 @@ Firmware related communications are all done via queues, the device responds by 
 
 ### uCode Format
 
-```
+```asm
 #define UCODE_MAGIC 0x0a4c5749
 
 struct ucode_hdr {
@@ -359,7 +359,7 @@ struct ucode_hdr {
 }
 ```
 
-```
+```asm
 struct ucode_tlv {
    uint32_t type;
    uint32_t length;
@@ -367,7 +367,7 @@ struct ucode_tlv {
 }
 ```
 
-```
+```cpp
 enum ucode_tlv_type {
    UCODE_TLV_INVALID = 0,
    UCODE_TLV_INST = 1,

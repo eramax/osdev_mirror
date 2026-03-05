@@ -48,7 +48,7 @@ Finally, the application is able to create a logical device object.
 
 The application now starts to build a render pipeline. There are numerous stages involved here!
 
-```
+```cpp
 // Provided by VK_VERSION_1_0
 typedef struct VkComputePipelineCreateInfo {
     VkStructureType                    sType;
@@ -61,7 +61,7 @@ typedef struct VkComputePipelineCreateInfo {
 } VkComputePipelineCreateInfo;
 ```
 
-```
+```cpp
 // Provided by VK_VERSION_1_0
 typedef struct VkGraphicsPipelineCreateInfo {
     VkStructureType                                  sType;

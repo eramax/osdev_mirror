@@ -39,7 +39,7 @@ See the history page on the article for the full changes. --[Sortie](https://wik
 
 Unfortunately, Debian and Ubuntu based distros (and probably many, many more) are still on GNU Make 3.8, which does not support the use of !=. I have added troubleshooting to the bottom of the page to document this problem and how to solve it:
 
-```
+```yaml
 DEFAULT_HOST := $(shell ../default-host.sh)
 ```
 

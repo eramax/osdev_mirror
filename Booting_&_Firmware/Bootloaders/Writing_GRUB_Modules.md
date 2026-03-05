@@ -37,7 +37,7 @@ All the standard GRUB header files from the source distribution can be included.
 
 Each module is required to contain three special pieces of information: the module name, the dependencies of the module (i.e. which other modules need to be loaded prior to this one) and the licence of the module. For GRUB 2, the licence is required to be GPL otherwise it will not be loaded. These need to be placed in special sections within the module. The following piece of code (GCC specific) at module scope will achieve the required functionality:
 
-```
+```cpp
 char modname[] __attribute__((section(".modname"))) = "mymodule";
 
 /* Example dependencies */
@@ -50,7 +50,7 @@ GRUB_MOD_LICENSE("GPLv3+");
 
 You need to provide initialization and finalization functions for your module. These are called when the module is loaded/unloaded, and should register the commands that the module provides along with any other resources it requires. A short example is:
 
-```
+```cpp
 static grub_extcmd_t cmd;
 
 GRUB_MOD_INIT(mymodule)
@@ -75,7 +75,7 @@ See the GRUB source/example modules for more information about the other options
 
 Some useful functions exposed by grub are given below. Note that there are implementations of typical libc/POSIX functions often prefixed by grub\_ in the grub include directory. Some may require additional modules to be loaded first - GRUB will highlight this when you try and insmod a module that contains functionality that is not currently loaded.
 
-```
+```cpp
 int EXPORT_FUNC() grub_printf(const char* func, ...);  //Very similar to standard printf()
 void *grub_malloc(grub_size_t size);         // grub's malloc function - memory allocated by this will
                                              //  not necessarily be accessible to your kernel.  See the

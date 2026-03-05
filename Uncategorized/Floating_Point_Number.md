@@ -83,7 +83,7 @@ It is occasionally necessary to convert integers to floating point numbers and b
 
 In the case of the conversion of an unsigned 32-bit integer into a double-precision number, we can see that the output format has a 52-bit significand. If x is the input, then the number 2^52 + x has as its representation x in the low word, and the high word of all bits zero and a fixed exponent part of 0x433 (which represents $2^52$). And from that we can calculate the correct output just be subtracting the offset. So in C, the idea can be expressed as:
 
-```
+```cpp
 double utof(uint32_t x) {
   union {uint64_t i; double d;} u;
   u.i = x | ((uint64_t)0x433 << 52);
@@ -93,7 +93,7 @@ double utof(uint32_t x) {
 
 For a signed 32-bit number, the input may be negative, but if the input is offset by 2^31, it will be nonnegative. Then after the conversion, that same offset has to be removed from the output number as well. The adding can in this case be expressed as an XOR instruction, since it only affects a single bit.
 
-```
+```cpp
 double itof(int32_t x) {
   union {uint64_t i; double d;} u;
   u.i = (((uint32_t)x) ^ 0x80000000) | ((uint64_t)0x433 << 52);
@@ -103,7 +103,7 @@ double itof(int32_t x) {
 
 In an unsigned 64-bit number, the same conversion can be done on the upper and lower half separately, the upper half getting an exponent of 84, which is 32 more than 52. Then the numbers can be added and their combined offsets removed. If the order of operations is correct, then no digits of the final number will be shifted out.
 
-```
+```cpp
 double ulltof(uint64_t x) {
   union {uint64_t i; double d;} hi, lo;
   hi.i = (x >> 32) | ((uint64_t)0x453 << 52);
@@ -114,7 +114,7 @@ double ulltof(uint64_t x) {
 
 Finally, for a signed 64-bit number, both ideas presented before combine. A signed 64-bit number can be sign as a multi-word number, comprised of two 32-bit numbers of which the upper word is signed, and the lower word unsigned. So it can be converted into a double-precision number like this:
 
-```
+```cpp
 double lltof(int64_t x) {
   union {uint64_t i; double d;} hi, lo;
   hi.i = ((((uint64_t)x) >> 32) ^ 0x80000000) | ((uint64_t)0x453 << 52);

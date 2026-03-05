@@ -24,7 +24,7 @@ CHS (Cylinder Head Sector) is an older way of addressing a storage device. Devic
 
 For example, one could convert an LBA for a floppy drive to the CHS with the following code snippet (based on Brokenthorn's Floppy tutorial, see the link below):
 
-```
+```makefile
 void ToCHS(int lba, int *head, int *track, int *sector)
 {
 	(*head) = (lba % (SECTORS_PER_TRACK * 2)) / SECTORS_PER_TRACK;

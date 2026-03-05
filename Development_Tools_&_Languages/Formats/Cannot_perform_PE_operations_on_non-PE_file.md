@@ -184,7 +184,7 @@ Portage uses overlays to store packages that are not part of the original packag
 
 `nixpkgs` provides cross-compiled versions of most packages and their dependencies/compilers, that includes pre-compiled build tools for cross-compilation for every avaliable architecture in `pkgs.pkgsCross`. This code snippet declares a nix shell with `i686-elf-gcc` :
 
-```
+```python
 { pkgs ? import <nixpkgs> {} }:
 
 pkgs.mkShell {
@@ -205,7 +205,7 @@ Install a new version (compile it yourself or use MacPorts) and add --with-libic
 
 The makefiles of Binutils and GCC use the `$(CC)` variable to invoke the compiler. On OS X, this resolves to `gcc` by default, which is actually `clang`. Prior to OS X 10.8, the Clang that came with Xcode's Command Line Tools package was not able to build a working GCC. Users running OS X 10.7 or below may need to find and install GCC, either from [Homebrew](https://brew.sh), or from somewhere on Apple's website. You can try with the old GCC that comes preinstalled on some macOS versions.
 
-```
+```javascript
 # This is only necessary for OS X users running 10.7 or below.
 export CC=/usr/bin/gcc-4.2
 export CXX=/usr/bin/g++-4.2
@@ -271,7 +271,7 @@ Please note that we build everything out of the source directory tree, as is con
 
 ### Preparation
 
-```
+```javascript
 export PREFIX="$HOME/opt/cross"
 export TARGET=i686-elf
 export PATH="$PREFIX/bin:$PATH"
@@ -283,7 +283,7 @@ The prefix will configure the build process so that all the files of your cross-
 
 ### Binutils
 
-```
+```go
 cd $HOME/src
 
 mkdir build-binutils
@@ -305,7 +305,7 @@ It may be worth noting that if you wish to use **GDB**, and you are running on a
 
 The protocol for building GDB to target a different architecture is very similar to that of regular Binutils:
 
-```
+```go
 ../gdb.x.y.z/configure --target=$TARGET --prefix="$PREFIX" --disable-werror
 make all-gdb
 make install-gdb
@@ -323,7 +323,7 @@ It will take a while to build your cross-compiler. On a multi-core machine, spee
 
 If you are building a cross compiler for x86-64, you may want to consider building Libgcc without the "red zone": [Libgcc\_without\_red\_zone](../../Uncategorized/Libgcc_without_red_zone.md "Libgcc without red zone")
 
-```
+```go
 cd $HOME/src
 
 # The $PREFIX/bin dir _must_ be in the PATH. We did that above.
@@ -354,7 +354,7 @@ Now you have a "naked" cross-compiler. It does not have access to a C library or
 
 You can now run your new compiler by invoking something like:
 
-```
+```bash
 $HOME/opt/cross/bin/$TARGET-gcc --version
 ```
 
@@ -366,7 +366,7 @@ Note that to have these compiler-provided includes work properly, you need to bu
 
 To use your new compiler simply by invoking $TARGET-gcc, add $HOME/opt/cross/bin to your $PATH by typing:
 
-```
+```javascript
 export PATH="$HOME/opt/cross/bin:$PATH"
 ```
 
@@ -500,7 +500,7 @@ These are actually Pacman packages, but untarring them to / and rm-ing /.MTREE a
 
 x86\_64-elf [binutils](https://formulae.brew.sh/formula/x86_64-elf-binutils) and [gcc](https://formulae.brew.sh/formula/x86_64-elf-gcc) (canonical target name x86\_64-pc-elf) can be installed from [homebrew](https://brew.sh):
 
-```
+```bash
 $ brew install x86_64-elf-gcc
 ```
 

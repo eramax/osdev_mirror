@@ -38,7 +38,7 @@ This page contains some struct definitions which could alternatively be obtained
 
 Pseudo-code examples in the following sections will assume the availability of these functions; adjust them to match your environment:
 
-```
+```cpp
 // Allocate one page of memory, providing its physical address as an output and virtual address as a return value.
 void * allocate_physical_page(uint32_t * physical);
 // Map a physical page into the virtual memory space.
@@ -59,7 +59,7 @@ uint32_t pci_read_field(pci_device_t device, field, size);
 
 Before we can do anything with the guest device, we need to tell it about ourselves. There are two protocols that current versions of VirtualBox support: 1.03 and 1.04. We will use 1.03, the so-called "Legacy Protocol", as it is slightly simpler.
 
-```
+```cpp
 #define VBOX_VENDOR_ID 0x80EE
 #define VBOX_DEVICE_ID 0xCAFE
 #define VBOX_VMMDEV_VERSION 0x00010003
@@ -125,7 +125,7 @@ The first feature of the Guest Additions we'll look at is "Auto-resize Guest Dis
 
 We'll need to define some new packets, install an interrupt handler, and also set some bits in the VMMDevMem space.
 
-```
+```asm
 #define VBOX_REQUEST_ACK_EVENTS 41
 #define VBOX_REQUEST_GET_DISPLAY_CHANGE 51
 #define VBOX_REQUEST_SET_GUEST_CAPS 55
@@ -231,7 +231,7 @@ Mouse Integration provides mouse position information using an absolute coordina
 
 Mouse Integration operates entirely over the guest device. Once enabled, mouse movements are sent to the guest through mouse packet requests and a corresponding interrupt. It is important to note that the format of the coordinates in these packets is based on a range from 0 to 0xFFFF which needs to be scaled to the display resolution. Why this approach was taken over using actual pixel coordinates (scaled or otherwise) is unknown.
 
-```
+```asm
 #define VBOX_REQUEST_GET_MOUSE 1
 #define VBOX_REQUEST_SET_MOUSE 2
 
@@ -287,7 +287,7 @@ static void vbox_guest_init(void) {
 
 The seamless desktop mode in VirtualBox works by sending the virtual machine a list of rectangles representing the non-background visible regions of the desktop. The host creates a borderless, maximized window and shapes it based on the rectangles provided by the guest, yielding the appearance of a seamless desktop. You can tie this into a driver that receives window bounds information from your GUI. Note that seamless works best with (and maybe requires?) Auto-Resize Guest Display support.
 
-```
+```asm
 #define VBOX_REQUEST_SET_VISIBLE_REGION 71
 
 struct vbox_rtrect {

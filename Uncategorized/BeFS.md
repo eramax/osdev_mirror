@@ -44,7 +44,7 @@ date: "7 January 2026, at 06:35."
 
 ### Superblock
 
-```
+```asm
 typedef struct disk_super_block
 {
 char name[B_OS_NAME_LENGTH];
@@ -93,7 +93,7 @@ int32 pad[8];
 
 ### Block Runs
 
-```
+```asm
 typedef struct block_run
 {
 int32 allocation_group;
@@ -114,7 +114,7 @@ This limits the size of an allocation group to 65,536 bytes, which in turn limit
 
 ### Inode Structure
 
-```
+```asm
 typedef struct bfs_inode
 {
 int32 magic1;

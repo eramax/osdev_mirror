@@ -23,7 +23,7 @@ To communicate with the host, VMware uses a port-and-register based backdoor. Ma
 
 First, let's define a structure to store the register values and also provide some helpful aliases through unions. I am using unnamed unions here, but you may wish to name them depending on your compiler configuration:
 
-```
+```makefile
 typedef struct {
 	union {
 		uint32_t ax;
@@ -50,7 +50,7 @@ The union values explain the purpose of some of the registers in the single port
 
 Now let's set up some functions to perform the various backdoor calls. GCC's inline assembly makes this very easy, as we can just pass the values from our struct into a short assembly call as the registers we want to set. We'll have three different methods available: one for the single-port backdoor and both an "in" and "out" method for the high bandwidth version. We'll also set the magic values and ports appropriately before calling the assembly instructions:
 
-```
+```rust
 #define VMWARE_MAGIC  0x564D5868
 #define VMWARE_PORT   0x5658
 #define VMWARE_PORTHB 0x5659
@@ -80,7 +80,7 @@ static void vmware_get_hb(vmware_cmd * cmd) {
 
 In order to ensure that we are communicating with a VMware backdoor implementation, we should query it as follows:
 
-```
+```makefile
 int is_vmware_backdoor(void) {
 	vmware_cmd cmd;
 	cmd.bx = ~VMWARE_MAGIC;
@@ -106,7 +106,7 @@ We'll provide two functions, one to enable the absolute mouse, and one to disabl
 
 Our enable function will perform 4 backdoor calls: One to enable the mouse functionality, two to request status information, and one to switch to absolute mode. Let's define some magic values for these commands:
 
-```
+```cpp
 #define CMD_ABSPOINTER_DATA    39
 #define CMD_ABSPOINTER_STATUS  40
 #define CMD_ABSPOINTER_COMMAND 41
@@ -118,7 +118,7 @@ Our enable function will perform 4 backdoor calls: One to enable the mouse funct
 
 Now we can enable the absolute mouse like this:
 
-```
+```makefile
 void mouse_absolute(void) {
 	vmware_cmd cmd;
 
@@ -146,7 +146,7 @@ void mouse_absolute(void) {
 
 Disabling the mouse is a bit easier as it is a single backdoor command:
 
-```
+```makefile
 void mouse_relative(void) {
 	vmware_cmd cmd;
 	cmd.bx = ABSPOINTER_RELATIVE;
@@ -159,7 +159,7 @@ With these two functions, we can toggle the absolute mouse pointer on and off, w
 
 Now let's handle the actual mouse events. When your PS/2 mouse driver receives a byte from the mouse when the absolute pointer is enabled, it should ignore that byte and call a function in the VMware driver to get the actual mouse data.
 
-```
+```makefile
 void vmware_handle_mouse(void) {
 	vmware_cmd cmd;
 	/* Read the mouse status */
@@ -200,7 +200,7 @@ Advanced functionality of the backdoor employs message channels. We'll be using 
 
 Message channels have five basic operations: open, close, receive, send, ack.
 
-```
+```cpp
 #define MESSAGE_OPEN  0x00000000
 #define MESSAGE_SEND  0x00010000
 #define MESSAGE_RECV  0x00030000
@@ -236,7 +236,7 @@ void close_msg_channel(int channel) {
 
 To send and receive messages, we first send a command containing our requested operation and its size to the normal backdoor. We then follow this up with either a read or write to the high-bandwidth backdoor. In the receive case, we also send an acknowledgement command afterwards.
 
-```
+```cpp
 /* Send data to a message channel */
 int send_msg(int channel, char * msg, size_t size) {
 	/* Write the send size to the regular backdoor */
@@ -324,7 +324,7 @@ With these primitives, we can implement the RPCI and TCLO channels.
 
 RPCI is used to send strings containing capability information and other data to the VM. These are a simple one-shot messages.
 
-```
+```cpp
 #define MSG_PROTO_RPCI 0x49435052 /* R P C I */
 int rpci_string(char * request) {
 	int channel = open_msg_channel(MSG_PROTO_RPCI);
@@ -349,7 +349,7 @@ int rpci_string(char * request) {
 
 The TCLO channel is used to receive and acknowledge events. We'll use it later to receive display resolution information. There is only one TCLO channel available, and we'll keep it open through multiple operations.
 
-```
+```cpp
 #define MSG_PROTO_TCLO 0x4f4c4354 /* T C L O */
 int open_tclo_channel(void) {
 	static int tclo = -1;
@@ -364,7 +364,7 @@ int open_tclo_channel(void) {
 
 To communicate with the TCLO channel, we first send an empty message indicating we are expecting an event message:
 
-```
+```cpp
 int tclo_query(void) {
 	int tclo = open_tclo_channel();
 	if (tclo < 0) return -1; /* Failed to open channel */
@@ -393,7 +393,7 @@ Messages received from the TCLO channel are human-readable text. We'll use prefi
 
 Two important commands are "reset" and "ping". This is where we're going to start to see some very specific responses VMware is expecting. TCLO replies do not include nul bytes. We'll write a quick macro to send replies so we don't have to repeat ourselves:
 
-```
+```cpp
 #define TCLO_REPLY(x) send_msg(tclo, x, sizeof(x))
 if (startswith(buf, "reset")) {
 	if (TCLO_REPLY("OK ATR toolbox") < 0) return -1; /* Failed to send */
@@ -408,7 +408,7 @@ if (startswith(buf, "reset")) {
 
 There are some esoteric RPCI strings we need to send to indicate we are capable of receiving display resolution data. I have not tested whether some of these may be omitted, but the sample code from VMware sends all of them:
 
-```
+```cpp
 if (rpci_string("tools.capability.resolution_set 1") < 0) { return 1; }
 if (rpci_string("tools.capability.resolution_server toolbox 1") < 0) { return 1; }
 if (rpci_string("tools.capability.display_topology_set 1") < 0) { return 1; }
@@ -419,7 +419,7 @@ if (rpci_string("tools.capability.unity 1") < 0) { return 1; }
 
 As for where to send these, the VMware sample code sends them once on startup and then again when there is nothing in the TCLO queue after receiving a "Capabilities\_Register" event from TCLO. I have found only the latter is necessary for things to work.
 
-```
+```cpp
 int send_capabilities = 0;
 ...
 /* This is a good time to send capability reports. */
@@ -436,7 +436,7 @@ if (send_capabilities) {
 }
 ```
 
-```
+```makefile
 ...
 } else if (startswith(buf, "Capabilities_Register")) {
 	if (TCLO_REPLY("OK ") < 0) return -1;
@@ -447,7 +447,7 @@ if (send_capabilities) {
 
 Once we have registered our ability to handle resolution events, we'll also see "Resolution\_Set" events from the TCLO channel:
 
-```
+```cpp
 ...
 } else if (startswith(buf, "Resolution_Set")) {
 	/* Split the arguments */

@@ -17,7 +17,7 @@ Since you can't link standard C++ runtime to your kernel, you'll need several fu
 
 This code will help to call all constructors for global static variables.
 
-```
+```cpp
 // Constructor prototypes
 typedef void (__cdecl *_PVFV)(void);
 typedef int  (__cdecl *_PIFV)(void);
@@ -97,7 +97,7 @@ bool CallConstructors() {
 
 One of the first things you'll want to do is implement new and delete operators. At first, you can't really implement them, and just need to have their stubs. Later on, when you get your memory manager working, you can fully implement them. Bellow are the stubs:
 
-```
+```cpp
 void* __cdecl operator new(size_t size)
 {
 	// Allocate memory
@@ -131,7 +131,7 @@ void __cdecl operator delete[](void *p)
 
 If you'll want to use placement new, then you'll need to put the following implementation into a header file, and include it whenever you need it.
 
-```
+```cpp
 inline void* __cdecl operator new(size_t size, void* address)
 {
 	return address;

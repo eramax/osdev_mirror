@@ -100,7 +100,7 @@ Each queue must be configured by the guest operating system before the device ca
 
 ### Virtual Queue Descriptor
 
-```
+```cpp
 struct VirtualQueue
 {
   struct Buffers[QueueSize]
@@ -148,7 +148,7 @@ Once a buffer has been placed in the Used ring, it may be added back to the avai
 
 Each ethernet packet placed in a buffer must be immediately preceeded by a VirtIO Network Packet header.
 
-```
+```cpp
 struct PacketHeader
 {
   uint8_t Flags;                // Bit 0: Needs checksum; Bit 1: Received packet has valid data;
@@ -171,7 +171,7 @@ Note: Since the PacketHeader structure is Read-Only, and the incoming Network Pa
 
 Each block device request placed in a buffer must be filled with a VirtIO Block Request record.
 
-```
+```cpp
 struct BlockRequest
 {
   uint32_t Type;              // 0: Read; 1: Write; 4: Flush; 11: Discard; 13: Write zeroes

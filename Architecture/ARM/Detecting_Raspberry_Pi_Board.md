@@ -18,7 +18,7 @@ In order to detect which board you have, you have to read the MIDR\_ELx system r
 
 You can run kernels compiled for AArch32 mode on all boards, and they are loaded into memory at 0x8000. The RaspberryPi 3 and upwards also supports AArch64, loaded into 0x80000, and uses a different Assembly to read the same system register. Regardless to mode and load address, MMIO base address is tied to the board.
 
-```
+```cpp
 #include <stdint.h>
 
 void _start()

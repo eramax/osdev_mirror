@@ -112,7 +112,7 @@ Depending on the connected device, you may have to raise the INITIALISE signal b
 
 In Standard (or Compatibility) mode, data is sent to the connected device by writing the byte to the data port, then pulsing the STROBE signal. This pulse informs the device that data is ready to be read. The device will respond by raising its BUSY signal and then reading the data and performing some processing on it. Once this processing is complete, the device will lower the Busy signal and may raise a brief ACK signal to indicate that it has finished.
 
-```
+```cpp
  // Sends a byte to the printer
  void Parallel_SendByte( unsigned char pData )
  {
@@ -152,7 +152,7 @@ Timer\_Delay() pauses processing for the specified number of milliseconds. inb()
 
 [![Win32 lpthandler exe 0000.jpg](../../assets/images/Win32_lpthandler_exe_0000.jpg)](File/Win32_lpthandler_exe_0000.jpg)
 
-```
+```cpp
 /*
  In short we only need:
 

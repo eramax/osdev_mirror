@@ -65,7 +65,7 @@ Another common source of error at this point comes from mis implementation of IS
 Now that you're sure an interrupt can be called and can return, you're ready to enable hardware interrupts. As a first step, you're suggested to enable the \_keyboard handler only\_, as you'll have almost complete control of what it does.
 Use the mask feature of the PIC to enable/disable some handlers.
 
-```
+```erlang
    outb(0x21,0xfd);
    outb(0xa1,0xff);
    enable(); // asm("sti");
@@ -75,7 +75,7 @@ Use the mask feature of the PIC to enable/disable some handlers.
 
 After initializing the gdt with the lgdt command, make sure that you are performing a long jump. For example:
 
-```
+```asm
 init_gdt:
     lgdt [gdt_table]
     jmp 0x08:longjmp_after_gdt
@@ -99,13 +99,13 @@ Make sure you [receive software interrupts](I_Can't_Get_Interrupts_Working.md) f
 
 Each IRQ needs to be acknowledged to the PIC manually by sending an EOI. You need to have
 
-```
+```erlang
  outb(0x20,0x20)
 ```
 
 within any master handler and any
 
-```
+```erlang
  outb(0x20,0x20); outb(0xa0,0x20);
 ```
 
@@ -113,13 +113,13 @@ within any slave handler.
   
 When handling the keyboard IRQ, make sure that you read the byte the keyboard sends you. The interrupt might not trigger again until it has been read:
 
-```
+```cpp
  unsigned char scan_code = inb(0x60);
 ```
 
 Also, if you are following the barebones tutorial, be sure that your main function doesn't exit too soon (because when it does, it disables interrupts). A common solution to make sure it doesn't exit prematurely is to add
 
-```
+```erlang
  for(;;) {
     asm("hlt");
  }
@@ -135,7 +135,7 @@ A common mistake is that people reload the mask with 0xFE when they want to add 
 
 This is a known problem that cannot be prevented from happening, although there is a workaround. When any IRQ7 is received, simply read the In-Service Register
 
-```
+```erlang
  outb(0x20, 0x0B); unsigned char irr = inb(0x20);
 ```
 
@@ -153,7 +153,7 @@ For more information, including a more detailed explanation, see Brendan's post 
 
 You're trying to load a 16-bits field (a part of the IDT descriptor) with a reference to a 32-bit label that is subject to relocation. Try to replace
 
-```
+```asm
  isr_label:
     iret
  bad_stuff dw isr_label & 0xFFFF
@@ -164,7 +164,7 @@ You're trying to load a 16-bits field (a part of the IDT descriptor) with a refe
 
 by something that extracts a 'pure value' from the address (e.g. the difference of two addresses are a pure value and $$ means to NASM the start of the section)
 
-```
+```yaml
  %define BASE_OF_SECTION SOME_CONSTANT_YOU_SHOULD_KNOW
 isr_label:
    iret
@@ -188,7 +188,7 @@ is to adjust the pure offset to the real situation (usually as defined in your l
 
 This example is made for x86 CPUs running in IA32 mode (32-bit).
 
-```
+```asm
  int_handler:
     mov ax, LINEAR_DATA_SELECTOR
     mov gs, ax
@@ -219,7 +219,7 @@ should display a smiley on the top-left corner ... then the CPU is halted indefi
 
 This example sets up an interrupt handler in long mode.
 
-```
+```asm
 .text
 int_handler:
     movq $0x123abc, 0x0 // this places magic value "0x123abc" at the beginning of memory
@@ -277,7 +277,7 @@ This means that IF we just shl and shr, it will be that same as before.
 This is how we are supposed to do: (label shl 0x30) shr 0x30
 Here is a little example, so you can see how it works:
 
-```
+```asm
  idt:
   dw  ((isr1 shl 0x30) shr 0x30)        ; the low part of the address
   dw   0x8    ; selector

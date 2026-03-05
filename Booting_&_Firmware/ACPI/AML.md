@@ -34,7 +34,7 @@ The following is a very simple example of ASL code for a DSDT.
 
 test.asl:
 
-```
+```json
 DefinitionBlock ("test.aml", "DSDT", 1, "OEMID ", "TABLEID  ", 0x00000000)
 {
     Scope (_SB)
@@ -51,7 +51,7 @@ This can then be compiled to AML by running 'iasl test.asl' to generate test.aml
 
 Here is an actual device off an HP pavilion g6 (RTC). This is embedded in a much larger DefinitionBlock:
 
-```
+```cpp
                 Device (RTC)
                 {
                     Name (_HID, EisaId ("PNP0B00"))  // _HID: Hardware ID
@@ -85,7 +85,7 @@ Notice that the region is in the CMOS.
 
 Following on from the RTC, here is a PS/2 Keyboard off the same PC:
 
-```
+```cpp
                 Device (PS2K)
                 {
                     Name (_HID, EisaId ("PNP0303"))  // _HID: Hardware ID

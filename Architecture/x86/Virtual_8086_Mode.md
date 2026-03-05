@@ -37,7 +37,7 @@ There are a few other more "technical" problems people have when using v86 mode,
 
 EFLAGS.VM is NEVER pushed onto the stack if the V86 task uses PUSHFD. You should check if CR0.PE=1 and then assume it's V86 if that bit is set.
 
-```
+```asm
 detect_v86:
    smsw    ax
    and     eax,1           ;CR0.PE bit

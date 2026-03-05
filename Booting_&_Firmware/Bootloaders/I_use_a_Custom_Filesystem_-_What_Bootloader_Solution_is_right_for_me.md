@@ -40,7 +40,7 @@ Take some time to think. You are designing a custom filesystem. There is therefo
 
 To load the program, your instructions to GRUB will be something like the following:
 
-```
+```asm
 rootnoverify (hd0,PARTITION_NUMBER)
 kernel 0+BOOT_RESERVED_OFFSET
 boot

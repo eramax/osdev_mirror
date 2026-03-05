@@ -37,7 +37,7 @@ Anyway, FPC (FreePascal Compiler) seems more suited to develop a portable operat
 
 Just like when Doing a kernel in C++, Pascal compilers mangle functions name to make them convey more information (such as arguments and return types). That means if you just write
 
-```
+```pascal
 unit KernelMain;
 
 interface
@@ -56,7 +56,7 @@ You may end up with "THREADVARLIST\_P$KERNEL\_MAIN" rather than just "kernel\_ma
 
 Alternatively, you could use compiler extra statements to enforce a "public name" to your function:
 
-```
+```pascal
 unit KernelMain;
 
 interface
@@ -73,7 +73,7 @@ end.
 
 Finally, simply declaring a program like you would when writing Pascal code for any normal platform will create a main routine named PASCALMAIN.
 
-```
+```pascal
 program Kernel;
 
 uses Console,Stuff,Etc;

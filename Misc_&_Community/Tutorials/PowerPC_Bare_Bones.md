@@ -27,7 +27,7 @@ OpenFirmware, the BIOS, initializes the system and then starts a Forth console. 
 
 This is an SGML file that tells the BIOS how to load a bootloader on the same partition.
 
-```
+```xml
 <CHRP-BOOT>
 <DESCRIPTION>My Bootloader</DESCRIPTION>
 <OS-NAME>My OS</OS-NAME>
@@ -49,13 +49,13 @@ This bootinfo.txt should output "test string" to your console.
 
 OpenFirmware requires a "boot" function to be defined that runs an executable. Add the following line to the boot script:
 
-```
+```asm
 boot &device;:&partition;,\ppc\boot.bin
 ```
 
 This will run a binary at `/ppc/boot.bin`. Next, assemble the following file and link it using a binutils targeting `powerpc-eabi`:
 
-```
+```asm
 .globl _start
 _start:
 	b _start
@@ -63,7 +63,7 @@ _start:
 
 Place the resulting binary at `/ppc/boot.bin`, and you should get an output similar to this:
 
-```
+```asm
 Welcome to OpenBIOS v1.1 built on Mar 7 2023 22:21
 Trying hd:,\\:tbxi...
 Trying hd:,\ppc\bootinfo.txt...
@@ -82,7 +82,7 @@ If you attach a debugger to QEMU and place a breakpoint on \_start, you can see 
 
 We can move the callback around and pass it to a C function like this:
 
-```
+```asm
 .globl _start
 _start:
 	mr %r3,%r5
@@ -94,7 +94,7 @@ _start:
 
 We can then make a simple C file like this:
 
-```
+```cpp
 int entry(int (*ofw)(void*)) {
 	while (1) ;
 }
@@ -116,7 +116,7 @@ The callback function takes an array of 32-bit numbers, consisting of a pointer 
 
 Here is what that looks like in C source:
 
-```
+```makefile
 #include <stdint.h>
 
 extern int (*ofw)(void*);

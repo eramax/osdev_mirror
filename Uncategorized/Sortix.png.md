@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:03."
 ---
 
 * [File](Sortix.png.md)
-* [File history](Sortix.png.md)
-* [File usage](Sortix.png.md)
-* [Metadata](Sortix.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Sortix.png](../assets/images/Sortix.png)](../images/8/89/Sortix.png)
 

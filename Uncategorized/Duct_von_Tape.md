@@ -7,10 +7,10 @@ Duct likes mixing code from beginner tutorials, half-way projects and completed 
 
 ## Contents
 
-* [1 Pros and Cons](Duct_von_Tape.md)
-* [2 Duct's Bookshelf](Duct_von_Tape.md)
-* [3 Opponents Position](Duct_von_Tape.md)
-* [4 People And OSes Related To Duct](Duct_von_Tape.md)
+* [1 Pros and Cons](#pros-and-cons)
+* [2 Duct's Bookshelf](#ducts-bookshelf)
+* [3 Opponents Position](#opponents-position)
+* [4 People And OSes Related To Duct](#people-and-oses-related-to-duct)
 
 ## Pros and Cons
 

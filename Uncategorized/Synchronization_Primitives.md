@@ -15,12 +15,12 @@ Among other examples of real-world problems, we're looking for technique that ca
 
 ## Contents
 
-* [1 Semaphores](Synchronization_Primitives.md)
-* [2 Mutexes](Synchronization_Primitives.md)
-* [3 Spinlocks](Synchronization_Primitives.md)
-* [4 See Also](Synchronization_Primitives.md)
-  + [4.1 Threads](Synchronization_Primitives.md)
-  + [4.2 External Links](Synchronization_Primitives.md)
+* [1 Semaphores](#semaphores)
+* [2 Mutexes](#mutexes)
+* [3 Spinlocks](#spinlocks)
+* [4 See Also](#see-also)
+  + [4.1 Threads](#threads)
+  + [4.2 External Links](#external-links)
 
 ## Semaphores
 

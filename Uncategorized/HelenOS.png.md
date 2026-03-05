@@ -4,9 +4,9 @@ date: "8 July 2023, at 17:56."
 ---
 
 * [File](HelenOS.png.md)
-* [File history](HelenOS.png.md)
-* [File usage](HelenOS.png.md)
-* [Metadata](HelenOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:HelenOS.png](../assets/images/800px-HelenOS.png)](../images/9/9b/HelenOS.png)
 

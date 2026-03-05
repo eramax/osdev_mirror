@@ -19,10 +19,10 @@ date: "9 July 2023, at 04:00."
 
 ## Contents
 
-* [1 Hexadecimal to ASCII](Real_mode_assembly_II.md)
-  + [1.1 The code](Real_mode_assembly_II.md)
-* [2 NASM: Lord of Open-Source Assemblers](Real_mode_assembly_II.md)
-* [3 Continuing on](Real_mode_assembly_II.md)
+* [1 Hexadecimal to ASCII](#hexadecimal-to-ascii)
+  + [1.1 The code](#the-code)
+* [2 NASM: Lord of Open-Source Assemblers](#nasm-lord-of-open-source-assemblers)
+* [3 Continuing on](#continuing-on)
 
 ## Hexadecimal to ASCII
 

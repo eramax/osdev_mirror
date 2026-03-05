@@ -5,15 +5,15 @@ date: "9 July 2023, at 16:04."
 
 ## Contents
 
-* [1 Key structures](UDI_Device_Enumeration.md)
-* [2 Key Service Calls](UDI_Device_Enumeration.md)
-* [3 Overview](UDI_Device_Enumeration.md)
-* [4 Returning child device attributes](UDI_Device_Enumeration.md)
-  + [4.1 Key structures](UDI_Device_Enumeration.md)
-  + [4.2 Synopsis](UDI_Device_Enumeration.md)
-* [5 Hot-Plug enumeration](UDI_Device_Enumeration.md)
-  + [5.1 Normal enumeration sequence](UDI_Device_Enumeration.md)
-  + [5.2 Hot-plug enumeration](UDI_Device_Enumeration.md)
+* [1 Key structures](#key-structures)
+* [2 Key Service Calls](#key-service-calls)
+* [3 Overview](#overview)
+* [4 Returning child device attributes](#returning-child-device-attributes)
+  + [4.1 Key structures](#key-structures)
+  + [4.2 Synopsis](#synopsis)
+* [5 Hot-Plug enumeration](#hot-plug-enumeration)
+  + [5.1 Normal enumeration sequence](#normal-enumeration-sequence)
+  + [5.2 Hot-plug enumeration](#hot-plug-enumeration)
 
 ## Key structures
 

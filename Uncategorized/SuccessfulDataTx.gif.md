@@ -4,8 +4,8 @@ date: "24 June 2009, at 22:39."
 ---
 
 * [File](SuccessfulDataTx.gif.md)
-* [File history](SuccessfulDataTx.gif.md)
-* [File usage](SuccessfulDataTx.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:SuccessfulDataTx.gif](../assets/images/700px-SuccessfulDataTx.gif)](../images/6/68/SuccessfulDataTx.gif)
 

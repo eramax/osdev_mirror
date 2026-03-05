@@ -10,13 +10,13 @@ If you're not targeting [x86-64](../Architecture/x86/X86-64.md "X86-64") you don
 
 ## Contents
 
-* [1 What is the 'red-zone'?](Libgcc_without_red_zone.md)
-* [2 Why modify libgcc?](Libgcc_without_red_zone.md)
-* [3 Preparations](Libgcc_without_red_zone.md)
-* [4 Building libgcc](Libgcc_without_red_zone.md)
-* [5 Linking against the correct multilib version](Libgcc_without_red_zone.md)
-* [6 See Also](Libgcc_without_red_zone.md)
-  + [6.1 Articles](Libgcc_without_red_zone.md)
+* [1 What is the 'red-zone'?](#what-is-the-red-zone)
+* [2 Why modify libgcc?](#why-modify-libgcc)
+* [3 Preparations](#preparations)
+* [4 Building libgcc](#building-libgcc)
+* [5 Linking against the correct multilib version](#linking-against-the-correct-multilib-version)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
 
 ## What is the 'red-zone'?
 

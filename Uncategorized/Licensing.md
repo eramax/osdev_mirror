@@ -11,18 +11,18 @@ date: "2 June 2023, at 18:21."
 
 ## Contents
 
-* [1 Introduction](Licensing.md)
-* [2 Popular Licenses](Licensing.md)
-* [3 Being Employed as Software Developer](Licensing.md)
-* [4 Merging Source Code](Licensing.md)
-* [5 Separate Translation Unit / Object Code](Licensing.md)
-* [6 Reference / Education](Licensing.md)
-* [7 (L)GPL versions](Licensing.md)
-* [8 Individual Licensing](Licensing.md)
-* [9 Changing License](Licensing.md)
-  + [9.1 The Contributor Trap](Licensing.md)
-* [10 See Also](Licensing.md)
-  + [10.1 External Links](Licensing.md)
+* [1 Introduction](#introduction)
+* [2 Popular Licenses](#popular-licenses)
+* [3 Being Employed as Software Developer](#being-employed-as-software-developer)
+* [4 Merging Source Code](#merging-source-code)
+* [5 Separate Translation Unit / Object Code](#separate-translation-unit-object-code)
+* [6 Reference / Education](#reference-education)
+* [7 (L)GPL versions](#lgpl-versions)
+* [8 Individual Licensing](#individual-licensing)
+* [9 Changing License](#changing-license)
+  + [9.1 The Contributor Trap](#the-contributor-trap)
+* [10 See Also](#see-also)
+  + [10.1 External Links](#external-links)
 
 ## Introduction
 

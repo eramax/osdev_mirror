@@ -4,8 +4,8 @@ date: "15 August 2014, at 15:49."
 ---
 
 * [File](Rand_spectrum.png.md)
-* [File history](Rand_spectrum.png.md)
-* [File usage](Rand_spectrum.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Rand spectrum.png](../assets/images/800px-Rand_spectrum.png)](../images/a/a1/Rand_spectrum.png)
 

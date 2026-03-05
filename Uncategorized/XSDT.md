@@ -18,20 +18,20 @@ date: "1 January 2025, at 17:12."
 
 ## Contents
 
-* [1 Introduction](XSDT.md)
-* [2 Detecting the XSDT](XSDT.md)
-* [3 Validating the XSDT](XSDT.md)
-* [4 Structure](XSDT.md)
-  + [4.1 Header fields](XSDT.md)
-    - [4.1.1 Signature](XSDT.md)
-    - [4.1.2 Length](XSDT.md)
-    - [4.1.3 Checksum](XSDT.md)
-  + [4.2 Other fields](XSDT.md)
-* [5 How to use](XSDT.md)
-* [6 What can you find?](XSDT.md)
-  + [6.1 Defined by ACPI](XSDT.md)
-  + [6.2 Reserved by ACPI](XSDT.md)
-* [7 What's next?](XSDT.md)
+* [1 Introduction](#introduction)
+* [2 Detecting the XSDT](#detecting-the-xsdt)
+* [3 Validating the XSDT](#validating-the-xsdt)
+* [4 Structure](#structure)
+  + [4.1 Header fields](#header-fields)
+    - [4.1.1 Signature](#signature)
+    - [4.1.2 Length](#length)
+    - [4.1.3 Checksum](#checksum)
+  + [4.2 Other fields](#other-fields)
+* [5 How to use](#how-to-use)
+* [6 What can you find?](#what-can-you-find)
+  + [6.1 Defined by ACPI](#defined-by-acpi)
+  + [6.2 Reserved by ACPI](#reserved-by-acpi)
+* [7 What's next?](#whats-next)
 
 ## Introduction
 

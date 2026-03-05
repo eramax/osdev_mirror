@@ -11,21 +11,21 @@ A lot of features C++ offers can be used on-the-fly; they require no additional 
 
 ## Contents
 
-* [1 Introduction](C_PlusPlus.md)
-* [2 Pure virtual functions](C_PlusPlus.md)
-* [3 Global objects](C_PlusPlus.md)
-  + [3.1 GCC](C_PlusPlus.md)
-  + [3.2 Visual C++](C_PlusPlus.md)
-* [4 Local Static Variables (GCC Only)](C_PlusPlus.md)
-* [5 The Operators 'new' and 'delete'](C_PlusPlus.md)
-  + [5.1 Placement New](C_PlusPlus.md)
-* [6 RTTI (Run-Time Type Information)](C_PlusPlus.md)
-* [7 Exceptions](C_PlusPlus.md)
-* [8 Standard Library](C_PlusPlus.md)
-* [9 Full C++ Runtime Support Using libgcc And libsupc++](C_PlusPlus.md)
-* [10 Optimizations](C_PlusPlus.md)
-* [11 Links](C_PlusPlus.md)
-  + [11.1 Wiki](C_PlusPlus.md)
+* [1 Introduction](#introduction)
+* [2 Pure virtual functions](#pure-virtual-functions)
+* [3 Global objects](#global-objects)
+  + [3.1 GCC](#gcc)
+  + [3.2 Visual C++](#visual-c)
+* [4 Local Static Variables (GCC Only)](#local-static-variables-gcc-only)
+* [5 The Operators 'new' and 'delete'](#the-operators-new-and-delete)
+  + [5.1 Placement New](#placement-new)
+* [6 RTTI (Run-Time Type Information)](#rtti-run-time-type-information)
+* [7 Exceptions](#exceptions)
+* [8 Standard Library](#standard-library)
+* [9 Full C++ Runtime Support Using libgcc And libsupc++](#full-c-runtime-support-using-libgcc-and-libsupc)
+* [10 Optimizations](#optimizations)
+* [11 Links](#links)
+  + [11.1 Wiki](#wiki)
 
 ## Introduction
 

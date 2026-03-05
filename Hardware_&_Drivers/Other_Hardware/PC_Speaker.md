@@ -7,17 +7,17 @@ The PC Speaker is the most primitive sound device available on PC compatible sys
 
 ## Contents
 
-* [1 The Raw Hardware](PC_Speaker.md)
-* [2 Modes of Operation](PC_Speaker.md)
-  + [2.1 Through the Programmable Interval Timer (PIT)](PC_Speaker.md)
-  + [2.2 Pulse Width Modulation](PC_Speaker.md)
-    - [2.2.1 How It Works](PC_Speaker.md)
-    - [2.2.2 Setting It Up](PC_Speaker.md)
-    - [2.2.3 Playing the Audio](PC_Speaker.md)
-* [3 Sample Code](PC_Speaker.md)
-* [4 See Also](PC_Speaker.md)
-  + [4.1 External links](PC_Speaker.md)
-  + [4.2 Forum Threads](PC_Speaker.md)
+* [1 The Raw Hardware](#the-raw-hardware)
+* [2 Modes of Operation](#modes-of-operation)
+  + [2.1 Through the Programmable Interval Timer (PIT)](#through-the-programmable-interval-timer-pit)
+  + [2.2 Pulse Width Modulation](#pulse-width-modulation)
+    - [2.2.1 How It Works](#how-it-works)
+    - [2.2.2 Setting It Up](#setting-it-up)
+    - [2.2.3 Playing the Audio](#playing-the-audio)
+* [3 Sample Code](#sample-code)
+* [4 See Also](#see-also)
+  + [4.1 External links](#external-links)
+  + [4.2 Forum Threads](#forum-threads)
 
 ## The Raw Hardware
 

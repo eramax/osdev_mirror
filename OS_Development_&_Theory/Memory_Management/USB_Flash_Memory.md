@@ -8,12 +8,12 @@ People can save and move data from one computer to another using USB flash disks
 ## Contents
 
 * [1 For the EHCI controller](USB_Flash_Memory.md)
-  + [1.1 Initialize the controller](USB_Flash_Memory.md)
-  + [1.2 Find devices](USB_Flash_Memory.md)
-  + [1.3 Prepare devices](USB_Flash_Memory.md)
-  + [1.4 Read/write](USB_Flash_Memory.md)
-* [2 See Also](USB_Flash_Memory.md)
-  + [2.1 External Links](USB_Flash_Memory.md)
+  + [1.1 Initialize the controller](#initialize-the-controller)
+  + [1.2 Find devices](#find-devices)
+  + [1.3 Prepare devices](#prepare-devices)
+  + [1.4 Read/write](#readwrite)
+* [2 See Also](#see-also)
+  + [2.1 External Links](#external-links)
 
 ## For the [EHCI](../../Uncategorized/EHCI.md "EHCI") controller
 

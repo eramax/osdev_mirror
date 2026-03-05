@@ -9,10 +9,10 @@ This website provides information about the creation of operating systems and se
 
 ## Contents
 
-* [1 License of the text on the wiki](About_1.md)
-* [2 Offline archive](About_1.md)
-* [3 Software](About_1.md)
-* [4 Discuss the wiki](About_1.md)
+* [1 License of the text on the wiki](#license-of-the-text-on-the-wiki)
+* [2 Offline archive](#offline-archive)
+* [3 Software](#software)
+* [4 Discuss the wiki](#discuss-the-wiki)
 
 ## License of the text on the wiki
 

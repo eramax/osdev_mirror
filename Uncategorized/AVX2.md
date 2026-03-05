@@ -9,12 +9,12 @@ date: "12 January 2026, at 02:58."
 
 ## Contents
 
-* [1 Advanced Vector Extensions](AVX2.md)
-* [2 Scalar and Packed computations](AVX2.md)
-  + [2.1 Scalar computations](AVX2.md)
-  + [2.2 Packed computations](AVX2.md)
-* [3 AVX2](AVX2.md)
-* [4 Integer Arithmetic](AVX2.md)
+* [1 Advanced Vector Extensions](#advanced-vector-extensions)
+* [2 Scalar and Packed computations](#scalar-and-packed-computations)
+  + [2.1 Scalar computations](#scalar-computations)
+  + [2.2 Packed computations](#packed-computations)
+* [3 AVX2](#avx2)
+* [4 Integer Arithmetic](#integer-arithmetic)
 
 # Advanced Vector Extensions
 

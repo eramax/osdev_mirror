@@ -5,14 +5,14 @@ date: "17 July 2021, at 08:44."
 
 ## Contents
 
-* [1 Editors for Windows](List_of_editors.md)
-* [2 Editors for OS X](List_of_editors.md)
-* [3 Cross-platform editors](List_of_editors.md)
-  + [3.1 GTK](List_of_editors.md)
-  + [3.2 Qt](List_of_editors.md)
-  + [3.3 Other](List_of_editors.md)
-  + [3.4 Pseudographical](List_of_editors.md)
-  + [3.5 Pseudographical/graphical](List_of_editors.md)
+* [1 Editors for Windows](#editors-for-windows)
+* [2 Editors for OS X](#editors-for-os-x)
+* [3 Cross-platform editors](#cross-platform-editors)
+  + [3.1 GTK](#gtk)
+  + [3.2 Qt](#qt)
+  + [3.3 Other](#other)
+  + [3.4 Pseudographical](#pseudographical)
+  + [3.5 Pseudographical/graphical](#pseudographicalgraphical)
 
 ## Editors for Windows
 

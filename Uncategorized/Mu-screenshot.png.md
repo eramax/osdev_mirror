@@ -4,9 +4,9 @@ date: "21 May 2021, at 18:28."
 ---
 
 * [File](Mu-screenshot.png.md)
-* [File history](Mu-screenshot.png.md)
-* [File usage](Mu-screenshot.png.md)
-* [Metadata](Mu-screenshot.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Mu-screenshot.png](../assets/images/741px-Mu-screenshot.png)](../images/7/7b/Mu-screenshot.png)
 

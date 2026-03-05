@@ -7,14 +7,14 @@ For the most part, the information in [Libsupcxx](../../Uncategorized/Libsupcxx.
 
 ## Contents
 
-* [1 Prerequisites](GCC_and_Libc++.md)
-* [2 Donwload](GCC_and_Libc++.md)
-* [3 Flags](GCC_and_Libc++.md)
-* [4 Patch Libcxx](GCC_and_Libc++.md)
-* [5 Compile NewLib](GCC_and_Libc++.md)
-* [6 Compile Libcxxabi](GCC_and_Libc++.md)
-* [7 Compile Libcxx](GCC_and_Libc++.md)
-* [8 Notes](GCC_and_Libc++.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Donwload](#donwload)
+* [3 Flags](#flags)
+* [4 Patch Libcxx](#patch-libcxx)
+* [5 Compile NewLib](#compile-newlib)
+* [6 Compile Libcxxabi](#compile-libcxxabi)
+* [7 Compile Libcxx](#compile-libcxx)
+* [8 Notes](#notes)
 
 ## Prerequisites
 

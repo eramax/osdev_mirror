@@ -4,9 +4,9 @@ date: "24 June 2025, at 17:37."
 ---
 
 * [File](Neofetch.png.md)
-* [File history](Neofetch.png.md)
-* [File usage](Neofetch.png.md)
-* [Metadata](Neofetch.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Neofetch.png](../assets/images/Neofetch.png)](../images/3/30/Neofetch.png)
 

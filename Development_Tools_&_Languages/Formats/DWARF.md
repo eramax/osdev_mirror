@@ -33,17 +33,17 @@ DWARF is a debugging data format designed along with ELF, and allows you to find
 
 ## Contents
 
-* [1 Generating the debug symbols](DWARF.md)
-* [2 Relocation](DWARF.md)
-* [3 Mapping an address to a line number (.debug\_line section)](DWARF.md)
-  + [3.1 Binary representation](DWARF.md)
-* [4 Mapping an address to a function (.debug\_info section)](DWARF.md)
-* [5 The .debug\_abbrev section](DWARF.md)
-  + [5.1 Binary representation](DWARF.md)
-* [6 LEB128](DWARF.md)
-* [7 See Also](DWARF.md)
-  + [7.1 Articles](DWARF.md)
-  + [7.2 External Links](DWARF.md)
+* [1 Generating the debug symbols](#generating-the-debug-symbols)
+* [2 Relocation](#relocation)
+* [3 Mapping an address to a line number (.debug\_line section)](#mapping-an-address-to-a-line-number-debug_line-section)
+  + [3.1 Binary representation](#binary-representation)
+* [4 Mapping an address to a function (.debug\_info section)](#mapping-an-address-to-a-function-debug_info-section)
+* [5 The .debug\_abbrev section](#the-debug_abbrev-section)
+  + [5.1 Binary representation](#binary-representation)
+* [6 LEB128](#leb128)
+* [7 See Also](#see-also)
+  + [7.1 Articles](#articles)
+  + [7.2 External Links](#external-links)
 
 ## Generating the debug symbols
 

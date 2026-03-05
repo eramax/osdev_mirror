@@ -7,11 +7,11 @@ Andy abhors monolithic kernels like Linux, Windows or BSD. He rather writes a ca
 
 ## Contents
 
-* [1 Pro's & Con's](Andy_Microbaum.md)
-* [2 Going further than Andy Microbaum](Andy_Microbaum.md)
-* [3 Andy Microbaum's bookshelf](Andy_Microbaum.md)
-* [4 Andy Microbaum's opponents position](Andy_Microbaum.md)
-* [5 People and OSes related to Andy Microbaum](Andy_Microbaum.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Going further than Andy Microbaum](#going-further-than-andy-microbaum)
+* [3 Andy Microbaum's bookshelf](#andy-microbaums-bookshelf)
+* [4 Andy Microbaum's opponents position](#andy-microbaums-opponents-position)
+* [5 People and OSes related to Andy Microbaum](#people-and-oses-related-to-andy-microbaum)
 
 ## Pro's & Con's
 

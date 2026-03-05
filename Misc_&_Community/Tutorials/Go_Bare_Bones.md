@@ -15,16 +15,16 @@ In this tutorial you'll learn how to get started using the Go language to write 
 
 ## Contents
 
-* [1 Preface](Go_Bare_Bones.md)
-* [2 Building a Cross-Compiler](Go_Bare_Bones.md)
-* [3 Overview](Go_Bare_Bones.md)
-* [4 Bootstrap Assembly](Go_Bare_Bones.md)
-* [5 Writing the Terminal package in Go](Go_Bare_Bones.md)
-* [6 How imported packages are found](Go_Bare_Bones.md)
-* [7 Writing a kernel in Go](Go_Bare_Bones.md)
-* [8 Linking the Kernel](Go_Bare_Bones.md)
-* [9 Testing your operating system (QEMU)](Go_Bare_Bones.md)
-* [10 External Links](Go_Bare_Bones.md)
+* [1 Preface](#preface)
+* [2 Building a Cross-Compiler](#building-a-cross-compiler)
+* [3 Overview](#overview)
+* [4 Bootstrap Assembly](#bootstrap-assembly)
+* [5 Writing the Terminal package in Go](#writing-the-terminal-package-in-go)
+* [6 How imported packages are found](#how-imported-packages-are-found)
+* [7 Writing a kernel in Go](#writing-a-kernel-in-go)
+* [8 Linking the Kernel](#linking-the-kernel)
+* [9 Testing your operating system (QEMU)](#testing-your-operating-system-qemu)
+* [10 External Links](#external-links)
 
 ## Preface
 

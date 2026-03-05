@@ -7,18 +7,18 @@ In recent years, UEFI has taken over firmware duties in PC-compatibles. Most mod
 
 ## Contents
 
-* [1 Changes](Porting_to_UEFI.md)
-* [2 Porting](Porting_to_UEFI.md)
-  + [2.1 Boot Process](Porting_to_UEFI.md)
-    - [2.1.1 GRUB](Porting_to_UEFI.md)
-    - [2.1.2 BOOTBOOT](Porting_to_UEFI.md)
-    - [2.1.3 Limine](Porting_to_UEFI.md)
-    - [2.1.4 Custom Bootloaders](Porting_to_UEFI.md)
-  + [2.2 Terminal](Porting_to_UEFI.md)
-  + [2.3 What about 32-bit OSes?](Porting_to_UEFI.md)
-* [3 Links](Porting_to_UEFI.md)
-  + [3.1 Multiboot example](Porting_to_UEFI.md)
-  + [3.2 Terminal drivers](Porting_to_UEFI.md)
+* [1 Changes](#changes)
+* [2 Porting](#porting)
+  + [2.1 Boot Process](#boot-process)
+    - [2.1.1 GRUB](#grub)
+    - [2.1.2 BOOTBOOT](#bootboot)
+    - [2.1.3 Limine](#limine)
+    - [2.1.4 Custom Bootloaders](#custom-bootloaders)
+  + [2.2 Terminal](#terminal)
+  + [2.3 What about 32-bit OSes?](#what-about-32-bit-oses)
+* [3 Links](#links)
+  + [3.1 Multiboot example](#multiboot-example)
+  + [3.2 Terminal drivers](#terminal-drivers)
 
 ## Changes
 

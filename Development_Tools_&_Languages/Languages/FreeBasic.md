@@ -7,12 +7,12 @@ FreeBASIC is the name of a modern Basic language variant, as well as the corresp
 
 ## Contents
 
-* [1 Overview](FreeBasic.md)
-* [2 Usage](FreeBasic.md)
-* [3 Runtime Library](FreeBasic.md)
-* [4 See Also](FreeBasic.md)
-  + [4.1 Articles](FreeBasic.md)
-  + [4.2 External Links](FreeBasic.md)
+* [1 Overview](#overview)
+* [2 Usage](#usage)
+* [3 Runtime Library](#runtime-library)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Overview
 

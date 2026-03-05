@@ -7,10 +7,10 @@ To allow for fast accesses to segmented memory, the x86 processor keeps a copy o
 
 ## Contents
 
-* [1 The cache](Descriptor_Cache.md)
-* [2 Unreal Mode](Descriptor_Cache.md)
-* [3 Other cache settings](Descriptor_Cache.md)
-* [4 Modifying the GDT](Descriptor_Cache.md)
+* [1 The cache](#the-cache)
+* [2 Unreal Mode](#unreal-mode)
+* [3 Other cache settings](#other-cache-settings)
+* [4 Modifying the GDT](#modifying-the-gdt)
 
 ## The cache
 

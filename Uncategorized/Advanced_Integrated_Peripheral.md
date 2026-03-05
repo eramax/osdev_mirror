@@ -9,10 +9,10 @@ An example of this kind of chip is Intel 82091AA.
 
 ## Contents
 
-* [1 See Also](Advanced_Integrated_Peripheral.md)
-  + [1.1 Emulated Chipsets](Advanced_Integrated_Peripheral.md)
-  + [1.2 Related Chips](Advanced_Integrated_Peripheral.md)
-  + [1.3 External Links](Advanced_Integrated_Peripheral.md)
+* [1 See Also](#see-also)
+  + [1.1 Emulated Chipsets](#emulated-chipsets)
+  + [1.2 Related Chips](#related-chips)
+  + [1.3 External Links](#external-links)
 
 ## See Also
 

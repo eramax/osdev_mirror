@@ -7,14 +7,14 @@ The Watcom compiler suite is a powerful (reputed to produce the best optimized c
 
 ## Contents
 
-* [1 A few words of caution on using the compiler](Watcom.md)
-* [2 Creating a flat binary](Watcom.md)
-* [3 How can I tell Watcom to produce XXX files?](Watcom.md)
-* [4 What are the differences between Watcom 11.0c and Open Watcom 1.3?](Watcom.md)
-* [5 Why is my final executable not in fact executable?](Watcom.md)
-* [6 Linking Watcom produced object files and linking them with JLOC causes some problems at runtime](Watcom.md)
-* [7 See Also](Watcom.md)
-  + [7.1 External Links](Watcom.md)
+* [1 A few words of caution on using the compiler](#a-few-words-of-caution-on-using-the-compiler)
+* [2 Creating a flat binary](#creating-a-flat-binary)
+* [3 How can I tell Watcom to produce XXX files?](#how-can-i-tell-watcom-to-produce-xxx-files)
+* [4 What are the differences between Watcom 11.0c and Open Watcom 1.3?](#what-are-the-differences-between-watcom-110c-and-open-watcom-13)
+* [5 Why is my final executable not in fact executable?](#why-is-my-final-executable-not-in-fact-executable)
+* [6 Linking Watcom produced object files and linking them with JLOC causes some problems at runtime](#linking-watcom-produced-object-files-and-linking-them-with-jloc-causes-some-problems-at-runtime)
+* [7 See Also](#see-also)
+  + [7.1 External Links](#external-links)
 
 ## A few words of caution on using the compiler
 

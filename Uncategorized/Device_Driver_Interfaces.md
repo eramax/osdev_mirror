@@ -7,18 +7,18 @@ All modern operating systems have a subsystem called the device manager. The dev
 
 ## Contents
 
-* [1 Device Drivers](Device_Driver_Interfaces.md)
-* [2 Device Detection](Device_Driver_Interfaces.md)
-* [3 Inter-Process Communication (IPC)](Device_Driver_Interfaces.md)
-* [4 Asynchronous I/O](Device_Driver_Interfaces.md)
-* [5 Power Management](Device_Driver_Interfaces.md)
-* [6 Userspace Exposure](Device_Driver_Interfaces.md)
-* [7 Existing Driver Interfaces](Device_Driver_Interfaces.md)
-  + [7.1 Uniform Driver Interface](Device_Driver_Interfaces.md)
-  + [7.2 Extensible Driver Interface](Device_Driver_Interfaces.md)
-  + [7.3 Common Driver Interface](Device_Driver_Interfaces.md)
-* [8 See Also](Device_Driver_Interfaces.md)
-  + [8.1 External Links](Device_Driver_Interfaces.md)
+* [1 Device Drivers](#device-drivers)
+* [2 Device Detection](#device-detection)
+* [3 Inter-Process Communication (IPC)](#inter-process-communication-ipc)
+* [4 Asynchronous I/O](#asynchronous-io)
+* [5 Power Management](#power-management)
+* [6 Userspace Exposure](#userspace-exposure)
+* [7 Existing Driver Interfaces](#existing-driver-interfaces)
+  + [7.1 Uniform Driver Interface](#uniform-driver-interface)
+  + [7.2 Extensible Driver Interface](#extensible-driver-interface)
+  + [7.3 Common Driver Interface](#common-driver-interface)
+* [8 See Also](#see-also)
+  + [8.1 External Links](#external-links)
 
 ## Device Drivers
 

@@ -18,12 +18,12 @@ ACPI (Advanced Configuration and Power Interface) is a [Power Management](../../
 
 ## Contents
 
-* [1 Implementing ACPI](ACPI.md)
-* [2 Switching to ACPI Mode](ACPI.md)
-* [3 See Also](ACPI.md)
-  + [3.1 Articles](ACPI.md)
-  + [3.2 Forum Links](ACPI.md)
-  + [3.3 External Links](ACPI.md)
+* [1 Implementing ACPI](#implementing-acpi)
+* [2 Switching to ACPI Mode](#switching-to-acpi-mode)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Forum Links](#forum-links)
+  + [3.3 External Links](#external-links)
 
 ## Implementing ACPI
 

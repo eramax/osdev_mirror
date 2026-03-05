@@ -7,21 +7,21 @@ The **Enhanced Host Controller Interface (EHCI)** is the *single* method of inte
 
 ## Contents
 
-* [1 Interface](EHCI.md)
-* [2 Capability Registers](EHCI.md)
-* [3 Operation Registers](EHCI.md)
-  + [3.1 USB Command Register](EHCI.md)
-  + [3.2 USB Status Register](EHCI.md)
-  + [3.3 USB Interrupt Enable Register](EHCI.md)
-  + [3.4 Port Status/Control Register](EHCI.md)
-* [4 Asynchronous Queue List](EHCI.md)
-  + [4.1 Queue Head](EHCI.md)
-  + [4.2 Horizontal Link Pointer](EHCI.md)
-  + [4.3 Endpoint Characteristics](EHCI.md)
-  + [4.4 Endpoint Capabilities](EHCI.md)
-* [5 See Also](EHCI.md)
-  + [5.1 Articles](EHCI.md)
-  + [5.2 External Links](EHCI.md)
+* [1 Interface](#interface)
+* [2 Capability Registers](#capability-registers)
+* [3 Operation Registers](#operation-registers)
+  + [3.1 USB Command Register](#usb-command-register)
+  + [3.2 USB Status Register](#usb-status-register)
+  + [3.3 USB Interrupt Enable Register](#usb-interrupt-enable-register)
+  + [3.4 Port Status/Control Register](#port-statuscontrol-register)
+* [4 Asynchronous Queue List](#asynchronous-queue-list)
+  + [4.1 Queue Head](#queue-head)
+  + [4.2 Horizontal Link Pointer](#horizontal-link-pointer)
+  + [4.3 Endpoint Characteristics](#endpoint-characteristics)
+  + [4.4 Endpoint Capabilities](#endpoint-capabilities)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## Interface
 

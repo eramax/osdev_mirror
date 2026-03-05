@@ -7,15 +7,15 @@ Eleanore Semaphore works in a darky corner of a small room with listings all aro
 
 ## Contents
 
-* [1 The foundation of a kernel](Eleanore_Semaphore.md)
-  + [1.1 Threads, and maybe processes](Eleanore_Semaphore.md)
-  + [1.2 Synchronization](Eleanore_Semaphore.md)
-  + [1.3 Userspace](Eleanore_Semaphore.md)
-    - [1.3.1 Virtual memory management](Eleanore_Semaphore.md)
-    - [1.3.2 How can my processes talk to each other?](Eleanore_Semaphore.md)
-* [2 Eleanore's Bookshelf](Eleanore_Semaphore.md)
-* [3 Eleanore Semaphore's opponents position](Eleanore_Semaphore.md)
-* [4 People and OSes related to Eleanore Semaphore](Eleanore_Semaphore.md)
+* [1 The foundation of a kernel](#the-foundation-of-a-kernel)
+  + [1.1 Threads, and maybe processes](#threads-and-maybe-processes)
+  + [1.2 Synchronization](#synchronization)
+  + [1.3 Userspace](#userspace)
+    - [1.3.1 Virtual memory management](#virtual-memory-management)
+    - [1.3.2 How can my processes talk to each other?](#how-can-my-processes-talk-to-each-other)
+* [2 Eleanore's Bookshelf](#eleanores-bookshelf)
+* [3 Eleanore Semaphore's opponents position](#eleanore-semaphores-opponents-position)
+* [4 People and OSes related to Eleanore Semaphore](#people-and-oses-related-to-eleanore-semaphore)
 
 ## The foundation of a kernel
 

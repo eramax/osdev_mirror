@@ -10,10 +10,10 @@ NASM and FASM use Intel syntax, and Intel syntax is what the [Bochs](../Developm
 
 ## Contents
 
-* [1 Important Details](Opcode_syntax.md)
-* [2 Converting small snippets of code from Intel syntax to AT&T](Opcode_syntax.md)
-* [3 See Also](Opcode_syntax.md)
-  + [3.1 External Links](Opcode_syntax.md)
+* [1 Important Details](#important-details)
+* [2 Converting small snippets of code from Intel syntax to AT&T](#converting-small-snippets-of-code-from-intel-syntax-to-att)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Important Details
 

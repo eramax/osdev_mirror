@@ -9,11 +9,11 @@ To work around this, VMs such as QEMU/KVM provide several ways keep track of tim
 
 ## Contents
 
-* [1 KVM\_HC\_CLOCK\_PAIRING](Timekeeping_in_virtual_machines.md)
-* [2 pvclock](Timekeeping_in_virtual_machines.md)
-* [3 Hyper-V TSC page](Timekeeping_in_virtual_machines.md)
-* [4 See also](Timekeeping_in_virtual_machines.md)
-  + [4.1 References](Timekeeping_in_virtual_machines.md)
+* [1 KVM\_HC\_CLOCK\_PAIRING](#kvm_hc_clock_pairing)
+* [2 pvclock](#pvclock)
+* [3 Hyper-V TSC page](#hyper-v-tsc-page)
+* [4 See also](#see-also)
+  + [4.1 References](#references)
 
 ## KVM\_HC\_CLOCK\_PAIRING
 

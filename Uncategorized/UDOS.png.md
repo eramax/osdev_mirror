@@ -4,9 +4,9 @@ date: "20 April 2022, at 23:20."
 ---
 
 * [File](UDOS.png.md)
-* [File history](UDOS.png.md)
-* [File usage](UDOS.png.md)
-* [Metadata](UDOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:UDOS.png](../assets/images/UDOS.png)](../images/8/85/UDOS.png)
 

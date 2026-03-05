@@ -7,20 +7,20 @@ date: "8 April 2025, at 02:02."
 
 ## Contents
 
-* [1 Information](Real_Mode.md)
-  + [1.1 Cons](Real_Mode.md)
-  + [1.2 Pros](Real_Mode.md)
-  + [1.3 Common Misconception](Real_Mode.md)
-* [2 Memory Addressing](Real_Mode.md)
-  + [2.1 The Stack](Real_Mode.md)
-  + [2.2 High Memory Area](Real_Mode.md)
-  + [2.3 Addressing Modes](Real_Mode.md)
+* [1 Information](#information)
+  + [1.1 Cons](#cons)
+  + [1.2 Pros](#pros)
+  + [1.3 Common Misconception](#common-misconception)
+* [2 Memory Addressing](#memory-addressing)
+  + [2.1 The Stack](#the-stack)
+  + [2.2 High Memory Area](#high-memory-area)
+  + [2.3 Addressing Modes](#addressing-modes)
 * [3 Switching from Protected Mode to Real Mode](Real_Mode.md)
-* [4 x86 Assembly Example](Real_Mode.md)
-* [5 See Also](Real_Mode.md)
-  + [5.1 Articles](Real_Mode.md)
-  + [5.2 External Links](Real_Mode.md)
-  + [5.3 References](Real_Mode.md)
+* [4 x86 Assembly Example](#x86-assembly-example)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
+  + [5.3 References](#references)
 
 ## Information
 
@@ -57,7 +57,7 @@ you simply try to use a 32-bit register.
 
 ## Memory Addressing
 
-In Real Mode, there is a little over 1 MB of "addressable" memory (including the [High Memory Area](Real_Mode.md)). See [Detecting Memory (x86)](../../OS_Development_&_Theory/Memory_Management/Detecting_Memory_(x86).md "Detecting Memory (x86)") and [Memory Map (x86)](../../OS_Development_&_Theory/Memory_Management/Memory_Map_(x86).md "Memory Map (x86)") to determine how much is actually **usable**. The usable amount will be much less than 1 MB. Memory access is done using [Segmentation](Segmentation.md "Segmentation") via a segment:offset system.
+In Real Mode, there is a little over 1 MB of "addressable" memory (including the [High Memory Area](#high-memory-area)). See [Detecting Memory (x86)](../../OS_Development_&_Theory/Memory_Management/Detecting_Memory_(x86).md "Detecting Memory (x86)") and [Memory Map (x86)](../../OS_Development_&_Theory/Memory_Management/Memory_Map_(x86).md "Memory Map (x86)") to determine how much is actually **usable**. The usable amount will be much less than 1 MB. Memory access is done using [Segmentation](Segmentation.md "Segmentation") via a segment:offset system.
 
 There are six 16-bit segment registers: CS, DS, ES, FS, GS, and SS. When using segment registers, addresses are given with the following notation (where 'Segment' is a value in a segment register and 'Offset' is a value in an address register):
 

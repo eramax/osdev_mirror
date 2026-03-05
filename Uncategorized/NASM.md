@@ -10,10 +10,10 @@ NASM is available for many operating systems, including (but not limited to) Win
 ## Contents
 
 * [1 Comparison to GAS](NASM.md)
-* [2 Tips](NASM.md)
-* [3 See also](NASM.md)
-  + [3.1 Articles](NASM.md)
-  + [3.2 External Links](NASM.md)
+* [2 Tips](#tips)
+* [3 See also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 External Links](#external-links)
 
 ## Comparison to [GAS](GAS.md "GAS")
 

@@ -22,11 +22,11 @@ However, they can also be used so that a single executable can provide 2 ports o
 
 ## Contents
 
-* [1 MZ File Structure](MZ.md)
-  + [1.1 Relocations](MZ.md)
-* [2 Initial Program State](MZ.md)
-* [3 PE Extension](MZ.md)
-* [4 See Also](MZ.md)
+* [1 MZ File Structure](#mz-file-structure)
+  + [1.1 Relocations](#relocations)
+* [2 Initial Program State](#initial-program-state)
+* [3 PE Extension](#pe-extension)
+* [4 See Also](#see-also)
 
 ## MZ File Structure
 

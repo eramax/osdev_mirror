@@ -11,14 +11,14 @@ MIPS (Microprocessor without Interlocked Pipelined Stages) is a RISC CPU archite
 
 ## Contents
 
-* [1 General Registers](MIPS_Overview.md)
-* [2 Arithmetic Registers](MIPS_Overview.md)
-* [3 Coprocessor 0 Registers](MIPS_Overview.md)
-* [4 Instruction fields](MIPS_Overview.md)
-* [5 Addressing modes](MIPS_Overview.md)
-* [6 See Also](MIPS_Overview.md)
-  + [6.1 Articles](MIPS_Overview.md)
-  + [6.2 References](MIPS_Overview.md)
+* [1 General Registers](#general-registers)
+* [2 Arithmetic Registers](#arithmetic-registers)
+* [3 Coprocessor 0 Registers](#coprocessor-0-registers)
+* [4 Instruction fields](#instruction-fields)
+* [5 Addressing modes](#addressing-modes)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 References](#references)
 
 ## General Registers
 

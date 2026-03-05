@@ -4,9 +4,9 @@ date: "14 March 2020, at 11:08."
 ---
 
 * [File](Bsod_osz.png.md)
-* [File history](Bsod_osz.png.md)
-* [File usage](Bsod_osz.png.md)
-* [Metadata](Bsod_osz.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Bsod osz.png](../assets/images/Bsod_osz.png)](../images/1/13/Bsod_osz.png)
 

@@ -26,18 +26,18 @@ Since indexed directories are easier to implement than journaling, this is what 
 
 ## Contents
 
-* [1 Indexed Directories](Ext3.md)
-  + [1.1 Indexed Directory Blocks](Ext3.md)
-    - [1.1.1 Indexed Directory Root Structure](Ext3.md)
-    - [1.1.2 Indexed Directory Hash Versions](Ext3.md)
-  + [1.2 Indexed Directory Entries](Ext3.md)
-    - [1.2.1 Indexed Directory Entry Structure](Ext3.md)
-    - [1.2.2 Indexed Directory Entry Count & Limit Structure](Ext3.md)
-* [2 Lookup Algorithm](Ext3.md)
-* [3 TODO](Ext3.md)
-* [4 See Also](Ext3.md)
-  + [4.1 Resources](Ext3.md)
-  + [4.2 External Links](Ext3.md)
+* [1 Indexed Directories](#indexed-directories)
+  + [1.1 Indexed Directory Blocks](#indexed-directory-blocks)
+    - [1.1.1 Indexed Directory Root Structure](#indexed-directory-root-structure)
+    - [1.1.2 Indexed Directory Hash Versions](#indexed-directory-hash-versions)
+  + [1.2 Indexed Directory Entries](#indexed-directory-entries)
+    - [1.2.1 Indexed Directory Entry Structure](#indexed-directory-entry-structure)
+    - [1.2.2 Indexed Directory Entry Count & Limit Structure](#indexed-directory-entry-count-limit-structure)
+* [2 Lookup Algorithm](#lookup-algorithm)
+* [3 TODO](#todo)
+* [4 See Also](#see-also)
+  + [4.1 Resources](#resources)
+  + [4.2 External Links](#external-links)
 
 ## Indexed Directories
 

@@ -9,17 +9,17 @@ This article is about [ELF](../Formats/ELF.md "ELF") on x86\_64 architecture, bu
 
 ## Contents
 
-* [1 Home work](Dynamic_Linker.md)
-  + [1.1 Memory Layout](Dynamic_Linker.md)
-  + [1.2 Segment Local Calls](Dynamic_Linker.md)
-  + [1.3 Inter-segment Calls](Dynamic_Linker.md)
-* [2 Implementing a dynamic linker](Dynamic_Linker.md)
-  + [2.1 Locating the GOT](Dynamic_Linker.md)
-  + [2.2 What's in the GOT?](Dynamic_Linker.md)
-  + [2.3 Where are my libraries?](Dynamic_Linker.md)
-  + [2.4 Symbol look up](Dynamic_Linker.md)
-* [3 Gimme code!](Dynamic_Linker.md)
-* [4 Summary](Dynamic_Linker.md)
+* [1 Home work](#home-work)
+  + [1.1 Memory Layout](#memory-layout)
+  + [1.2 Segment Local Calls](#segment-local-calls)
+  + [1.3 Inter-segment Calls](#inter-segment-calls)
+* [2 Implementing a dynamic linker](#implementing-a-dynamic-linker)
+  + [2.1 Locating the GOT](#locating-the-got)
+  + [2.2 What's in the GOT?](#whats-in-the-got)
+  + [2.3 Where are my libraries?](#where-are-my-libraries)
+  + [2.4 Symbol look up](#symbol-look-up)
+* [3 Gimme code!](#gimme-code)
+* [4 Summary](#summary)
 
 ## Home work
 

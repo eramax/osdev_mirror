@@ -4,8 +4,8 @@ date: "30 June 2010, at 17:15."
 ---
 
 * [File](Gba_screen_specs.png.md)
-* [File history](Gba_screen_specs.png.md)
-* [File usage](Gba_screen_specs.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Gba screen specs.png](../assets/images/Gba_screen_specs.png)](../images/c/c3/Gba_screen_specs.png)
 

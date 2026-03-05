@@ -4,9 +4,9 @@ date: "3 August 2016, at 09:24."
 ---
 
 * [File](Beelz_3.png.md)
-* [File history](Beelz_3.png.md)
-* [File usage](Beelz_3.png.md)
-* [Metadata](Beelz_3.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Beelz 3.png](../assets/images/Beelz_3.png)](../images/b/b2/Beelz_3.png)
 

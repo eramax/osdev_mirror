@@ -27,11 +27,11 @@ Advantages of a higher half kernel are:
 
 ## Contents
 
-* [1 Bootloader support](Higher_Half_Kernel.md)
-* [2 Initialization](Higher_Half_Kernel.md)
-* [3 See Also](Higher_Half_Kernel.md)
-  + [3.1 Articles](Higher_Half_Kernel.md)
-  + [3.2 Threads](Higher_Half_Kernel.md)
+* [1 Bootloader support](#bootloader-support)
+* [2 Initialization](#initialization)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Threads](#threads)
 
 ## Bootloader support
 

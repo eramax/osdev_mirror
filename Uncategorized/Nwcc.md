@@ -5,11 +5,11 @@ date: "9 July 2023, at 20:43."
 
 ## Contents
 
-* [1 Nils Weller's C Compiler](Nwcc.md)
-* [2 Using With Osdev](Nwcc.md)
-* [3 That's it?](Nwcc.md)
-* [4 See Also](Nwcc.md)
-  + [4.1 External Links](Nwcc.md)
+* [1 Nils Weller's C Compiler](#nils-wellers-c-compiler)
+* [2 Using With Osdev](#using-with-osdev)
+* [3 That's it?](#thats-it)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Nils Weller's C Compiler
 

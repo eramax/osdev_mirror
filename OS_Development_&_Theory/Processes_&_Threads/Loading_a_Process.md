@@ -7,14 +7,14 @@ To load and start a process can be done in a number of ways.
 
 ## Contents
 
-* [1 Loader Function](Loading_a_Process.md)
-* [2 Process Manager](Loading_a_Process.md)
-* [3 Lazy Loading](Loading_a_Process.md)
-* [4 Admission Scheduler](Loading_a_Process.md)
-* [5 References](Loading_a_Process.md)
-  + [5.1 Articles](Loading_a_Process.md)
-  + [5.2 Threads](Loading_a_Process.md)
-  + [5.3 External Links](Loading_a_Process.md)
+* [1 Loader Function](#loader-function)
+* [2 Process Manager](#process-manager)
+* [3 Lazy Loading](#lazy-loading)
+* [4 Admission Scheduler](#admission-scheduler)
+* [5 References](#references)
+  + [5.1 Articles](#articles)
+  + [5.2 Threads](#threads)
+  + [5.3 External Links](#external-links)
 
 ## Loader Function
 

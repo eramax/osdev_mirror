@@ -11,17 +11,17 @@ GCC is strongly supported on POSIX compliant platforms but has also been ported 
 
 ## Contents
 
-* [1 OS Development with GCC](GCC.md)
-  + [1.1 Building GCC](GCC.md)
-  + [1.2 Creating a GCC Cross-Compiler](GCC.md)
-  + [1.3 OS-Specific Toolchain](GCC.md)
-  + [1.4 Hosted GCC Cross-Compiler](GCC.md)
-  + [1.5 Porting GCC](GCC.md)
-* [2 GCC on other systems](GCC.md)
-* [3 See Also](GCC.md)
-  + [3.1 Articles](GCC.md)
-  + [3.2 Threads](GCC.md)
-  + [3.3 External Links](GCC.md)
+* [1 OS Development with GCC](#os-development-with-gcc)
+  + [1.1 Building GCC](#building-gcc)
+  + [1.2 Creating a GCC Cross-Compiler](#creating-a-gcc-cross-compiler)
+  + [1.3 OS-Specific Toolchain](#os-specific-toolchain)
+  + [1.4 Hosted GCC Cross-Compiler](#hosted-gcc-cross-compiler)
+  + [1.5 Porting GCC](#porting-gcc)
+* [2 GCC on other systems](#gcc-on-other-systems)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Threads](#threads)
+  + [3.3 External Links](#external-links)
 
 ## OS Development with GCC
 

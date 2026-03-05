@@ -4,9 +4,9 @@ date: "13 December 2017, at 14:01."
 ---
 
 * [File](Icon_clock.png.md)
-* [File history](Icon_clock.png.md)
-* [File usage](Icon_clock.png.md)
-* [Metadata](Icon_clock.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Icon clock.png](../assets/images/Icon_clock.png)](../images/e/e6/Icon_clock.png)
 

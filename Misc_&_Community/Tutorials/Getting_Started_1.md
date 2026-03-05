@@ -5,10 +5,10 @@ date: "4 June 2012, at 10:56."
 
 ## Contents
 
-* [1 Idle comment](Getting_Started_1.md)
+* [1 Idle comment](#idle-comment)
 * [2 Merging in Prerequisites](Getting_Started_1.md)
-* [3 GNU slant](Getting_Started_1.md)
-* [4 Common starting points](Getting_Started_1.md)
+* [3 GNU slant](#gnu-slant)
+* [4 Common starting points](#common-starting-points)
 
 ## Idle comment
 

@@ -4,8 +4,8 @@ date: "29 October 2020, at 11:53."
 ---
 
 * [File](SkiftOS.png.md)
-* [File history](SkiftOS.png.md)
-* [File usage](SkiftOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:SkiftOS.png](../assets/images/800px-SkiftOS.png)](../images/c/c5/SkiftOS.png)
 

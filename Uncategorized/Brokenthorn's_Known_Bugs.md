@@ -7,10 +7,10 @@ Brokenthorn's tutorials are some of the better OSDev tutorials out there. They t
 
 ## Contents
 
-* [1 Wrong description of CR0.PE](Brokenthorn's_Known_Bugs.md)
-* [2 iret using inline ASM](Brokenthorn's_Known_Bugs.md)
-* [3 Missing semicolon](Brokenthorn's_Known_Bugs.md)
-* [4 Issues with paging code](Brokenthorn's_Known_Bugs.md)
+* [1 Wrong description of CR0.PE](#wrong-description-of-cr0pe)
+* [2 iret using inline ASM](#iret-using-inline-asm)
+* [3 Missing semicolon](#missing-semicolon)
+* [4 Issues with paging code](#issues-with-paging-code)
 
 ## Wrong description of CR0.PE
 

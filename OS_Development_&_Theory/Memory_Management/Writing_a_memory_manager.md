@@ -13,13 +13,13 @@ date: "3 June 2017, at 09:33."
 
 ## Contents
 
-* [1 First fit MM](Writing_a_memory_manager.md)
-  + [1.1 malloc()](Writing_a_memory_manager.md)
-  + [1.2 free()](Writing_a_memory_manager.md)
-  + [1.3 Testing](Writing_a_memory_manager.md)
-* [2 Best fit MM](Writing_a_memory_manager.md)
-  + [2.1 Keeping track of free blocks](Writing_a_memory_manager.md)
-  + [2.2 Merging and splitting blocks](Writing_a_memory_manager.md)
+* [1 First fit MM](#first-fit-mm)
+  + [1.1 malloc()](#malloc)
+  + [1.2 free()](#free)
+  + [1.3 Testing](#testing)
+* [2 Best fit MM](#best-fit-mm)
+  + [2.1 Keeping track of free blocks](#keeping-track-of-free-blocks)
+  + [2.2 Merging and splitting blocks](#merging-and-splitting-blocks)
 
 ## First fit MM
 

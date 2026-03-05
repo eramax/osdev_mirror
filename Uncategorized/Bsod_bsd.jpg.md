@@ -4,8 +4,8 @@ date: "14 March 2020, at 10:55."
 ---
 
 * [File](Bsod_bsd.jpg.md)
-* [File history](Bsod_bsd.jpg.md)
-* [File usage](Bsod_bsd.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Bsod bsd.jpg](../assets/images/Bsod_bsd.jpg)](../images/6/65/Bsod_bsd.jpg)
 

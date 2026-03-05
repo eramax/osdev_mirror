@@ -15,10 +15,10 @@ This is a guide to setting up paging with [PAE](../../Uncategorized/PAE.md "PAE"
 
 ## Contents
 
-* [1 Differences between PAE-Paging and Legacy-Paging](Setting_Up_Paging_With_PAE.md)
-* [2 Setting Up The Data Structures](Setting_Up_Paging_With_PAE.md)
-* [3 Making it run](Setting_Up_Paging_With_PAE.md)
-* [4 FAQ](Setting_Up_Paging_With_PAE.md)
+* [1 Differences between PAE-Paging and Legacy-Paging](#differences-between-pae-paging-and-legacy-paging)
+* [2 Setting Up The Data Structures](#setting-up-the-data-structures)
+* [3 Making it run](#making-it-run)
+* [4 FAQ](#faq)
 
 ### Differences between PAE-Paging and Legacy-Paging
 

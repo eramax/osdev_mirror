@@ -15,11 +15,11 @@ Gujin is a GPLed [bootloader](../Booting_&_Firmware/Bootloaders/Bootloader.md "B
 
 ## Contents
 
-* [1 What can Gujin do?](Gujin.md)
-* [2 See Also](Gujin.md)
-  + [2.1 Articles](Gujin.md)
-  + [2.2 Threads](Gujin.md)
-  + [2.3 External Links](Gujin.md)
+* [1 What can Gujin do?](#what-can-gujin-do)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 Threads](#threads)
+  + [2.3 External Links](#external-links)
 
 ## What can Gujin do?
 

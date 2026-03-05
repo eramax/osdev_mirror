@@ -7,14 +7,14 @@ date: "2 June 2016, at 20:59."
 
 ## Contents
 
-* [1 How does it work?](Garbage_Collection.md)
-  + [1.1 Reference counting](Garbage_Collection.md)
-  + [1.2 Mark & Sweep](Garbage_Collection.md)
-  + [1.3 Copy collectors](Garbage_Collection.md)
-* [2 Can I use garbage collection in my OS?](Garbage_Collection.md)
-* [3 References](Garbage_Collection.md)
-  + [3.1 Forum](Garbage_Collection.md)
-  + [3.2 Websites](Garbage_Collection.md)
+* [1 How does it work?](#how-does-it-work)
+  + [1.1 Reference counting](#reference-counting)
+  + [1.2 Mark & Sweep](#mark-sweep)
+  + [1.3 Copy collectors](#copy-collectors)
+* [2 Can I use garbage collection in my OS?](#can-i-use-garbage-collection-in-my-os)
+* [3 References](#references)
+  + [3.1 Forum](#forum)
+  + [3.2 Websites](#websites)
 
 ## How does it work?
 

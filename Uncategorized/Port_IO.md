@@ -9,11 +9,11 @@ Modern x86 hardware tends more and more toward the unified space, but still cont
 
 ## Contents
 
-* [1 How to access ports](Port_IO.md)
-* [2 Which ports belong to this device](Port_IO.md)
-* [3 What device belongs to this port](Port_IO.md)
-* [4 See Also](Port_IO.md)
-  + [4.1 Articles](Port_IO.md)
+* [1 How to access ports](#how-to-access-ports)
+* [2 Which ports belong to this device](#which-ports-belong-to-this-device)
+* [3 What device belongs to this port](#what-device-belongs-to-this-port)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
 
 ## How to access ports
 

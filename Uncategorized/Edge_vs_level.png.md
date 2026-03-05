@@ -4,8 +4,8 @@ date: "16 June 2023, at 01:20."
 ---
 
 * [File](Edge_vs_level.png.md)
-* [File history](Edge_vs_level.png.md)
-* [File usage](Edge_vs_level.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Edge vs level.png](../assets/images/799px-Edge_vs_level.png)](../images/9/95/Edge_vs_level.png)
 

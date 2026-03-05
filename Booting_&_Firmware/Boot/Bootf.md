@@ -7,10 +7,10 @@ date: "28 July 2009, at 04:21."
 
 ## Contents
 
-* [1 Features](Bootf.md)
-* [2 Limitations](Bootf.md)
-* [3 See Also](Bootf.md)
-  + [3.1 External Links](Bootf.md)
+* [1 Features](#features)
+* [2 Limitations](#limitations)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Features
 

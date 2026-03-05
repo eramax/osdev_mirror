@@ -30,12 +30,12 @@ In this Tutorial we will write a kernel in the [D](../../Uncategorized/D.md "D")
 
 ## Contents
 
-* [1 Preface](D_Bare_Bones.md)
-* [2 Overview](D_Bare_Bones.md)
-* [3 start.asm](D_Bare_Bones.md)
-* [4 kernel.main.d](D_Bare_Bones.md)
-* [5 linker.ld](D_Bare_Bones.md)
-* [6 Further reading](D_Bare_Bones.md)
+* [1 Preface](#preface)
+* [2 Overview](#overview)
+* [3 start.asm](#startasm)
+* [4 kernel.main.d](#kernelmaind)
+* [5 linker.ld](#linkerld)
+* [6 Further reading](#further-reading)
 
 ## Preface
 

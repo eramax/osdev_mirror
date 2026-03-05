@@ -11,10 +11,10 @@ You'll find these instructions on any mid-tier Intel CPU since about 2010 and an
 
 ## Contents
 
-* [1 Overview](Intel_Advanced_Encryption_Standard_New_Instructions.md)
-* [2 See Also](Intel_Advanced_Encryption_Standard_New_Instructions.md)
-  + [2.1 Articles](Intel_Advanced_Encryption_Standard_New_Instructions.md)
-  + [2.2 External Links](Intel_Advanced_Encryption_Standard_New_Instructions.md)
+* [1 Overview](#overview)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Overview
 

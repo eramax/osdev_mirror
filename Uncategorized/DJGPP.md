@@ -9,10 +9,10 @@ While DJGPP has been widely used for OS development in the past, it's close conn
 
 ## Contents
 
-* [1 ELF files](DJGPP.md)
-* [2 See Also](DJGPP.md)
-  + [2.1 Articles](DJGPP.md)
-  + [2.2 External Links](DJGPP.md)
+* [1 ELF files](#elf-files)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## ELF files
 

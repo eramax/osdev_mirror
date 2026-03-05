@@ -7,13 +7,13 @@ The EFI System Partition (ESP) is a dedicated partition on [GPT](GPT.md "GPT"). 
 
 ## Contents
 
-* [1 Identify](EFI_System_Partition.md)
-* [2 Format](EFI_System_Partition.md)
-* [3 Access](EFI_System_Partition.md)
-* [4 Important Files on ESP](EFI_System_Partition.md)
-* [5 See Also](EFI_System_Partition.md)
-  + [5.1 Articles](EFI_System_Partition.md)
-  + [5.2 External Links](EFI_System_Partition.md)
+* [1 Identify](#identify)
+* [2 Format](#format)
+* [3 Access](#access)
+* [4 Important Files on ESP](#important-files-on-esp)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## Identify
 

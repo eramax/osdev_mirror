@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:47."
 ---
 
 * [File](Microarchitecture.png.md)
-* [File history](Microarchitecture.png.md)
-* [File usage](Microarchitecture.png.md)
-* [Metadata](Microarchitecture.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Microarchitecture.png](../assets/images/Microarchitecture.png)](../images/0/06/Microarchitecture.png)
 

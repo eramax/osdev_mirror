@@ -5,13 +5,13 @@ date: "16 December 2011, at 08:46."
 
 ## Contents
 
-* [1 Things that still need to be done:](VGA_Hardware_1.md)
-* [2 What you can do:](VGA_Hardware_1.md)
-* [3 Detection](VGA_Hardware_1.md)
-* [4 Memory layout stuff](VGA_Hardware_1.md)
-* [5 "Memory Layout in 4-bit modes"](VGA_Hardware_1.md)
-* [6 Detection](VGA_Hardware_1.md)
-* [7 Old Chain-4 discussion](VGA_Hardware_1.md)
+* [1 Things that still need to be done:](#things-that-still-need-to-be-done)
+* [2 What you can do:](#what-you-can-do)
+* [3 Detection](#detection)
+* [4 Memory layout stuff](#memory-layout-stuff)
+* [5 "Memory Layout in 4-bit modes"](#memory-layout-in-4-bit-modes)
+* [6 Detection](#detection)
+* [7 Old Chain-4 discussion](#old-chain-4-discussion)
 
 ## Things that still need to be done:
 

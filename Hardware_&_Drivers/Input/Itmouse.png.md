@@ -4,9 +4,9 @@ date: "4 April 2019, at 15:31."
 ---
 
 * [File](Itmouse.png.md)
-* [File history](Itmouse.png.md)
-* [File usage](Itmouse.png.md)
-* [Metadata](Itmouse.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Itmouse.png](../../assets/images/Itmouse.png)](../images/9/95/Itmouse.png)
 

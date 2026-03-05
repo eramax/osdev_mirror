@@ -13,14 +13,14 @@ Nevertheless, ISO filesystems may also be booted from hard disk or USB stick.
 
 ## Contents
 
-* [1 Mkisofs, its Clone, and its Emulator](Mkisofs.md)
-* [2 Options and input files](Mkisofs.md)
-* [3 Hands-on examples](Mkisofs.md)
-  + [3.1 Under Windows](Mkisofs.md)
-* [4 See Also](Mkisofs.md)
-  + [4.1 Articles](Mkisofs.md)
-  + [4.2 Forum](Mkisofs.md)
-  + [4.3 External Links](Mkisofs.md)
+* [1 Mkisofs, its Clone, and its Emulator](#mkisofs-its-clone-and-its-emulator)
+* [2 Options and input files](#options-and-input-files)
+* [3 Hands-on examples](#hands-on-examples)
+  + [3.1 Under Windows](#under-windows)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Forum](#forum)
+  + [4.3 External Links](#external-links)
 
 ## Mkisofs, its Clone, and its Emulator
 

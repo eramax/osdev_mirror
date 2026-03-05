@@ -4,8 +4,8 @@ date: "9 April 2016, at 04:51."
 ---
 
 * [File](Win32_lpthandler_exe_0000.jpg.md)
-* [File history](Win32_lpthandler_exe_0000.jpg.md)
-* [File usage](Win32_lpthandler_exe_0000.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Win32 lpthandler exe 0000.jpg](../assets/images/800px-Win32_lpthandler_exe_0000.jpg)](../images/3/32/Win32_lpthandler_exe_0000.jpg)
 

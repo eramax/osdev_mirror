@@ -4,9 +4,9 @@ date: "8 July 2023, at 17:42."
 ---
 
 * [File](ReactOS.png.md)
-* [File history](ReactOS.png.md)
-* [File usage](ReactOS.png.md)
-* [Metadata](ReactOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:ReactOS.png](../assets/images/750px-ReactOS.png)](../images/e/eb/ReactOS.png)
 

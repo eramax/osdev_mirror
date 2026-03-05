@@ -5,13 +5,13 @@ date: "30 September 2021, at 20:20."
 
 ## Contents
 
-* [1 Network Cards](Ethernet_devices.md)
-  + [1.1 3C90x](Ethernet_devices.md)
-  + [1.2 DP83900/DP83901SNIC/DP83902SNIC/DP83905AT-LANTIC.](Ethernet_devices.md)
-  + [1.3 NE2000](Ethernet_devices.md)
-  + [1.4 RTL8139](Ethernet_devices.md)
-  + [1.5 RTL8169](Ethernet_devices.md)
-  + [1.6 Broadcom BCM57xx card family](Ethernet_devices.md)
+* [1 Network Cards](#network-cards)
+  + [1.1 3C90x](#3c90x)
+  + [1.2 DP83900/DP83901SNIC/DP83902SNIC/DP83905AT-LANTIC.](#dp83900dp83901snicdp83902snicdp83905at-lantic)
+  + [1.3 NE2000](#ne2000)
+  + [1.4 RTL8139](#rtl8139)
+  + [1.5 RTL8169](#rtl8169)
+  + [1.6 Broadcom BCM57xx card family](#broadcom-bcm57xx-card-family)
 
 ## Network Cards
 

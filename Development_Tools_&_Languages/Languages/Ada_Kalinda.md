@@ -5,10 +5,10 @@ date: "12 January 2026, at 17:07."
 
 ## Contents
 
-* [1 **The Ada Kalinda OS**](Ada_Kalinda.md)
-  + [1.1 Brief history and initial objectives](Ada_Kalinda.md)
-  + [1.2 Present state of the affair : Kalinda 2018](Ada_Kalinda.md)
-  + [1.3 Git'ed source code](Ada_Kalinda.md)
+* [1 **The Ada Kalinda OS**](#the-ada-kalinda-os)
+  + [1.1 Brief history and initial objectives](#brief-history-and-initial-objectives)
+  + [1.2 Present state of the affair : Kalinda 2018](#present-state-of-the-affair-kalinda-2018)
+  + [1.3 Git'ed source code](#gited-source-code)
 
 ## **The Ada Kalinda OS**
 

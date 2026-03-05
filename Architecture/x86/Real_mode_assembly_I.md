@@ -23,11 +23,11 @@ date: "9 July 2023, at 04:44."
 
 ## Contents
 
-* [1 Overview](Real_mode_assembly_I.md)
-* [2 So what's it going to look like?](Real_mode_assembly_I.md)
-  + [2.1 But I want a GUI and sound effects and all the Windows games to work on my OS...](Real_mode_assembly_I.md)
-* [3 So where's the code?](Real_mode_assembly_I.md)
-* [4 What next?](Real_mode_assembly_I.md)
+* [1 Overview](#overview)
+* [2 So what's it going to look like?](#so-whats-it-going-to-look-like)
+  + [2.1 But I want a GUI and sound effects and all the Windows games to work on my OS...](#but-i-want-a-gui-and-sound-effects-and-all-the-windows-games-to-work-on-my-os)
+* [3 So where's the code?](#so-wheres-the-code)
+* [4 What next?](#what-next)
 
 ## Overview
 

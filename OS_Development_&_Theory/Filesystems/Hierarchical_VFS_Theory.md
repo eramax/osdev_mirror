@@ -5,12 +5,12 @@ date: "9 July 2023, at 17:40."
 
 ## Contents
 
-* [1 Purpose of this article](Hierarchical_VFS_Theory.md)
-* [2 What is a hierarchical VFS?](Hierarchical_VFS_Theory.md)
-* [3 Conventional tree caching format](Hierarchical_VFS_Theory.md)
-* [4 Tag node cache](Hierarchical_VFS_Theory.md)
-* [5 Support for file-system links](Hierarchical_VFS_Theory.md)
-* [6 Thoughts on linking the Inode-based VFS to concrete hierarchical filesystems which do not use an inode structure](Hierarchical_VFS_Theory.md)
+* [1 Purpose of this article](#purpose-of-this-article)
+* [2 What is a hierarchical VFS?](#what-is-a-hierarchical-vfs)
+* [3 Conventional tree caching format](#conventional-tree-caching-format)
+* [4 Tag node cache](#tag-node-cache)
+* [5 Support for file-system links](#support-for-file-system-links)
+* [6 Thoughts on linking the Inode-based VFS to concrete hierarchical filesystems which do not use an inode structure](#thoughts-on-linking-the-inode-based-vfs-to-concrete-hierarchical-filesystems-which-do-not-use-an-inode-structure)
 
 ### Purpose of this article
 

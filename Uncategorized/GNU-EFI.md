@@ -9,19 +9,19 @@ This tutorial will guide you through to create a simple Hello World UEFI applica
 
 ## Contents
 
-* [1 Basic Concept](GNU-EFI.md)
-* [2 Requirements](GNU-EFI.md)
-  + [2.1 Libraries](GNU-EFI.md)
-  + [2.2 Headers](GNU-EFI.md)
-  + [2.3 Linker Script](GNU-EFI.md)
-* [3 Creating an EFI executable](GNU-EFI.md)
-  + [3.1 Compilation](GNU-EFI.md)
-  + [3.2 Linking](GNU-EFI.md)
-  + [3.3 Converting Shared Object to EFI executable](GNU-EFI.md)
-* [4 Calling Any Arbitrary UEFI Function](GNU-EFI.md)
-* [5 See also](GNU-EFI.md)
-  + [5.1 Articles](GNU-EFI.md)
-* [6 External Links](GNU-EFI.md)
+* [1 Basic Concept](#basic-concept)
+* [2 Requirements](#requirements)
+  + [2.1 Libraries](#libraries)
+  + [2.2 Headers](#headers)
+  + [2.3 Linker Script](#linker-script)
+* [3 Creating an EFI executable](#creating-an-efi-executable)
+  + [3.1 Compilation](#compilation)
+  + [3.2 Linking](#linking)
+  + [3.3 Converting Shared Object to EFI executable](#converting-shared-object-to-efi-executable)
+* [4 Calling Any Arbitrary UEFI Function](#calling-any-arbitrary-uefi-function)
+* [5 See also](#see-also)
+  + [5.1 Articles](#articles)
+* [6 External Links](#external-links)
 
 ## Basic Concept
 

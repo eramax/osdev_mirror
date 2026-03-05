@@ -5,13 +5,13 @@ date: "7 November 2023, at 12:38."
 
 ## Contents
 
-* [1 Getting edit permissions](Editing.md)
-* [2 Trying out features](Editing.md)
-* [3 Starting a new page](Editing.md)
-* [4 Editing features](Editing.md)
-  + [4.1 Interwiki links](Editing.md)
-  + [4.2 Signing discussions](Editing.md)
-* [5 More information](Editing.md)
+* [1 Getting edit permissions](#getting-edit-permissions)
+* [2 Trying out features](#trying-out-features)
+* [3 Starting a new page](#starting-a-new-page)
+* [4 Editing features](#editing-features)
+  + [4.1 Interwiki links](#interwiki-links)
+  + [4.2 Signing discussions](#signing-discussions)
+* [5 More information](#more-information)
 
 ## Getting edit permissions
 

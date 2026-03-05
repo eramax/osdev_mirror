@@ -20,17 +20,17 @@ LEAN is a (recursive) backronym that stands for "Lean yet Effective Allocation a
 
 ## Contents
 
-* [1 Information](LEAN.md)
-* [2 Partition Layout](LEAN.md)
-* [3 Superblock](LEAN.md)
-* [4 Bitmap](LEAN.md)
-* [5 Inode](LEAN.md)
-* [6 Indirect Addressing](LEAN.md)
-* [7 Tools](LEAN.md)
-* [8 More Information](LEAN.md)
-* [9 See Also](LEAN.md)
-  + [9.1 Threads](LEAN.md)
-  + [9.2 External Links](LEAN.md)
+* [1 Information](#information)
+* [2 Partition Layout](#partition-layout)
+* [3 Superblock](#superblock)
+* [4 Bitmap](#bitmap)
+* [5 Inode](#inode)
+* [6 Indirect Addressing](#indirect-addressing)
+* [7 Tools](#tools)
+* [8 More Information](#more-information)
+* [9 See Also](#see-also)
+  + [9.1 Threads](#threads)
+  + [9.2 External Links](#external-links)
 
 ## Information
 

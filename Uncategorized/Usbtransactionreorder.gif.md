@@ -4,8 +4,8 @@ date: "25 June 2009, at 04:38."
 ---
 
 * [File](Usbtransactionreorder.gif.md)
-* [File history](Usbtransactionreorder.gif.md)
-* [File usage](Usbtransactionreorder.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Usbtransactionreorder.gif](../assets/images/Usbtransactionreorder.gif)](../images/7/79/Usbtransactionreorder.gif)
 

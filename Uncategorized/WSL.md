@@ -9,11 +9,11 @@ Due to the ubiquity of Linux in programming (with OS Development being no except
 
 ## Contents
 
-* [1 Availability](WSL.md)
-* [2 Installing Windows Subsystem for Linux](WSL.md)
-* [3 Using Windows Subsystem for Linux](WSL.md)
-* [4 See Also](WSL.md)
-  + [4.1 External Links](WSL.md)
+* [1 Availability](#availability)
+* [2 Installing Windows Subsystem for Linux](#installing-windows-subsystem-for-linux)
+* [3 Using Windows Subsystem for Linux](#using-windows-subsystem-for-linux)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Availability
 

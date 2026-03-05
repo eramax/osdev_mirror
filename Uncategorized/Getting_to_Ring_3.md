@@ -18,14 +18,14 @@ The end goal of writing a kernel is to get to **userspace**, or, in other words,
 
 ## Contents
 
-* [1 Requirements](Getting_to_Ring_3.md)
-* [2 GDT](Getting_to_Ring_3.md)
-* [3 The TSS](Getting_to_Ring_3.md)
-* [4 Entering Ring 3](Getting_to_Ring_3.md)
-  + [4.1 iret method](Getting_to_Ring_3.md)
-  + [4.2 sysexit method](Getting_to_Ring_3.md)
-  + [4.3 sysret method](Getting_to_Ring_3.md)
-* [5 Multitasking considerations](Getting_to_Ring_3.md)
+* [1 Requirements](#requirements)
+* [2 GDT](#gdt)
+* [3 The TSS](#the-tss)
+* [4 Entering Ring 3](#entering-ring-3)
+  + [4.1 iret method](#iret-method)
+  + [4.2 sysexit method](#sysexit-method)
+  + [4.3 sysret method](#sysret-method)
+* [5 Multitasking considerations](#multitasking-considerations)
 
 ## Requirements
 

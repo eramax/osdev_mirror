@@ -12,11 +12,11 @@ date: "25 January 2026, at 01:36."
 
 ## Contents
 
-* [1 Design](Microkernel.md)
-* [2 Examples](Microkernel.md)
-* [3 See Also](Microkernel.md)
-  + [3.1 Forum Threads](Microkernel.md)
-    - [3.1.1 Recommended Reading](Microkernel.md)
+* [1 Design](#design)
+* [2 Examples](#examples)
+* [3 See Also](#see-also)
+  + [3.1 Forum Threads](#forum-threads)
+    - [3.1.1 Recommended Reading](#recommended-reading)
 
 ## Design
 

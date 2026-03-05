@@ -15,15 +15,15 @@ Darwin is the term for the core BSD UNIX system which macOS builds atop.
 
 ## Contents
 
-* [1 Features](Mac_OS_X.md)
-* [2 Security](Mac_OS_X.md)
-  + [2.1 Code signing](Mac_OS_X.md)
-  + [2.2 Entitlements](Mac_OS_X.md)
-  + [2.3 Sandboxing](Mac_OS_X.md)
-* [3 Hybrid Kernel Design](Mac_OS_X.md)
-* [4 See Also](Mac_OS_X.md)
-  + [4.1 Articles](Mac_OS_X.md)
-  + [4.2 External Links](Mac_OS_X.md)
+* [1 Features](#features)
+* [2 Security](#security)
+  + [2.1 Code signing](#code-signing)
+  + [2.2 Entitlements](#entitlements)
+  + [2.3 Sandboxing](#sandboxing)
+* [3 Hybrid Kernel Design](#hybrid-kernel-design)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Features
 

@@ -22,25 +22,25 @@ Notes:
 
 ## Contents
 
-* [1 There Is More Than One Kind of DMA on a PC](ISA_DMA.md)
-* [2 ISA DMA Background](ISA_DMA.md)
-* [3 Technical Details](ISA_DMA.md)
-* [4 Programming Details](ISA_DMA.md)
-  + [4.1 16 bit issues](ISA_DMA.md)
-  + [4.2 Physical Memory vs. Paging](ISA_DMA.md)
-  + [4.3 Buffer Size](ISA_DMA.md)
-  + [4.4 The Flip-Flop](ISA_DMA.md)
-  + [4.5 Masking DRQ](ISA_DMA.md)
-  + [4.6 Transfer Length](ISA_DMA.md)
-  + [4.7 Interrupt on Completion](ISA_DMA.md)
-  + [4.8 The Registers](ISA_DMA.md)
-    - [4.8.1 Useful Registers](ISA_DMA.md)
-    - [4.8.2 The Other Registers](ISA_DMA.md)
-* [5 Examples](ISA_DMA.md)
-  + [5.1 Floppy Disk DMA Initialization](ISA_DMA.md)
-* [6 References](ISA_DMA.md)
-  + [6.1 Articles](ISA_DMA.md)
-  + [6.2 External Links](ISA_DMA.md)
+* [1 There Is More Than One Kind of DMA on a PC](#there-is-more-than-one-kind-of-dma-on-a-pc)
+* [2 ISA DMA Background](#isa-dma-background)
+* [3 Technical Details](#technical-details)
+* [4 Programming Details](#programming-details)
+  + [4.1 16 bit issues](#16-bit-issues)
+  + [4.2 Physical Memory vs. Paging](#physical-memory-vs-paging)
+  + [4.3 Buffer Size](#buffer-size)
+  + [4.4 The Flip-Flop](#the-flip-flop)
+  + [4.5 Masking DRQ](#masking-drq)
+  + [4.6 Transfer Length](#transfer-length)
+  + [4.7 Interrupt on Completion](#interrupt-on-completion)
+  + [4.8 The Registers](#the-registers)
+    - [4.8.1 Useful Registers](#useful-registers)
+    - [4.8.2 The Other Registers](#the-other-registers)
+* [5 Examples](#examples)
+  + [5.1 Floppy Disk DMA Initialization](#floppy-disk-dma-initialization)
+* [6 References](#references)
+  + [6.1 Articles](#articles)
+  + [6.2 External Links](#external-links)
 
 ## There Is More Than One Kind of DMA on a PC
 
@@ -180,7 +180,7 @@ are important.
 
 The master and slave DMA controllers are very similar, so (to save space) both of them have been combined into the following table. Please try
 not to let this confuse you.
-Note: for Address and Count Registers on channels 5 to 7, see [16 bit issues](ISA_DMA.md) above.
+Note: for Address and Count Registers on channels 5 to 7, see [16 bit issues](#16-bit-issues) above.
 
 Each 8237A has 18 registers, addressed via the I/O Port bus:
 

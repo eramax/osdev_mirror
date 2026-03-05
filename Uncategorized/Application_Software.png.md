@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:48."
 ---
 
 * [File](Application_Software.png.md)
-* [File history](Application_Software.png.md)
-* [File usage](Application_Software.png.md)
-* [Metadata](Application_Software.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Application Software.png](../assets/images/Application_Software.png)](../images/1/19/Application_Software.png)
 

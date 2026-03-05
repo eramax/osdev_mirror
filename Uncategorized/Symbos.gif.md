@@ -4,8 +4,8 @@ date: "23 October 2025, at 21:16."
 ---
 
 * [File](Symbos.gif.md)
-* [File history](Symbos.gif.md)
-* [File usage](Symbos.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Symbos.gif](../assets/images/Symbos.gif)](../images/9/9a/Symbos.gif)
 

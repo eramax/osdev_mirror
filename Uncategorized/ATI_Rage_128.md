@@ -29,15 +29,15 @@ We will focus on the 2D framebuffer and 2D drawing engine.
 
 ## Contents
 
-* [1 Getting a 2D Framebuffer](ATI_Rage_128.md)
-  + [1.1 Determining Mode Settings](ATI_Rage_128.md)
-  + [1.2 CRTC Setup](ATI_Rage_128.md)
-  + [1.3 Setting the Pixel Clock](ATI_Rage_128.md)
-  + [1.4 Enabling the CRTC](ATI_Rage_128.md)
-* [2 See Also](ATI_Rage_128.md)
-  + [2.1 Hardware Specifications](ATI_Rage_128.md)
-  + [2.2 Emulator and Driver Source](ATI_Rage_128.md)
-  + [2.3 Other](ATI_Rage_128.md)
+* [1 Getting a 2D Framebuffer](#getting-a-2d-framebuffer)
+  + [1.1 Determining Mode Settings](#determining-mode-settings)
+  + [1.2 CRTC Setup](#crtc-setup)
+  + [1.3 Setting the Pixel Clock](#setting-the-pixel-clock)
+  + [1.4 Enabling the CRTC](#enabling-the-crtc)
+* [2 See Also](#see-also)
+  + [2.1 Hardware Specifications](#hardware-specifications)
+  + [2.2 Emulator and Driver Source](#emulator-and-driver-source)
+  + [2.3 Other](#other)
 
 ## Getting a 2D Framebuffer
 

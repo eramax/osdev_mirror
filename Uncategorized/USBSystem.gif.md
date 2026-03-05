@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:04."
 ---
 
 * [File](USBSystem.gif.md)
-* [File history](USBSystem.gif.md)
-* [File usage](USBSystem.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:USBSystem.gif](../assets/images/USBSystem.gif)](../images/a/a9/USBSystem.gif)
 

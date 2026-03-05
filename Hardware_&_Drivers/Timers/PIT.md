@@ -7,34 +7,34 @@ The **Programmable Interval Timer** (**PIT**) chip (Intel 8253/8254) basically c
 
 ## Contents
 
-* [1 The Oscillator](PIT.md)
-* [2 Frequency Dividers](PIT.md)
-* [3 PIT Timer Accuracy](PIT.md)
-* [4 Outputs](PIT.md)
-  + [4.1 Channel 0](PIT.md)
-  + [4.2 Channel 1](PIT.md)
-  + [4.3 Channel 2](PIT.md)
-* [5 I/O Ports](PIT.md)
-* [6 Operating Modes](PIT.md)
-  + [6.1 Mode 0 – Interrupt On Terminal Count](PIT.md)
-  + [6.2 Mode 1 – Hardware Re-triggerable One-shot](PIT.md)
-  + [6.3 Mode 2 – Rate Generator](PIT.md)
-  + [6.4 Mode 3 – Square Wave Generator](PIT.md)
-  + [6.5 Mode 4 – Software Triggered Strobe](PIT.md)
-  + [6.6 Mode 5 – Hardware Triggered Strobe](PIT.md)
-* [7 Counter Latch Command](PIT.md)
-* [8 Read Back Command](PIT.md)
-  + [8.1 Read Back Status Byte](PIT.md)
-* [9 Reading The Current Count](PIT.md)
-* [10 Setting The Reload Value](PIT.md)
-* [11 PIT Channel 0 Example Code](PIT.md)
-* [12 Uses for the Timer IRQ](PIT.md)
-  + [12.1 Using the IRQ to Implement sleep](PIT.md)
-  + [12.2 Using the IRQ for Preemptive Multitasking](PIT.md)
-* [13 See Also](PIT.md)
-  + [13.1 Articles](PIT.md)
-  + [13.2 Threads](PIT.md)
-  + [13.3 External Links](PIT.md)
+* [1 The Oscillator](#the-oscillator)
+* [2 Frequency Dividers](#frequency-dividers)
+* [3 PIT Timer Accuracy](#pit-timer-accuracy)
+* [4 Outputs](#outputs)
+  + [4.1 Channel 0](#channel-0)
+  + [4.2 Channel 1](#channel-1)
+  + [4.3 Channel 2](#channel-2)
+* [5 I/O Ports](#io-ports)
+* [6 Operating Modes](#operating-modes)
+  + [6.1 Mode 0 – Interrupt On Terminal Count](#mode-0-interrupt-on-terminal-count)
+  + [6.2 Mode 1 – Hardware Re-triggerable One-shot](#mode-1-hardware-re-triggerable-one-shot)
+  + [6.3 Mode 2 – Rate Generator](#mode-2-rate-generator)
+  + [6.4 Mode 3 – Square Wave Generator](#mode-3-square-wave-generator)
+  + [6.5 Mode 4 – Software Triggered Strobe](#mode-4-software-triggered-strobe)
+  + [6.6 Mode 5 – Hardware Triggered Strobe](#mode-5-hardware-triggered-strobe)
+* [7 Counter Latch Command](#counter-latch-command)
+* [8 Read Back Command](#read-back-command)
+  + [8.1 Read Back Status Byte](#read-back-status-byte)
+* [9 Reading The Current Count](#reading-the-current-count)
+* [10 Setting The Reload Value](#setting-the-reload-value)
+* [11 PIT Channel 0 Example Code](#pit-channel-0-example-code)
+* [12 Uses for the Timer IRQ](#uses-for-the-timer-irq)
+  + [12.1 Using the IRQ to Implement sleep](#using-the-irq-to-implement-sleep)
+  + [12.2 Using the IRQ for Preemptive Multitasking](#using-the-irq-for-preemptive-multitasking)
+* [13 See Also](#see-also)
+  + [13.1 Articles](#articles)
+  + [13.2 Threads](#threads)
+  + [13.3 External Links](#external-links)
 
 ## The Oscillator
 
@@ -120,7 +120,7 @@ The "Select Channel" bits select which channel is being configured, and must alw
 
 The "Access Mode" bits tell the PIT what access mode you wish to use for the selected channel, and also specify [the "counter latch" command](PIT.md) to the CTC. These bits must be valid on every write to the mode/command register. For [the "read back" command](PIT.md), these bits have a different meaning. For the remaining combinations, these bits specify what order data will be read and written to the data port for the associated PIT channel. Because the data port is an 8 bit I/O port and the values involved are all 16 bit, the PIT chip needs to know what byte each read or write to the data port wants. For "lobyte only" and "hibyte only", only the lowest/highest 8 bits of the counter value is read or written to/from the data port – the respective other 8 bits are zeroed (e.g. with "lobyte only", the highest 8 bits will be zeroed). For the "lobyte/hibyte" mode, 16 bits are always transferred as a pair, with the lowest 8 bits followed by the highest 8 bits (both 8 bit transfers are to the **same** IO port, sequentially – a word transfer will not work).
 
-The "Operating Mode" bits specify which mode the selected PIT channel should operate in. For the "read back" command and the "counter latch" command, these bits have different meanings (see the information corresponding to these commands below). There are 6 different [operating modes](PIT.md). Each operating mode will be discussed separately later.
+The "Operating Mode" bits specify which mode the selected PIT channel should operate in. For the "read back" command and the "counter latch" command, these bits have different meanings (see the information corresponding to these commands below). There are 6 different [operating modes](#operating-modes). Each operating mode will be discussed separately later.
 
 The "BCD/Binary" bit determines if the PIT channel will operate in binary mode or BCD mode (where each 4 bits of the counter represent a decimal digit, and the counter holds values from 0000 to 9999). 80x86 PCs only use binary mode (BCD mode is ugly and limits the range of counts/frequencies possible). Although it should still be possible to use BCD mode, it may not work properly on some "compatible" chips. For the "read back" command and the "counter latch" command, this bit has different meanings (see the information corresponding to these commands below).
 

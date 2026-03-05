@@ -4,8 +4,8 @@ date: "26 October 2008, at 06:03."
 ---
 
 * [File](Linear_video_memory_layout_32bpp.png.md)
-* [File history](Linear_video_memory_layout_32bpp.png.md)
-* [File usage](Linear_video_memory_layout_32bpp.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Linear video memory layout 32bpp.png](../../assets/images/Linear_video_memory_layout_32bpp.png)](../images/6/65/Linear_video_memory_layout_32bpp.png)
 

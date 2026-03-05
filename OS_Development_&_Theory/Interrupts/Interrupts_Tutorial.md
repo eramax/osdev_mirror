@@ -11,16 +11,16 @@ Every operating system that needs to work with the hardware (efficiently) must m
 
 ## Contents
 
-* [1 Pre-requisites](Interrupts_Tutorial.md)
+* [1 Pre-requisites](#pre-requisites)
 * [2 Interrupt Descriptor Table](Interrupts_Tutorial.md)
-  + [2.1 Entries](Interrupts_Tutorial.md)
-  + [2.2 Table](Interrupts_Tutorial.md)
-  + [2.3 ISRs](Interrupts_Tutorial.md)
-  + [2.4 Assembling](Interrupts_Tutorial.md)
-* [3 What to do next](Interrupts_Tutorial.md)
-* [4 See also](Interrupts_Tutorial.md)
-  + [4.1 Threads](Interrupts_Tutorial.md)
-  + [4.2 References](Interrupts_Tutorial.md)
+  + [2.1 Entries](#entries)
+  + [2.2 Table](#table)
+  + [2.3 ISRs](#isrs)
+  + [2.4 Assembling](#assembling)
+* [3 What to do next](#what-to-do-next)
+* [4 See also](#see-also)
+  + [4.1 Threads](#threads)
+  + [4.2 References](#references)
 
 ## Pre-requisites
 

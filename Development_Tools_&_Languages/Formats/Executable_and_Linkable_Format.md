@@ -20,16 +20,16 @@ Today, ELF is considered the standard format on Unix-alike systems. While it has
 
 ## Contents
 
-* [1 File Structure](Executable_and_Linkable_Format.md)
-* [2 Loading ELF Binaries](Executable_and_Linkable_Format.md)
-* [3 Relocation](Executable_and_Linkable_Format.md)
-* [4 Tables](Executable_and_Linkable_Format.md)
-  + [4.1 ELF Header](Executable_and_Linkable_Format.md)
-  + [4.2 Program header](Executable_and_Linkable_Format.md)
-  + [4.3 Dynamic Linking](Executable_and_Linkable_Format.md)
-* [5 See Also](Executable_and_Linkable_Format.md)
-  + [5.1 Articles](Executable_and_Linkable_Format.md)
-  + [5.2 External Links](Executable_and_Linkable_Format.md)
+* [1 File Structure](#file-structure)
+* [2 Loading ELF Binaries](#loading-elf-binaries)
+* [3 Relocation](#relocation)
+* [4 Tables](#tables)
+  + [4.1 ELF Header](#elf-header)
+  + [4.2 Program header](#program-header)
+  + [4.3 Dynamic Linking](#dynamic-linking)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## File Structure
 

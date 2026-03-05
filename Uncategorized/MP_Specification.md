@@ -9,16 +9,16 @@ date: "7 June 2024, at 13:37."
 
 ## Contents
 
-* [1 Introduction](MP_Specification.md)
-* [2 Parts](MP_Specification.md)
-  + [2.1 MP Hardware](MP_Specification.md)
-  + [2.2 MP BIOS](MP_Specification.md)
-  + [2.3 MP Tables](MP_Specification.md)
-    - [2.3.1 MP Floating Pointer](MP_Specification.md)
-    - [2.3.2 MP Configuration Table](MP_Specification.md)
-* [3 See Also](MP_Specification.md)
-  + [3.1 On the Wiki](MP_Specification.md)
-  + [3.2 External Links](MP_Specification.md)
+* [1 Introduction](#introduction)
+* [2 Parts](#parts)
+  + [2.1 MP Hardware](#mp-hardware)
+  + [2.2 MP BIOS](#mp-bios)
+  + [2.3 MP Tables](#mp-tables)
+    - [2.3.1 MP Floating Pointer](#mp-floating-pointer)
+    - [2.3.2 MP Configuration Table](#mp-configuration-table)
+* [3 See Also](#see-also)
+  + [3.1 On the Wiki](#on-the-wiki)
+  + [3.2 External Links](#external-links)
 
 ## Introduction
 

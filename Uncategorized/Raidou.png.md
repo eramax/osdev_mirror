@@ -4,9 +4,9 @@ date: "9 February 2024, at 22:45."
 ---
 
 * [File](Raidou.png.md)
-* [File history](Raidou.png.md)
-* [File usage](Raidou.png.md)
-* [Metadata](Raidou.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Raidou.png](../assets/images/800px-Raidou.png)](../images/a/ae/Raidou.png)
 

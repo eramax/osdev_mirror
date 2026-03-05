@@ -11,7 +11,7 @@ OSes without an update since 2015 are now located at [Abandoned Projects](Abando
 More mature hobby operating systems can also be found at [Notable Projects](Notable_Projects.md "Notable Projects").  
 Particularly advanced and successful operating systems are listed at [Advanced Projects](Advanced_Projects.md "Advanced Projects").
 
-**Contents:** [9](Projects.md) [A](Projects.md) [B](Projects.md) [C](Projects.md) [D](Projects.md) [E](Projects.md) [F](Projects.md) [G](Projects.md) [H](Projects.md) [I](Projects.md) [J](Projects.md) [K](Projects.md) [L](Projects.md) [M](Projects.md) [N](Projects.md) [O](Projects.md) [P](Projects.md) [Q](Projects.md) [R](Projects.md) [S](Projects.md) [T](Projects.md) [U](Projects.md) [V](Projects.md) [W](Projects.md) [X](Projects.md) [Y](Projects.md) [Z](Projects.md)
+**Contents:** [9](#9) [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [Q](#q) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x) [Y](#y) [Z](#z)
 
 # 9
 

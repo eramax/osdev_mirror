@@ -4,9 +4,9 @@ date: "28 March 2019, at 04:04."
 ---
 
 * [File](Smmu-transaction-flowchart.png.md)
-* [File history](Smmu-transaction-flowchart.png.md)
-* [File usage](Smmu-transaction-flowchart.png.md)
-* [Metadata](Smmu-transaction-flowchart.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Smmu-transaction-flowchart.png](../assets/images/463px-Smmu-transaction-flowchart.png)](../images/e/e9/Smmu-transaction-flowchart.png)
 

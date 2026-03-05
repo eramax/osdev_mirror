@@ -7,10 +7,10 @@ This example shows how to boot a simple "Hello world!" kernel using Broadcom's C
 
 ## Contents
 
-* [1 Entry.S](CFE_Bare_Bones.md)
-* [2 Main.c](CFE_Bare_Bones.md)
-* [3 ldscript](CFE_Bare_Bones.md)
-* [4 Booting the kernel](CFE_Bare_Bones.md)
+* [1 Entry.S](#entrys)
+* [2 Main.c](#mainc)
+* [3 ldscript](#ldscript)
+* [4 Booting the kernel](#booting-the-kernel)
 
 # Entry.S
 

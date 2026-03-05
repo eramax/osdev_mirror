@@ -5,13 +5,13 @@ date: "10 July 2023, at 22:02."
 
 ## Contents
 
-* [1 Introduction](Linux.md)
-* [2 Obtaining the Source](Linux.md)
-* [3 Version Numbers](Linux.md)
-* [4 Browsing and Using The Source](Linux.md)
-* [5 Important Source Files](Linux.md)
-* [6 Finding what you are looking for](Linux.md)
-* [7 Resources](Linux.md)
+* [1 Introduction](#introduction)
+* [2 Obtaining the Source](#obtaining-the-source)
+* [3 Version Numbers](#version-numbers)
+* [4 Browsing and Using The Source](#browsing-and-using-the-source)
+* [5 Important Source Files](#important-source-files)
+* [6 Finding what you are looking for](#finding-what-you-are-looking-for)
+* [7 Resources](#resources)
 
 ## Introduction
 

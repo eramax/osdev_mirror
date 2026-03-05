@@ -4,8 +4,8 @@ date: "20 May 2010, at 01:36."
 ---
 
 * [File](Qemuarmhello.png.md)
-* [File history](Qemuarmhello.png.md)
-* [File usage](Qemuarmhello.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Qemuarmhello.png](../../assets/images/Qemuarmhello.png)](../images/1/17/Qemuarmhello.png)
 

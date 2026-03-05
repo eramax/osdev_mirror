@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:16."
 ---
 
 * [File](LFHSDevsHSHubHSPortIncorrect.gif.md)
-* [File history](LFHSDevsHSHubHSPortIncorrect.gif.md)
-* [File usage](LFHSDevsHSHubHSPortIncorrect.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:LFHSDevsHSHubHSPortIncorrect.gif](../assets/images/LFHSDevsHSHubHSPortIncorrect.gif)](../images/9/93/LFHSDevsHSHubHSPortIncorrect.gif)
 

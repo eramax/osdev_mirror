@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:47."
 ---
 
 * [File](Architecture.png.md)
-* [File history](Architecture.png.md)
-* [File usage](Architecture.png.md)
-* [Metadata](Architecture.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Architecture.png](../assets/images/Architecture.png)](../images/3/37/Architecture.png)
 

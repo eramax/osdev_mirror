@@ -11,10 +11,10 @@ date: "9 July 2023, at 18:57."
 
 ## Contents
 
-* [1 See Also](MinGW.md)
-  + [1.1 Articles](MinGW.md)
-  + [1.2 Forum](MinGW.md)
-  + [1.3 External Links](MinGW.md)
+* [1 See Also](#see-also)
+  + [1.1 Articles](#articles)
+  + [1.2 Forum](#forum)
+  + [1.3 External Links](#external-links)
 
 ## See Also
 

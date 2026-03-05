@@ -7,10 +7,10 @@ Game port is an old and obsolete parallel communication port. Used mostly for an
 
 ## Contents
 
-* [1 History](Game_port.md)
-* [2 Programming the game port](Game_port.md)
-* [3 Example code](Game_port.md)
-* [4 See Also](Game_port.md)
+* [1 History](#history)
+* [2 Programming the game port](#programming-the-game-port)
+* [3 Example code](#example-code)
+* [4 See Also](#see-also)
 
 ## History
 

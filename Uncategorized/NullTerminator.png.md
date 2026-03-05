@@ -4,9 +4,9 @@ date: "11 March 2024, at 19:46."
 ---
 
 * [File](NullTerminator.png.md)
-* [File history](NullTerminator.png.md)
-* [File usage](NullTerminator.png.md)
-* [Metadata](NullTerminator.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:NullTerminator.png](../assets/images/800px-NullTerminator.png)](../images/f/f5/NullTerminator.png)
 

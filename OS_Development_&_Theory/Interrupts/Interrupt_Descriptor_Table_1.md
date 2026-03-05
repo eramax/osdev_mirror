@@ -5,12 +5,12 @@ date: "29 September 2025, at 21:52."
 
 ## Contents
 
-* [1 Old content](Interrupt_Descriptor_Table_1.md)
-* [2 Merge](Interrupt_Descriptor_Table_1.md)
-* [3 64bit](Interrupt_Descriptor_Table_1.md)
-* [4 Crappy Quality](Interrupt_Descriptor_Table_1.md)
-* [5 What is the Storage Section field](Interrupt_Descriptor_Table_1.md)
-* [6 \*should\* exceptions be trap gates??](Interrupt_Descriptor_Table_1.md)
+* [1 Old content](#old-content)
+* [2 Merge](#merge)
+* [3 64bit](#64bit)
+* [4 Crappy Quality](#crappy-quality)
+* [5 What is the Storage Section field](#what-is-the-storage-section-field)
+* [6 \*should\* exceptions be trap gates??](#should-exceptions-be-trap-gates)
 
 ## Old content
 

@@ -5,13 +5,13 @@ date: "5 October 2019, at 03:48."
 
 ## Contents
 
-* [1 Detection](Serial_Ports_1.md)
-* [2 Baud rate](Serial_Ports_1.md)
-* [3 Pages to convert](Serial_Ports_1.md)
-* [4 Category](Serial_Ports_1.md)
-* [5 Sending Data Example](Serial_Ports_1.md)
-* [6 Should the article be updated to be a little more generalised?](Serial_Ports_1.md)
-* [7 Modem control register use in initialization code](Serial_Ports_1.md)
+* [1 Detection](#detection)
+* [2 Baud rate](#baud-rate)
+* [3 Pages to convert](#pages-to-convert)
+* [4 Category](#category)
+* [5 Sending Data Example](#sending-data-example)
+* [6 Should the article be updated to be a little more generalised?](#should-the-article-be-updated-to-be-a-little-more-generalised)
+* [7 Modem control register use in initialization code](#modem-control-register-use-in-initialization-code)
 
 ## Detection
 

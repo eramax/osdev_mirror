@@ -5,12 +5,12 @@ date: "9 July 2023, at 04:28."
 
 ## Contents
 
-* [1 Prologue](PCI_Local_Bus_Signals.md)
-  + [1.1 Signals](PCI_Local_Bus_Signals.md)
-    - [1.1.1 Signal types](PCI_Local_Bus_Signals.md)
-    - [1.1.2 Signals](PCI_Local_Bus_Signals.md)
-      * [1.1.2.1 Core Signals](PCI_Local_Bus_Signals.md)
-      * [1.1.2.2 Non-core signals](PCI_Local_Bus_Signals.md)
+* [1 Prologue](#prologue)
+  + [1.1 Signals](#signals)
+    - [1.1.1 Signal types](#signal-types)
+    - [1.1.2 Signals](#signals)
+      * [1.1.2.1 Core Signals](#core-signals)
+      * [1.1.2.2 Non-core signals](#non-core-signals)
 
 # Prologue
 

@@ -7,13 +7,13 @@ The **QEMU monitor** can be used to inspect and modify the VM state. For an over
 
 ## Contents
 
-* [1 Running QEMU Monitor](QEMU_Monitor.md)
-* [2 Common usage](QEMU_Monitor.md)
-  + [2.1 Registers](QEMU_Monitor.md)
-  + [2.2 Memory](QEMU_Monitor.md)
-  + [2.3 Read I/O ports](QEMU_Monitor.md)
-* [3 See Also](QEMU_Monitor.md)
-* [4 External Links](QEMU_Monitor.md)
+* [1 Running QEMU Monitor](#running-qemu-monitor)
+* [2 Common usage](#common-usage)
+  + [2.1 Registers](#registers)
+  + [2.2 Memory](#memory)
+  + [2.3 Read I/O ports](#read-io-ports)
+* [3 See Also](#see-also)
+* [4 External Links](#external-links)
 
 ## Running QEMU Monitor
 

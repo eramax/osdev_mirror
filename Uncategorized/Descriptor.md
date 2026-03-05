@@ -7,10 +7,10 @@ Descriptors are describing System Segments, Memory Segments and Gates.
 
 ## Contents
 
-* [1 System Segment Descriptor](Descriptor.md)
-* [2 Memory Segment Descriptor](Descriptor.md)
-* [3 Interrupt Gate Descriptor](Descriptor.md)
-* [4 Call Gate Descriptor](Descriptor.md)
+* [1 System Segment Descriptor](#system-segment-descriptor)
+* [2 Memory Segment Descriptor](#memory-segment-descriptor)
+* [3 Interrupt Gate Descriptor](#interrupt-gate-descriptor)
+* [4 Call Gate Descriptor](#call-gate-descriptor)
 
 ## System Segment Descriptor
 

@@ -25,17 +25,17 @@ This is a tutorial on bare-metal OS development on the Raspberry Pi 3 (RPi 3).
 
 ## Contents
 
-* [1 Preamble](Booting_Raspberry_Pi_3.md)
-* [2 Preperations](Booting_Raspberry_Pi_3.md)
-  + [2.1 Cross Compiler](Booting_Raspberry_Pi_3.md)
-  + [2.2 Firmware](Booting_Raspberry_Pi_3.md)
-* [3 Overview](Booting_Raspberry_Pi_3.md)
-* [4 Linking the Kernel](Booting_Raspberry_Pi_3.md)
-* [5 Booting the Kernel](Booting_Raspberry_Pi_3.md)
-* [6 Writing the Kernel](Booting_Raspberry_Pi_3.md)
-* [7 Conclusion](Booting_Raspberry_Pi_3.md)
-* [8 See Also](Booting_Raspberry_Pi_3.md)
-  + [8.1 Articles](Booting_Raspberry_Pi_3.md)
+* [1 Preamble](#preamble)
+* [2 Preperations](#preperations)
+  + [2.1 Cross Compiler](#cross-compiler)
+  + [2.2 Firmware](#firmware)
+* [3 Overview](#overview)
+* [4 Linking the Kernel](#linking-the-kernel)
+* [5 Booting the Kernel](#booting-the-kernel)
+* [6 Writing the Kernel](#writing-the-kernel)
+* [7 Conclusion](#conclusion)
+* [8 See Also](#see-also)
+  + [8.1 Articles](#articles)
 
 ## Preamble
 

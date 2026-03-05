@@ -11,12 +11,12 @@ There are two things we have to do here: (1) enable the DRAM controller module's
 
 ## Contents
 
-* [1 Power up DRAM controller](DRAM_initialization.md)
-* [2 Configure DRAM controller](DRAM_initialization.md)
-* [3 Detecting memory size](DRAM_initialization.md)
-  + [3.1 Controller memory size registers](DRAM_initialization.md)
-  + [3.2 Accessing the top 1GB on the convergence package](DRAM_initialization.md)
-  + [3.3 Crossbar priority](DRAM_initialization.md)
+* [1 Power up DRAM controller](#power-up-dram-controller)
+* [2 Configure DRAM controller](#configure-dram-controller)
+* [3 Detecting memory size](#detecting-memory-size)
+  + [3.1 Controller memory size registers](#controller-memory-size-registers)
+  + [3.2 Accessing the top 1GB on the convergence package](#accessing-the-top-1gb-on-the-convergence-package)
+  + [3.3 Crossbar priority](#crossbar-priority)
 
 ## Power up DRAM controller
 

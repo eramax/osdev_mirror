@@ -11,19 +11,19 @@ The contents here were originally located on the [USB](USB.md "USB") entry but h
 
 ## Contents
 
-* [1 Subclasses](USB_Mass_Storage_Class_Devices.md)
-* [2 Types](USB_Mass_Storage_Class_Devices.md)
-  + [2.1 CBI](USB_Mass_Storage_Class_Devices.md)
-  + [2.2 BBB](USB_Mass_Storage_Class_Devices.md)
-    - [2.2.1 Command Block Wrapper](USB_Mass_Storage_Class_Devices.md)
-    - [2.2.2 Command Status Wrapper](USB_Mass_Storage_Class_Devices.md)
-  + [2.3 UFI](USB_Mass_Storage_Class_Devices.md)
-  + [2.4 LSDFS](USB_Mass_Storage_Class_Devices.md)
-* [3 Booting](USB_Mass_Storage_Class_Devices.md)
-  + [3.1 Booting off of a USB flash disk](USB_Mass_Storage_Class_Devices.md)
-* [4 See Also](USB_Mass_Storage_Class_Devices.md)
-  + [4.1 Forum Topics](USB_Mass_Storage_Class_Devices.md)
-  + [4.2 Specifications](USB_Mass_Storage_Class_Devices.md)
+* [1 Subclasses](#subclasses)
+* [2 Types](#types)
+  + [2.1 CBI](#cbi)
+  + [2.2 BBB](#bbb)
+    - [2.2.1 Command Block Wrapper](#command-block-wrapper)
+    - [2.2.2 Command Status Wrapper](#command-status-wrapper)
+  + [2.3 UFI](#ufi)
+  + [2.4 LSDFS](#lsdfs)
+* [3 Booting](#booting)
+  + [3.1 Booting off of a USB flash disk](#booting-off-of-a-usb-flash-disk)
+* [4 See Also](#see-also)
+  + [4.1 Forum Topics](#forum-topics)
+  + [4.2 Specifications](#specifications)
 
 # Subclasses
 

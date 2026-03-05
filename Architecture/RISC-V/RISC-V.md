@@ -17,32 +17,32 @@ RISC-V seeks to address two problems with developing hardware processors: copyri
 educational and hobbyist processors, and the historical baggage associated with some architectures (such as x86) making those
 architectures unwieldy to manufacture and design around.
 
-An implementation consists of one of the [Base ISAs](RISC-V.md) and zero or more [Extensions](RISC-V.md).
+An implementation consists of one of the [Base ISAs](RISC-V.md) and zero or more [Extensions](#extensions).
 
 ## Contents
 
-* [1 Architecture](RISC-V.md)
-  + [1.1 Hardware Threads](RISC-V.md)
-  + [1.2 Exceptions, Traps and Interrupts](RISC-V.md)
-  + [1.3 Privileges](RISC-V.md)
-    - [1.3.1 Possible Combinations](RISC-V.md)
-* [2 Base ISA](RISC-V.md)
-  + [2.1 RV32I](RISC-V.md)
-  + [2.2 RV32E](RISC-V.md)
-  + [2.3 RV64I](RISC-V.md)
-  + [2.4 RV128I](RISC-V.md)
-* [3 Extensions](RISC-V.md)
-  + [3.1 Zicsr](RISC-V.md)
-  + [3.2 RVM (Multiply-Divide Instruction Extension)](RISC-V.md)
-  + [3.3 RVA (Atomic Instruction Extension)](RISC-V.md)
-  + [3.4 RVF & RVD & RVQ (Floating Point Extensions)](RISC-V.md)
-  + [3.5 C (Compressed Instructions Extension)](RISC-V.md)
-* [4 Running RISC-V](RISC-V.md)
-  + [4.1 Emulator, Simulators, etc](RISC-V.md)
-  + [4.2 Real Hardware](RISC-V.md)
-* [5 See Also](RISC-V.md)
-  + [5.1 Articles](RISC-V.md)
-  + [5.2 External Links](RISC-V.md)
+* [1 Architecture](#architecture)
+  + [1.1 Hardware Threads](#hardware-threads)
+  + [1.2 Exceptions, Traps and Interrupts](#exceptions-traps-and-interrupts)
+  + [1.3 Privileges](#privileges)
+    - [1.3.1 Possible Combinations](#possible-combinations)
+* [2 Base ISA](#base-isa)
+  + [2.1 RV32I](#rv32i)
+  + [2.2 RV32E](#rv32e)
+  + [2.3 RV64I](#rv64i)
+  + [2.4 RV128I](#rv128i)
+* [3 Extensions](#extensions)
+  + [3.1 Zicsr](#zicsr)
+  + [3.2 RVM (Multiply-Divide Instruction Extension)](#rvm-multiply-divide-instruction-extension)
+  + [3.3 RVA (Atomic Instruction Extension)](#rva-atomic-instruction-extension)
+  + [3.4 RVF & RVD & RVQ (Floating Point Extensions)](#rvf-rvd-rvq-floating-point-extensions)
+  + [3.5 C (Compressed Instructions Extension)](#c-compressed-instructions-extension)
+* [4 Running RISC-V](#running-risc-v)
+  + [4.1 Emulator, Simulators, etc](#emulator-simulators-etc)
+  + [4.2 Real Hardware](#real-hardware)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## Architecture
 

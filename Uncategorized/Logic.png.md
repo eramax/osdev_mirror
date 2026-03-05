@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:47."
 ---
 
 * [File](Logic.png.md)
-* [File history](Logic.png.md)
-* [File usage](Logic.png.md)
-* [Metadata](Logic.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Logic.png](../assets/images/Logic.png)](../images/a/a1/Logic.png)
 

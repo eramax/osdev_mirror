@@ -13,13 +13,13 @@ There are many ways of performing a context switch. The x86 CPU provides a way o
 
 ## Contents
 
-* [1 Software Context Switching](Context_Switching.md)
-  + [1.1 Details](Context_Switching.md)
-  + [1.2 Other Possibilities](Context_Switching.md)
-  + [1.3 Performance Considerations](Context_Switching.md)
-* [2 Hardware Context Switching](Context_Switching.md)
-  + [2.1 A step further with Hardware Switches ...](Context_Switching.md)
-  + [2.2 Performance Considerations](Context_Switching.md)
+* [1 Software Context Switching](#software-context-switching)
+  + [1.1 Details](#details)
+  + [1.2 Other Possibilities](#other-possibilities)
+  + [1.3 Performance Considerations](#performance-considerations)
+* [2 Hardware Context Switching](#hardware-context-switching)
+  + [2.1 A step further with Hardware Switches ...](#a-step-further-with-hardware-switches)
+  + [2.2 Performance Considerations](#performance-considerations)
 
 ## Software Context Switching
 

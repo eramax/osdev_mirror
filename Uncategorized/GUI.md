@@ -7,14 +7,14 @@ A **Graphical User Interface** or **GUI** uses graphics in combination with text
 
 ## Contents
 
-* [1 Requirements](GUI.md)
-* [2 Techniques](GUI.md)
-  + [2.1 TODO](GUI.md)
-* [3 The new Alternative: UEFI](GUI.md)
-* [4 See Also](GUI.md)
-  + [4.1 Articles](GUI.md)
-  + [4.2 Threads](GUI.md)
-  + [4.3 External links](GUI.md)
+* [1 Requirements](#requirements)
+* [2 Techniques](#techniques)
+  + [2.1 TODO](#todo)
+* [3 The new Alternative: UEFI](#the-new-alternative-uefi)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External links](#external-links)
 
 ## Requirements
 

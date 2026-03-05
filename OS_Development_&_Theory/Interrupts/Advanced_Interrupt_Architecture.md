@@ -11,15 +11,15 @@ The **Advanced Interrupt Architecture** (AIA) is a specification for handling in
 
 ## Contents
 
-* [1 CSRs](Advanced_Interrupt_Architecture.md)
-  + [1.1 Machine-Level Window to Indirectly Accessed Registers](Advanced_Interrupt_Architecture.md)
-  + [1.2 Supervisor-Level Window to Indirectly Accessed Registers](Advanced_Interrupt_Architecture.md)
-  + [1.3 Supervisor-Level Interrupts](Advanced_Interrupt_Architecture.md)
-* [2 APLIC (Advanced Platform-Level Interrupt Controller)](Advanced_Interrupt_Architecture.md)
-* [3 IMSIC (Incoming Message-Signaled Interrupt Controller)](Advanced_Interrupt_Architecture.md)
-  + [3.1 CSRs](Advanced_Interrupt_Architecture.md)
-* [4 See Also](Advanced_Interrupt_Architecture.md)
-  + [4.1 External Links](Advanced_Interrupt_Architecture.md)
+* [1 CSRs](#csrs)
+  + [1.1 Machine-Level Window to Indirectly Accessed Registers](#machine-level-window-to-indirectly-accessed-registers)
+  + [1.2 Supervisor-Level Window to Indirectly Accessed Registers](#supervisor-level-window-to-indirectly-accessed-registers)
+  + [1.3 Supervisor-Level Interrupts](#supervisor-level-interrupts)
+* [2 APLIC (Advanced Platform-Level Interrupt Controller)](#aplic-advanced-platform-level-interrupt-controller)
+* [3 IMSIC (Incoming Message-Signaled Interrupt Controller)](#imsic-incoming-message-signaled-interrupt-controller)
+  + [3.1 CSRs](#csrs)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ### CSRs
 

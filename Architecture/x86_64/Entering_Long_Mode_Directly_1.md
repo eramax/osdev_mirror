@@ -5,10 +5,10 @@ date: "13 June 2012, at 15:59."
 
 ## Contents
 
-* [1 Only put the code that switches you into long mode?](Entering_Long_Mode_Directly_1.md)
-* [2 Version fitting in a single boot sector](Entering_Long_Mode_Directly_1.md)
-* [3 Not to put 64bit code in MBR](Entering_Long_Mode_Directly_1.md)
-* [4 Setting CR4.PAE before loading CR3](Entering_Long_Mode_Directly_1.md)
+* [1 Only put the code that switches you into long mode?](#only-put-the-code-that-switches-you-into-long-mode)
+* [2 Version fitting in a single boot sector](#version-fitting-in-a-single-boot-sector)
+* [3 Not to put 64bit code in MBR](#not-to-put-64bit-code-in-mbr)
+* [4 Setting CR4.PAE before loading CR3](#setting-cr4pae-before-loading-cr3)
 
 ## Only put the code that switches you into long mode?
 

@@ -20,10 +20,10 @@ A.OUT is the "original" binary format for Unix machines. It is considered obsole
 
 ## Contents
 
-* [1 Structure](A.out.md)
-  + [1.1 The exec header](A.out.md)
-  + [1.2 The relocation info structure](A.out.md)
-* [2 See Also](A.out.md)
+* [1 Structure](#structure)
+  + [1.1 The exec header](#the-exec-header)
+  + [1.2 The relocation info structure](#the-relocation-info-structure)
+* [2 See Also](#see-also)
 
 ## Structure
 

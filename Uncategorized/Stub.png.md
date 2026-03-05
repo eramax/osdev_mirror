@@ -4,8 +4,8 @@ date: "7 May 2010, at 18:39."
 ---
 
 * [File](Stub.png.md)
-* [File history](Stub.png.md)
-* [File usage](Stub.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Stub.png](../assets/images/Stub.png)](../images/f/fe/Stub.png)
 

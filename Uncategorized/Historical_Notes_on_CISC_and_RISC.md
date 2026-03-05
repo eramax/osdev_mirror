@@ -37,10 +37,10 @@ Still, it was growing clear that the complex instruction sets were growing count
 
 ## Contents
 
-* [1 Footnotes](Historical_Notes_on_CISC_and_RISC.md)
-  + [1.1 One Instruction Set Computers](Historical_Notes_on_CISC_and_RISC.md)
-  + [1.2 Segmentation](Historical_Notes_on_CISC_and_RISC.md)
-  + [1.3 PowerPC](Historical_Notes_on_CISC_and_RISC.md)
+* [1 Footnotes](#footnotes)
+  + [1.1 One Instruction Set Computers](#one-instruction-set-computers)
+  + [1.2 Segmentation](#segmentation)
+  + [1.3 PowerPC](#powerpc)
 
 ## Footnotes
 

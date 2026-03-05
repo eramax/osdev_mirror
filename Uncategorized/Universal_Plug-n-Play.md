@@ -7,11 +7,11 @@ Universal Plug-n-Play (UPnP) is a standard set of network protocols defined to a
 
 ## Contents
 
-* [1 Device Discovery](Universal_Plug-n-Play.md)
-* [2 Device Information](Universal_Plug-n-Play.md)
-* [3 Service Information](Universal_Plug-n-Play.md)
-* [4 Invoking Actions](Universal_Plug-n-Play.md)
-* [5 External Links](Universal_Plug-n-Play.md)
+* [1 Device Discovery](#device-discovery)
+* [2 Device Information](#device-information)
+* [3 Service Information](#service-information)
+* [4 Invoking Actions](#invoking-actions)
+* [5 External Links](#external-links)
 
 ## Device Discovery
 

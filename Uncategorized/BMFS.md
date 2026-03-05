@@ -5,16 +5,16 @@ date: "28 November 2022, at 16:36."
 
 ## Contents
 
-* [1 BMFS](BMFS.md)
-  + [1.1 Disclaimer](BMFS.md)
-* [2 A Little History](BMFS.md)
-* [3 Building BMFS](BMFS.md)
-  + [3.1 Initializing the File System](BMFS.md)
-  + [3.2 Opening a File](BMFS.md)
-  + [3.3 Opening a Directory](BMFS.md)
-  + [3.4 Creating a File System on the Development Machine](BMFS.md)
-  + [3.5 Reporting Bugs](BMFS.md)
-  + [3.6 Going Further](BMFS.md)
+* [1 BMFS](#bmfs)
+  + [1.1 Disclaimer](#disclaimer)
+* [2 A Little History](#a-little-history)
+* [3 Building BMFS](#building-bmfs)
+  + [3.1 Initializing the File System](#initializing-the-file-system)
+  + [3.2 Opening a File](#opening-a-file)
+  + [3.3 Opening a Directory](#opening-a-directory)
+  + [3.4 Creating a File System on the Development Machine](#creating-a-file-system-on-the-development-machine)
+  + [3.5 Reporting Bugs](#reporting-bugs)
+  + [3.6 Going Further](#going-further)
 
 ## BMFS
 

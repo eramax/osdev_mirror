@@ -19,10 +19,10 @@ It contains additional AML to interact with devices.
 
 ## Contents
 
-* [1 SSDT](SSDT.md)
-  + [1.1 Introduction](SSDT.md)
-* [2 See Also](SSDT.md)
-  + [2.1 Articles](SSDT.md)
+* [1 SSDT](#ssdt)
+  + [1.1 Introduction](#introduction)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
 
 ## SSDT
 

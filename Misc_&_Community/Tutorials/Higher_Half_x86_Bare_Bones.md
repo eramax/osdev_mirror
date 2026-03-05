@@ -9,12 +9,12 @@ date: "23 September 2025, at 03:39."
 
 ## Contents
 
-* [1 Theory](Higher_Half_x86_Bare_Bones.md)
-* [2 Code](Higher_Half_x86_Bare_Bones.md)
-  + [2.1 Assumptions](Higher_Half_x86_Bare_Bones.md)
-  + [2.2 boot.s](Higher_Half_x86_Bare_Bones.md)
-  + [2.3 linker.ld](Higher_Half_x86_Bare_Bones.md)
-  + [2.4 kernel.c](Higher_Half_x86_Bare_Bones.md)
+* [1 Theory](#theory)
+* [2 Code](#code)
+  + [2.1 Assumptions](#assumptions)
+  + [2.2 boot.s](#boots)
+  + [2.3 linker.ld](#linkerld)
+  + [2.4 kernel.c](#kernelc)
 
 ## Theory
 

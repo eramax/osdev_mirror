@@ -4,9 +4,9 @@ date: "1 June 2024, at 02:44."
 ---
 
 * [File](Merlon_os.jpg.md)
-* [File history](Merlon_os.jpg.md)
-* [File usage](Merlon_os.jpg.md)
-* [Metadata](Merlon_os.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Merlon os.jpg](../assets/images/800px-Merlon_os.jpg)](../images/3/38/Merlon_os.jpg)
 

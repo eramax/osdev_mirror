@@ -4,9 +4,9 @@ date: "16 May 2023, at 19:20."
 ---
 
 * [File](DuckOS.png.md)
-* [File history](DuckOS.png.md)
-* [File usage](DuckOS.png.md)
-* [Metadata](DuckOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:DuckOS.png](../assets/images/800px-DuckOS.png)](../images/9/97/DuckOS.png)
 

@@ -7,11 +7,11 @@ Sir D.K. suffers from incompetence so big that he thinks he is very competent.
 
 ## Contents
 
-* [1 Pro's & Con's](Sir_Dunning-Kruger.md)
-* [2 Going further than Sir D.K.](Sir_Dunning-Kruger.md)
-* [3 Sir D.K.'s bookshelf](Sir_Dunning-Kruger.md)
-* [4 Sir D.K.'s opponents position](Sir_Dunning-Kruger.md)
-* [5 People and OSes related to Sir D.K.](Sir_Dunning-Kruger.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Going further than Sir D.K.](#going-further-than-sir-dk)
+* [3 Sir D.K.'s bookshelf](#sir-dks-bookshelf)
+* [4 Sir D.K.'s opponents position](#sir-dks-opponents-position)
+* [5 People and OSes related to Sir D.K.](#people-and-oses-related-to-sir-dk)
 
 ## Pro's & Con's
 

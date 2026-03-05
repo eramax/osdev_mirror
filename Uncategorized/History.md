@@ -7,10 +7,10 @@ This page covers the history of Operating System Development (OSDev) as it appli
 
 ## Contents
 
-* [1 Introduction](History.md)
-* [2 About the word 'OSDev'](History.md)
-* [3 Timeline of the OSDev Community](History.md)
-* [4 Famous Quotes / Usenet Posts](History.md)
+* [1 Introduction](#introduction)
+* [2 About the word 'OSDev'](#about-the-word-osdev)
+* [3 Timeline of the OSDev Community](#timeline-of-the-osdev-community)
+* [4 Famous Quotes / Usenet Posts](#famous-quotes-usenet-posts)
 
 ## Introduction
 

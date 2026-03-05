@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:46."
 ---
 
 * [File](Devices.png.md)
-* [File history](Devices.png.md)
-* [File usage](Devices.png.md)
-* [Metadata](Devices.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Devices.png](../assets/images/Devices.png)](../images/5/5f/Devices.png)
 

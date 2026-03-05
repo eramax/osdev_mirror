@@ -7,16 +7,16 @@ The VMware SVGA-II device is a graphics card simulated by [VMware](VMware.md "VM
 
 ## Contents
 
-* [1 Hardware Detection](VMWare_SVGA-II.md)
-* [2 I/O Ports](VMWare_SVGA-II.md)
-* [3 Internal Registers](VMWare_SVGA-II.md)
-* [4 Initialising the Device](VMWare_SVGA-II.md)
-* [5 Capabilities](VMWare_SVGA-II.md)
-* [6 Using the FIFO](VMWare_SVGA-II.md)
-* [7 Setting a new Mode](VMWare_SVGA-II.md)
-* [8 2D Acceleration](VMWare_SVGA-II.md)
-* [9 3D Acceleration](VMWare_SVGA-II.md)
-* [10 Official Developer Kit](VMWare_SVGA-II.md)
+* [1 Hardware Detection](#hardware-detection)
+* [2 I/O Ports](#io-ports)
+* [3 Internal Registers](#internal-registers)
+* [4 Initialising the Device](#initialising-the-device)
+* [5 Capabilities](#capabilities)
+* [6 Using the FIFO](#using-the-fifo)
+* [7 Setting a new Mode](#setting-a-new-mode)
+* [8 2D Acceleration](#2d-acceleration)
+* [9 3D Acceleration](#3d-acceleration)
+* [10 Official Developer Kit](#official-developer-kit)
 
 ## Hardware Detection
 

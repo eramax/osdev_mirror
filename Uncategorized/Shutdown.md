@@ -7,13 +7,13 @@ In order to shutdown the computer, you need to use some sort of power management
 
 ## Contents
 
-* [1 APM](Shutdown.md)
-* [2 ACPI](Shutdown.md)
-* [3 Emulator-specific methods](Shutdown.md)
-  + [3.1 QEMU with custom BIOS (and Q35)](Shutdown.md)
-* [4 See Also](Shutdown.md)
-  + [4.1 Articles](Shutdown.md)
-  + [4.2 External Links](Shutdown.md)
+* [1 APM](#apm)
+* [2 ACPI](#acpi)
+* [3 Emulator-specific methods](#emulator-specific-methods)
+  + [3.1 QEMU with custom BIOS (and Q35)](#qemu-with-custom-bios-and-q35)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## APM
 

@@ -7,13 +7,13 @@ A **Task State Segment** (**TSS**) is a binary data structure specific to the [I
 
 ## Contents
 
-* [1 Protected Mode](TSS.md)
-* [2 Long Mode](TSS.md)
-* [3 TSS in software multitasking](TSS.md)
-* [4 See Also](TSS.md)
-  + [4.1 Articles](TSS.md)
-  + [4.2 Forum Threads](TSS.md)
-  + [4.3 External Links](TSS.md)
+* [1 Protected Mode](#protected-mode)
+* [2 Long Mode](#long-mode)
+* [3 TSS in software multitasking](#tss-in-software-multitasking)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Forum Threads](#forum-threads)
+  + [4.3 External Links](#external-links)
 
 ## Protected Mode
 

@@ -18,16 +18,16 @@ Emulators are available for everything from running Windows on the Mac OS to run
 
 ## Contents
 
-* [1 Emulation Packages](Emulators.md)
-  + [1.1 QEMU](Emulators.md)
-  + [1.2 Bochs](Emulators.md)
-  + [1.3 Oracle VirtualBox](Emulators.md)
-  + [1.4 Microsoft Virtual PC](Emulators.md)
-  + [1.5 CPCE](Emulators.md)
-  + [1.6 PearPC](Emulators.md)
-  + [1.7 YAPE](Emulators.md)
-* [2 See Also](Emulators.md)
-  + [2.1 External Links](Emulators.md)
+* [1 Emulation Packages](#emulation-packages)
+  + [1.1 QEMU](#qemu)
+  + [1.2 Bochs](#bochs)
+  + [1.3 Oracle VirtualBox](#oracle-virtualbox)
+  + [1.4 Microsoft Virtual PC](#microsoft-virtual-pc)
+  + [1.5 CPCE](#cpce)
+  + [1.6 PearPC](#pearpc)
+  + [1.7 YAPE](#yape)
+* [2 See Also](#see-also)
+  + [2.1 External Links](#external-links)
 
 ## Emulation Packages
 

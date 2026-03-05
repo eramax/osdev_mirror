@@ -4,8 +4,8 @@ date: "27 June 2008, at 08:57."
 ---
 
 * [File](Really_Simple_Audio_Architecture.png.md)
-* [File history](Really_Simple_Audio_Architecture.png.md)
-* [File usage](Really_Simple_Audio_Architecture.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Really Simple Audio Architecture.png](../../assets/images/Really_Simple_Audio_Architecture.png)](../images/9/9a/Really_Simple_Audio_Architecture.png)
 

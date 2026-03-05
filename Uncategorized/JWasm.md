@@ -7,17 +7,17 @@ date: "25 October 2017, at 22:25."
 
 ## Contents
 
-* [1 History](JWasm.md)
-* [2 Usage](JWasm.md)
-  + [2.1 Abbreviated Notation](JWasm.md)
-  + [2.2 OFFSET Operator](JWasm.md)
-  + [2.3 Transient Stack Addressing](JWasm.md)
-  + [2.4 Square Brackets](JWasm.md)
-  + [2.5 Limited Type Checking](JWasm.md)
-  + [2.6 Pseudo High Level Emulation](JWasm.md)
-* [3 Pre-processor](JWasm.md)
-* [4 Licence](JWasm.md)
-* [5 External Links, Reference And Footnotes](JWasm.md)
+* [1 History](#history)
+* [2 Usage](#usage)
+  + [2.1 Abbreviated Notation](#abbreviated-notation)
+  + [2.2 OFFSET Operator](#offset-operator)
+  + [2.3 Transient Stack Addressing](#transient-stack-addressing)
+  + [2.4 Square Brackets](#square-brackets)
+  + [2.5 Limited Type Checking](#limited-type-checking)
+  + [2.6 Pseudo High Level Emulation](#pseudo-high-level-emulation)
+* [3 Pre-processor](#pre-processor)
+* [4 Licence](#licence)
+* [5 External Links, Reference And Footnotes](#external-links-reference-and-footnotes)
 
 ## History
 

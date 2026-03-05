@@ -4,9 +4,9 @@ date: "8 July 2023, at 17:35."
 ---
 
 * [File](SerenityOS.png.md)
-* [File history](SerenityOS.png.md)
-* [File usage](SerenityOS.png.md)
-* [Metadata](SerenityOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:SerenityOS.png](../assets/images/800px-SerenityOS.png)](../images/f/f7/SerenityOS.png)
 

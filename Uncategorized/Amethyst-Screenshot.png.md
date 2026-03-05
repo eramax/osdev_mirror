@@ -4,8 +4,8 @@ date: "22 August 2024, at 03:26."
 ---
 
 * [File](Amethyst-Screenshot.png.md)
-* [File history](Amethyst-Screenshot.png.md)
-* [File usage](Amethyst-Screenshot.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Amethyst-Screenshot.png](../assets/images/Amethyst-Screenshot.png)](../images/e/e0/Amethyst-Screenshot.png)
 

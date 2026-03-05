@@ -8,20 +8,20 @@ The specification:
 
 ## Contents
 
-* [1 Introduction](AHCI.md)
-* [2 SATA basic](AHCI.md)
-* [3 Find an AHCI controller](AHCI.md)
-  + [3.1 Determining what mode the controller is in](AHCI.md)
-* [4 AHCI Registers and Memory Structures](AHCI.md)
-* [5 Detect attached SATA devices](AHCI.md)
-* [6 AHCI port memory space initialization](AHCI.md)
-* [7 AHCI & ATAPI](AHCI.md)
-* [8 Example - Read hard disk sectors](AHCI.md)
-* [9 Checklist](AHCI.md)
-  + [9.1 Initialisation](AHCI.md)
-  + [9.2 Start read/write command](AHCI.md)
-  + [9.3 IRQ handler](AHCI.md)
-* [10 External Links](AHCI.md)
+* [1 Introduction](#introduction)
+* [2 SATA basic](#sata-basic)
+* [3 Find an AHCI controller](#find-an-ahci-controller)
+  + [3.1 Determining what mode the controller is in](#determining-what-mode-the-controller-is-in)
+* [4 AHCI Registers and Memory Structures](#ahci-registers-and-memory-structures)
+* [5 Detect attached SATA devices](#detect-attached-sata-devices)
+* [6 AHCI port memory space initialization](#ahci-port-memory-space-initialization)
+* [7 AHCI & ATAPI](#ahci-atapi)
+* [8 Example - Read hard disk sectors](#example-read-hard-disk-sectors)
+* [9 Checklist](#checklist)
+  + [9.1 Initialisation](#initialisation)
+  + [9.2 Start read/write command](#start-readwrite-command)
+  + [9.3 IRQ handler](#irq-handler)
+* [10 External Links](#external-links)
 
 ## Introduction
 
@@ -29,7 +29,7 @@ AHCI (Advance Host Controller Interface) is developed by Intel to facilitate han
 
 An AHCI controller may support up to 32 ports which can attach different SATA devices such as disk drives, port multipliers, or an enclosure management bridge. AHCI supports all native SATA features such as command queueing, hot plugging, power management, etc. To a software developer, an AHCI controller is just a PCI device with bus master capability.
 
-AHCI is a new standard compared to [IDE](IDE.md "IDE"), which has been around for twenty years. There exists little documentation about its programming tips and tricks. Possibly the only available resource is the Intel AHCI specification (see [External Links](AHCI.md)) and some open source operating systems such as Linux. This article shows the minimal steps an OS (not BIOS) should do to put AHCI controller into a workable state, how to identify drives attached, and how to read physical sectors from a SATA disk. To keep concise, many technical details and deep explanations of some data structures have been omitted.
+AHCI is a new standard compared to [IDE](IDE.md "IDE"), which has been around for twenty years. There exists little documentation about its programming tips and tricks. Possibly the only available resource is the Intel AHCI specification (see [External Links](#external-links)) and some open source operating systems such as Linux. This article shows the minimal steps an OS (not BIOS) should do to put AHCI controller into a workable state, how to identify drives attached, and how to read physical sectors from a SATA disk. To keep concise, many technical details and deep explanations of some data structures have been omitted.
 
 It should be noted that IDE also supports SATA devices and there are still debates about which one, IDE or AHCI, is better. Some tests even show that a SATA disk acts better in IDE mode than AHCI mode. But the common idea is that AHCI performs better and will be the standard PC to SATA interface, though some driver software should be enhanced to fully cultivate AHCI capability.
 

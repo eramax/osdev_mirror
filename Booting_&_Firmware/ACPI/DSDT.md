@@ -19,13 +19,13 @@ It describes devices (I/O Ports, IRQs, Memory Mappings, etc.).
 
 ## Contents
 
-* [1 DSDT](DSDT.md)
-  + [1.1 Introduction](DSDT.md)
-  + [1.2 How hardware manufacturers generate it](DSDT.md)
-  + [1.3 Purpose of DSDT](DSDT.md)
-* [2 See Also](DSDT.md)
-  + [2.1 Articles](DSDT.md)
-  + [2.2 External Links](DSDT.md)
+* [1 DSDT](#dsdt)
+  + [1.1 Introduction](#introduction)
+  + [1.2 How hardware manufacturers generate it](#how-hardware-manufacturers-generate-it)
+  + [1.3 Purpose of DSDT](#purpose-of-dsdt)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## DSDT
 

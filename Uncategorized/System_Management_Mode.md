@@ -7,11 +7,11 @@ System Management Mode (SMM) is an operating mode on x86 and x86-64 processors, 
 
 ## Contents
 
-* [1 The role of SMM](System_Management_Mode.md)
-* [2 Triggering SMM](System_Management_Mode.md)
-* [3 SMM and ACPI](System_Management_Mode.md)
-* [4 Transparency](System_Management_Mode.md)
-* [5 What can I do with system management mode?](System_Management_Mode.md)
+* [1 The role of SMM](#the-role-of-smm)
+* [2 Triggering SMM](#triggering-smm)
+* [3 SMM and ACPI](#smm-and-acpi)
+* [4 Transparency](#transparency)
+* [5 What can I do with system management mode?](#what-can-i-do-with-system-management-mode)
 
 ## The role of SMM
 

@@ -7,20 +7,20 @@ This page is a summary of successful builds of a [GCC Cross-Compiler](GCC_Cross-
 
 ## Contents
 
-* [1 GCC Version 15.x.x](Cross-Compiler_Successful_Builds.md)
-* [2 GCC Version 14.x.x](Cross-Compiler_Successful_Builds.md)
-* [3 GCC Version 13.x.x](Cross-Compiler_Successful_Builds.md)
-* [4 GCC Version 12.x.x](Cross-Compiler_Successful_Builds.md)
-* [5 GCC Version 11.x.x](Cross-Compiler_Successful_Builds.md)
-* [6 GCC Version 10.x.x](Cross-Compiler_Successful_Builds.md)
-* [7 GCC Version 9.x.x](Cross-Compiler_Successful_Builds.md)
-* [8 GCC Version 8.x.x](Cross-Compiler_Successful_Builds.md)
-* [9 GCC Version 7.x.x](Cross-Compiler_Successful_Builds.md)
-* [10 GCC Version 6.x.x](Cross-Compiler_Successful_Builds.md)
-* [11 GCC Version 5.x.x](Cross-Compiler_Successful_Builds.md)
-* [12 GCC Version 4.x.x](Cross-Compiler_Successful_Builds.md)
-* [13 See Also](Cross-Compiler_Successful_Builds.md)
-  + [13.1 Articles](Cross-Compiler_Successful_Builds.md)
+* [1 GCC Version 15.x.x](#gcc-version-15xx)
+* [2 GCC Version 14.x.x](#gcc-version-14xx)
+* [3 GCC Version 13.x.x](#gcc-version-13xx)
+* [4 GCC Version 12.x.x](#gcc-version-12xx)
+* [5 GCC Version 11.x.x](#gcc-version-11xx)
+* [6 GCC Version 10.x.x](#gcc-version-10xx)
+* [7 GCC Version 9.x.x](#gcc-version-9xx)
+* [8 GCC Version 8.x.x](#gcc-version-8xx)
+* [9 GCC Version 7.x.x](#gcc-version-7xx)
+* [10 GCC Version 6.x.x](#gcc-version-6xx)
+* [11 GCC Version 5.x.x](#gcc-version-5xx)
+* [12 GCC Version 4.x.x](#gcc-version-4xx)
+* [13 See Also](#see-also)
+  + [13.1 Articles](#articles)
 
 ## GCC Version 15.x.x
 

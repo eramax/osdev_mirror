@@ -7,16 +7,16 @@ An Operating System is, by its very nature, a quite large project. As such, it r
 
 ## Contents
 
-* [1 Consistency in the codebase](Code_Management.md)
-  + [1.1 At the source level](Code_Management.md)
-  + [1.2 In the source tree](Code_Management.md)
-  + [1.3 In the versioning scheme](Code_Management.md)
-* [2 Interfaces, Implementations and Black Boxes](Code_Management.md)
-  + [2.1 Interface](Code_Management.md)
-  + [2.2 Implementation](Code_Management.md)
-  + [2.3 Black Boxes](Code_Management.md)
-* [3 Working across changes](Code_Management.md)
-  + [3.1 Version Control Systems](Code_Management.md)
+* [1 Consistency in the codebase](#consistency-in-the-codebase)
+  + [1.1 At the source level](#at-the-source-level)
+  + [1.2 In the source tree](#in-the-source-tree)
+  + [1.3 In the versioning scheme](#in-the-versioning-scheme)
+* [2 Interfaces, Implementations and Black Boxes](#interfaces-implementations-and-black-boxes)
+  + [2.1 Interface](#interface)
+  + [2.2 Implementation](#implementation)
+  + [2.3 Black Boxes](#black-boxes)
+* [3 Working across changes](#working-across-changes)
+  + [3.1 Version Control Systems](#version-control-systems)
 
 ## Consistency in the codebase
 
@@ -26,7 +26,7 @@ The first step in writing a codebase that is easy to maintain whatever the count
 
 In a large project, it is important that all source files be written the same way. It starts with the coding style. Everybody has his own and likes to use it, but large projects need to impose one coding style for the whole project, or people willing to contribute will spend all their time deciphering the coding styles of the others, and lose any will to help out, resulting on your project to be abandoned. Most projects also impose that each source file contains a heading comments which typically contains a description of the file's purpose, its filename, and its licensing conditions (or a reference to the license, in case of long licenses like the GPL). Additionally, projects should impose other aspects of the coding standard, such as the tab policy (the way indentation is performed through tab characters or spaces, and how many spaces per indentation level), the preferred comment style (either C++-style *//* or C-style */\* ... \*/* for which purpose), or the encoding (pure ASCII, UTF-8, etc.) of all source files.
 
-Perhaps the most essential thing to define is the naming convention (that is, how functions, structures, types, macros, variables etc. are named) in the interface (see [Interfaces, Implementations and Black Boxes](Code_Management.md) below for more details). This is less important for internal (e.g. *static* in C) functions which are not exposed, though it's good practice to keep the same standards everywhere.
+Perhaps the most essential thing to define is the naming convention (that is, how functions, structures, types, macros, variables etc. are named) in the interface (see [Interfaces, Implementations and Black Boxes](#interfaces-implementations-and-black-boxes) below for more details). This is less important for internal (e.g. *static* in C) functions which are not exposed, though it's good practice to keep the same standards everywhere.
 
 The last concern is the method that is used to accomplish certain tasks that are used in multiple places across the OS. For example, the C++ language allows two ways of allocating memory (*new* and the C standard *malloc*). A good project has well-defined conventions that are followed throughout the project.
 

@@ -23,15 +23,15 @@ This page is an extension to [Creating a 64-bit kernel](Creating_a_64-bit_kernel
 
 ## Contents
 
-* [1 64-bit kernel](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-* [2 32-bit loader](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [2.1 Assembly bootstrap](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [2.2 Loader](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [2.3 Setting up long mode](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [2.4 Compiling and linking the loader](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [2.5 GRUB](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-* [3 See Also](Creating_a_64-bit_kernel_using_a_separate_loader.md)
-  + [3.1 Articles](Creating_a_64-bit_kernel_using_a_separate_loader.md)
+* [1 64-bit kernel](#64-bit-kernel)
+* [2 32-bit loader](#32-bit-loader)
+  + [2.1 Assembly bootstrap](#assembly-bootstrap)
+  + [2.2 Loader](#loader)
+  + [2.3 Setting up long mode](#setting-up-long-mode)
+  + [2.4 Compiling and linking the loader](#compiling-and-linking-the-loader)
+  + [2.5 GRUB](#grub)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
 
 ## 64-bit kernel
 

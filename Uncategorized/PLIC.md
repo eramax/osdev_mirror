@@ -11,13 +11,13 @@ The PLIC(Platform Level Interrupt Controller) is the RISC-V equivalent of the [P
 
 ## Contents
 
-* [1 Quickstart](PLIC.md)
-* [2 Context](PLIC.md)
-* [3 Enable/Disable interrupt](PLIC.md)
-* [4 Handling interrupts](PLIC.md)
-  + [4.1 threshold](PLIC.md)
-* [5 See Also](PLIC.md)
-  + [5.1 External Links](PLIC.md)
+* [1 Quickstart](#quickstart)
+* [2 Context](#context)
+* [3 Enable/Disable interrupt](#enabledisable-interrupt)
+* [4 Handling interrupts](#handling-interrupts)
+  + [4.1 threshold](#threshold)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Quickstart
 

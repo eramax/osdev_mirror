@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:00."
 ---
 
 * [File](MikeOS.png.md)
-* [File history](MikeOS.png.md)
-* [File usage](MikeOS.png.md)
-* [Metadata](MikeOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:MikeOS.png](../assets/images/MikeOS.png)](../images/0/0c/MikeOS.png)
 

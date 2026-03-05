@@ -7,14 +7,14 @@ The Open Host Controller Interface (OHCI) is an open standard that defines the i
 
 ## Contents
 
-* [1 Technical Details](Open_Host_Controller_Interface.md)
-* [2 PCI Configuration](Open_Host_Controller_Interface.md)
-* [3 Shared Memory Linked Lists](Open_Host_Controller_Interface.md)
-  + [3.1 Control Messages](Open_Host_Controller_Interface.md)
-  + [3.2 Bulk Messages](Open_Host_Controller_Interface.md)
-* [4 Endpoint Descriptors](Open_Host_Controller_Interface.md)
-* [5 Transfer Descriptors](Open_Host_Controller_Interface.md)
-* [6 See also](Open_Host_Controller_Interface.md)
+* [1 Technical Details](#technical-details)
+* [2 PCI Configuration](#pci-configuration)
+* [3 Shared Memory Linked Lists](#shared-memory-linked-lists)
+  + [3.1 Control Messages](#control-messages)
+  + [3.2 Bulk Messages](#bulk-messages)
+* [4 Endpoint Descriptors](#endpoint-descriptors)
+* [5 Transfer Descriptors](#transfer-descriptors)
+* [6 See also](#see-also)
 
 ## Technical Details
 

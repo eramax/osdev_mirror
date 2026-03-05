@@ -13,10 +13,10 @@ There are several methods for rebooting, including
 
 ## Contents
 
-* [1 ACPI reset command](Reboot.md)
-* [2 Short code to do a 8042 reset](Reboot.md)
-* [3 Annotated code for reboot()](Reboot.md)
-* [4 Far jump to the reset vector/Triple fault](Reboot.md)
+* [1 ACPI reset command](#acpi-reset-command)
+* [2 Short code to do a 8042 reset](#short-code-to-do-a-8042-reset)
+* [3 Annotated code for reboot()](#annotated-code-for-reboot)
+* [4 Far jump to the reset vector/Triple fault](#far-jump-to-the-reset-vectortriple-fault)
 
 ## ACPI reset command
 

@@ -7,19 +7,19 @@ A bootloader is a program written to load a more complex [kernel](../../OS_Devel
 
 ## Contents
 
-* [1 What does a boot loader do](Bootloader.md)
-  + [1.1 Loading your kernel](Bootloader.md)
-  + [1.2 Giving the kernel its information](Bootloader.md)
-  + [1.3 Establishing an environment](Bootloader.md)
-* [2 Bootloader design](Bootloader.md)
-  + [2.1 Single Stage Bootloader](Bootloader.md)
-  + [2.2 Two-Stage Bootloader](Bootloader.md)
-  + [2.3 Mixed Bootloader](Bootloader.md)
-* [3 Booting multiple OSes](Bootloader.md)
-* [4 See Also](Bootloader.md)
-  + [4.1 Articles](Bootloader.md)
-  + [4.2 Threads](Bootloader.md)
-  + [4.3 External Links](Bootloader.md)
+* [1 What does a boot loader do](#what-does-a-boot-loader-do)
+  + [1.1 Loading your kernel](#loading-your-kernel)
+  + [1.2 Giving the kernel its information](#giving-the-kernel-its-information)
+  + [1.3 Establishing an environment](#establishing-an-environment)
+* [2 Bootloader design](#bootloader-design)
+  + [2.1 Single Stage Bootloader](#single-stage-bootloader)
+  + [2.2 Two-Stage Bootloader](#two-stage-bootloader)
+  + [2.3 Mixed Bootloader](#mixed-bootloader)
+* [3 Booting multiple OSes](#booting-multiple-oses)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## What does a boot loader do
 

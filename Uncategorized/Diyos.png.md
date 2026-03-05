@@ -4,9 +4,9 @@ date: "21 December 2018, at 23:41."
 ---
 
 * [File](Diyos.png.md)
-* [File history](Diyos.png.md)
-* [File usage](Diyos.png.md)
-* [Metadata](Diyos.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Diyos.png](../assets/images/Diyos.png)](../images/0/0c/Diyos.png)
 

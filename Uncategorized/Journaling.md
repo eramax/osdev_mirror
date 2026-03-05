@@ -7,13 +7,13 @@ Journaling is a filesystem technique that is used to combat data corruption in t
 
 ## Contents
 
-* [1 Background](Journaling.md)
-* [2 Design considerations](Journaling.md)
-  + [2.1 Idempotency](Journaling.md)
-  + [2.2 Journal scope](Journaling.md)
-  + [2.3 Performance](Journaling.md)
-  + [2.4 Subtle issues](Journaling.md)
-  + [2.5 Advanced techniques](Journaling.md)
+* [1 Background](#background)
+* [2 Design considerations](#design-considerations)
+  + [2.1 Idempotency](#idempotency)
+  + [2.2 Journal scope](#journal-scope)
+  + [2.3 Performance](#performance)
+  + [2.4 Subtle issues](#subtle-issues)
+  + [2.5 Advanced techniques](#advanced-techniques)
 
 # Background
 

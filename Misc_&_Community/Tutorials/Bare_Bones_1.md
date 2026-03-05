@@ -5,16 +5,16 @@ date: "12 November 2023, at 04:08."
 
 ## Contents
 
-* [1 Renaming](Bare_Bones_1.md)
-* [2 main -> kmain](Bare_Bones_1.md)
-* [3 64 bits](Bare_Bones_1.md)
-* [4 Revert of -fno-leading-underscore](Bare_Bones_1.md)
-* [5 FPU Support](Bare_Bones_1.md)
-* [6 Disk image](Bare_Bones_1.md)
-* [7 Linkage](Bare_Bones_1.md)
-* [8 Stack top & bottom](Bare_Bones_1.md)
-* [9 Comment style](Bare_Bones_1.md)
-* [10 Loading at 2M](Bare_Bones_1.md)
+* [1 Renaming](#renaming)
+* [2 main -> kmain](#main-kmain)
+* [3 64 bits](#64-bits)
+* [4 Revert of -fno-leading-underscore](#revert-of-fno-leading-underscore)
+* [5 FPU Support](#fpu-support)
+* [6 Disk image](#disk-image)
+* [7 Linkage](#linkage)
+* [8 Stack top & bottom](#stack-top-bottom)
+* [9 Comment style](#comment-style)
+* [10 Loading at 2M](#loading-at-2m)
 
 ## Renaming
 

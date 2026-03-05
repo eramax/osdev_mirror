@@ -7,15 +7,15 @@ eXtensible Host Controller Interface (xHCI) defines a register-level description
 
 ## Contents
 
-* [1 Technical Details](XHCI.md)
-* [2 Capability Registers](XHCI.md)
-* [3 Operational Registers](XHCI.md)
-* [4 Port Registers](XHCI.md)
-* [5 Runtime Registers](XHCI.md)
-* [6 Doorbell Registers](XHCI.md)
-* [7 Virtual Registers](XHCI.md)
-* [8 Chipsets with both EHC and xHC](XHCI.md)
-* [9 External Links](XHCI.md)
+* [1 Technical Details](#technical-details)
+* [2 Capability Registers](#capability-registers)
+* [3 Operational Registers](#operational-registers)
+* [4 Port Registers](#port-registers)
+* [5 Runtime Registers](#runtime-registers)
+* [6 Doorbell Registers](#doorbell-registers)
+* [7 Virtual Registers](#virtual-registers)
+* [8 Chipsets with both EHC and xHC](#chipsets-with-both-ehc-and-xhc)
+* [9 External Links](#external-links)
 
 ## Technical Details
 

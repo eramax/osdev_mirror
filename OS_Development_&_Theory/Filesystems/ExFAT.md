@@ -26,20 +26,20 @@ After a long period of keeping the official exFAT spec under their collective ha
 
 ## Contents
 
-* [1 Partition Layout](ExFAT.md)
-* [2 Structures](ExFAT.md)
-  + [2.1 Boot Sector Structure](ExFAT.md)
-  + [2.2 Extended Boot Sectors Structure](ExFAT.md)
-  + [2.3 OEM Parameters Structure](ExFAT.md)
-  + [2.4 FAT Region Structure](ExFAT.md)
-* [3 C Code Examples](ExFAT.md)
-  + [3.1 Filesystem Header](ExFAT.md)
-  + [3.2 Boot Checksum Calculation](ExFAT.md)
-  + [3.3 Directory entries](ExFAT.md)
-* [4 Disk Hexdump Examples](ExFAT.md)
-  + [4.1 Short filenames](ExFAT.md)
-  + [4.2 Longer filenames](ExFAT.md)
-  + [4.3 Really Long filenames](ExFAT.md)
+* [1 Partition Layout](#partition-layout)
+* [2 Structures](#structures)
+  + [2.1 Boot Sector Structure](#boot-sector-structure)
+  + [2.2 Extended Boot Sectors Structure](#extended-boot-sectors-structure)
+  + [2.3 OEM Parameters Structure](#oem-parameters-structure)
+  + [2.4 FAT Region Structure](#fat-region-structure)
+* [3 C Code Examples](#c-code-examples)
+  + [3.1 Filesystem Header](#filesystem-header)
+  + [3.2 Boot Checksum Calculation](#boot-checksum-calculation)
+  + [3.3 Directory entries](#directory-entries)
+* [4 Disk Hexdump Examples](#disk-hexdump-examples)
+  + [4.1 Short filenames](#short-filenames)
+  + [4.2 Longer filenames](#longer-filenames)
+  + [4.3 Really Long filenames](#really-long-filenames)
 
 ## Partition Layout
 

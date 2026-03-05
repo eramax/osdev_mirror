@@ -17,12 +17,12 @@ date: "3 June 2022, at 10:30."
 
 ## Contents
 
-* [1 Introduction](Roll_Your_Own_Filesystem.md)
-* [2 Use FUSE](Roll_Your_Own_Filesystem.md)
-* [3 Avoiding FAT](Roll_Your_Own_Filesystem.md)
-  + [3.1 Dos](Roll_Your_Own_Filesystem.md)
-  + [3.2 Don'ts](Roll_Your_Own_Filesystem.md)
-* [4 Booting from your filesystem](Roll_Your_Own_Filesystem.md)
+* [1 Introduction](#introduction)
+* [2 Use FUSE](#use-fuse)
+* [3 Avoiding FAT](#avoiding-fat)
+  + [3.1 Dos](#dos)
+  + [3.2 Don'ts](#donts)
+* [4 Booting from your filesystem](#booting-from-your-filesystem)
 
 ## Introduction
 

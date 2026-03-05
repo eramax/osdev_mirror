@@ -5,20 +5,20 @@ date: "3 September 2025, at 03:21."
 
 ## Contents
 
-* [1 What is CPU Speed](Detecting_CPU_Speed.md)
-* [2 General Method](Detecting_CPU_Speed.md)
-  + [2.1 Waiting for a given amount of time](Detecting_CPU_Speed.md)
-  + [2.2 Knowing how many cycles your loop takes](Detecting_CPU_Speed.md)
-  + [2.3 RDTSC Instruction Access](Detecting_CPU_Speed.md)
-  + [2.4 Working Example Code](Detecting_CPU_Speed.md)
-  + [2.5 Without Interrupts](Detecting_CPU_Speed.md)
-* [3 Asking the SMBios for CPU speed](Detecting_CPU_Speed.md)
-  + [3.1 SMBios Processor Information](Detecting_CPU_Speed.md)
-  + [3.2 Getting the SMBIOS Structure](Detecting_CPU_Speed.md)
-* [4 Links](Detecting_CPU_Speed.md)
-  + [4.1 Related threads in the forum](Detecting_CPU_Speed.md)
-  + [4.2 Other resources](Detecting_CPU_Speed.md)
-    - [4.2.1 Regarding SMBIOS](Detecting_CPU_Speed.md)
+* [1 What is CPU Speed](#what-is-cpu-speed)
+* [2 General Method](#general-method)
+  + [2.1 Waiting for a given amount of time](#waiting-for-a-given-amount-of-time)
+  + [2.2 Knowing how many cycles your loop takes](#knowing-how-many-cycles-your-loop-takes)
+  + [2.3 RDTSC Instruction Access](#rdtsc-instruction-access)
+  + [2.4 Working Example Code](#working-example-code)
+  + [2.5 Without Interrupts](#without-interrupts)
+* [3 Asking the SMBios for CPU speed](#asking-the-smbios-for-cpu-speed)
+  + [3.1 SMBios Processor Information](#smbios-processor-information)
+  + [3.2 Getting the SMBIOS Structure](#getting-the-smbios-structure)
+* [4 Links](#links)
+  + [4.1 Related threads in the forum](#related-threads-in-the-forum)
+  + [4.2 Other resources](#other-resources)
+    - [4.2.1 Regarding SMBIOS](#regarding-smbios)
 
 ## What is CPU Speed
 

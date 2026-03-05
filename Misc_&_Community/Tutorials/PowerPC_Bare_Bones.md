@@ -11,13 +11,13 @@ PowerPC is a RISC processor most notably used by Apple between the late 90s and 
 
 ## Contents
 
-* [1 Boot Process](PowerPC_Bare_Bones.md)
-  + [1.1 /ppc/bootinfo.txt](PowerPC_Bare_Bones.md)
-  + [1.2 A Simple Infinite Loop](PowerPC_Bare_Bones.md)
-  + [1.3 State Upon Entry](PowerPC_Bare_Bones.md)
-* [2 Interacting with OpenFirmware](PowerPC_Bare_Bones.md)
-  + [2.1 Using the callback](PowerPC_Bare_Bones.md)
-* [3 External links](PowerPC_Bare_Bones.md)
+* [1 Boot Process](#boot-process)
+  + [1.1 /ppc/bootinfo.txt](#ppcbootinfotxt)
+  + [1.2 A Simple Infinite Loop](#a-simple-infinite-loop)
+  + [1.3 State Upon Entry](#state-upon-entry)
+* [2 Interacting with OpenFirmware](#interacting-with-openfirmware)
+  + [2.1 Using the callback](#using-the-callback)
+* [3 External links](#external-links)
 
 ## Boot Process
 

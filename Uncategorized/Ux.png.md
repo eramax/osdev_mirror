@@ -4,8 +4,8 @@ date: "14 June 2025, at 04:38."
 ---
 
 * [File](Ux.png.md)
-* [File history](Ux.png.md)
-* [File usage](Ux.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Ux.png](../assets/images/800px-Ux.png)](../images/2/2b/Ux.png)
 

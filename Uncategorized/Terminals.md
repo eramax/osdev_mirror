@@ -7,14 +7,14 @@ This page is about the very essentials of how to implement video terminal functi
 
 ## Contents
 
-* [1 History](Terminals.md)
-* [2 Communication](Terminals.md)
-  + [2.1 Receiving Keys](Terminals.md)
-  + [2.2 Sending Sequences](Terminals.md)
-  + [2.3 Detecting Terminal](Terminals.md)
-* [3 Implementing A Terminal](Terminals.md)
-* [4 See Also](Terminals.md)
-  + [4.1 External Links](Terminals.md)
+* [1 History](#history)
+* [2 Communication](#communication)
+  + [2.1 Receiving Keys](#receiving-keys)
+  + [2.2 Sending Sequences](#sending-sequences)
+  + [2.3 Detecting Terminal](#detecting-terminal)
+* [3 Implementing A Terminal](#implementing-a-terminal)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## History
 

@@ -7,14 +7,14 @@ His test-machine has no keyboard and no screen. No one needs that. All he needs 
 
 ## Contents
 
-* [1 Nick Stacky's challenge](Nick_Stacky.md)
-  + [1.1 Accessing your NIC.](Nick_Stacky.md)
-  + [1.2 Sending packets](Nick_Stacky.md)
-  + [1.3 Supporting IP, TCP, UDP](Nick_Stacky.md)
-* [2 Going further than Nick Stacky](Nick_Stacky.md)
-* [3 Nick Stacky's Bookshelf](Nick_Stacky.md)
-* [4 Nick Stacky's Opponents position](Nick_Stacky.md)
-* [5 People and OSes related to Nick Stacky](Nick_Stacky.md)
+* [1 Nick Stacky's challenge](#nick-stackys-challenge)
+  + [1.1 Accessing your NIC.](#accessing-your-nic)
+  + [1.2 Sending packets](#sending-packets)
+  + [1.3 Supporting IP, TCP, UDP](#supporting-ip-tcp-udp)
+* [2 Going further than Nick Stacky](#going-further-than-nick-stacky)
+* [3 Nick Stacky's Bookshelf](#nick-stackys-bookshelf)
+* [4 Nick Stacky's Opponents position](#nick-stackys-opponents-position)
+* [5 People and OSes related to Nick Stacky](#people-and-oses-related-to-nick-stacky)
 
 ## Nick Stacky's challenge
 

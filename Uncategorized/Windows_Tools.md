@@ -9,11 +9,11 @@ Note: Wherever you see a drive letter followed by a semicolon in the examples, r
 
 ## Contents
 
-* [1 copy](Windows_Tools.md)
-* [2 diskcomp](Windows_Tools.md)
-* [3 diskcopy](Windows_Tools.md)
-* [4 diskpart](Windows_Tools.md)
-* [5 fsutil](Windows_Tools.md)
+* [1 copy](#copy)
+* [2 diskcomp](#diskcomp)
+* [3 diskcopy](#diskcopy)
+* [4 diskpart](#diskpart)
+* [5 fsutil](#fsutil)
 
 ## copy
 

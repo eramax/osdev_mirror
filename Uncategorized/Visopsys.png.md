@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:05."
 ---
 
 * [File](Visopsys.png.md)
-* [File history](Visopsys.png.md)
-* [File usage](Visopsys.png.md)
-* [Metadata](Visopsys.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Visopsys.png](../assets/images/800px-Visopsys.png)](../images/7/7c/Visopsys.png)
 

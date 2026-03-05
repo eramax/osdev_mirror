@@ -9,17 +9,17 @@ This is a non-trivial article, and is probably only useful to persons with a mod
 
 ## Contents
 
-* [1 The UDI device tree model](UDI_Driver_Loading.md)
-  + [1.1 The relationship between metalanguages and device enumeration](UDI_Driver_Loading.md)
-    - [1.1.1 Key structures](UDI_Driver_Loading.md)
-    - [1.1.2 Device Instance Attributes](UDI_Driver_Loading.md)
-    - [1.1.3 Synopsis so far](UDI_Driver_Loading.md)
-  + [1.2 The relationship between Device Instance Attributes and udiprops.txt/.udiprops](UDI_Driver_Loading.md)
-    - [1.2.1 Introduction to Udiprops](UDI_Driver_Loading.md)
-    - [1.2.2 What is udiprops used for?](UDI_Driver_Loading.md)
-    - [1.2.3 Matching device instance attributes against udiprops](UDI_Driver_Loading.md)
-      * [1.2.3.1 "Device" lines in udiprops](UDI_Driver_Loading.md)
-  + [1.3 Conclusion](UDI_Driver_Loading.md)
+* [1 The UDI device tree model](#the-udi-device-tree-model)
+  + [1.1 The relationship between metalanguages and device enumeration](#the-relationship-between-metalanguages-and-device-enumeration)
+    - [1.1.1 Key structures](#key-structures)
+    - [1.1.2 Device Instance Attributes](#device-instance-attributes)
+    - [1.1.3 Synopsis so far](#synopsis-so-far)
+  + [1.2 The relationship between Device Instance Attributes and udiprops.txt/.udiprops](#the-relationship-between-device-instance-attributes-and-udipropstxtudiprops)
+    - [1.2.1 Introduction to Udiprops](#introduction-to-udiprops)
+    - [1.2.2 What is udiprops used for?](#what-is-udiprops-used-for)
+    - [1.2.3 Matching device instance attributes against udiprops](#matching-device-instance-attributes-against-udiprops)
+      * [1.2.3.1 "Device" lines in udiprops](#device-lines-in-udiprops)
+  + [1.3 Conclusion](#conclusion)
 
 # The UDI device tree model
 

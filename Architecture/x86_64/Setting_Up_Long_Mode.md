@@ -5,22 +5,22 @@ date: "5 July 2025, at 17:02."
 
 ## Contents
 
-* [1 Recommended Reads](Setting_Up_Long_Mode.md)
-* [2 Overview](Setting_Up_Long_Mode.md)
-* [3 Introduction](Setting_Up_Long_Mode.md)
-* [4 Detecting the Presence of Long Mode](Setting_Up_Long_Mode.md)
-  + [4.1 Detection of CPUID](Setting_Up_Long_Mode.md)
-  + [4.2 Checking for long mode support](Setting_Up_Long_Mode.md)
-* [5 Entering Long Mode](Setting_Up_Long_Mode.md)
-  + [5.1 Setting up paging](Setting_Up_Long_Mode.md)
-  + [5.2 Future of x86-64 - the PML5](Setting_Up_Long_Mode.md)
-  + [5.3 The Switch to compatibility mode](Setting_Up_Long_Mode.md)
-* [6 Entering the 64-bit Submode](Setting_Up_Long_Mode.md)
-  + [6.1 Sample](Setting_Up_Long_Mode.md)
-* [7 See also](Setting_Up_Long_Mode.md)
-  + [7.1 Articles](Setting_Up_Long_Mode.md)
-  + [7.2 Threads](Setting_Up_Long_Mode.md)
-  + [7.3 Wikipedia](Setting_Up_Long_Mode.md)
+* [1 Recommended Reads](#recommended-reads)
+* [2 Overview](#overview)
+* [3 Introduction](#introduction)
+* [4 Detecting the Presence of Long Mode](#detecting-the-presence-of-long-mode)
+  + [4.1 Detection of CPUID](#detection-of-cpuid)
+  + [4.2 Checking for long mode support](#checking-for-long-mode-support)
+* [5 Entering Long Mode](#entering-long-mode)
+  + [5.1 Setting up paging](#setting-up-paging)
+  + [5.2 Future of x86-64 - the PML5](#future-of-x86-64-the-pml5)
+  + [5.3 The Switch to compatibility mode](#the-switch-to-compatibility-mode)
+* [6 Entering the 64-bit Submode](#entering-the-64-bit-submode)
+  + [6.1 Sample](#sample)
+* [7 See also](#see-also)
+  + [7.1 Articles](#articles)
+  + [7.2 Threads](#threads)
+  + [7.3 Wikipedia](#wikipedia)
 
 ## Recommended Reads
 

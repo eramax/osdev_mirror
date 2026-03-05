@@ -11,11 +11,11 @@ Rust provides a mechanism to subvert its safety checks when necessary, by adding
 
 ## Contents
 
-* [1 Operating System Development](Rust.md)
-* [2 Active Projects](Rust.md)
-* [3 Past Projects](Rust.md)
-* [4 Libraries](Rust.md)
-* [5 See Also](Rust.md)
+* [1 Operating System Development](#operating-system-development)
+* [2 Active Projects](#active-projects)
+* [3 Past Projects](#past-projects)
+* [4 Libraries](#libraries)
+* [5 See Also](#see-also)
 
 ## Operating System Development
 

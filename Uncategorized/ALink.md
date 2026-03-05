@@ -7,11 +7,11 @@ date: "5 November 2015, at 07:29."
 
 ## Contents
 
-* [1 About](ALink.md)
-  + [1.1 Advantages](ALink.md)
-  + [1.2 Disadvantages](ALink.md)
-* [2 See Also](ALink.md)
-  + [2.1 External](ALink.md)
+* [1 About](#about)
+  + [1.1 Advantages](#advantages)
+  + [1.2 Disadvantages](#disadvantages)
+* [2 See Also](#see-also)
+  + [2.1 External](#external)
 
 ## About
 

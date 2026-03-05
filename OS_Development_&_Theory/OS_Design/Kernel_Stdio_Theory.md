@@ -5,10 +5,10 @@ date: "13 December 2023, at 08:05."
 
 ## Contents
 
-* [1 Standard Input/Output Theory](Kernel_Stdio_Theory.md)
-  + [1.1 What is Standard Input/Output?](Kernel_Stdio_Theory.md)
-* [2 How can I implement StdIO in my kernel?](Kernel_Stdio_Theory.md)
-  + [2.1 Short Discourse on Design Considerations](Kernel_Stdio_Theory.md)
+* [1 Standard Input/Output Theory](#standard-inputoutput-theory)
+  + [1.1 What is Standard Input/Output?](#what-is-standard-inputoutput)
+* [2 How can I implement StdIO in my kernel?](#how-can-i-implement-stdio-in-my-kernel)
+  + [2.1 Short Discourse on Design Considerations](#short-discourse-on-design-considerations)
 
 ## Standard Input/Output Theory
 

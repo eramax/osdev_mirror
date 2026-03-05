@@ -4,8 +4,8 @@ date: "18 December 2025, at 13:40."
 ---
 
 * [File](Amiga_Guru_Meditation.gif.md)
-* [File history](Amiga_Guru_Meditation.gif.md)
-* [File usage](Amiga_Guru_Meditation.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Amiga Guru Meditation.gif](../assets/images/Amiga_Guru_Meditation.gif)](../images/b/b2/Amiga_Guru_Meditation.gif)
 

@@ -9,14 +9,14 @@ In this tutorial, we'll write a basic kernel for QEMU virt board, specifically A
 
 ## Contents
 
-* [1 Prerequisites](QEMU_AArch64_Virt_Bare_Bones.md)
-* [2 Code](QEMU_AArch64_Virt_Bare_Bones.md)
-  + [2.1 boot.s](QEMU_AArch64_Virt_Bare_Bones.md)
-  + [2.2 kernel.c](QEMU_AArch64_Virt_Bare_Bones.md)
-  + [2.3 linker.ld](QEMU_AArch64_Virt_Bare_Bones.md)
-* [3 Compiling the kernel](QEMU_AArch64_Virt_Bare_Bones.md)
-* [4 Booting our kernel](QEMU_AArch64_Virt_Bare_Bones.md)
-* [5 See also](QEMU_AArch64_Virt_Bare_Bones.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Code](#code)
+  + [2.1 boot.s](#boots)
+  + [2.2 kernel.c](#kernelc)
+  + [2.3 linker.ld](#linkerld)
+* [3 Compiling the kernel](#compiling-the-kernel)
+* [4 Booting our kernel](#booting-our-kernel)
+* [5 See also](#see-also)
 
 ## Prerequisites
 

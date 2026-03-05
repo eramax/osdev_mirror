@@ -22,17 +22,17 @@ Extra documentation can be found in the project's [GitHub repo](https://github.c
 
 ## Contents
 
-* [1 Features](UACPI.md)
-  + [1.1 Why use uACPI if ACPICA is a thing?](UACPI.md)
-* [2 Integrating into a kernel](UACPI.md)
-* [3 Initialization](UACPI.md)
-* [4 Code examples](UACPI.md)
-  + [4.1 Namespace Enumeration & Finding Devices](UACPI.md)
-    - [4.1.1 Let Devices Discover Themselves](UACPI.md)
-    - [4.1.2 Treat ACPI Namespace as a Bus](UACPI.md)
-  + [4.2 Shutting Down the System](UACPI.md)
-  + [4.3 Hooking Up the Power Button](UACPI.md)
-  + [4.4 More Examples](UACPI.md)
+* [1 Features](#features)
+  + [1.1 Why use uACPI if ACPICA is a thing?](#why-use-uacpi-if-acpica-is-a-thing)
+* [2 Integrating into a kernel](#integrating-into-a-kernel)
+* [3 Initialization](#initialization)
+* [4 Code examples](#code-examples)
+  + [4.1 Namespace Enumeration & Finding Devices](#namespace-enumeration-finding-devices)
+    - [4.1.1 Let Devices Discover Themselves](#let-devices-discover-themselves)
+    - [4.1.2 Treat ACPI Namespace as a Bus](#treat-acpi-namespace-as-a-bus)
+  + [4.2 Shutting Down the System](#shutting-down-the-system)
+  + [4.3 Hooking Up the Power Button](#hooking-up-the-power-button)
+  + [4.4 More Examples](#more-examples)
 
 ## Features
 

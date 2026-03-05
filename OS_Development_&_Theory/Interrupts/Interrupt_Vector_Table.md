@@ -9,10 +9,10 @@ The IVT is typically located at 0000:0000H, and is 400H bytes in size (4 bytes f
 
 ## Contents
 
-* [1 Structure](Interrupt_Vector_Table.md)
-* [2 CPU Interrupt Layout](Interrupt_Vector_Table.md)
-* [3 Default Hardware Interrupt Layout](Interrupt_Vector_Table.md)
-* [4 See also](Interrupt_Vector_Table.md)
+* [1 Structure](#structure)
+* [2 CPU Interrupt Layout](#cpu-interrupt-layout)
+* [3 Default Hardware Interrupt Layout](#default-hardware-interrupt-layout)
+* [4 See also](#see-also)
 
 ## Structure
 

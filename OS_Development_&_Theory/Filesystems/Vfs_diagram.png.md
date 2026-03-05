@@ -4,8 +4,8 @@ date: "18 May 2008, at 10:42."
 ---
 
 * [File](Vfs_diagram.png.md)
-* [File history](Vfs_diagram.png.md)
-* [File usage](Vfs_diagram.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Vfs diagram.png](../../assets/images/Vfs_diagram.png)](../images/e/e5/Vfs_diagram.png)
 

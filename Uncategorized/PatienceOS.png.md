@@ -4,9 +4,9 @@ date: "27 February 2024, at 11:13."
 ---
 
 * [File](PatienceOS.png.md)
-* [File history](PatienceOS.png.md)
-* [File usage](PatienceOS.png.md)
-* [Metadata](PatienceOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:PatienceOS.png](../assets/images/PatienceOS.png)](../images/c/c2/PatienceOS.png)
 

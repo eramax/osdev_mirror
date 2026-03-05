@@ -23,11 +23,11 @@ If you are looking to get a [RISC-V](../../Architecture/RISC-V/RISC-V.md "RISC-V
 
 ## Contents
 
-* [1 Prerequisites](HiFive-1_Bare_Bones.md)
-* [2 Acquiring the SDK](HiFive-1_Bare_Bones.md)
-* [3 The Bare Bones](HiFive-1_Bare_Bones.md)
-* [4 The kernel source code](HiFive-1_Bare_Bones.md)
-* [5 Testing on real hardware](HiFive-1_Bare_Bones.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Acquiring the SDK](#acquiring-the-sdk)
+* [3 The Bare Bones](#the-bare-bones)
+* [4 The kernel source code](#the-kernel-source-code)
+* [5 Testing on real hardware](#testing-on-real-hardware)
 
 ## Prerequisites
 

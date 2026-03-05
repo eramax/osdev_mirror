@@ -4,9 +4,9 @@ date: "7 June 2008, at 11:58."
 ---
 
 * [File](Old_Sound_Card.jpg.md)
-* [File history](Old_Sound_Card.jpg.md)
-* [File usage](Old_Sound_Card.jpg.md)
-* [Metadata](Old_Sound_Card.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Old Sound Card.jpg](../../assets/images/Old_Sound_Card.jpg)](../images/c/c6/Old_Sound_Card.jpg)
 

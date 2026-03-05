@@ -4,8 +4,8 @@ date: "5 December 2006, at 02:48."
 ---
 
 * [File](Virtual_memory.png.md)
-* [File history](Virtual_memory.png.md)
-* [File usage](Virtual_memory.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Virtual memory.png](../../assets/images/Virtual_memory.png)](../images/a/a7/Virtual_memory.png)
 

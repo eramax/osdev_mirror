@@ -18,12 +18,12 @@ GAS is not *one* assembler, but a collection of assemblers - one for each of the
 
 ## Contents
 
-* [1 Usage](GAS.md)
-  + [1.1 AT&T Syntax](GAS.md)
-  + [1.2 Intel Syntax Support](GAS.md)
-* [2 See Also](GAS.md)
-  + [2.1 Articles](GAS.md)
-  + [2.2 External Links](GAS.md)
+* [1 Usage](#usage)
+  + [1.1 AT&T Syntax](#att-syntax)
+  + [1.2 Intel Syntax Support](#intel-syntax-support)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Usage
 

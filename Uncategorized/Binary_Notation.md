@@ -5,11 +5,11 @@ date: "24 April 2014, at 05:32."
 
 ## Contents
 
-* [1 Introduction](Binary_Notation.md)
-* [2 Representation](Binary_Notation.md)
-  + [2.1 Conversion](Binary_Notation.md)
-* [3 See Also](Binary_Notation.md)
-  + [3.1 Articles](Binary_Notation.md)
+* [1 Introduction](#introduction)
+* [2 Representation](#representation)
+  + [2.1 Conversion](#conversion)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
 
 ## Introduction
 

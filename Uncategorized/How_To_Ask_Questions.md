@@ -9,17 +9,17 @@ These are a few hints for the first-timers and other newbies to maximize your ch
 
 ## Contents
 
-* [1 Identification and User Accounts](How_To_Ask_Questions.md)
-* [2 Title](How_To_Ask_Questions.md)
-* [3 Grammar](How_To_Ask_Questions.md)
-* [4 Programming Background](How_To_Ask_Questions.md)
-* [5 Research](How_To_Ask_Questions.md)
-  + [5.1 Regarding Outdated or Incomplete Wiki Articles](How_To_Ask_Questions.md)
-* [6 Details](How_To_Ask_Questions.md)
-* [7 Formatting](How_To_Ask_Questions.md)
-* [8 Describing Goals](How_To_Ask_Questions.md)
-* [9 Identifying the Problem and Describing it to Others](How_To_Ask_Questions.md)
-  + [9.1 Posting Code Samples versus Linking to a Repository](How_To_Ask_Questions.md)
+* [1 Identification and User Accounts](#identification-and-user-accounts)
+* [2 Title](#title)
+* [3 Grammar](#grammar)
+* [4 Programming Background](#programming-background)
+* [5 Research](#research)
+  + [5.1 Regarding Outdated or Incomplete Wiki Articles](#regarding-outdated-or-incomplete-wiki-articles)
+* [6 Details](#details)
+* [7 Formatting](#formatting)
+* [8 Describing Goals](#describing-goals)
+* [9 Identifying the Problem and Describing it to Others](#identifying-the-problem-and-describing-it-to-others)
+  + [9.1 Posting Code Samples versus Linking to a Repository](#posting-code-samples-versus-linking-to-a-repository)
 
 ## Identification and User Accounts
 

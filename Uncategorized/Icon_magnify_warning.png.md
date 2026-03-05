@@ -4,8 +4,8 @@ date: "27 May 2007, at 20:47."
 ---
 
 * [File](Icon_magnify_warning.png.md)
-* [File history](Icon_magnify_warning.png.md)
-* [File usage](Icon_magnify_warning.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Icon magnify warning.png](../assets/images/Icon_magnify_warning.png)](../images/a/ab/Icon_magnify_warning.png)
 

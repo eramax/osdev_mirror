@@ -8,12 +8,12 @@ These **MSRs** are accessed using special instructions such as RDMSR (Read MSR),
 
 ## Contents
 
-* [1 Accessing Model Specific Registers](Model_Specific_Registers.md)
-  + [1.1 Other way to access MSRs](Model_Specific_Registers.md)
-* [2 Additional x86\_64 Registers](Model_Specific_Registers.md)
-* [3 See Also](Model_Specific_Registers.md)
-  + [3.1 Articles](Model_Specific_Registers.md)
-  + [3.2 External Links](Model_Specific_Registers.md)
+* [1 Accessing Model Specific Registers](#accessing-model-specific-registers)
+  + [1.1 Other way to access MSRs](#other-way-to-access-msrs)
+* [2 Additional x86\_64 Registers](#additional-x86_64-registers)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 External Links](#external-links)
 
 ## Accessing Model Specific Registers
 

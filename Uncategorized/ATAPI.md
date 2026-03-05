@@ -10,19 +10,19 @@ ATAPI uses a very small number of ATA commands. The most important are the PACKE
 
 ## Contents
 
-* [1 Detecting](ATAPI.md)
-* [2 PACKET command (0xA0)](ATAPI.md)
-* [3 IDENTIFY PACKET DEVICE command (0xA1)](ATAPI.md)
-* [4 Disc Content](ATAPI.md)
-* [5 x86 Directions](ATAPI.md)
-* [6 Complete Command Set](ATAPI.md)
-* [7 x86 Examples](ATAPI.md)
-* [8 Detecting a Medium's Capacity](ATAPI.md)
-* [9 Operating Theory](ATAPI.md)
-* [10 Comments](ATAPI.md)
-* [11 See Also](ATAPI.md)
-  + [11.1 Articles](ATAPI.md)
-  + [11.2 External Links](ATAPI.md)
+* [1 Detecting](#detecting)
+* [2 PACKET command (0xA0)](#packet-command-0xa0)
+* [3 IDENTIFY PACKET DEVICE command (0xA1)](#identify-packet-device-command-0xa1)
+* [4 Disc Content](#disc-content)
+* [5 x86 Directions](#x86-directions)
+* [6 Complete Command Set](#complete-command-set)
+* [7 x86 Examples](#x86-examples)
+* [8 Detecting a Medium's Capacity](#detecting-a-mediums-capacity)
+* [9 Operating Theory](#operating-theory)
+* [10 Comments](#comments)
+* [11 See Also](#see-also)
+  + [11.1 Articles](#articles)
+  + [11.2 External Links](#external-links)
 
 ## Detecting
 

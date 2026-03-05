@@ -10,15 +10,15 @@ Developing an operating system is an almost completely useless exercise unless t
 
 ## Contents
 
-* [1 Things to look for in a successful testing environment](Testing.md)
-* [2 Using a physical machine for testing](Testing.md)
-* [3 Using a virtual machine for testing](Testing.md)
-* [4 Advanced matters](Testing.md)
-  + [4.1 Hard disk access testing](Testing.md)
-  + [4.2 Finding specific hardware](Testing.md)
-  + [4.3 Unit Testing](Testing.md)
-* [5 See Also](Testing.md)
-  + [5.1 Forum Threads](Testing.md)
+* [1 Things to look for in a successful testing environment](#things-to-look-for-in-a-successful-testing-environment)
+* [2 Using a physical machine for testing](#using-a-physical-machine-for-testing)
+* [3 Using a virtual machine for testing](#using-a-virtual-machine-for-testing)
+* [4 Advanced matters](#advanced-matters)
+  + [4.1 Hard disk access testing](#hard-disk-access-testing)
+  + [4.2 Finding specific hardware](#finding-specific-hardware)
+  + [4.3 Unit Testing](#unit-testing)
+* [5 See Also](#see-also)
+  + [5.1 Forum Threads](#forum-threads)
 
 ## Things to look for in a successful testing environment
 

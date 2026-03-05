@@ -20,11 +20,11 @@ NTFS (**New Technology File System**) is [Windows NT](https://wiki.osdev.org/ind
 
 ## Contents
 
-* [1 About](NTFS.md)
-* [2 Implementation](NTFS.md)
-* [3 Structure](NTFS.md)
-* [4 See Also](NTFS.md)
-  + [4.1 External Links](NTFS.md)
+* [1 About](#about)
+* [2 Implementation](#implementation)
+* [3 Structure](#structure)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## About
 

@@ -5,10 +5,10 @@ date: "19 November 2020, at 20:15."
 
 ## Contents
 
-* [1 VGA Resources](How_do_I_set_a_VGA_mode_without_the_BIOS.md)
+* [1 VGA Resources](#vga-resources)
   + [1.1 Free VGA](How_do_I_set_a_VGA_mode_without_the_BIOS.md)
-* [2 SVGA resources](How_do_I_set_a_VGA_mode_without_the_BIOS.md)
-  + [2.1 Selected coding tricks](How_do_I_set_a_VGA_mode_without_the_BIOS.md)
+* [2 SVGA resources](#svga-resources)
+  + [2.1 Selected coding tricks](#selected-coding-tricks)
 
 ## VGA Resources
 

@@ -9,13 +9,13 @@ date: "4 January 2025, at 01:35."
 
 ## Contents
 
-* [1 ARM Integrator-CP IRQ, Timer, And PIC](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.1 Author](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.2 Source](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.3 Linker Script (file: link.ld)](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.4 Compile And Link](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.5 Test](ARM_Integrator-CP_IRQTimerAndPIC.md)
-  + [1.6 Going Further](ARM_Integrator-CP_IRQTimerAndPIC.md)
+* [1 ARM Integrator-CP IRQ, Timer, And PIC](#arm-integrator-cp-irq-timer-and-pic)
+  + [1.1 Author](#author)
+  + [1.2 Source](#source)
+  + [1.3 Linker Script (file: link.ld)](#linker-script-file-linkld)
+  + [1.4 Compile And Link](#compile-and-link)
+  + [1.5 Test](#test)
+  + [1.6 Going Further](#going-further)
 
 ## ARM Integrator-CP IRQ, Timer, And PIC
 

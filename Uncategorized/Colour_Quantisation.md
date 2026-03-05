@@ -19,14 +19,14 @@ The term Colour Quantisation also refers to the process of calculating a low-col
 
 ## Contents
 
-* [1 Non-paletted Quantisation](Colour_Quantisation.md)
-  + [1.1 Colour Contraction](Colour_Quantisation.md)
-  + [1.2 Colour Extension](Colour_Quantisation.md)
-* [2 Paletted Quantisation](Colour_Quantisation.md)
-  + [2.1 Euclidean Distance](Colour_Quantisation.md)
-  + [2.2 Pre-calculated map](Colour_Quantisation.md)
-* [3 See Also](Colour_Quantisation.md)
-  + [3.1 External Links](Colour_Quantisation.md)
+* [1 Non-paletted Quantisation](#non-paletted-quantisation)
+  + [1.1 Colour Contraction](#colour-contraction)
+  + [1.2 Colour Extension](#colour-extension)
+* [2 Paletted Quantisation](#paletted-quantisation)
+  + [2.1 Euclidean Distance](#euclidean-distance)
+  + [2.2 Pre-calculated map](#pre-calculated-map)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Non-paletted Quantisation
 

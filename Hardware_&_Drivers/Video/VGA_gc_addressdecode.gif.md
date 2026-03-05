@@ -4,8 +4,8 @@ date: "20 December 2006, at 23:07."
 ---
 
 * [File](VGA_gc_addressdecode.gif.md)
-* [File history](VGA_gc_addressdecode.gif.md)
-* [File usage](VGA_gc_addressdecode.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VGA gc addressdecode.gif](../../assets/images/VGA_gc_addressdecode.gif)](../images/b/bb/VGA_gc_addressdecode.gif)
 

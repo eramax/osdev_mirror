@@ -13,10 +13,10 @@ date: "10 June 2025, at 01:11."
 
 ## Contents
 
-* [1 Introduction](Writing_A_Page_Frame_Allocator.md)
-* [2 The Method](Writing_A_Page_Frame_Allocator.md)
-* [3 The Implementation](Writing_A_Page_Frame_Allocator.md)
-* [4 See Also](Writing_A_Page_Frame_Allocator.md)
+* [1 Introduction](#introduction)
+* [2 The Method](#the-method)
+* [3 The Implementation](#the-implementation)
+* [4 See Also](#see-also)
 
 ## Introduction
 

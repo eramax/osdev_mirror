@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:48."
 ---
 
 * [File](Operating_System.png.md)
-* [File history](Operating_System.png.md)
-* [File usage](Operating_System.png.md)
-* [Metadata](Operating_System.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Operating System.png](../assets/images/Operating_System.png)](../images/e/e7/Operating_System.png)
 

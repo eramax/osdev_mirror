@@ -4,8 +4,8 @@ date: "12 March 2008, at 15:12."
 ---
 
 * [File](VGA_gc_write3.gif.md)
-* [File history](VGA_gc_write3.gif.md)
-* [File usage](VGA_gc_write3.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VGA gc write3.gif](../../assets/images/VGA_gc_write3.gif)](../images/e/ec/VGA_gc_write3.gif)
 

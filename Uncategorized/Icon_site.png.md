@@ -4,9 +4,9 @@ date: "13 December 2017, at 15:22."
 ---
 
 * [File](Icon_site.png.md)
-* [File history](Icon_site.png.md)
-* [File usage](Icon_site.png.md)
-* [Metadata](Icon_site.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Icon site.png](../assets/images/Icon_site.png)](../images/2/23/Icon_site.png)
 

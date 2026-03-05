@@ -5,13 +5,13 @@ date: "9 July 2023, at 04:53."
 
 ## Contents
 
-* [1 Prologue](PCI_Local_Bus_Commands.md)
-  + [1.1 PCI C/BE commands](PCI_Local_Bus_Commands.md)
-  + [1.2 General requirements](PCI_Local_Bus_Commands.md)
-    - [1.2.1 Memory commands](PCI_Local_Bus_Commands.md)
-    - [1.2.2 Prefetching](PCI_Local_Bus_Commands.md)
-  + [1.3 Caveats for each command, if they exist](PCI_Local_Bus_Commands.md)
-    - [1.3.1 Memory Read Line and Memory Read Multiple](PCI_Local_Bus_Commands.md)
+* [1 Prologue](#prologue)
+  + [1.1 PCI C/BE commands](#pci-cbe-commands)
+  + [1.2 General requirements](#general-requirements)
+    - [1.2.1 Memory commands](#memory-commands)
+    - [1.2.2 Prefetching](#prefetching)
+  + [1.3 Caveats for each command, if they exist](#caveats-for-each-command-if-they-exist)
+    - [1.3.1 Memory Read Line and Memory Read Multiple](#memory-read-line-and-memory-read-multiple)
 
 # Prologue
 

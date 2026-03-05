@@ -9,13 +9,13 @@ It should be noted that similar functionality is provided in IPv6 by a different
 
 ## Contents
 
-* [1 Background](ARP.md)
-* [2 Packet Format](ARP.md)
-  + [2.1 C-style Packet Format](ARP.md)
-  + [2.2 Description](ARP.md)
-  + [2.3 Operations](ARP.md)
-  + [2.4 ARP Request](ARP.md)
-  + [2.5 ARP Reply](ARP.md)
+* [1 Background](#background)
+* [2 Packet Format](#packet-format)
+  + [2.1 C-style Packet Format](#c-style-packet-format)
+  + [2.2 Description](#description)
+  + [2.3 Operations](#operations)
+  + [2.4 ARP Request](#arp-request)
+  + [2.5 ARP Reply](#arp-reply)
 
 ## Background
 

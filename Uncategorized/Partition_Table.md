@@ -7,12 +7,12 @@ The following information about Partition Tables only applies to hard disk drive
 
 ## Contents
 
-* [1 MBR](Partition_Table.md)
-  + [1.1 The System ID byte](Partition_Table.md)
-* [2 Extended Partitions](Partition_Table.md)
-* [3 GPT](Partition_Table.md)
-* [4 See Also](Partition_Table.md)
-  + [4.1 External Links](Partition_Table.md)
+* [1 MBR](#mbr)
+  + [1.1 The System ID byte](#the-system-id-byte)
+* [2 Extended Partitions](#extended-partitions)
+* [3 GPT](#gpt)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## MBR
 

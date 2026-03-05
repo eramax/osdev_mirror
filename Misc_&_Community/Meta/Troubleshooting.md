@@ -9,20 +9,20 @@ date: "13 December 2023, at 06:59."
 
 ## Contents
 
-* [1 Providing a basic debugging environment](Troubleshooting.md)
-  + [1.1 Exception handlers](Troubleshooting.md)
-    - [1.1.1 What to do if characters cannot be displayed](Troubleshooting.md)
-    - [1.1.2 Avoiding exception loops](Troubleshooting.md)
-    - [1.1.3 Showing the stack content](Troubleshooting.md)
-    - [1.1.4 Locating the Faulty instruction](Troubleshooting.md)
-    - [1.1.5 Locating the offending line of source code](Troubleshooting.md)
-  + [1.2 Enhanced debugging techniques](Troubleshooting.md)
-    - [1.2.1 Stack tracing](Troubleshooting.md)
-  + [1.3 Debugging techniques](Troubleshooting.md)
-* [2 External assistance](Troubleshooting.md)
-  + [2.1 Debugging interface](Troubleshooting.md)
-* [3 See Also](Troubleshooting.md)
-  + [3.1 Articles](Troubleshooting.md)
+* [1 Providing a basic debugging environment](#providing-a-basic-debugging-environment)
+  + [1.1 Exception handlers](#exception-handlers)
+    - [1.1.1 What to do if characters cannot be displayed](#what-to-do-if-characters-cannot-be-displayed)
+    - [1.1.2 Avoiding exception loops](#avoiding-exception-loops)
+    - [1.1.3 Showing the stack content](#showing-the-stack-content)
+    - [1.1.4 Locating the Faulty instruction](#locating-the-faulty-instruction)
+    - [1.1.5 Locating the offending line of source code](#locating-the-offending-line-of-source-code)
+  + [1.2 Enhanced debugging techniques](#enhanced-debugging-techniques)
+    - [1.2.1 Stack tracing](#stack-tracing)
+  + [1.3 Debugging techniques](#debugging-techniques)
+* [2 External assistance](#external-assistance)
+  + [2.1 Debugging interface](#debugging-interface)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
 
 ## Providing a basic debugging environment
 

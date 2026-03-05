@@ -9,11 +9,11 @@ date: "13 December 2023, at 07:22."
 
 ## Contents
 
-* [1 Overview](Printing.md)
-* [2 Printer interface](Printing.md)
-* [3 Printing basics](Printing.md)
-* [4 See also](Printing.md)
-  + [4.1 External links](Printing.md)
+* [1 Overview](#overview)
+* [2 Printer interface](#printer-interface)
+* [3 Printing basics](#printing-basics)
+* [4 See also](#see-also)
+  + [4.1 External links](#external-links)
 
 ## Overview
 

@@ -9,15 +9,15 @@ date: "23 September 2025, at 20:38."
 
 ## Contents
 
-* [1 Description](TrueType_Fonts.md)
-* [2 File Format](TrueType_Fonts.md)
-* [3 Displaying a character](TrueType_Fonts.md)
-* [4 The Glyph Data In-Depth](TrueType_Fonts.md)
-  + [4.1 Contours](TrueType_Fonts.md)
-  + [4.2 "Grid-fitting" hints](TrueType_Fonts.md)
-  + [4.3 Point Data](TrueType_Fonts.md)
-  + [4.4 Drawing the Points](TrueType_Fonts.md)
-* [5 External Links](TrueType_Fonts.md)
+* [1 Description](#description)
+* [2 File Format](#file-format)
+* [3 Displaying a character](#displaying-a-character)
+* [4 The Glyph Data In-Depth](#the-glyph-data-in-depth)
+  + [4.1 Contours](#contours)
+  + [4.2 "Grid-fitting" hints](#grid-fitting-hints)
+  + [4.3 Point Data](#point-data)
+  + [4.4 Drawing the Points](#drawing-the-points)
+* [5 External Links](#external-links)
 
 ## Description
 

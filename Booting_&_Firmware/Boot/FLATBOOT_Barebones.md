@@ -7,14 +7,14 @@ The S/390 architecture is one of the most interesting ones for kernels, since it
 
 ## Contents
 
-* [1 Pre-requisites](FLATBOOT_Barebones.md)
-* [2 Sources](FLATBOOT_Barebones.md)
-  + [2.1 kernel.c](FLATBOOT_Barebones.md)
-  + [2.2 linker.ld](FLATBOOT_Barebones.md)
-  + [2.3 hercules.cnf](FLATBOOT_Barebones.md)
-  + [2.4 dasd.txt](FLATBOOT_Barebones.md)
-* [3 Running the mainframe](FLATBOOT_Barebones.md)
-* [4 What's next?](FLATBOOT_Barebones.md)
+* [1 Pre-requisites](#pre-requisites)
+* [2 Sources](#sources)
+  + [2.1 kernel.c](#kernelc)
+  + [2.2 linker.ld](#linkerld)
+  + [2.3 hercules.cnf](#herculescnf)
+  + [2.4 dasd.txt](#dasdtxt)
+* [3 Running the mainframe](#running-the-mainframe)
+* [4 What's next?](#whats-next)
 
 ## Pre-requisites
 

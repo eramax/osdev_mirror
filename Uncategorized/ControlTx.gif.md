@@ -4,8 +4,8 @@ date: "25 June 2009, at 23:07."
 ---
 
 * [File](ControlTx.gif.md)
-* [File history](ControlTx.gif.md)
-* [File usage](ControlTx.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:ControlTx.gif](../assets/images/ControlTx.gif)](../images/8/8f/ControlTx.gif)
 

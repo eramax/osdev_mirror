@@ -7,14 +7,14 @@ This page is a guideline for those writing new articles or contributing to exist
 
 ## Contents
 
-* [1 Article Naming Conventions](Manual_Of_Style.md)
-* [2 Article Contents](Manual_Of_Style.md)
-  + [2.1 Code Snippets](Manual_Of_Style.md)
-  + [2.2 Tables](Manual_Of_Style.md)
-  + [2.3 Sections with additional info](Manual_Of_Style.md)
-* [3 Discussing articles](Manual_Of_Style.md)
-* [4 Sandbox](Manual_Of_Style.md)
-* [5 Discussing the Manual of Style](Manual_Of_Style.md)
+* [1 Article Naming Conventions](#article-naming-conventions)
+* [2 Article Contents](#article-contents)
+  + [2.1 Code Snippets](#code-snippets)
+  + [2.2 Tables](#tables)
+  + [2.3 Sections with additional info](#sections-with-additional-info)
+* [3 Discussing articles](#discussing-articles)
+* [4 Sandbox](#sandbox)
+* [5 Discussing the Manual of Style](#discussing-the-manual-of-style)
 
 ## Article Naming Conventions
 

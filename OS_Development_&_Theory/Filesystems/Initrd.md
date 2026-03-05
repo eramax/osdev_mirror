@@ -20,14 +20,14 @@ The term **initrd** stands for "initial ramdisk". Basically, it is simply a file
 
 ## Contents
 
-* [1 Uses of an initrd](Initrd.md)
-* [2 Setting up an initrd](Initrd.md)
-  + [2.1 Setup in a multiboot-compliant kernel](Initrd.md)
-  + [2.2 Setup in custom-booted kernels](Initrd.md)
-* [3 Alternatives](Initrd.md)
-* [4 See Also](Initrd.md)
-  + [4.1 Articles](Initrd.md)
-  + [4.2 External Links](Initrd.md)
+* [1 Uses of an initrd](#uses-of-an-initrd)
+* [2 Setting up an initrd](#setting-up-an-initrd)
+  + [2.1 Setup in a multiboot-compliant kernel](#setup-in-a-multiboot-compliant-kernel)
+  + [2.2 Setup in custom-booted kernels](#setup-in-custom-booted-kernels)
+* [3 Alternatives](#alternatives)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Uses of an initrd
 

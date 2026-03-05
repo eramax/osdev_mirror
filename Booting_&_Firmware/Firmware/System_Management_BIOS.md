@@ -9,17 +9,17 @@ It was first designed for Intel, and released in 1995. Nowadays it supports most
 
 ## Contents
 
-* [1 Entry Point Structure](System_Management_BIOS.md)
-  + [1.1 Format](System_Management_BIOS.md)
-  + [1.2 Locating the entry point structure](System_Management_BIOS.md)
-    - [1.2.1 Non-UEFI systems](System_Management_BIOS.md)
-    - [1.2.2 UEFI systems](System_Management_BIOS.md)
-* [2 Structure Table](System_Management_BIOS.md)
-* [3 Header Types](System_Management_BIOS.md)
-* [4 See Also](System_Management_BIOS.md)
-  + [4.1 Articles](System_Management_BIOS.md)
-  + [4.2 Forum Threads](System_Management_BIOS.md)
-  + [4.3 External Links](System_Management_BIOS.md)
+* [1 Entry Point Structure](#entry-point-structure)
+  + [1.1 Format](#format)
+  + [1.2 Locating the entry point structure](#locating-the-entry-point-structure)
+    - [1.2.1 Non-UEFI systems](#non-uefi-systems)
+    - [1.2.2 UEFI systems](#uefi-systems)
+* [2 Structure Table](#structure-table)
+* [3 Header Types](#header-types)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Forum Threads](#forum-threads)
+  + [4.3 External Links](#external-links)
 
 ## Entry Point Structure
 

@@ -4,8 +4,8 @@ date: "8 July 2023, at 17:58."
 ---
 
 * [File](Aros.jpg.md)
-* [File history](Aros.jpg.md)
-* [File usage](Aros.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Aros.jpg](../assets/images/Aros.jpg)](../images/a/a9/Aros.jpg)
 

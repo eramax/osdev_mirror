@@ -18,15 +18,15 @@ may lead to unexpected problems.
 
 ## Contents
 
-* [1 Memory types](MTRR.md)
-* [2 Accessing MTRRs](MTRR.md)
-  + [2.1 IA32\_MTRRCAP (MSR 0xFE)](MTRR.md)
-  + [2.2 IA32\_MTRRdefType (MSR 0x2FF)](MTRR.md)
-  + [2.3 IA32\_MTRRphysBase*n* and IA32\_MTRRphysMask*n* registers](MTRR.md)
-  + [2.4 IA32\_MTRRfix*size*\_*base*](MTRR.md)
-* [3 Combining with page-level control](MTRR.md)
-  + [3.1 Without PAT](MTRR.md)
-  + [3.2 With PAT](MTRR.md)
+* [1 Memory types](#memory-types)
+* [2 Accessing MTRRs](#accessing-mtrrs)
+  + [2.1 IA32\_MTRRCAP (MSR 0xFE)](#ia32_mtrrcap-msr-0xfe)
+  + [2.2 IA32\_MTRRdefType (MSR 0x2FF)](#ia32_mtrrdeftype-msr-0x2ff)
+  + [2.3 IA32\_MTRRphysBase*n* and IA32\_MTRRphysMask*n* registers](#ia32_mtrrphysbasen-and-ia32_mtrrphysmaskn-registers)
+  + [2.4 IA32\_MTRRfix*size*\_*base*](#ia32_mtrrfixsize_base)
+* [3 Combining with page-level control](#combining-with-page-level-control)
+  + [3.1 Without PAT](#without-pat)
+  + [3.2 With PAT](#with-pat)
 
 ## Memory types
 

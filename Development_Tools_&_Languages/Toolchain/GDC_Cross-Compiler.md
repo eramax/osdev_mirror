@@ -11,12 +11,12 @@ If you reached here, you should have enough knowledge about cross-compilers, how
 
 ## Contents
 
-* [1 Requirements](GDC_Cross-Compiler.md)
-* [2 Step 1 - Bootstrap](GDC_Cross-Compiler.md)
-  + [2.1 Preparation](GDC_Cross-Compiler.md)
-  + [2.2 binutils](GDC_Cross-Compiler.md)
-  + [2.3 gcc](GDC_Cross-Compiler.md)
-* [3 Step 2](GDC_Cross-Compiler.md)
+* [1 Requirements](#requirements)
+* [2 Step 1 - Bootstrap](#step-1-bootstrap)
+  + [2.1 Preparation](#preparation)
+  + [2.2 binutils](#binutils)
+  + [2.3 gcc](#gcc)
+* [3 Step 2](#step-2)
 
 ## Requirements
 

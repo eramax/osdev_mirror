@@ -7,13 +7,13 @@ The **MMU**, or **Memory Management Unit**, is a component of many computers tha
 
 ## Contents
 
-* [1 Translation](Memory_Management_Unit.md)
-* [2 Protection](Memory_Management_Unit.md)
-* [3 Discourse on Memory Management Units and Virtual Memory systems in contemporary architectures](Memory_Management_Unit.md)
-  + [3.1 A general discourse on Virtual Memory systems](Memory_Management_Unit.md)
-* [4 Theory Concretion: A look at the x86 "Self-referencing Page Directory trick"](Memory_Management_Unit.md)
-* [5 See Also](Memory_Management_Unit.md)
-  + [5.1 External Links](Memory_Management_Unit.md)
+* [1 Translation](#translation)
+* [2 Protection](#protection)
+* [3 Discourse on Memory Management Units and Virtual Memory systems in contemporary architectures](#discourse-on-memory-management-units-and-virtual-memory-systems-in-contemporary-architectures)
+  + [3.1 A general discourse on Virtual Memory systems](#a-general-discourse-on-virtual-memory-systems)
+* [4 Theory Concretion: A look at the x86 "Self-referencing Page Directory trick"](#theory-concretion-a-look-at-the-x86-self-referencing-page-directory-trick)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Translation
 

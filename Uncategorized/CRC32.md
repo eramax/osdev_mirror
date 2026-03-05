@@ -12,12 +12,12 @@ There are two common polynomials in use:
 
 ## Contents
 
-* [1 The Basic Algorithm](CRC32.md)
-* [2 Building the Lookup Table](CRC32.md)
-* [3 Example Code](CRC32.md)
-* [4 Without table](CRC32.md)
-* [5 See Also](CRC32.md)
-  + [5.1 External Links](CRC32.md)
+* [1 The Basic Algorithm](#the-basic-algorithm)
+* [2 Building the Lookup Table](#building-the-lookup-table)
+* [3 Example Code](#example-code)
+* [4 Without table](#without-table)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ### The Basic Algorithm
 

@@ -17,12 +17,12 @@ Paging is a term that refers to the management of the computer's *virtual memory
 
 ## Contents
 
-* [1 Basic Paging](Setting_Up_Paging.md)
-  + [1.1 Creating a Blank Page Directory](Setting_Up_Paging.md)
-  + [1.2 Creating Your First Page Table](Setting_Up_Paging.md)
-  + [1.3 Put the Page Table in the Page Directory](Setting_Up_Paging.md)
-  + [1.4 Enable Paging](Setting_Up_Paging.md)
-* [2 More Advanced Paging Example](Setting_Up_Paging.md)
+* [1 Basic Paging](#basic-paging)
+  + [1.1 Creating a Blank Page Directory](#creating-a-blank-page-directory)
+  + [1.2 Creating Your First Page Table](#creating-your-first-page-table)
+  + [1.3 Put the Page Table in the Page Directory](#put-the-page-table-in-the-page-directory)
+  + [1.4 Enable Paging](#enable-paging)
+* [2 More Advanced Paging Example](#more-advanced-paging-example)
 
 ## Basic Paging
 

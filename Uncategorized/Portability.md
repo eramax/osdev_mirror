@@ -5,14 +5,14 @@ date: "6 June 2024, at 17:31."
 
 ## Contents
 
-* [1 Theory](Portability.md)
-* [2 Practical](Portability.md)
-  + [2.1 Prep Work](Portability.md)
-  + [2.2 Separate Sources](Portability.md)
-  + [2.3 Code](Portability.md)
-  + [2.4 Next Steps](Portability.md)
-* [3 Example Targeted Functions](Portability.md)
-* [4 Example Generic Functions](Portability.md)
+* [1 Theory](#theory)
+* [2 Practical](#practical)
+  + [2.1 Prep Work](#prep-work)
+  + [2.2 Separate Sources](#separate-sources)
+  + [2.3 Code](#code)
+  + [2.4 Next Steps](#next-steps)
+* [3 Example Targeted Functions](#example-targeted-functions)
+* [4 Example Generic Functions](#example-generic-functions)
 
 ## Theory
 

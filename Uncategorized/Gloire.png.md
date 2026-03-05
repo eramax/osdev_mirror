@@ -4,9 +4,9 @@ date: "27 September 2023, at 03:53."
 ---
 
 * [File](Gloire.png.md)
-* [File history](Gloire.png.md)
-* [File usage](Gloire.png.md)
-* [Metadata](Gloire.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Gloire.png](../assets/images/800px-Gloire.png)](../images/d/d3/Gloire.png)
 

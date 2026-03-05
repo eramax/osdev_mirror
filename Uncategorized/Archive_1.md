@@ -5,10 +5,10 @@ date: "26 September 2007, at 21:00."
 
 ## Contents
 
-* [1 Operating System Programming Tools](Archive_1.md)
-* [2 Image tools](Archive_1.md)
-* [3 Organization](Archive_1.md)
-* [4 Compiler Comparison](Archive_1.md)
+* [1 Operating System Programming Tools](#operating-system-programming-tools)
+* [2 Image tools](#image-tools)
+* [3 Organization](#organization)
+* [4 Compiler Comparison](#compiler-comparison)
 
 ## Operating System Programming Tools
 

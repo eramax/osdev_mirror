@@ -4,8 +4,8 @@ date: "21 December 2006, at 16:40."
 ---
 
 * [File](VGA_gc_write0.gif.md)
-* [File history](VGA_gc_write0.gif.md)
-* [File usage](VGA_gc_write0.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VGA gc write0.gif](../../assets/images/414px-VGA_gc_write0.gif)](../images/1/1e/VGA_gc_write0.gif)
 

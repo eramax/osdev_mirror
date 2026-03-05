@@ -11,22 +11,22 @@ Most of the information in this table comes from [Wikipedia](https://wikipedia.o
 
 ## Contents
 
-* [1 Intel Processors](IA32_Architecture_Family.md)
-* [2 Advanced Micro Device Intel-compatible Processors](IA32_Architecture_Family.md)
-  + [2.1 AMD64 based CPU's](IA32_Architecture_Family.md)
-* [3 Other CPU vendors making similar chips](IA32_Architecture_Family.md)
-  + [3.1 Cyrix](IA32_Architecture_Family.md)
-    - [3.1.1 Cyrix 387](IA32_Architecture_Family.md)
-    - [3.1.2 Cyrix 4x86](IA32_Architecture_Family.md)
-    - [3.1.3 Cyrix 5x86](IA32_Architecture_Family.md)
-    - [3.1.4 Cyrix 6x86 / M1](IA32_Architecture_Family.md)
-    - [3.1.5 Cyrix 6x86MX / M2](IA32_Architecture_Family.md)
-    - [3.1.6 MediaGX](IA32_Architecture_Family.md)
-  + [3.2 Rise Technologies](IA32_Architecture_Family.md)
-* [4 See Also](IA32_Architecture_Family.md)
-  + [4.1 Articles](IA32_Architecture_Family.md)
-  + [4.2 Threads](IA32_Architecture_Family.md)
-  + [4.3 External Links](IA32_Architecture_Family.md)
+* [1 Intel Processors](#intel-processors)
+* [2 Advanced Micro Device Intel-compatible Processors](#advanced-micro-device-intel-compatible-processors)
+  + [2.1 AMD64 based CPU's](#amd64-based-cpus)
+* [3 Other CPU vendors making similar chips](#other-cpu-vendors-making-similar-chips)
+  + [3.1 Cyrix](#cyrix)
+    - [3.1.1 Cyrix 387](#cyrix-387)
+    - [3.1.2 Cyrix 4x86](#cyrix-4x86)
+    - [3.1.3 Cyrix 5x86](#cyrix-5x86)
+    - [3.1.4 Cyrix 6x86 / M1](#cyrix-6x86-m1)
+    - [3.1.5 Cyrix 6x86MX / M2](#cyrix-6x86mx-m2)
+    - [3.1.6 MediaGX](#mediagx)
+  + [3.2 Rise Technologies](#rise-technologies)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## Intel Processors
 

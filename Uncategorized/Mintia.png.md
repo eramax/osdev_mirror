@@ -4,8 +4,8 @@ date: "7 November 2023, at 06:22."
 ---
 
 * [File](Mintia.png.md)
-* [File history](Mintia.png.md)
-* [File usage](Mintia.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Mintia.png](../assets/images/800px-Mintia.png)](../images/0/0c/Mintia.png)
 

@@ -4,9 +4,9 @@ date: "14 March 2020, at 10:57."
 ---
 
 * [File](Bsod_linux.jpg.md)
-* [File history](Bsod_linux.jpg.md)
-* [File usage](Bsod_linux.jpg.md)
-* [Metadata](Bsod_linux.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Bsod linux.jpg](../assets/images/Bsod_linux.jpg)](../images/9/94/Bsod_linux.jpg)
 

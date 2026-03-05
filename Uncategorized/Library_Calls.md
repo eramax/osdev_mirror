@@ -25,15 +25,15 @@ For some, when starting their own OS project, there are some surprises. This pag
 
 ## Contents
 
-* [1 Language Basics](Library_Calls.md)
-  + [1.1 Compiler](Library_Calls.md)
-  + [1.2 Linker](Library_Calls.md)
-  + [1.3 GCC Cross-Compiler](Library_Calls.md)
-* [2 At the Bottom](Library_Calls.md)
-  + [2.1 Userspace *printf()*](Library_Calls.md)
-  + [2.2 Enter the kernel](Library_Calls.md)
-  + [2.3 Done](Library_Calls.md)
-  + [2.4 Kernel is Different](Library_Calls.md)
+* [1 Language Basics](#language-basics)
+  + [1.1 Compiler](#compiler)
+  + [1.2 Linker](#linker)
+  + [1.3 GCC Cross-Compiler](#gcc-cross-compiler)
+* [2 At the Bottom](#at-the-bottom)
+  + [2.1 Userspace *printf()*](#userspace-printf)
+  + [2.2 Enter the kernel](#enter-the-kernel)
+  + [2.3 Done](#done)
+  + [2.4 Kernel is Different](#kernel-is-different)
 
 ## Language Basics
 

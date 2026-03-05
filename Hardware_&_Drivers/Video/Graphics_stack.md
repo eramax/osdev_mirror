@@ -15,19 +15,19 @@ There is no fixed way to implement video handling, and many hobby operating syst
 
 ## Contents
 
-* [1 A Generalized Graphics Stack](Graphics_stack.md)
-  + [1.1 A note on X Window System](Graphics_stack.md)
-  + [1.2 Display Layers](Graphics_stack.md)
-    - [1.2.1 Device Driver Layer](Graphics_stack.md)
-  + [1.3 Prsentation Layers](Graphics_stack.md)
-    - [1.3.1 Rendering Layer](Graphics_stack.md)
-    - [1.3.2 Widget Toolkit Layer](Graphics_stack.md)
-    - [1.3.3 Compositing Layer](Graphics_stack.md)
-      * [1.3.3.1 Historical Development](Graphics_stack.md)
-  + [1.4 Interoperation Layers](Graphics_stack.md)
-    - [1.4.1 Window Management Layer](Graphics_stack.md)
-    - [1.4.2 Desktop manager Layer](Graphics_stack.md)
-  + [1.5 Application Layer](Graphics_stack.md)
+* [1 A Generalized Graphics Stack](#a-generalized-graphics-stack)
+  + [1.1 A note on X Window System](#a-note-on-x-window-system)
+  + [1.2 Display Layers](#display-layers)
+    - [1.2.1 Device Driver Layer](#device-driver-layer)
+  + [1.3 Prsentation Layers](#prsentation-layers)
+    - [1.3.1 Rendering Layer](#rendering-layer)
+    - [1.3.2 Widget Toolkit Layer](#widget-toolkit-layer)
+    - [1.3.3 Compositing Layer](#compositing-layer)
+      * [1.3.3.1 Historical Development](#historical-development)
+  + [1.4 Interoperation Layers](#interoperation-layers)
+    - [1.4.1 Window Management Layer](#window-management-layer)
+    - [1.4.2 Desktop manager Layer](#desktop-manager-layer)
+  + [1.5 Application Layer](#application-layer)
 
 ## A Generalized Graphics Stack
 

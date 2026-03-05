@@ -7,18 +7,18 @@ APM (Advanced Power Management) is a [Power Management](Power_management.md "Cat
 
 ## Contents
 
-* [1 APM Initialization](APM.md)
-  + [1.1 Installation Check](APM.md)
-  + [1.2 Connecting to an interface](APM.md)
-  + [1.3 Disconnecting from an Interface](APM.md)
-  + [1.4 Setting APM Driver Version](APM.md)
-* [2 Controlling Devices](APM.md)
-  + [2.1 Enabling Power Management](APM.md)
-  + [2.2 Setting Power States](APM.md)
-* [3 APM Reliability](APM.md)
-* [4 See Also](APM.md)
-  + [4.1 Articles](APM.md)
-  + [4.2 External Links](APM.md)
+* [1 APM Initialization](#apm-initialization)
+  + [1.1 Installation Check](#installation-check)
+  + [1.2 Connecting to an interface](#connecting-to-an-interface)
+  + [1.3 Disconnecting from an Interface](#disconnecting-from-an-interface)
+  + [1.4 Setting APM Driver Version](#setting-apm-driver-version)
+* [2 Controlling Devices](#controlling-devices)
+  + [2.1 Enabling Power Management](#enabling-power-management)
+  + [2.2 Setting Power States](#setting-power-states)
+* [3 APM Reliability](#apm-reliability)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## APM Initialization
 

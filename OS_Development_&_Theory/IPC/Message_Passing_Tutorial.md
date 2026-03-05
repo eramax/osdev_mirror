@@ -7,19 +7,19 @@ It's always a problem to decide if you use asynchronous or synchronous message p
 
 ## Contents
 
-* [1 Definitions](Message_Passing_Tutorial.md)
-* [2 Asynchronous](Message_Passing_Tutorial.md)
-  + [2.1 Sending](Message_Passing_Tutorial.md)
-  + [2.2 Receiving](Message_Passing_Tutorial.md)
-* [3 Synchronous](Message_Passing_Tutorial.md)
-  + [3.1 Sending](Message_Passing_Tutorial.md)
-  + [3.2 Receiving](Message_Passing_Tutorial.md)
-* [4 What is this good for?](Message_Passing_Tutorial.md)
-* [5 Pitfalls](Message_Passing_Tutorial.md)
-* [6 See Also](Message_Passing_Tutorial.md)
-  + [6.1 Articles](Message_Passing_Tutorial.md)
-  + [6.2 Threads](Message_Passing_Tutorial.md)
-  + [6.3 External Links](Message_Passing_Tutorial.md)
+* [1 Definitions](#definitions)
+* [2 Asynchronous](#asynchronous)
+  + [2.1 Sending](#sending)
+  + [2.2 Receiving](#receiving)
+* [3 Synchronous](#synchronous)
+  + [3.1 Sending](#sending)
+  + [3.2 Receiving](#receiving)
+* [4 What is this good for?](#what-is-this-good-for)
+* [5 Pitfalls](#pitfalls)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Threads](#threads)
+  + [6.3 External Links](#external-links)
 
 ## Definitions
 

@@ -11,15 +11,15 @@ This page assumes a PSF 2 font is being used.
 
 ## Contents
 
-* [1 Structure of file](PC_Screen_Font.md)
-  + [1.1 File Header](PC_Screen_Font.md)
-  + [1.2 Glyphs](PC_Screen_Font.md)
-  + [1.3 Unicode Table](PC_Screen_Font.md)
-* [2 Dealing with PSF](PC_Screen_Font.md)
-* [3 Loading the font](PC_Screen_Font.md)
-* [4 Displaying a character](PC_Screen_Font.md)
-* [5 See Also](PC_Screen_Font.md)
-* [6 External Links](PC_Screen_Font.md)
+* [1 Structure of file](#structure-of-file)
+  + [1.1 File Header](#file-header)
+  + [1.2 Glyphs](#glyphs)
+  + [1.3 Unicode Table](#unicode-table)
+* [2 Dealing with PSF](#dealing-with-psf)
+* [3 Loading the font](#loading-the-font)
+* [4 Displaying a character](#displaying-a-character)
+* [5 See Also](#see-also)
+* [6 External Links](#external-links)
 
 ## Structure of file
 

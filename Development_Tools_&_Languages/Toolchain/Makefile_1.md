@@ -5,15 +5,15 @@ date: "5 September 2016, at 11:09."
 
 ## Contents
 
-* [1 rm](Makefile_1.md)
-* [2 $(RM) wildcarding](Makefile_1.md)
-* [3 Recursive Make](Makefile_1.md)
-* [4 Extended todolist...](Makefile_1.md)
-* [5 Bug in Dependencies, pt. 3?](Makefile_1.md)
-* [6 Added "What Is A" and a basic example to aid complete beginners to makefiles](Makefile_1.md)
-* [7 Which make to target?](Makefile_1.md)
-* [8 Proper use of CFLAGS](Makefile_1.md)
-* [9 Commands Prefixed with @](Makefile_1.md)
+* [1 rm](#rm)
+* [2 $(RM) wildcarding](#rm-wildcarding)
+* [3 Recursive Make](#recursive-make)
+* [4 Extended todolist...](#extended-todolist)
+* [5 Bug in Dependencies, pt. 3?](#bug-in-dependencies-pt-3)
+* [6 Added "What Is A" and a basic example to aid complete beginners to makefiles](#added-what-is-a-and-a-basic-example-to-aid-complete-beginners-to-makefiles)
+* [7 Which make to target?](#which-make-to-target)
+* [8 Proper use of CFLAGS](#proper-use-of-cflags)
+* [9 Commands Prefixed with @](#commands-prefixed-with)
 
 ## rm
 

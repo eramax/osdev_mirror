@@ -19,12 +19,12 @@ It describes how the [APIC](../OS_Development_&_Theory/Interrupts/APIC.md "APIC"
 
 ## Contents
 
-* [1 Introduction](SRAT.md)
-* [2 Header Structure](SRAT.md)
-* [3 Processor Local APIC Affinity Structure](SRAT.md)
-* [4 Memory Affinity Structure](SRAT.md)
-* [5 Processor Local x2APIC Affinity Structure](SRAT.md)
-* [6 Clock Domain](SRAT.md)
+* [1 Introduction](#introduction)
+* [2 Header Structure](#header-structure)
+* [3 Processor Local APIC Affinity Structure](#processor-local-apic-affinity-structure)
+* [4 Memory Affinity Structure](#memory-affinity-structure)
+* [5 Processor Local x2APIC Affinity Structure](#processor-local-x2apic-affinity-structure)
+* [6 Clock Domain](#clock-domain)
 
 ## Introduction
 

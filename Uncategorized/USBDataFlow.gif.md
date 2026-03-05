@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:26."
 ---
 
 * [File](USBDataFlow.gif.md)
-* [File history](USBDataFlow.gif.md)
-* [File usage](USBDataFlow.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:USBDataFlow.gif](../assets/images/USBDataFlow.gif)](../images/a/af/USBDataFlow.gif)
 

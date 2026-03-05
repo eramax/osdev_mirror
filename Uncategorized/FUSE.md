@@ -15,13 +15,13 @@ Once you have a FUSE driver for your own file system, then you can mount a file 
 
 ## Contents
 
-* [1 FUSE Skeleton](FUSE.md)
-  + [1.1 Adding File Stats](FUSE.md)
-  + [1.2 Add Directory Listings](FUSE.md)
-  + [1.3 Adding More Hooks](FUSE.md)
-* [2 Porting FUSE to your OS](FUSE.md)
-* [3 See Also](FUSE.md)
-  + [3.1 External Links](FUSE.md)
+* [1 FUSE Skeleton](#fuse-skeleton)
+  + [1.1 Adding File Stats](#adding-file-stats)
+  + [1.2 Add Directory Listings](#add-directory-listings)
+  + [1.3 Adding More Hooks](#adding-more-hooks)
+* [2 Porting FUSE to your OS](#porting-fuse-to-your-os)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## FUSE Skeleton
 

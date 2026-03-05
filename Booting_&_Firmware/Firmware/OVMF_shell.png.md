@@ -4,9 +4,9 @@ date: "11 November 2015, at 14:32."
 ---
 
 * [File](OVMF_shell.png.md)
-* [File history](OVMF_shell.png.md)
-* [File usage](OVMF_shell.png.md)
-* [Metadata](OVMF_shell.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:OVMF shell.png](../../assets/images/OVMF_shell.png)](../images/f/f8/OVMF_shell.png)
 

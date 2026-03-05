@@ -9,12 +9,12 @@ But in a wider sense it is also a setup.exe for downloading and installing a wid
 
 ## Contents
 
-* [1 Using Cygwin](Cygwin.md)
-* [2 Cygwin Known Problems](Cygwin.md)
-* [3 Cygwin beyond OSDev](Cygwin.md)
-* [4 See Also](Cygwin.md)
-  + [4.1 Articles](Cygwin.md)
-  + [4.2 External Links](Cygwin.md)
+* [1 Using Cygwin](#using-cygwin)
+* [2 Cygwin Known Problems](#cygwin-known-problems)
+* [3 Cygwin beyond OSDev](#cygwin-beyond-osdev)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Using Cygwin
 

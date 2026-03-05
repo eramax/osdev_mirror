@@ -19,12 +19,12 @@ Finally what you were expecting is going to be real. I'm going to show you the G
 
 ## Contents
 
-* [1 Requirements](GameBoy_Advance_Barebones.md)
-* [2 The Screen](GameBoy_Advance_Barebones.md)
-* [3 Let's Code](GameBoy_Advance_Barebones.md)
-* [4 Compiling](GameBoy_Advance_Barebones.md)
-* [5 Explanation](GameBoy_Advance_Barebones.md)
-* [6 Links](GameBoy_Advance_Barebones.md)
+* [1 Requirements](#requirements)
+* [2 The Screen](#the-screen)
+* [3 Let's Code](#lets-code)
+* [4 Compiling](#compiling)
+* [5 Explanation](#explanation)
+* [6 Links](#links)
 
 ## Requirements
 

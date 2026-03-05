@@ -26,10 +26,10 @@ In this Tutorial, we will continue to write the kernel in D, making a basic outp
 
 ## Contents
 
-* [1 Overview](D_Bare_Bones_II.md)
-* [2 start.asm](D_Bare_Bones_II.md)
-* [3 kernel.main.d](D_Bare_Bones_II.md)
-* [4 linker.ld](D_Bare_Bones_II.md)
+* [1 Overview](#overview)
+* [2 start.asm](#startasm)
+* [3 kernel.main.d](#kernelmaind)
+* [4 linker.ld](#linkerld)
 
 ## Overview
 

@@ -4,9 +4,9 @@ date: "1 April 2019, at 19:00."
 ---
 
 * [File](Smmu-tlb-tagging.png.md)
-* [File history](Smmu-tlb-tagging.png.md)
-* [File usage](Smmu-tlb-tagging.png.md)
-* [Metadata](Smmu-tlb-tagging.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Smmu-tlb-tagging.png](../../assets/images/800px-Smmu-tlb-tagging.png)](../images/4/43/Smmu-tlb-tagging.png)
 

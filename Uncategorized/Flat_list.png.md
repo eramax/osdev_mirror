@@ -4,8 +4,8 @@ date: "12 April 2007, at 18:09."
 ---
 
 * [File](Flat_list.png.md)
-* [File history](Flat_list.png.md)
-* [File usage](Flat_list.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Flat list.png](../assets/images/Flat_list.png)](../images/a/a4/Flat_list.png)
 

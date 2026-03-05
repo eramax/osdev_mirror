@@ -4,9 +4,9 @@ date: "13 December 2015, at 10:17."
 ---
 
 * [File](ChaiOS_sine.png.md)
-* [File history](ChaiOS_sine.png.md)
-* [File usage](ChaiOS_sine.png.md)
-* [Metadata](ChaiOS_sine.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:ChaiOS sine.png](../assets/images/ChaiOS_sine.png)](../images/6/62/ChaiOS_sine.png)
 

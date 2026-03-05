@@ -7,16 +7,16 @@ The CPUID instruction can be used to retrieve various information about your CPU
 
 ## Contents
 
-* [1 How to use CPUID](CPUID.md)
-  + [1.1 Checking CPUID availability](CPUID.md)
-  + [1.2 Basic usage](CPUID.md)
-  + [1.3 CPU Vendor ID String](CPUID.md)
-  + [1.4 CPU Features](CPUID.md)
-* [2 Using CPUID from GCC](CPUID.md)
-* [3 See Also](CPUID.md)
-  + [3.1 Articles](CPUID.md)
-  + [3.2 Threads](CPUID.md)
-  + [3.3 External Links](CPUID.md)
+* [1 How to use CPUID](#how-to-use-cpuid)
+  + [1.1 Checking CPUID availability](#checking-cpuid-availability)
+  + [1.2 Basic usage](#basic-usage)
+  + [1.3 CPU Vendor ID String](#cpu-vendor-id-string)
+  + [1.4 CPU Features](#cpu-features)
+* [2 Using CPUID from GCC](#using-cpuid-from-gcc)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Threads](#threads)
+  + [3.3 External Links](#external-links)
 
 ## How to use CPUID
 

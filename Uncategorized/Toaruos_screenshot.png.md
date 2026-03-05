@@ -4,9 +4,9 @@ date: "9 November 2021, at 10:16."
 ---
 
 * [File](Toaruos_screenshot.png.md)
-* [File history](Toaruos_screenshot.png.md)
-* [File usage](Toaruos_screenshot.png.md)
-* [Metadata](Toaruos_screenshot.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Toaruos screenshot.png](../assets/images/800px-Toaruos_screenshot.png)](../images/3/3a/Toaruos_screenshot.png)
 

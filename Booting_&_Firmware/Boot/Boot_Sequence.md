@@ -5,16 +5,16 @@ date: "11 February 2025, at 03:22."
 
 ## Contents
 
-* [1 POST](Boot_Sequence.md)
-* [2 Master Boot Record](Boot_Sequence.md)
-* [3 Early Environment](Boot_Sequence.md)
-* [4 Kernel](Boot_Sequence.md)
-* [5 Loading](Boot_Sequence.md)
-  + [5.1 The Traditional Way](Boot_Sequence.md)
-  + [5.2 Easy Way Out](Boot_Sequence.md)
-  + [5.3 Some methods](Boot_Sequence.md)
-* [6 See Also](Boot_Sequence.md)
-  + [6.1 External Links](Boot_Sequence.md)
+* [1 POST](#post)
+* [2 Master Boot Record](#master-boot-record)
+* [3 Early Environment](#early-environment)
+* [4 Kernel](#kernel)
+* [5 Loading](#loading)
+  + [5.1 The Traditional Way](#the-traditional-way)
+  + [5.2 Easy Way Out](#easy-way-out)
+  + [5.3 Some methods](#some-methods)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## POST
 

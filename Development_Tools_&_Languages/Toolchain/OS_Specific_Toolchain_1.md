@@ -35,10 +35,10 @@ I am working on some modifications to this guide that will allow initializers (\
 
 ## Contents
 
-* [1 Grid of Successful Configurations](OS_Specific_Toolchain_1.md)
-* [2 Implementation notes](OS_Specific_Toolchain_1.md)
-* [3 Binutils not building GNU gold linker](OS_Specific_Toolchain_1.md)
-* [4 Newlib sys/myos Makefile.am problem](OS_Specific_Toolchain_1.md)
+* [1 Grid of Successful Configurations](#grid-of-successful-configurations)
+* [2 Implementation notes](#implementation-notes)
+* [3 Binutils not building GNU gold linker](#binutils-not-building-gnu-gold-linker)
+* [4 Newlib sys/myos Makefile.am problem](#newlib-sysmyos-makefileam-problem)
 
 ## Grid of Successful Configurations
 

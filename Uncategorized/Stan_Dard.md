@@ -7,10 +7,10 @@ Stan knows how things should be. It's all nicely written down in standards. He s
 
 ## Contents
 
-* [1 Description](Stan_Dard.md)
-* [2 Pros & Cons](Stan_Dard.md)
-* [3 Stan's Bookshelf](Stan_Dard.md)
-* [4 People and OSes related to Stan Dard](Stan_Dard.md)
+* [1 Description](#description)
+* [2 Pros & Cons](#pros-cons)
+* [3 Stan's Bookshelf](#stans-bookshelf)
+* [4 People and OSes related to Stan Dard](#people-and-oses-related-to-stan-dard)
 
 ## Description
 

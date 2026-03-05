@@ -5,11 +5,11 @@ date: "18 September 2017, at 11:53."
 
 ## Contents
 
-* [1 Linux is a freestanding environment?](LLVM_Cross-Compiler_1.md)
-* [2 Breaks on Cygwin.](LLVM_Cross-Compiler_1.md)
-* [3 Dependency on binutils](LLVM_Cross-Compiler_1.md)
-* [4 Make error 127](LLVM_Cross-Compiler_1.md)
-* [5 Broken link to atta-metta.com](LLVM_Cross-Compiler_1.md)
+* [1 Linux is a freestanding environment?](#linux-is-a-freestanding-environment)
+* [2 Breaks on Cygwin.](#breaks-on-cygwin)
+* [3 Dependency on binutils](#dependency-on-binutils)
+* [4 Make error 127](#make-error-127)
+* [5 Broken link to atta-metta.com](#broken-link-to-atta-mettacom)
 
 ## Linux is a freestanding environment?
 

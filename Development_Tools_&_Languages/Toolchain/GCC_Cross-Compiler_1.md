@@ -5,22 +5,22 @@ date: "2 September 2019, at 12:38."
 
 ## Contents
 
-* [1 Windows Subsystem for Linux](GCC_Cross-Compiler_1.md)
-  + [1.1 Update to WSL](GCC_Cross-Compiler_1.md)
-* [2 Repeatable Error with Cygwin 64?](GCC_Cross-Compiler_1.md)
-* [3 Unwieldy Configurations Table Size](GCC_Cross-Compiler_1.md)
-* [4 Building Target-libgcc](GCC_Cross-Compiler_1.md)
-* [5 Compilation of x86\_64-elf Target](GCC_Cross-Compiler_1.md)
-* [6 Cross-Reference Suggestion](GCC_Cross-Compiler_1.md)
-* [7 Binutils requires Flex & Bison](GCC_Cross-Compiler_1.md)
-* [8 What does it Do?](GCC_Cross-Compiler_1.md)
-* [9 Texinfo](GCC_Cross-Compiler_1.md)
-* [10 Version Junkies...](GCC_Cross-Compiler_1.md)
-* [11 GMP, MPFR and MPC](GCC_Cross-Compiler_1.md)
-* [12 RE: New "Note 2"](GCC_Cross-Compiler_1.md)
-* [13 On Mac OS X Lion](GCC_Cross-Compiler_1.md)
-* [14 Multiple Versions Simultaneously](GCC_Cross-Compiler_1.md)
-* [15 ./gthr-default.h:35:10: fatal error: pthread.h: No such file or directory AND TARGET=arm-linux-gnueabihf](GCC_Cross-Compiler_1.md)
+* [1 Windows Subsystem for Linux](#windows-subsystem-for-linux)
+  + [1.1 Update to WSL](#update-to-wsl)
+* [2 Repeatable Error with Cygwin 64?](#repeatable-error-with-cygwin-64)
+* [3 Unwieldy Configurations Table Size](#unwieldy-configurations-table-size)
+* [4 Building Target-libgcc](#building-target-libgcc)
+* [5 Compilation of x86\_64-elf Target](#compilation-of-x86_64-elf-target)
+* [6 Cross-Reference Suggestion](#cross-reference-suggestion)
+* [7 Binutils requires Flex & Bison](#binutils-requires-flex-bison)
+* [8 What does it Do?](#what-does-it-do)
+* [9 Texinfo](#texinfo)
+* [10 Version Junkies...](#version-junkies)
+* [11 GMP, MPFR and MPC](#gmp-mpfr-and-mpc)
+* [12 RE: New "Note 2"](#re-new-note-2)
+* [13 On Mac OS X Lion](#on-mac-os-x-lion)
+* [14 Multiple Versions Simultaneously](#multiple-versions-simultaneously)
+* [15 ./gthr-default.h:35:10: fatal error: pthread.h: No such file or directory AND TARGET=arm-linux-gnueabihf](#gthr-defaulth3510-fatal-error-pthreadh-no-such-file-or-directory-and-targetarm-linux-gnueabihf)
 
 ## Windows Subsystem for Linux
 

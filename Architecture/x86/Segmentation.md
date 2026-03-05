@@ -5,21 +5,21 @@ date: "14 November 2024, at 22:25."
 
 ## Contents
 
-* [1 Real mode](Segmentation.md)
-  + [1.1 Operations that affect segment registers](Segmentation.md)
-    - [1.1.1 Far Jump](Segmentation.md)
-    - [1.1.2 Far Call](Segmentation.md)
-    - [1.1.3 INT](Segmentation.md)
-    - [1.1.4 Far Return](Segmentation.md)
-    - [1.1.5 IRET](Segmentation.md)
-* [2 Protected Mode](Segmentation.md)
-  + [2.1 Notes](Segmentation.md)
-* [3 Notes Regarding C](Segmentation.md)
+* [1 Real mode](#real-mode)
+  + [1.1 Operations that affect segment registers](#operations-that-affect-segment-registers)
+    - [1.1.1 Far Jump](#far-jump)
+    - [1.1.2 Far Call](#far-call)
+    - [1.1.3 INT](#int)
+    - [1.1.4 Far Return](#far-return)
+    - [1.1.5 IRET](#iret)
+* [2 Protected Mode](#protected-mode)
+  + [2.1 Notes](#notes)
+* [3 Notes Regarding C](#notes-regarding-c)
 * [4 Notes Regarding Pascal[FPC]](Segmentation.md)
-* [5 See Also](Segmentation.md)
-  + [5.1 Articles](Segmentation.md)
-  + [5.2 Threads](Segmentation.md)
-  + [5.3 External Links](Segmentation.md)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 Threads](#threads)
+  + [5.3 External Links](#external-links)
 
 ## Real mode
 

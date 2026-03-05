@@ -7,11 +7,11 @@ A UDI "channel" is the nomenclature used in the UDI specification for an IPC ([I
 
 ## Contents
 
-* [1 What is a UDI Channel?](UDI_Channels.md)
-* [2 Underlying implementation details](UDI_Channels.md)
-* [3 Interfaces and structures](UDI_Channels.md)
-  + [3.1 Key structures](UDI_Channels.md)
-  + [3.2 Key service calls](UDI_Channels.md)
+* [1 What is a UDI Channel?](#what-is-a-udi-channel)
+* [2 Underlying implementation details](#underlying-implementation-details)
+* [3 Interfaces and structures](#interfaces-and-structures)
+  + [3.1 Key structures](#key-structures)
+  + [3.2 Key service calls](#key-service-calls)
 
 # What is a UDI Channel?
 

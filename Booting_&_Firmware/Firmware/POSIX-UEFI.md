@@ -9,18 +9,18 @@ This tutorial will guide you through to create a simple Hello World UEFI applica
 
 ## Contents
 
-* [1 Basic Concept](POSIX-UEFI.md)
-* [2 Requirements](POSIX-UEFI.md)
-  + [2.1 Libraries](POSIX-UEFI.md)
-  + [2.2 Headers](POSIX-UEFI.md)
-  + [2.3 Linker Script](POSIX-UEFI.md)
-  + [2.4 Code Examples](POSIX-UEFI.md)
-* [3 Creating an EFI executable](POSIX-UEFI.md)
-  + [3.1 Compiling and Linking](POSIX-UEFI.md)
-* [4 Calling Any Arbitrary UEFI Function](POSIX-UEFI.md)
-* [5 See also](POSIX-UEFI.md)
-  + [5.1 Articles](POSIX-UEFI.md)
-* [6 External Links](POSIX-UEFI.md)
+* [1 Basic Concept](#basic-concept)
+* [2 Requirements](#requirements)
+  + [2.1 Libraries](#libraries)
+  + [2.2 Headers](#headers)
+  + [2.3 Linker Script](#linker-script)
+  + [2.4 Code Examples](#code-examples)
+* [3 Creating an EFI executable](#creating-an-efi-executable)
+  + [3.1 Compiling and Linking](#compiling-and-linking)
+* [4 Calling Any Arbitrary UEFI Function](#calling-any-arbitrary-uefi-function)
+* [5 See also](#see-also)
+  + [5.1 Articles](#articles)
+* [6 External Links](#external-links)
 
 ## Basic Concept
 

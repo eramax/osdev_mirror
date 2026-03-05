@@ -7,12 +7,12 @@ date: "10 July 2023, at 02:54."
 
 ## Contents
 
-* [1 Usage](Unreal_Mode.md)
-* [2 Implementation](Unreal_Mode.md)
-  + [2.1 Big Unreal Mode](Unreal_Mode.md)
-  + [2.2 Huge Unreal Mode](Unreal_Mode.md)
-* [3 Compiler Support](Unreal_Mode.md)
-  + [3.1 Smaller C](Unreal_Mode.md)
+* [1 Usage](#usage)
+* [2 Implementation](#implementation)
+  + [2.1 Big Unreal Mode](#big-unreal-mode)
+  + [2.2 Huge Unreal Mode](#huge-unreal-mode)
+* [3 Compiler Support](#compiler-support)
+  + [3.1 Smaller C](#smaller-c)
 
 ## Usage
 

@@ -4,9 +4,9 @@ date: "26 May 2024, at 17:48."
 ---
 
 * [File](Vinix.png.md)
-* [File history](Vinix.png.md)
-* [File usage](Vinix.png.md)
-* [Metadata](Vinix.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Vinix.png](../assets/images/800px-Vinix.png)](../images/3/37/Vinix.png)
 

@@ -5,13 +5,13 @@ date: "9 July 2023, at 21:29."
 
 ## Contents
 
-* [1 Prologue](IPC_Data_Copying_methods.md)
-* [2 Multi-copy, Single-copy, and Zero-copy](IPC_Data_Copying_methods.md)
-  + [2.1 Kernel-buffered data transfer](IPC_Data_Copying_methods.md)
-  + [2.2 Map and copy](IPC_Data_Copying_methods.md)
-  + [2.3 Map and read](IPC_Data_Copying_methods.md)
-  + [2.4 Pagetable displacement](IPC_Data_Copying_methods.md)
-* [3 Epilogue](IPC_Data_Copying_methods.md)
+* [1 Prologue](#prologue)
+* [2 Multi-copy, Single-copy, and Zero-copy](#multi-copy-single-copy-and-zero-copy)
+  + [2.1 Kernel-buffered data transfer](#kernel-buffered-data-transfer)
+  + [2.2 Map and copy](#map-and-copy)
+  + [2.3 Map and read](#map-and-read)
+  + [2.4 Pagetable displacement](#pagetable-displacement)
+* [3 Epilogue](#epilogue)
 
 # Prologue
 

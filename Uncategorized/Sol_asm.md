@@ -11,13 +11,13 @@ Solar Assembler (aka Sol\_Asm) is a multipass macro assembler written by Bogdan 
 
 ## Contents
 
-* [1 Sol\_Asm syntax](Sol_asm.md)
-  + [1.1 Syntax comparison](Sol_asm.md)
-* [2 Original features](Sol_asm.md)
-  + [2.1 ENUMs](Sol_asm.md)
-  + [2.2 Resource compiler](Sol_asm.md)
-* [3 See Also](Sol_asm.md)
-  + [3.1 External Links](Sol_asm.md)
+* [1 Sol\_Asm syntax](#sol_asm-syntax)
+  + [1.1 Syntax comparison](#syntax-comparison)
+* [2 Original features](#original-features)
+  + [2.1 ENUMs](#enums)
+  + [2.2 Resource compiler](#resource-compiler)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Sol\_Asm syntax
 

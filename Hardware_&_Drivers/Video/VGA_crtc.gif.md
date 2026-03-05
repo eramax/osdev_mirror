@@ -4,8 +4,8 @@ date: "22 December 2006, at 20:47."
 ---
 
 * [File](VGA_crtc.gif.md)
-* [File history](VGA_crtc.gif.md)
-* [File usage](VGA_crtc.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VGA crtc.gif](../../assets/images/VGA_crtc.gif)](../images/b/ba/VGA_crtc.gif)
 

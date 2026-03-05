@@ -5,11 +5,11 @@ date: "16 July 2019, at 04:20."
 
 ## Contents
 
-* [1 ATA STANDBY mode](ATAPI_Power_Management.md)
-* [2 ATA SLEEP mode](ATAPI_Power_Management.md)
-* [3 ATAPI power management](ATAPI_Power_Management.md)
-* [4 APM](ATAPI_Power_Management.md)
-* [5 ACPI](ATAPI_Power_Management.md)
+* [1 ATA STANDBY mode](#ata-standby-mode)
+* [2 ATA SLEEP mode](#ata-sleep-mode)
+* [3 ATAPI power management](#atapi-power-management)
+* [4 APM](#apm)
+* [5 ACPI](#acpi)
 
 ## ATA STANDBY mode
 

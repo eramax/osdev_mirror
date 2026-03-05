@@ -4,8 +4,8 @@ date: "19 May 2021, at 18:33."
 ---
 
 * [File](FoxOS.png.md)
-* [File history](FoxOS.png.md)
-* [File usage](FoxOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:FoxOS.png](../assets/images/FoxOS.png)](../images/a/a6/FoxOS.png)
 

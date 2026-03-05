@@ -9,13 +9,13 @@ All of these common tools rely on using disk images (either floppy or hard disk)
 
 ## Contents
 
-* [1 Tools](Disk_Images.md)
-* [2 Floppy disk images](Disk_Images.md)
-* [3 CD images](Disk_Images.md)
-* [4 Handling of Partition Tables in images.](Disk_Images.md)
-* [5 Images with preinstalled GRUB](Disk_Images.md)
-* [6 Pre-made Images to test your code with](Disk_Images.md)
-* [7 Links](Disk_Images.md)
+* [1 Tools](#tools)
+* [2 Floppy disk images](#floppy-disk-images)
+* [3 CD images](#cd-images)
+* [4 Handling of Partition Tables in images.](#handling-of-partition-tables-in-images)
+* [5 Images with preinstalled GRUB](#images-with-preinstalled-grub)
+* [6 Pre-made Images to test your code with](#pre-made-images-to-test-your-code-with)
+* [7 Links](#links)
 
 ## Tools
 

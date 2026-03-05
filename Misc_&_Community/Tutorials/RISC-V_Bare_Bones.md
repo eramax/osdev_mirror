@@ -15,12 +15,12 @@ You can obtain a [riscv64 gcc toolchain](https://mirrors.edge.kernel.org/pub/too
 
 ## Contents
 
-* [1 kernel.c](RISC-V_Bare_Bones.md)
-* [2 entry.S](RISC-V_Bare_Bones.md)
-* [3 linker.ld](RISC-V_Bare_Bones.md)
-* [4 Final](RISC-V_Bare_Bones.md)
-* [5 Going further](RISC-V_Bare_Bones.md)
-* [6 See also](RISC-V_Bare_Bones.md)
+* [1 kernel.c](#kernelc)
+* [2 entry.S](#entrys)
+* [3 linker.ld](#linkerld)
+* [4 Final](#final)
+* [5 Going further](#going-further)
+* [6 See also](#see-also)
 
 ## kernel.c
 

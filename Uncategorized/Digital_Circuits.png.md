@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:47."
 ---
 
 * [File](Digital_Circuits.png.md)
-* [File history](Digital_Circuits.png.md)
-* [File usage](Digital_Circuits.png.md)
-* [Metadata](Digital_Circuits.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Digital Circuits.png](../assets/images/Digital_Circuits.png)](../images/0/06/Digital_Circuits.png)
 

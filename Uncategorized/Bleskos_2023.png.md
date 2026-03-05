@@ -4,8 +4,8 @@ date: "4 January 2024, at 17:37."
 ---
 
 * [File](Bleskos_2023.png.md)
-* [File history](Bleskos_2023.png.md)
-* [File usage](Bleskos_2023.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Bleskos 2023.png](../assets/images/800px-Bleskos_2023.png)](../images/f/ff/Bleskos_2023.png)
 

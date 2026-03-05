@@ -7,11 +7,11 @@ There are [many](Languages_3.md "Category:Languages") **programming languages**,
 
 ## Contents
 
-* [1 History](Languages.md)
-* [2 Warning](Languages.md)
-* [3 Can I use language XYZ?](Languages.md)
-* [4 Can't I write a compiler for XYZ?](Languages.md)
-* [5 But I heard of an OS written in language XYZ, isn't it interpreted?](Languages.md)
+* [1 History](#history)
+* [2 Warning](#warning)
+* [3 Can I use language XYZ?](#can-i-use-language-xyz)
+* [4 Can't I write a compiler for XYZ?](#cant-i-write-a-compiler-for-xyz)
+* [5 But I heard of an OS written in language XYZ, isn't it interpreted?](#but-i-heard-of-an-os-written-in-language-xyz-isnt-it-interpreted)
 
 ## History
 

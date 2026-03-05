@@ -11,22 +11,22 @@ This tutorial guides you through making a bootable CD .iso image with GRUB Legac
 
 ## Contents
 
-* [1 Requirements](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [1.1 Ubuntu/Debian](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [1.2 Windows](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-* [2 Install a kernel](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-* [3 Create the .iso image](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-* [4 Advanced stuff](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [4.1 Give it a label](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [4.2 Make it be quiet](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [4.3 Make the image from different files and folders](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-* [5 Solving problems](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [5.1 mkisofs says Uh oh, I cant find the boot image](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [5.2 I get a permission denied error in Linux](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-* [6 See Also](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [6.1 Articles](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [6.2 Forum](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
-  + [6.3 External Links](Bootable_El-Torito_CD_with_GRUB_Legacy.md)
+* [1 Requirements](#requirements)
+  + [1.1 Ubuntu/Debian](#ubuntudebian)
+  + [1.2 Windows](#windows)
+* [2 Install a kernel](#install-a-kernel)
+* [3 Create the .iso image](#create-the-iso-image)
+* [4 Advanced stuff](#advanced-stuff)
+  + [4.1 Give it a label](#give-it-a-label)
+  + [4.2 Make it be quiet](#make-it-be-quiet)
+  + [4.3 Make the image from different files and folders](#make-the-image-from-different-files-and-folders)
+* [5 Solving problems](#solving-problems)
+  + [5.1 mkisofs says Uh oh, I cant find the boot image](#mkisofs-says-uh-oh-i-cant-find-the-boot-image)
+  + [5.2 I get a permission denied error in Linux](#i-get-a-permission-denied-error-in-linux)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Forum](#forum)
+  + [6.3 External Links](#external-links)
 
 ## Requirements
 

@@ -7,15 +7,15 @@ UEFI is supposed to provide an easy way of loading files from partitions. Sadly 
 
 ## Contents
 
-* [1 Volume Handle](Loading_files_under_UEFI.md)
-* [2 Read Data from File](Loading_files_under_UEFI.md)
-  + [2.1 Open](Loading_files_under_UEFI.md)
-  + [2.2 Read](Loading_files_under_UEFI.md)
-  + [2.3 Close](Loading_files_under_UEFI.md)
-  + [2.4 Get File Size](Loading_files_under_UEFI.md)
-* [3 See also](Loading_files_under_UEFI.md)
-  + [3.1 Articles](Loading_files_under_UEFI.md)
-* [4 External Links](Loading_files_under_UEFI.md)
+* [1 Volume Handle](#volume-handle)
+* [2 Read Data from File](#read-data-from-file)
+  + [2.1 Open](#open)
+  + [2.2 Read](#read)
+  + [2.3 Close](#close)
+  + [2.4 Get File Size](#get-file-size)
+* [3 See also](#see-also)
+  + [3.1 Articles](#articles)
+* [4 External Links](#external-links)
 
 ## Volume Handle
 

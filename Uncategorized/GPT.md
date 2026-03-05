@@ -7,15 +7,15 @@ GPT stands for GUID Partition Table. It is made to replace [MBR partitioning](Pa
 
 ## Contents
 
-* [1 Layout](GPT.md)
-  + [1.1 LBA 0: Protective Master Boot Record](GPT.md)
-  + [1.2 LBA 1: Partition Table Header](GPT.md)
-  + [1.3 LBA 2: Partition Entries](GPT.md)
-* [2 Utilities](GPT.md)
-* [3 Boot loaders](GPT.md)
-* [4 See Also](GPT.md)
-  + [4.1 Articles](GPT.md)
-  + [4.2 External Links](GPT.md)
+* [1 Layout](#layout)
+  + [1.1 LBA 0: Protective Master Boot Record](#lba-0-protective-master-boot-record)
+  + [1.2 LBA 1: Partition Table Header](#lba-1-partition-table-header)
+  + [1.3 LBA 2: Partition Entries](#lba-2-partition-entries)
+* [2 Utilities](#utilities)
+* [3 Boot loaders](#boot-loaders)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Layout
 

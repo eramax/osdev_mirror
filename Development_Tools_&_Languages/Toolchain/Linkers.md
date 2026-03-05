@@ -9,12 +9,12 @@ A **Linkage Editor** or **linker** is a programming tool which combines one or m
 
 ## Contents
 
-* [1 Object Files](Linkers.md)
-* [2 Sections](Linkers.md)
-* [3 The linking process](Linkers.md)
-* [4 Linker Scripts](Linkers.md)
-* [5 External Links](Linkers.md)
-* [6 See Also](Linkers.md)
+* [1 Object Files](#object-files)
+* [2 Sections](#sections)
+* [3 The linking process](#the-linking-process)
+* [4 Linker Scripts](#linker-scripts)
+* [5 External Links](#external-links)
+* [6 See Also](#see-also)
 
 ## Object Files
 

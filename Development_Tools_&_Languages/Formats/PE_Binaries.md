@@ -20,22 +20,22 @@ The PE format is used by Windows 95 and higher, Windows NT 3.1 and higher, the M
 
 ## Contents
 
-* [1 Inside the PE file](PE_Binaries.md)
-  + [1.1 Overview](PE_Binaries.md)
-  + [1.2 DOS Stub](PE_Binaries.md)
-  + [1.3 PE header](PE_Binaries.md)
-    - [1.3.1 Optional header](PE_Binaries.md)
-    - [1.3.2 Data Directories](PE_Binaries.md)
-  + [1.4 Sections](PE_Binaries.md)
-    - [1.4.1 Section header](PE_Binaries.md)
-    - [1.4.2 In asm linkage](PE_Binaries.md)
-    - [1.4.3 Position Independent Code](PE_Binaries.md)
-  + [1.5 Export table](PE_Binaries.md)
-  + [1.6 Signed PE with Attribute Certificate Table](PE_Binaries.md)
-  + [1.7 CLI / .Net](PE_Binaries.md)
-* [2 Loading a PE file](PE_Binaries.md)
-* [3 64 bit PE](PE_Binaries.md)
-* [4 See Also](PE_Binaries.md)
+* [1 Inside the PE file](#inside-the-pe-file)
+  + [1.1 Overview](#overview)
+  + [1.2 DOS Stub](#dos-stub)
+  + [1.3 PE header](#pe-header)
+    - [1.3.1 Optional header](#optional-header)
+    - [1.3.2 Data Directories](#data-directories)
+  + [1.4 Sections](#sections)
+    - [1.4.1 Section header](#section-header)
+    - [1.4.2 In asm linkage](#in-asm-linkage)
+    - [1.4.3 Position Independent Code](#position-independent-code)
+  + [1.5 Export table](#export-table)
+  + [1.6 Signed PE with Attribute Certificate Table](#signed-pe-with-attribute-certificate-table)
+  + [1.7 CLI / .Net](#cli-net)
+* [2 Loading a PE file](#loading-a-pe-file)
+* [3 64 bit PE](#64-bit-pe)
+* [4 See Also](#see-also)
 
 # Inside the PE file
 

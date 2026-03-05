@@ -9,14 +9,14 @@ The language was first standardized in 1983, and has since undergone multiple re
 
 ## Contents
 
-* [1 Features](Ada.md)
-  + [1.1 Custom types](Ada.md)
-  + [1.2 Representation clauses](Ada.md)
-* [2 Example](Ada.md)
-* [3 See Also](Ada.md)
-  + [3.1 Articles](Ada.md)
-  + [3.2 Operating System projects using Ada](Ada.md)
-  + [3.3 External Links](Ada.md)
+* [1 Features](#features)
+  + [1.1 Custom types](#custom-types)
+  + [1.2 Representation clauses](#representation-clauses)
+* [2 Example](#example)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Operating System projects using Ada](#operating-system-projects-using-ada)
+  + [3.3 External Links](#external-links)
 
 ## Features
 

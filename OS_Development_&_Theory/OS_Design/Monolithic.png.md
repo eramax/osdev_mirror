@@ -4,8 +4,8 @@ date: "27 November 2006, at 23:33."
 ---
 
 * [File](Monolithic.png.md)
-* [File history](Monolithic.png.md)
-* [File usage](Monolithic.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Monolithic.png](../../assets/images/Monolithic.png)](../images/a/aa/Monolithic.png)
 

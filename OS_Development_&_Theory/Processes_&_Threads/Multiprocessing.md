@@ -7,15 +7,15 @@ Multiprocessing involves more than one CPU in a computer. There are a variety of
 
 ## Contents
 
-* [1 SMP (Symmetric Multiprocessing)](Multiprocessing.md)
-* [2 SMT (Simultaneous Multithreading)](Multiprocessing.md)
-* [3 AMP (Asymmetric Multiprocessing)](Multiprocessing.md)
-* [4 NUMA (Non-Uniform Memory Access)](Multiprocessing.md)
-  + [4.1 ccNUMA (Cache Coherent Non-Uniform Memory Access)](Multiprocessing.md)
-  + [4.2 NUMA Ratio](Multiprocessing.md)
-* [5 Topology](Multiprocessing.md)
-* [6 See Also](Multiprocessing.md)
-  + [6.1 Threads](Multiprocessing.md)
+* [1 SMP (Symmetric Multiprocessing)](#smp-symmetric-multiprocessing)
+* [2 SMT (Simultaneous Multithreading)](#smt-simultaneous-multithreading)
+* [3 AMP (Asymmetric Multiprocessing)](#amp-asymmetric-multiprocessing)
+* [4 NUMA (Non-Uniform Memory Access)](#numa-non-uniform-memory-access)
+  + [4.1 ccNUMA (Cache Coherent Non-Uniform Memory Access)](#ccnuma-cache-coherent-non-uniform-memory-access)
+  + [4.2 NUMA Ratio](#numa-ratio)
+* [5 Topology](#topology)
+* [6 See Also](#see-also)
+  + [6.1 Threads](#threads)
 
 ## SMP (Symmetric Multiprocessing)
 

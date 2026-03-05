@@ -4,9 +4,9 @@ date: "8 July 2023, at 17:53."
 ---
 
 * [File](Minix.jpg.md)
-* [File history](Minix.jpg.md)
-* [File usage](Minix.jpg.md)
-* [Metadata](Minix.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Minix.jpg](../assets/images/800px-Minix.jpg)](../images/2/2e/Minix.jpg)
 

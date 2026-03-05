@@ -17,20 +17,20 @@ These notes are meant to provide an overview of the driver, so developers may im
 
 ## Contents
 
-* [1 Registers](Intel_Dual_Band_Wireless.md)
-* [2 Initialization Steps](Intel_Dual_Band_Wireless.md)
-* [3 Scan Steps](Intel_Dual_Band_Wireless.md)
-* [4 Transmit Steps](Intel_Dual_Band_Wireless.md)
-* [5 Firmware Transfers](Intel_Dual_Band_Wireless.md)
-* [6 TX/TFD Scheduler](Intel_Dual_Band_Wireless.md)
-* [7 TX Ring](Intel_Dual_Band_Wireless.md)
-  + [7.1 Command Headers](Intel_Dual_Band_Wireless.md)
-* [8 RX Ring (256-byte aligned)](Intel_Dual_Band_Wireless.md)
-* [9 RX Status Area (16-byte aligned)](Intel_Dual_Band_Wireless.md)
-* [10 RF Hardware switch kill functionality](Intel_Dual_Band_Wireless.md)
-* [11 Notification Mechanism](Intel_Dual_Band_Wireless.md)
-* [12 Firmware Parsing](Intel_Dual_Band_Wireless.md)
-  + [12.1 uCode Format](Intel_Dual_Band_Wireless.md)
+* [1 Registers](#registers)
+* [2 Initialization Steps](#initialization-steps)
+* [3 Scan Steps](#scan-steps)
+* [4 Transmit Steps](#transmit-steps)
+* [5 Firmware Transfers](#firmware-transfers)
+* [6 TX/TFD Scheduler](#txtfd-scheduler)
+* [7 TX Ring](#tx-ring)
+  + [7.1 Command Headers](#command-headers)
+* [8 RX Ring (256-byte aligned)](#rx-ring-256-byte-aligned)
+* [9 RX Status Area (16-byte aligned)](#rx-status-area-16-byte-aligned)
+* [10 RF Hardware switch kill functionality](#rf-hardware-switch-kill-functionality)
+* [11 Notification Mechanism](#notification-mechanism)
+* [12 Firmware Parsing](#firmware-parsing)
+  + [12.1 uCode Format](#ucode-format)
 
 ## Registers
 

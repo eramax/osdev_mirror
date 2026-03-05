@@ -4,8 +4,8 @@ date: "12 April 2007, at 07:42."
 ---
 
 * [File](Tree_based.png.md)
-* [File history](Tree_based.png.md)
-* [File usage](Tree_based.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Tree based.png](../assets/images/Tree_based.png)](../images/6/67/Tree_based.png)
 

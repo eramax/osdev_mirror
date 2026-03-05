@@ -15,15 +15,15 @@ Consider this a throwaway prototype - **it's deliberately written in such a fash
 
 ## Contents
 
-* [1 Supporting a non-native language](Java_Primer.md)
-* [2 Compiler](Java_Primer.md)
-* [3 HAL and Runtime](Java_Primer.md)
-* [4 A primitive kernel](Java_Primer.md)
-* [5 Wrapping it all together](Java_Primer.md)
-  + [5.1 Multiboot](Java_Primer.md)
-  + [5.2 Linker script](Java_Primer.md)
-  + [5.3 GRUB](Java_Primer.md)
-  + [5.4 Build instructions](Java_Primer.md)
+* [1 Supporting a non-native language](#supporting-a-non-native-language)
+* [2 Compiler](#compiler)
+* [3 HAL and Runtime](#hal-and-runtime)
+* [4 A primitive kernel](#a-primitive-kernel)
+* [5 Wrapping it all together](#wrapping-it-all-together)
+  + [5.1 Multiboot](#multiboot)
+  + [5.2 Linker script](#linker-script)
+  + [5.3 GRUB](#grub)
+  + [5.4 Build instructions](#build-instructions)
 
 ## Supporting a non-native language
 

@@ -14,11 +14,11 @@ That means that every program can have its own list of memory Segment descriptor
 
 ## Contents
 
-* [1 What is an LDT?](Local_Descriptor_Table.md)
-  + [1.1 Only certain Descriptors](Local_Descriptor_Table.md)
-  + [1.2 GDT holds reference](Local_Descriptor_Table.md)
-  + [1.3 Only accessible within current Task](Local_Descriptor_Table.md)
-* [2 How are LDTs defined and accessed?](Local_Descriptor_Table.md)
+* [1 What is an LDT?](#what-is-an-ldt)
+  + [1.1 Only certain Descriptors](#only-certain-descriptors)
+  + [1.2 GDT holds reference](#gdt-holds-reference)
+  + [1.3 Only accessible within current Task](#only-accessible-within-current-task)
+* [2 How are LDTs defined and accessed?](#how-are-ldts-defined-and-accessed)
 
 # What is an LDT?
 

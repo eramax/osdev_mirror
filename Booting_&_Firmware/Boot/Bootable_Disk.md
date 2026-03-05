@@ -11,14 +11,14 @@ This brief tutorial is about how to create your own bootable disk image. For inf
 
 ## Contents
 
-* [1 Requirements](Bootable_Disk.md)
-* [2 Required Steps](Bootable_Disk.md)
-  + [2.1 Creating an Empty Image](Bootable_Disk.md)
-  + [2.2 Creating the Partitioning Table](Bootable_Disk.md)
-  + [2.3 Creating a File System on the First Partition](Bootable_Disk.md)
-  + [2.4 Adding Files to the Partition](Bootable_Disk.md)
-  + [2.5 Adding the BIOS Boot Loader](Bootable_Disk.md)
-* [3 See Also](Bootable_Disk.md)
+* [1 Requirements](#requirements)
+* [2 Required Steps](#required-steps)
+  + [2.1 Creating an Empty Image](#creating-an-empty-image)
+  + [2.2 Creating the Partitioning Table](#creating-the-partitioning-table)
+  + [2.3 Creating a File System on the First Partition](#creating-a-file-system-on-the-first-partition)
+  + [2.4 Adding Files to the Partition](#adding-files-to-the-partition)
+  + [2.5 Adding the BIOS Boot Loader](#adding-the-bios-boot-loader)
+* [3 See Also](#see-also)
 
 ## Requirements
 

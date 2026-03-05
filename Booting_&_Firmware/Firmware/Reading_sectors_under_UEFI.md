@@ -7,11 +7,11 @@ Note that you don't necessarily need to access raw block devices, because UEFI p
 
 ## Contents
 
-* [1 Iterating on Disks](Reading_sectors_under_UEFI.md)
-* [2 Loading Raw Sectors](Reading_sectors_under_UEFI.md)
-* [3 See also](Reading_sectors_under_UEFI.md)
-  + [3.1 Articles](Reading_sectors_under_UEFI.md)
-* [4 External Links](Reading_sectors_under_UEFI.md)
+* [1 Iterating on Disks](#iterating-on-disks)
+* [2 Loading Raw Sectors](#loading-raw-sectors)
+* [3 See also](#see-also)
+  + [3.1 Articles](#articles)
+* [4 External Links](#external-links)
 
 ## Iterating on Disks
 

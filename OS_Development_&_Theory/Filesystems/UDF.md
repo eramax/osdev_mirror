@@ -20,13 +20,13 @@ The **Universal Disc Format** or **UDF** is the filesystem used on DVDs and Blu-
 
 ## Contents
 
-* [1 Volume Structure](UDF.md)
-* [2 Anchor Volume Descriptor Pointer](UDF.md)
-* [3 Descriptor Tag](UDF.md)
-* [4 Extent Structure](UDF.md)
-* [5 Volume Descriptor Sequence](UDF.md)
-* [6 Logical Volume Descriptor](UDF.md)
-* [7 External Links](UDF.md)
+* [1 Volume Structure](#volume-structure)
+* [2 Anchor Volume Descriptor Pointer](#anchor-volume-descriptor-pointer)
+* [3 Descriptor Tag](#descriptor-tag)
+* [4 Extent Structure](#extent-structure)
+* [5 Volume Descriptor Sequence](#volume-descriptor-sequence)
+* [6 Logical Volume Descriptor](#logical-volume-descriptor)
+* [7 External Links](#external-links)
 
 ## Volume Structure
 

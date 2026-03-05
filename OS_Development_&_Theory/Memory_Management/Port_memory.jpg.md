@@ -4,9 +4,9 @@ date: "22 September 2010, at 14:36."
 ---
 
 * [File](Port_memory.jpg.md)
-* [File history](Port_memory.jpg.md)
-* [File usage](Port_memory.jpg.md)
-* [Metadata](Port_memory.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Port memory.jpg](../../assets/images/800px-Port_memory.jpg)](../images/c/c0/Port_memory.jpg)
 

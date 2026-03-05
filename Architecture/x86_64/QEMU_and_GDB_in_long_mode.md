@@ -13,12 +13,12 @@ This error happens when QEMU has switched to long mode. There are two workaround
 
 ## Contents
 
-* [1 Workaround 1: Reconnecting](QEMU_and_GDB_in_long_mode.md)
-* [2 Workaround 2: Patching GDB](QEMU_and_GDB_in_long_mode.md)
-* [3 Workaround 3: Connecting from GDB after long mode has been enabled](QEMU_and_GDB_in_long_mode.md)
-* [4 Other issues](QEMU_and_GDB_in_long_mode.md)
-* [5 See also](QEMU_and_GDB_in_long_mode.md)
-  + [5.1 Threads](QEMU_and_GDB_in_long_mode.md)
+* [1 Workaround 1: Reconnecting](#workaround-1-reconnecting)
+* [2 Workaround 2: Patching GDB](#workaround-2-patching-gdb)
+* [3 Workaround 3: Connecting from GDB after long mode has been enabled](#workaround-3-connecting-from-gdb-after-long-mode-has-been-enabled)
+* [4 Other issues](#other-issues)
+* [5 See also](#see-also)
+  + [5.1 Threads](#threads)
 
 ## Workaround 1: Reconnecting
 

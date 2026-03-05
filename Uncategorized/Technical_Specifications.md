@@ -5,14 +5,14 @@ date: "22 September 2025, at 15:03."
 
 ## Contents
 
-* [1 Intel 64 and IA-32 Architectures Software Developer Manuals](Technical_Specifications.md)
-* [2 Intel Chips Specifications](Technical_Specifications.md)
-* [3 BIOS, UEFI, Boot, and Configuration Specifications](Technical_Specifications.md)
-* [4 PCI Specifications](Technical_Specifications.md)
-* [5 ATA Specifications](Technical_Specifications.md)
-* [6 SCSI Specifications](Technical_Specifications.md)
-* [7 USB Specifications](Technical_Specifications.md)
-* [8 Video Display Specifications](Technical_Specifications.md)
+* [1 Intel 64 and IA-32 Architectures Software Developer Manuals](#intel-64-and-ia-32-architectures-software-developer-manuals)
+* [2 Intel Chips Specifications](#intel-chips-specifications)
+* [3 BIOS, UEFI, Boot, and Configuration Specifications](#bios-uefi-boot-and-configuration-specifications)
+* [4 PCI Specifications](#pci-specifications)
+* [5 ATA Specifications](#ata-specifications)
+* [6 SCSI Specifications](#scsi-specifications)
+* [7 USB Specifications](#usb-specifications)
+* [8 Video Display Specifications](#video-display-specifications)
 
 ### Intel 64 and IA-32 Architectures Software Developer Manuals
 

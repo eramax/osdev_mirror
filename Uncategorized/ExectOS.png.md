@@ -4,9 +4,9 @@ date: "19 July 2025, at 21:45."
 ---
 
 * [File](ExectOS.png.md)
-* [File history](ExectOS.png.md)
-* [File usage](ExectOS.png.md)
-* [Metadata](ExectOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:ExectOS.png](../assets/images/ExectOS.png)](../images/c/c1/ExectOS.png)
 

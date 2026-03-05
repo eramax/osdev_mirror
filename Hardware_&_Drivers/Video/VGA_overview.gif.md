@@ -4,8 +4,8 @@ date: "19 December 2006, at 11:16."
 ---
 
 * [File](VGA_overview.gif.md)
-* [File history](VGA_overview.gif.md)
-* [File usage](VGA_overview.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VGA overview.gif](../../assets/images/434px-VGA_overview.gif)](../images/7/76/VGA_overview.gif)
 

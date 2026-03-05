@@ -7,13 +7,13 @@ date: "2 September 2025, at 13:37."
 
 ## Contents
 
-* [1 History](Limine.md)
-* [2 Supported protocols and filesystems](Limine.md)
-* [3 Supported Architectures](Limine.md)
-* [4 How to use Limine with your kernel](Limine.md)
-* [5 See Also](Limine.md)
-  + [5.1 Articles](Limine.md)
-* [6 External Links](Limine.md)
+* [1 History](#history)
+* [2 Supported protocols and filesystems](#supported-protocols-and-filesystems)
+* [3 Supported Architectures](#supported-architectures)
+* [4 How to use Limine with your kernel](#how-to-use-limine-with-your-kernel)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+* [6 External Links](#external-links)
 
 ## History
 

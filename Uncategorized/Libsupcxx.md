@@ -19,16 +19,16 @@ Libsupc++ is a support library for g++ that contains functions dealing with run-
 
 ## Contents
 
-* [1 Compiling libsupc++](Libsupcxx.md)
+* [1 Compiling libsupc++](#compiling-libsupc)
   + [1.1 Create a working GCC Cross-Compiler.](Libsupcxx.md)
-  + [1.2 Configure gcc](Libsupcxx.md)
-  + [1.3 Edit the libstdc++ configure script](Libsupcxx.md)
-  + [1.4 Configure and make libsupc++](Libsupcxx.md)
-  + [1.5 Usage](Libsupcxx.md)
-  + [1.6 Additional requirements](Libsupcxx.md)
-  + [1.7 Tested on](Libsupcxx.md)
-* [2 Full C++ Runtime Support Using libgcc And libsupc++](Libsupcxx.md)
-* [3 Linking a kernel with libsupc++](Libsupcxx.md)
+  + [1.2 Configure gcc](#configure-gcc)
+  + [1.3 Edit the libstdc++ configure script](#edit-the-libstdc-configure-script)
+  + [1.4 Configure and make libsupc++](#configure-and-make-libsupc)
+  + [1.5 Usage](#usage)
+  + [1.6 Additional requirements](#additional-requirements)
+  + [1.7 Tested on](#tested-on)
+* [2 Full C++ Runtime Support Using libgcc And libsupc++](#full-c-runtime-support-using-libgcc-and-libsupc)
+* [3 Linking a kernel with libsupc++](#linking-a-kernel-with-libsupc)
 
 ## Compiling libsupc++
 

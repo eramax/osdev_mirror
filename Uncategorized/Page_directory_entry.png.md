@@ -4,9 +4,9 @@ date: "22 October 2021, at 23:09."
 ---
 
 * [File](Page_directory_entry.png.md)
-* [File history](Page_directory_entry.png.md)
-* [File usage](Page_directory_entry.png.md)
-* [Metadata](Page_directory_entry.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Page directory entry.png](../assets/images/Page_directory_entry.png)](../images/1/1e/Page_directory_entry.png)
 

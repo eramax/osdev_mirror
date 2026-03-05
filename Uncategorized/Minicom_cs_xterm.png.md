@@ -4,8 +4,8 @@ date: "19 February 2021, at 12:11."
 ---
 
 * [File](Minicom_cs_xterm.png.md)
-* [File history](Minicom_cs_xterm.png.md)
-* [File usage](Minicom_cs_xterm.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Minicom cs xterm.png](../assets/images/Minicom_cs_xterm.png)](../images/1/12/Minicom_cs_xterm.png)
 

@@ -4,8 +4,8 @@ date: "26 May 2024, at 18:19."
 ---
 
 * [File](AstralFvwm3.png.md)
-* [File history](AstralFvwm3.png.md)
-* [File usage](AstralFvwm3.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:AstralFvwm3.png](../assets/images/800px-AstralFvwm3.png)](../images/9/9f/AstralFvwm3.png)
 

@@ -7,14 +7,14 @@ A **semaphore** is a [synchronization](../../Uncategorized/Synchronization.md "C
 
 ## Contents
 
-* [1 Counting semaphores](Semaphore.md)
-* [2 Binary semaphores](Semaphore.md)
-* [3 Usage](Semaphore.md)
-* [4 Implementation](Semaphore.md)
-* [5 See Also](Semaphore.md)
-  + [5.1 Articles](Semaphore.md)
-  + [5.2 Threads](Semaphore.md)
-  + [5.3 External Links](Semaphore.md)
+* [1 Counting semaphores](#counting-semaphores)
+* [2 Binary semaphores](#binary-semaphores)
+* [3 Usage](#usage)
+* [4 Implementation](#implementation)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 Threads](#threads)
+  + [5.3 External Links](#external-links)
 
 ## Counting semaphores
 

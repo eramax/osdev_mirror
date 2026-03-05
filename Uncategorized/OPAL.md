@@ -9,10 +9,10 @@ These low-level services are meant to be used both in boot and runtime, they con
 
 ## Contents
 
-* [1 Calling the functions](OPAL.md)
-* [2 Function listing](OPAL.md)
-* [3 See Also](OPAL.md)
-  + [3.1 External Links](OPAL.md)
+* [1 Calling the functions](#calling-the-functions)
+* [2 Function listing](#function-listing)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Calling the functions
 

@@ -7,13 +7,13 @@ Scalable Screen Font is a compressed font format which comes with a small, free,
 
 ## Contents
 
-* [1 Supported Font Types](Scalable_Screen_Font.md)
-* [2 Library](Scalable_Screen_Font.md)
-  + [2.1 Simple Renderer](Scalable_Screen_Font.md)
-  + [2.2 Normal Renderer](Scalable_Screen_Font.md)
-* [3 Links](Scalable_Screen_Font.md)
-  + [3.1 See Also](Scalable_Screen_Font.md)
-  + [3.2 External Links](Scalable_Screen_Font.md)
+* [1 Supported Font Types](#supported-font-types)
+* [2 Library](#library)
+  + [2.1 Simple Renderer](#simple-renderer)
+  + [2.2 Normal Renderer](#normal-renderer)
+* [3 Links](#links)
+  + [3.1 See Also](#see-also)
+  + [3.2 External Links](#external-links)
 
 # Supported Font Types
 

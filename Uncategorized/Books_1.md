@@ -11,10 +11,10 @@ Should we hide the TOC or try to restructure the template to get it to work with
 
 ## Contents
 
-* [1 Category](Books_1.md)
-* [2 Operating Systems Design and Implementation (3rd Edition)](Books_1.md)
-* [3 Revision](Books_1.md)
-* [4 Device Drivers](Books_1.md)
+* [1 Category](#category)
+* [2 Operating Systems Design and Implementation (3rd Edition)](#operating-systems-design-and-implementation-3rd-edition)
+* [3 Revision](#revision)
+* [4 Device Drivers](#device-drivers)
 
 ## Category
 

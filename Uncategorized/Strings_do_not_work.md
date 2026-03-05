@@ -9,13 +9,13 @@ NOTE: osdever.net, the site that contains Bran's tutorial, went down for an exte
 
 ## Contents
 
-* [1 As soon as I add strings, things go wrong.](Strings_do_not_work.md)
-* [2 timer\_wait never returns](Strings_do_not_work.md)
-* [3 Does not properly set up PIT](Strings_do_not_work.md)
-* [4 Does not use Cross-Compiler](Strings_do_not_work.md)
-* [5 Divide by zero interrupt does not get raised](Strings_do_not_work.md)
-* [6 Compiler error: unknown type name ‘size\_t'](Strings_do_not_work.md)
-* [7 References](Strings_do_not_work.md)
+* [1 As soon as I add strings, things go wrong.](#as-soon-as-i-add-strings-things-go-wrong)
+* [2 timer\_wait never returns](#timer_wait-never-returns)
+* [3 Does not properly set up PIT](#does-not-properly-set-up-pit)
+* [4 Does not use Cross-Compiler](#does-not-use-cross-compiler)
+* [5 Divide by zero interrupt does not get raised](#divide-by-zero-interrupt-does-not-get-raised)
+* [6 Compiler error: unknown type name ‘size\_t'](#compiler-error-unknown-type-name-size_t)
+* [7 References](#references)
 
 ### As soon as I add strings, things go wrong.
 

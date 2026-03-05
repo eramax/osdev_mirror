@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:04."
 ---
 
 * [File](TempleOS.png.md)
-* [File history](TempleOS.png.md)
-* [File usage](TempleOS.png.md)
-* [Metadata](TempleOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:TempleOS.png](../assets/images/TempleOS.png)](../images/b/b3/TempleOS.png)
 

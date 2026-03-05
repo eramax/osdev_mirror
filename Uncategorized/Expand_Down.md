@@ -5,18 +5,18 @@ date: "25 October 2019, at 13:33."
 
 ## Contents
 
-* [1 Protected Mode](Expand_Down.md)
-  + [1.1 16-Bit Entry](Expand_Down.md)
-  + [1.2 32-Bit Entry](Expand_Down.md)
-* [2 Segmentation](Expand_Down.md)
-  + [2.1 Security](Expand_Down.md)
-  + [2.2 Code](Expand_Down.md)
-  + [2.3 Heap](Expand_Down.md)
-  + [2.4 Stack](Expand_Down.md)
-* [3 Expand Down](Expand_Down.md)
-  + [3.1 16-Bit Example](Expand_Down.md)
-  + [3.2 32-Bit Example](Expand_Down.md)
-* [4 Related Articles](Expand_Down.md)
+* [1 Protected Mode](#protected-mode)
+  + [1.1 16-Bit Entry](#16-bit-entry)
+  + [1.2 32-Bit Entry](#32-bit-entry)
+* [2 Segmentation](#segmentation)
+  + [2.1 Security](#security)
+  + [2.2 Code](#code)
+  + [2.3 Heap](#heap)
+  + [2.4 Stack](#stack)
+* [3 Expand Down](#expand-down)
+  + [3.1 16-Bit Example](#16-bit-example)
+  + [3.2 32-Bit Example](#32-bit-example)
+* [4 Related Articles](#related-articles)
 
 # Protected Mode
 
@@ -29,7 +29,7 @@ For example, a Memory Descriptor entry in the Global Descriptor Table may descri
 
 Given the above Descriptor assigned to the `DS` segment register, accessing a Byte at `[DS:0000_0000h]` or `[DS:0000_C000h]` will work, but `[DS:0000_C001h]` or above won't. The biggest advantage of this mechanism is that various offsets embedded in a program don't need to be "fixed up" at load time to cater for the load address of the program: since every offset is relative to a Segment's Base, the fix-ups are performed by the CPU at run time.
 
-While the Base address is affected by things like Paging (if enabled), the Limit is simply the number of contiguous bytes after that: any access higher than the Limit will cause a General Protection Fault. Unless the Descriptor is for an [Expand Down](Expand_Down.md) segment, in which case everything changes (see below)...
+While the Base address is affected by things like Paging (if enabled), the Limit is simply the number of contiguous bytes after that: any access higher than the Limit will cause a General Protection Fault. Unless the Descriptor is for an [Expand Down](#expand-down) segment, in which case everything changes (see below)...
 
 ## 16-Bit Entry
 
@@ -49,7 +49,7 @@ So they made a compromise in the Descriptor Table Entry. They did add an extra b
 * Big is less obvious - it indicates whether addresses used by implicit registers will be 16-bit (=0) or 32-bit (=1). What are implicit registers? There are only two: `(E)IP` and `(E)SP`. When used for a Code segment, instructions are fetched by either `IP` or `EIP`. When used for a Stack, values are pushed using either `SP` or `ESP`. The Big flag indicates which one.  
   Incidentally, when used in a Code Descriptor, the Big flag is also known as the Default flag. It sets the Default 16- or 32-bit mode that instructions will be interpreted by, when executed in this Segment. For example, the `B8h` op-code under a Default=0 Code Segment means `MOV AX,...` and needs to be followed by 2 bytes for the 16-bit value to load. Under a Default=1 Code Segment it means `MOV EAX,...` and needs to be followed by 4 bytes for the 32-bit value to load. The `OpSiz (66h)` and `AdSiz (67h)` instruction prefixes toggle the current Default interpretation.
 
-The effect of the Big flag is subtle: it influences things like in Code Segments the size of the value pushed during a `CALL`, and in Data Segments the Segment wrap for Stacks - if `ESP` is `0000_0000h`, a `PUSH EAX` will make `ESP` either `0000_FFFCh` or `FFFF_FFFCh` depending on that flag - which doesn't mean much until you get to [Expand Down](Expand_Down.md) Segments.
+The effect of the Big flag is subtle: it influences things like in Code Segments the size of the value pushed during a `CALL`, and in Data Segments the Segment wrap for Stacks - if `ESP` is `0000_0000h`, a `PUSH EAX` will make `ESP` either `0000_FFFCh` or `FFFF_FFFCh` depending on that flag - which doesn't mean much until you get to [Expand Down](#expand-down) Segments.
 
 # Segmentation
 
@@ -118,7 +118,7 @@ And now "growing" the Stack is easy: decrease the Limit as desired, and move the
 
 A 32-bit Expand Down Segment follows on from the 16-bit version exactly, but now the 64 kiB mathematics becomes 4 GiB mathematics - which is the size of the address space! Thus, the Base can be seen as the *top* of the accessed memory, and the Limit is the highest *in*accessible location *below* that. The problem comes from the fact that the Limit only has 20 bits of resolution, and the Gran flag can't help us now.
 
-The [16-bit example](Expand_Down.md) above specified a 1 kiB Stack with a starting Limit of `FC00h` (later adjusted to `FBFFh` as explained). The 32-bit equivalent would be `FFFF_FBFF` - but that won't fit inside the 20-bit Limit field! And specifying it as Page-granular with the Gran flag won't help either - 20 bits means either `F_FFFFh` or `F_FFFEh`, which when shifted would become `FFFF_FFFFh` and `FFFF_EFFFh` respectively.
+The [16-bit example](#16-bit-example) above specified a 1 kiB Stack with a starting Limit of `FC00h` (later adjusted to `FBFFh` as explained). The 32-bit equivalent would be `FFFF_FBFF` - but that won't fit inside the 20-bit Limit field! And specifying it as Page-granular with the Gran flag won't help either - 20 bits means either `F_FFFFh` or `F_FFFEh`, which when shifted would become `FFFF_FFFFh` and `FFFF_EFFFh` respectively.
 
 I find everything to do with 32-bit (Big) Expand Down Segments humorous:
 

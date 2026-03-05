@@ -16,12 +16,12 @@ The **GNU Linker** (executable named 'ld') is part of the [binutils](Binutils.md
 
 ## Contents
 
-* [1 Features](LD.md)
-* [2 Usage](LD.md)
-* [3 What about the LLVM Linker (lld)](LD.md)
-* [4 See Also](LD.md)
-  + [4.1 Articles](LD.md)
-  + [4.2 External Links](LD.md)
+* [1 Features](#features)
+* [2 Usage](#usage)
+* [3 What about the LLVM Linker (lld)](#what-about-the-llvm-linker-lld)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Features
 

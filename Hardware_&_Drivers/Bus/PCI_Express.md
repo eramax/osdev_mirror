@@ -11,13 +11,13 @@ The PCI Express bus is a backwards compatible, high performance, general purpose
 
 ## Contents
 
-* [1 PCI Express Link](PCI_Express.md)
-* [2 Extended Configuration Space](PCI_Express.md)
-  + [2.1 Changes from the PCI Configuration Space](PCI_Express.md)
-* [3 Extended PCI Bus Numbering](PCI_Express.md)
-* [4 Enhanced Configuration Mechanism](PCI_Express.md)
-* [5 See Also](PCI_Express.md)
-  + [5.1 References](PCI_Express.md)
+* [1 PCI Express Link](#pci-express-link)
+* [2 Extended Configuration Space](#extended-configuration-space)
+  + [2.1 Changes from the PCI Configuration Space](#changes-from-the-pci-configuration-space)
+* [3 Extended PCI Bus Numbering](#extended-pci-bus-numbering)
+* [4 Enhanced Configuration Mechanism](#enhanced-configuration-mechanism)
+* [5 See Also](#see-also)
+  + [5.1 References](#references)
 
 ## PCI Express Link
 
@@ -25,7 +25,7 @@ The PCI Express bus connects each device directly to the CPU and other system de
 
 ## Extended Configuration Space
 
-The PCI Express bus extends the [Configuration Space](PCI.md "PCI") from 256 bytes to 4096 bytes. This extended configuration space *cannot* be accessed using the legacy PCI method (through ports 0xCF8 and 0xCFC). Instead, an [Enhanced Configuration Mechanism](PCI_Express.md) is provided.
+The PCI Express bus extends the [Configuration Space](PCI.md "PCI") from 256 bytes to 4096 bytes. This extended configuration space *cannot* be accessed using the legacy PCI method (through ports 0xCF8 and 0xCFC). Instead, an [Enhanced Configuration Mechanism](#enhanced-configuration-mechanism) is provided.
 
 However, the legacy configuration space for PCIe devices can still be accessed using the latter.
 

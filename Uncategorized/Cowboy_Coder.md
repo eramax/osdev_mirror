@@ -9,11 +9,11 @@ Cowboy follows the [Code and Fix](https://productcoalition.com/the-code-and-fix-
 
 ## Contents
 
-* [1 Pros and Cons](Cowboy_Coder.md)
-* [2 Going further than Cowboy Coder](Cowboy_Coder.md)
-* [3 Cowboy's Bookshelf](Cowboy_Coder.md)
-* [4 Opponents Position](Cowboy_Coder.md)
-* [5 People And OSes Related To Cowboy](Cowboy_Coder.md)
+* [1 Pros and Cons](#pros-and-cons)
+* [2 Going further than Cowboy Coder](#going-further-than-cowboy-coder)
+* [3 Cowboy's Bookshelf](#cowboys-bookshelf)
+* [4 Opponents Position](#opponents-position)
+* [5 People And OSes Related To Cowboy](#people-and-oses-related-to-cowboy)
 
 ## Pros and Cons
 

@@ -5,12 +5,12 @@ date: "9 July 2023, at 20:55."
 
 ## Contents
 
-* [1 General Concepts](Implementing_Conditional_Statements_And_Loops.md)
-  + [1.1 General Conditional Statements](Implementing_Conditional_Statements_And_Loops.md)
-    - [1.1.1 If](Implementing_Conditional_Statements_And_Loops.md)
-      * [1.1.1.1 Compound Boolean Conditionals](Implementing_Conditional_Statements_And_Loops.md)
-      * [1.1.1.2 Basic Optimizations](Implementing_Conditional_Statements_And_Loops.md)
-  + [1.2 Definite Loops](Implementing_Conditional_Statements_And_Loops.md)
+* [1 General Concepts](#general-concepts)
+  + [1.1 General Conditional Statements](#general-conditional-statements)
+    - [1.1.1 If](#if)
+      * [1.1.1.1 Compound Boolean Conditionals](#compound-boolean-conditionals)
+      * [1.1.1.2 Basic Optimizations](#basic-optimizations)
+  + [1.2 Definite Loops](#definite-loops)
 
 # General Concepts
 

@@ -9,21 +9,21 @@ Note: This article only covers UNIX environments (including [Cygwin](Cygwin.md "
 
 ## Contents
 
-* [1 Loopback Device under Linux](Loopback_Device.md)
-  + [1.1 Floppy Disk Images With GRUB and EXT2](Loopback_Device.md)
-  + [1.2 Floppy Disk Images With FAT16](Loopback_Device.md)
-  + [1.3 Floppy Disk Images With FAT12](Loopback_Device.md)
-  + [1.4 Hard Disk Images](Loopback_Device.md)
-    - [1.4.1 Creating an image](Loopback_Device.md)
-    - [1.4.2 Partitioning](Loopback_Device.md)
-    - [1.4.3 Mounting](Loopback_Device.md)
-    - [1.4.4 Formatting the partition](Loopback_Device.md)
-    - [1.4.5 Mount Partition](Loopback_Device.md)
-    - [1.4.6 Unmount, Detach](Loopback_Device.md)
-    - [1.4.7 Making it Easier](Loopback_Device.md)
-    - [1.4.8 The End](Loopback_Device.md)
-* [2 Loopback Device under FreeBSD](Loopback_Device.md)
-* [3 Loopback Device under OpenBSD](Loopback_Device.md)
+* [1 Loopback Device under Linux](#loopback-device-under-linux)
+  + [1.1 Floppy Disk Images With GRUB and EXT2](#floppy-disk-images-with-grub-and-ext2)
+  + [1.2 Floppy Disk Images With FAT16](#floppy-disk-images-with-fat16)
+  + [1.3 Floppy Disk Images With FAT12](#floppy-disk-images-with-fat12)
+  + [1.4 Hard Disk Images](#hard-disk-images)
+    - [1.4.1 Creating an image](#creating-an-image)
+    - [1.4.2 Partitioning](#partitioning)
+    - [1.4.3 Mounting](#mounting)
+    - [1.4.4 Formatting the partition](#formatting-the-partition)
+    - [1.4.5 Mount Partition](#mount-partition)
+    - [1.4.6 Unmount, Detach](#unmount-detach)
+    - [1.4.7 Making it Easier](#making-it-easier)
+    - [1.4.8 The End](#the-end)
+* [2 Loopback Device under FreeBSD](#loopback-device-under-freebsd)
+* [3 Loopback Device under OpenBSD](#loopback-device-under-openbsd)
 
 ## Loopback Device under Linux
 

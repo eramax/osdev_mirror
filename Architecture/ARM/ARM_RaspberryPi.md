@@ -21,21 +21,21 @@ This is the authors very first ARM system and we learn as we write without any p
 
 ## Contents
 
-* [1 Preparations](ARM_RaspberryPi.md)
-  + [1.1 Materials](ARM_RaspberryPi.md)
-  + [1.2 Serial adaptor](ARM_RaspberryPi.md)
-  + [1.3 Testing your hardware/serial port](ARM_RaspberryPi.md)
-  + [1.4 Building a cross compiler](ARM_RaspberryPi.md)
-* [2 Tutorials and examples](ARM_RaspberryPi.md)
-* [3 Booting the kernel](ARM_RaspberryPi.md)
-* [4 Boot from serial](ARM_RaspberryPi.md)
-  + [4.1 Raspbootin serial protocol](ARM_RaspberryPi.md)
-* [5 Parsing ATAGs](ARM_RaspberryPi.md)
-* [6 Framebuffer support](ARM_RaspberryPi.md)
-* [7 Interrupts and exceptions](ARM_RaspberryPi.md)
-* [8 Floating point support](ARM_RaspberryPi.md)
-* [9 USB](ARM_RaspberryPi.md)
-* [10 External references](ARM_RaspberryPi.md)
+* [1 Preparations](#preparations)
+  + [1.1 Materials](#materials)
+  + [1.2 Serial adaptor](#serial-adaptor)
+  + [1.3 Testing your hardware/serial port](#testing-your-hardwareserial-port)
+  + [1.4 Building a cross compiler](#building-a-cross-compiler)
+* [2 Tutorials and examples](#tutorials-and-examples)
+* [3 Booting the kernel](#booting-the-kernel)
+* [4 Boot from serial](#boot-from-serial)
+  + [4.1 Raspbootin serial protocol](#raspbootin-serial-protocol)
+* [5 Parsing ATAGs](#parsing-atags)
+* [6 Framebuffer support](#framebuffer-support)
+* [7 Interrupts and exceptions](#interrupts-and-exceptions)
+* [8 Floating point support](#floating-point-support)
+* [9 USB](#usb)
+* [10 External references](#external-references)
 
 ## Preparations
 

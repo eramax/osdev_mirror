@@ -9,20 +9,20 @@ Note that to fully understand the ideas on this page, it is important to have fa
 
 ## Contents
 
-* [1 When and What to Optimize](Optimizing.md)
-  + [1.1 Things to Optimize](Optimizing.md)
-  + [1.2 Things not to bother Optimizing](Optimizing.md)
-  + [1.3 Things not to Optimize](Optimizing.md)
-* [2 Compiler Optimization](Optimizing.md)
-  + [2.1 GCC](Optimizing.md)
-  + [2.2 Clang](Optimizing.md)
-* [3 Inline Functions](Optimizing.md)
-* [4 The Cache](Optimizing.md)
-* [5 CPU Pipelines](Optimizing.md)
-* [6 See Also](Optimizing.md)
-  + [6.1 Articles](Optimizing.md)
-  + [6.2 Threads](Optimizing.md)
-  + [6.3 External Links](Optimizing.md)
+* [1 When and What to Optimize](#when-and-what-to-optimize)
+  + [1.1 Things to Optimize](#things-to-optimize)
+  + [1.2 Things not to bother Optimizing](#things-not-to-bother-optimizing)
+  + [1.3 Things not to Optimize](#things-not-to-optimize)
+* [2 Compiler Optimization](#compiler-optimization)
+  + [2.1 GCC](#gcc)
+  + [2.2 Clang](#clang)
+* [3 Inline Functions](#inline-functions)
+* [4 The Cache](#the-cache)
+* [5 CPU Pipelines](#cpu-pipelines)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Threads](#threads)
+  + [6.3 External Links](#external-links)
 
 ## When and What to Optimize
 

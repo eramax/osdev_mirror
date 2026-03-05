@@ -4,8 +4,8 @@ date: "3 April 2021, at 14:07."
 ---
 
 * [File](Soso-v0.3-gears.png.md)
-* [File history](Soso-v0.3-gears.png.md)
-* [File usage](Soso-v0.3-gears.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Soso-v0.3-gears.png](../assets/images/750px-Soso-v0.3-gears.png)](../images/b/b3/Soso-v0.3-gears.png)
 

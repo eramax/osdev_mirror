@@ -4,8 +4,8 @@ date: "9 May 2019, at 23:25."
 ---
 
 * [File](Qword1.png.md)
-* [File history](Qword1.png.md)
-* [File usage](Qword1.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Qword1.png](../assets/images/743px-Qword1.png)](../images/7/7c/Qword1.png)
 

@@ -5,11 +5,11 @@ date: "18 May 2016, at 17:56."
 
 ## Contents
 
-* [1 Todo](Mouse_Input_1.md)
-* [2 Reverted](Mouse_Input_1.md)
-* [3 Did the first two](Mouse_Input_1.md)
-* [4 today](Mouse_Input_1.md)
-* [5 Packet Information?](Mouse_Input_1.md)
+* [1 Todo](#todo)
+* [2 Reverted](#reverted)
+* [3 Did the first two](#did-the-first-two)
+* [4 today](#today)
+* [5 Packet Information?](#packet-information)
 
 ## Todo
 

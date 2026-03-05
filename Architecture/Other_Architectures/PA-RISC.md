@@ -11,12 +11,12 @@ date: "22 January 2026, at 17:08."
 
 ## Contents
 
-* [1 Features](PA-RISC.md)
-* [2 Compiler support](PA-RISC.md)
-* [3 OS support](PA-RISC.md)
-* [4 Emulator support](PA-RISC.md)
-* [5 References](PA-RISC.md)
-* [6 External links](PA-RISC.md)
+* [1 Features](#features)
+* [2 Compiler support](#compiler-support)
+* [3 OS support](#os-support)
+* [4 Emulator support](#emulator-support)
+* [5 References](#references)
+* [6 External links](#external-links)
 
 ## Features
 

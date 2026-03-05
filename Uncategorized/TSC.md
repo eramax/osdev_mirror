@@ -9,11 +9,11 @@ date: "25 May 2025, at 23:31."
 
 ## Contents
 
-* [1 Introduction](TSC.md)
-* [2 Portability](TSC.md)
-* [3 Relation with the APIC Timer](TSC.md)
-* [4 See also](TSC.md)
-  + [4.1 Threads](TSC.md)
+* [1 Introduction](#introduction)
+* [2 Portability](#portability)
+* [3 Relation with the APIC Timer](#relation-with-the-apic-timer)
+* [4 See also](#see-also)
+  + [4.1 Threads](#threads)
 
 ## Introduction
 

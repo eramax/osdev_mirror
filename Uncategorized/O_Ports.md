@@ -7,12 +7,12 @@ An **I/O port** is usually used as a technical term for a specific address on th
 
 ## Contents
 
-* [1 Looking for a list of ports](O_Ports.md)
-* [2 Port abuse](O_Ports.md)
-* [3 The list](O_Ports.md)
-* [4 See Also](O_Ports.md)
-  + [4.1 Articles](O_Ports.md)
-  + [4.2 External Links](O_Ports.md)
+* [1 Looking for a list of ports](#looking-for-a-list-of-ports)
+* [2 Port abuse](#port-abuse)
+* [3 The list](#the-list)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Looking for a list of ports
 

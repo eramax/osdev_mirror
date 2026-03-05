@@ -13,10 +13,10 @@ Most of the time, developers will not be programming directly in CIL but use a h
 
 ## Contents
 
-* [1 Safe and unsafe code](CIL.md)
-  + [1.1 Unsafe code](CIL.md)
-* [2 Executing CIL Code](CIL.md)
-* [3 Metadata](CIL.md)
+* [1 Safe and unsafe code](#safe-and-unsafe-code)
+  + [1.1 Unsafe code](#unsafe-code)
+* [2 Executing CIL Code](#executing-cil-code)
+* [3 Metadata](#metadata)
 
 ## Safe and unsafe code
 

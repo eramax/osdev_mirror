@@ -8,19 +8,19 @@ Linker scripts are typically invoked via the use of the -T script.ld command lin
 
 ## Contents
 
-* [1 Keywords](Linker_Script.md)
-  + [1.1 ENTRY](Linker_Script.md)
-  + [1.2 OUTPUT\_FORMAT](Linker_Script.md)
-  + [1.3 STARTUP](Linker_Script.md)
-  + [1.4 SEARCH\_DIR](Linker_Script.md)
-  + [1.5 INPUT](Linker_Script.md)
-  + [1.6 OUTPUT](Linker_Script.md)
-  + [1.7 MEMORY](Linker_Script.md)
-  + [1.8 SECTIONS](Linker_Script.md)
-  + [1.9 KEEP](Linker_Script.md)
-* [2 Symbols](Linker_Script.md)
-* [3 See Also](Linker_Script.md)
-  + [3.1 External Links](Linker_Script.md)
+* [1 Keywords](#keywords)
+  + [1.1 ENTRY](#entry)
+  + [1.2 OUTPUT\_FORMAT](#output_format)
+  + [1.3 STARTUP](#startup)
+  + [1.4 SEARCH\_DIR](#search_dir)
+  + [1.5 INPUT](#input)
+  + [1.6 OUTPUT](#output)
+  + [1.7 MEMORY](#memory)
+  + [1.8 SECTIONS](#sections)
+  + [1.9 KEEP](#keep)
+* [2 Symbols](#symbols)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Keywords
 

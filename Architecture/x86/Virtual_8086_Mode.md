@@ -7,16 +7,16 @@ Virtual 8086 mode is a sub-mode of [Protected mode](Protected_mode.md "Protected
 
 ## Contents
 
-* [1 Entering V86](Virtual_8086_Mode.md)
-* [2 V86 Problem](Virtual_8086_Mode.md)
-* [3 Detecting v8086](Virtual_8086_Mode.md)
-* [4 Usage](Virtual_8086_Mode.md)
-* [5 Kernels below 1MB](Virtual_8086_Mode.md)
-* [6 Using VM86 for disk access](Virtual_8086_Mode.md)
-* [7 See Also](Virtual_8086_Mode.md)
-  + [7.1 Articles](Virtual_8086_Mode.md)
-  + [7.2 Threads](Virtual_8086_Mode.md)
-  + [7.3 External Links](Virtual_8086_Mode.md)
+* [1 Entering V86](#entering-v86)
+* [2 V86 Problem](#v86-problem)
+* [3 Detecting v8086](#detecting-v8086)
+* [4 Usage](#usage)
+* [5 Kernels below 1MB](#kernels-below-1mb)
+* [6 Using VM86 for disk access](#using-vm86-for-disk-access)
+* [7 See Also](#see-also)
+  + [7.1 Articles](#articles)
+  + [7.2 Threads](#threads)
+  + [7.3 External Links](#external-links)
 
 ## Entering V86
 

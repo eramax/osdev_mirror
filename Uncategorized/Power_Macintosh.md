@@ -11,14 +11,14 @@ Apple's **Power Macintosh** series, which, as its name suggests, use [PowerPC](.
 
 ## Contents
 
-* [1 Variants](Power_Macintosh.md)
-* [2 Firmware](Power_Macintosh.md)
-* [3 Existing Ports](Power_Macintosh.md)
-* [4 See Also](Power_Macintosh.md)
-  + [4.1 Articles](Power_Macintosh.md)
-  + [4.2 Reading](Power_Macintosh.md)
-  + [4.3 Links](Power_Macintosh.md)
-* [5 References](Power_Macintosh.md)
+* [1 Variants](#variants)
+* [2 Firmware](#firmware)
+* [3 Existing Ports](#existing-ports)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Reading](#reading)
+  + [4.3 Links](#links)
+* [5 References](#references)
 
 ## Variants
 

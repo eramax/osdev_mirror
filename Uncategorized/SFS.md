@@ -22,20 +22,20 @@ SFS is designed to be used as a simple filesystem for use on floppy disks and ot
 
 ## Contents
 
-* [1 Format Details](SFS.md)
-  + [1.1 Layout](SFS.md)
-  + [1.2 Super-block](SFS.md)
-  + [1.3 Reserved Area](SFS.md)
-  + [1.4 Data Area](SFS.md)
-  + [1.5 Free Area](SFS.md)
-  + [1.6 Index Area](SFS.md)
-  + [1.7 Embedding](SFS.md)
-* [2 Information Formatting](SFS.md)
-  + [2.1 Timestamps](SFS.md)
-  + [2.2 Names](SFS.md)
-* [3 See Also](SFS.md)
-  + [3.1 Threads](SFS.md)
-  + [3.2 External Links](SFS.md)
+* [1 Format Details](#format-details)
+  + [1.1 Layout](#layout)
+  + [1.2 Super-block](#super-block)
+  + [1.3 Reserved Area](#reserved-area)
+  + [1.4 Data Area](#data-area)
+  + [1.5 Free Area](#free-area)
+  + [1.6 Index Area](#index-area)
+  + [1.7 Embedding](#embedding)
+* [2 Information Formatting](#information-formatting)
+  + [2.1 Timestamps](#timestamps)
+  + [2.2 Names](#names)
+* [3 See Also](#see-also)
+  + [3.1 Threads](#threads)
+  + [3.2 External Links](#external-links)
 
 ## Format Details
 

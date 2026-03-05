@@ -7,11 +7,11 @@ The **Translation Lookaside Buffer** (**TLB**) is a cache of memory page transla
 
 ## Contents
 
-* [1 Usage implications](TLB.md)
-  + [1.1 Modification of paging structures](TLB.md)
-  + [1.2 Multi-processor consistency](TLB.md)
-* [2 See Also](TLB.md)
-  + [2.1 External Links](TLB.md)
+* [1 Usage implications](#usage-implications)
+  + [1.1 Modification of paging structures](#modification-of-paging-structures)
+  + [1.2 Multi-processor consistency](#multi-processor-consistency)
+* [2 See Also](#see-also)
+  + [2.1 External Links](#external-links)
 
 ## Usage implications
 

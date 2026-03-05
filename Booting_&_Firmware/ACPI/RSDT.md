@@ -18,19 +18,19 @@ date: "10 July 2023, at 17:51."
 
 ## Contents
 
-* [1 Detecting the RSDT](RSDT.md)
-* [2 Validating the RSDT](RSDT.md)
-* [3 Structure](RSDT.md)
-  + [3.1 Header fields](RSDT.md)
-    - [3.1.1 Signature](RSDT.md)
-    - [3.1.2 Length](RSDT.md)
-    - [3.1.3 Checksum](RSDT.md)
-  + [3.2 Other fields](RSDT.md)
-* [4 How to use](RSDT.md)
-* [5 What can you find?](RSDT.md)
-  + [5.1 Defined by ACPI](RSDT.md)
-  + [5.2 Reserved by ACPI](RSDT.md)
-* [6 What's next?](RSDT.md)
+* [1 Detecting the RSDT](#detecting-the-rsdt)
+* [2 Validating the RSDT](#validating-the-rsdt)
+* [3 Structure](#structure)
+  + [3.1 Header fields](#header-fields)
+    - [3.1.1 Signature](#signature)
+    - [3.1.2 Length](#length)
+    - [3.1.3 Checksum](#checksum)
+  + [3.2 Other fields](#other-fields)
+* [4 How to use](#how-to-use)
+* [5 What can you find?](#what-can-you-find)
+  + [5.1 Defined by ACPI](#defined-by-acpi)
+  + [5.2 Reserved by ACPI](#reserved-by-acpi)
+* [6 What's next?](#whats-next)
 
 ## Detecting the RSDT
 

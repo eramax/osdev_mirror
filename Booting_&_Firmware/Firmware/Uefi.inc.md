@@ -15,15 +15,15 @@ It is not intend to be an universal UEFI library, because you won't need all UEF
 
 ## Contents
 
-* [1 Hello World from UEFI](Uefi.inc.md)
-* [2 Description](Uefi.inc.md)
-* [3 Case studies: usage in a boot loader](Uefi.inc.md)
-  + [3.1 Reading a character from keyboard](Uefi.inc.md)
-  + [3.2 Detecting Memory Map](Uefi.inc.md)
-  + [3.3 Iterating on disks](Uefi.inc.md)
-  + [3.4 Loading a sector from device](Uefi.inc.md)
-  + [3.5 Get sorted list of available video modes](Uefi.inc.md)
-* [4 The include file](Uefi.inc.md)
+* [1 Hello World from UEFI](#hello-world-from-uefi)
+* [2 Description](#description)
+* [3 Case studies: usage in a boot loader](#case-studies-usage-in-a-boot-loader)
+  + [3.1 Reading a character from keyboard](#reading-a-character-from-keyboard)
+  + [3.2 Detecting Memory Map](#detecting-memory-map)
+  + [3.3 Iterating on disks](#iterating-on-disks)
+  + [3.4 Loading a sector from device](#loading-a-sector-from-device)
+  + [3.5 Get sorted list of available video modes](#get-sorted-list-of-available-video-modes)
+* [4 The include file](#the-include-file)
 
 ## Hello World from UEFI
 

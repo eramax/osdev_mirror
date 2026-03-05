@@ -22,41 +22,41 @@ The **Second Extended Filesystem** (**ext2fs**) is a rewrite of the original *Ex
 
 ## Contents
 
-* [1 Basic Concepts](Ext2.md)
-  + [1.1 What is a Block?](Ext2.md)
-  + [1.2 What is a Block Group?](Ext2.md)
-  + [1.3 What is an Inode?](Ext2.md)
-* [2 Superblock](Ext2.md)
-  + [2.1 Locating the Superblock](Ext2.md)
-  + [2.2 Determining the Number of Block Groups](Ext2.md)
-  + [2.3 Base Superblock Fields](Ext2.md)
-    - [2.3.1 File System States](Ext2.md)
-    - [2.3.2 Error Handling Methods](Ext2.md)
-    - [2.3.3 Creator Operating System IDs](Ext2.md)
-  + [2.4 Extended Superblock Fields](Ext2.md)
-    - [2.4.1 Optional Feature Flags](Ext2.md)
-    - [2.4.2 Required Feature Flags](Ext2.md)
-    - [2.4.3 Read-Only Feature Flags](Ext2.md)
-* [3 Block Group Descriptor Table](Ext2.md)
-  + [3.1 Locating the Block Group Descriptor Table](Ext2.md)
-  + [3.2 Block Group Descriptor](Ext2.md)
-* [4 Inodes](Ext2.md)
-  + [4.1 Determining which Block Group contains an Inode](Ext2.md)
-  + [4.2 Finding an inode inside of a Block Group](Ext2.md)
-  + [4.3 Reading the contents of an inode](Ext2.md)
-  + [4.4 Inode Data Structure](Ext2.md)
-    - [4.4.1 Inode Type and Permissions](Ext2.md)
-    - [4.4.2 Inode Flags](Ext2.md)
-    - [4.4.3 OS Specific Value 1](Ext2.md)
-    - [4.4.4 OS Specific Value 2](Ext2.md)
-  + [4.5 Directories](Ext2.md)
-  + [4.6 Directory Entry](Ext2.md)
-    - [4.6.1 Directory Entry Type Indicators](Ext2.md)
-* [5 Quick Summaries](Ext2.md)
-  + [5.1 How To Read An Inode](Ext2.md)
-  + [5.2 How To Read the Root Directory](Ext2.md)
-* [6 See Also](Ext2.md)
-  + [6.1 External Links](Ext2.md)
+* [1 Basic Concepts](#basic-concepts)
+  + [1.1 What is a Block?](#what-is-a-block)
+  + [1.2 What is a Block Group?](#what-is-a-block-group)
+  + [1.3 What is an Inode?](#what-is-an-inode)
+* [2 Superblock](#superblock)
+  + [2.1 Locating the Superblock](#locating-the-superblock)
+  + [2.2 Determining the Number of Block Groups](#determining-the-number-of-block-groups)
+  + [2.3 Base Superblock Fields](#base-superblock-fields)
+    - [2.3.1 File System States](#file-system-states)
+    - [2.3.2 Error Handling Methods](#error-handling-methods)
+    - [2.3.3 Creator Operating System IDs](#creator-operating-system-ids)
+  + [2.4 Extended Superblock Fields](#extended-superblock-fields)
+    - [2.4.1 Optional Feature Flags](#optional-feature-flags)
+    - [2.4.2 Required Feature Flags](#required-feature-flags)
+    - [2.4.3 Read-Only Feature Flags](#read-only-feature-flags)
+* [3 Block Group Descriptor Table](#block-group-descriptor-table)
+  + [3.1 Locating the Block Group Descriptor Table](#locating-the-block-group-descriptor-table)
+  + [3.2 Block Group Descriptor](#block-group-descriptor)
+* [4 Inodes](#inodes)
+  + [4.1 Determining which Block Group contains an Inode](#determining-which-block-group-contains-an-inode)
+  + [4.2 Finding an inode inside of a Block Group](#finding-an-inode-inside-of-a-block-group)
+  + [4.3 Reading the contents of an inode](#reading-the-contents-of-an-inode)
+  + [4.4 Inode Data Structure](#inode-data-structure)
+    - [4.4.1 Inode Type and Permissions](#inode-type-and-permissions)
+    - [4.4.2 Inode Flags](#inode-flags)
+    - [4.4.3 OS Specific Value 1](#os-specific-value-1)
+    - [4.4.4 OS Specific Value 2](#os-specific-value-2)
+  + [4.5 Directories](#directories)
+  + [4.6 Directory Entry](#directory-entry)
+    - [4.6.1 Directory Entry Type Indicators](#directory-entry-type-indicators)
+* [5 Quick Summaries](#quick-summaries)
+  + [5.1 How To Read An Inode](#how-to-read-an-inode)
+  + [5.2 How To Read the Root Directory](#how-to-read-the-root-directory)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Basic Concepts
 
@@ -64,7 +64,7 @@ The **Second Extended Filesystem** (**ext2fs**) is a rewrite of the original *Ex
 
 ### What is a Block?
 
-The Ext2 file system divides up disk space into logical blocks of contiguous space. The size of blocks need not be the same size as the sector size of the disk the file system resides on. The size of blocks can be determined by reading the field starting at byte 24 in the [Superblock](Ext2.md).
+The Ext2 file system divides up disk space into logical blocks of contiguous space. The size of blocks need not be the same size as the sector size of the disk the file system resides on. The size of blocks can be determined by reading the field starting at byte 24 in the [Superblock](#superblock).
 
 ### What is a Block Group?
 
@@ -75,7 +75,7 @@ Each block group reserves a few of its blocks for special purposes such as:
 * A bitmap of free/allocated blocks within the group
 * A bitmap of allocated inodes within the group
 * A table of inode structures that belong to the group
-* Depending upon the revision of Ext2 used, some or all block groups may also contain a backup copy of the [Superblock](Ext2.md) and the [Block Group Descriptor Table](Ext2.md).
+* Depending upon the revision of Ext2 used, some or all block groups may also contain a backup copy of the [Superblock](#superblock) and the [Block Group Descriptor Table](#block-group-descriptor-table).
 
 ### What is an Inode?
 
@@ -83,7 +83,7 @@ An inode is a structure on the disk that represents a file, directory, symbolic 
 
 ## Superblock
 
-The first step in implementing an Ext2 driver is to find, extract, and parse the superblock. The Superblock contains all information about the layout of the file system and possibly contains other important information like what optional features were used to create the file system. Once you have finished with the Superblock, the next step is to look at the [Block Group Descriptor Table](Ext2.md)
+The first step in implementing an Ext2 driver is to find, extract, and parse the superblock. The Superblock contains all information about the layout of the file system and possibly contains other important information like what optional features were used to create the file system. Once you have finished with the Superblock, the next step is to look at the [Block Group Descriptor Table](#block-group-descriptor-table)
 
 ### Locating the Superblock
 
@@ -255,7 +255,7 @@ where INODES\_PER\_GROUP is a field in the Superblock
 
 ### Finding an inode inside of a Block Group
 
-Once we know which group an inode resides in, we can look up the actual inode by first retrieving that block group's inode table's starting address (see [Block Group Descriptor](Ext2.md) above). The index of our inode in this block group's inode table can be determined by using the formula:
+Once we know which group an inode resides in, we can look up the actual inode by first retrieving that block group's inode table's starting address (see [Block Group Descriptor](#block-group-descriptor) above). The index of our inode in this block group's inode table can be determined by using the formula:
 
 ```
   index = (inode – 1) % INODES_PER_GROUP

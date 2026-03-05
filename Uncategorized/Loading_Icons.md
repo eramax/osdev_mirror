@@ -7,13 +7,13 @@ Once you have graphical mode, and you have learned how to [display pixels](../Ar
 
 ## Contents
 
-* [1 Graphics Modes](Loading_Icons.md)
-* [2 Decoding Images](Loading_Icons.md)
-  + [2.1 Windows BMP](Loading_Icons.md)
-  + [2.2 Targa](Loading_Icons.md)
-  + [2.3 PNG, JPEG and other "professional" formats](Loading_Icons.md)
-* [3 See Also](Loading_Icons.md)
-  + [3.1 External Links](Loading_Icons.md)
+* [1 Graphics Modes](#graphics-modes)
+* [2 Decoding Images](#decoding-images)
+  + [2.1 Windows BMP](#windows-bmp)
+  + [2.2 Targa](#targa)
+  + [2.3 PNG, JPEG and other "professional" formats](#png-jpeg-and-other-professional-formats)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Graphics Modes
 

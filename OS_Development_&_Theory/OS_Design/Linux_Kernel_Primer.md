@@ -5,13 +5,13 @@ date: "10 July 2023, at 22:02."
 
 ## Contents
 
-* [1 Introduction](Linux_Kernel_Primer.md)
-* [2 Obtaining the Source](Linux_Kernel_Primer.md)
-* [3 Version Numbers](Linux_Kernel_Primer.md)
-* [4 Browsing and Using The Source](Linux_Kernel_Primer.md)
-* [5 Important Source Files](Linux_Kernel_Primer.md)
-* [6 Finding what you are looking for](Linux_Kernel_Primer.md)
-* [7 Resources](Linux_Kernel_Primer.md)
+* [1 Introduction](#introduction)
+* [2 Obtaining the Source](#obtaining-the-source)
+* [3 Version Numbers](#version-numbers)
+* [4 Browsing and Using The Source](#browsing-and-using-the-source)
+* [5 Important Source Files](#important-source-files)
+* [6 Finding what you are looking for](#finding-what-you-are-looking-for)
+* [7 Resources](#resources)
 
 ## Introduction
 

@@ -47,23 +47,23 @@ struct XSDP_t {
 
 ## Contents
 
-* [1 Detecting the RSDP](RSDP.md)
-* [2 Validating the RSDP](RSDP.md)
-  + [2.1 Detecting ACPI Version](RSDP.md)
-  + [2.2 Checksum validation](RSDP.md)
-* [3 Explaining the fields](RSDP.md)
-  + [3.1 Always present](RSDP.md)
-    - [3.1.1 Signature](RSDP.md)
-    - [3.1.2 Checksum](RSDP.md)
-    - [3.1.3 OEMID](RSDP.md)
-    - [3.1.4 Revision](RSDP.md)
-    - [3.1.5 Rsdt Address](RSDP.md)
-  + [3.2 Since Version 2.0](RSDP.md)
-    - [3.2.1 Length](RSDP.md)
-    - [3.2.2 Xsdt Address](RSDP.md)
-    - [3.2.3 Extended Checksum](RSDP.md)
-    - [3.2.4 Reserved](RSDP.md)
-* [4 What's next?](RSDP.md)
+* [1 Detecting the RSDP](#detecting-the-rsdp)
+* [2 Validating the RSDP](#validating-the-rsdp)
+  + [2.1 Detecting ACPI Version](#detecting-acpi-version)
+  + [2.2 Checksum validation](#checksum-validation)
+* [3 Explaining the fields](#explaining-the-fields)
+  + [3.1 Always present](#always-present)
+    - [3.1.1 Signature](#signature)
+    - [3.1.2 Checksum](#checksum)
+    - [3.1.3 OEMID](#oemid)
+    - [3.1.4 Revision](#revision)
+    - [3.1.5 Rsdt Address](#rsdt-address)
+  + [3.2 Since Version 2.0](#since-version-20)
+    - [3.2.1 Length](#length)
+    - [3.2.2 Xsdt Address](#xsdt-address)
+    - [3.2.3 Extended Checksum](#extended-checksum)
+    - [3.2.4 Reserved](#reserved)
+* [4 What's next?](#whats-next)
 
 ## Detecting the RSDP
 
@@ -106,7 +106,7 @@ The specification says: "An OEM-supplied string that identifies the OEM".
 
 #### Revision
 
-The revision of the ACPI. Larger revision numbers are backward compatible to lower revision numbers. See [Detecting ACPI Version](RSDP.md) for further information.
+The revision of the ACPI. Larger revision numbers are backward compatible to lower revision numbers. See [Detecting ACPI Version](#detecting-acpi-version) for further information.
 
 #### Rsdt Address
 

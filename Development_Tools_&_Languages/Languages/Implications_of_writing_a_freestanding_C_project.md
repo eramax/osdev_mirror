@@ -9,11 +9,11 @@ In the case of an operating system, porting the standard libraries is usually a 
 
 ## Contents
 
-* [1 Freestanding Headers](Implications_of_writing_a_freestanding_C_project.md)
-  + [1.1 Headers available as of C89](Implications_of_writing_a_freestanding_C_project.md)
-  + [1.2 Headers available as of C99](Implications_of_writing_a_freestanding_C_project.md)
-  + [1.3 Headers available as of C11](Implications_of_writing_a_freestanding_C_project.md)
-  + [1.4 Headers available as of C23](Implications_of_writing_a_freestanding_C_project.md)
+* [1 Freestanding Headers](#freestanding-headers)
+  + [1.1 Headers available as of C89](#headers-available-as-of-c89)
+  + [1.2 Headers available as of C99](#headers-available-as-of-c99)
+  + [1.3 Headers available as of C11](#headers-available-as-of-c11)
+  + [1.4 Headers available as of C23](#headers-available-as-of-c23)
 
 ## Freestanding Headers
 

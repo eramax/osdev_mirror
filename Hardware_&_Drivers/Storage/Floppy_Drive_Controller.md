@@ -5,68 +5,68 @@ date: "12 March 2024, at 03:43."
 
 ## Contents
 
-* [1 Overview and Documentation](Floppy_Drive_Controller.md)
-  + [1.1 Accessing Floppies in Real Mode](Floppy_Drive_Controller.md)
-  + [1.2 Accessing USB Floppy Drives](Floppy_Drive_Controller.md)
-  + [1.3 The Floppy Subsystem is Ugly](Floppy_Drive_Controller.md)
-  + [1.4 How Many Controllers? One! Usually.](Floppy_Drive_Controller.md)
-  + [1.5 How Many Drives?](Floppy_Drive_Controller.md)
-  + [1.6 The Actual Drive](Floppy_Drive_Controller.md)
-  + [1.7 CHS](Floppy_Drive_Controller.md)
-  + [1.8 DMA Data Transfers](Floppy_Drive_Controller.md)
-  + [1.9 PIO Data Transfers](Floppy_Drive_Controller.md)
-    - [1.9.1 Bochs Can't Handle Polling PIO](Floppy_Drive_Controller.md)
-  + [1.10 There are 3 "Modes"](Floppy_Drive_Controller.md)
-  + [1.11 Most Commands Run "Silently"](Floppy_Drive_Controller.md)
-  + [1.12 Timing Issues](Floppy_Drive_Controller.md)
-  + [1.13 Reliability](Floppy_Drive_Controller.md)
-* [2 Registers](Floppy_Drive_Controller.md)
-  + [2.1 FIFO](Floppy_Drive_Controller.md)
-  + [2.2 Tape Drive Register](Floppy_Drive_Controller.md)
-  + [2.3 DOR bitflag definitions](Floppy_Drive_Controller.md)
-  + [2.4 MSR bitflag definitions](Floppy_Drive_Controller.md)
-  + [2.5 CCR and DSR](Floppy_Drive_Controller.md)
-  + [2.6 DIR register, Disk Change bit](Floppy_Drive_Controller.md)
-* [3 Programming Details](Floppy_Drive_Controller.md)
-  + [3.1 Motor Delays](Floppy_Drive_Controller.md)
-  + [3.2 Gap Lengths](Floppy_Drive_Controller.md)
-  + [3.3 Hardware Control of Bad Cylinders](Floppy_Drive_Controller.md)
-  + [3.4 Procedures](Floppy_Drive_Controller.md)
-    - [3.4.1 Reinitialization](Floppy_Drive_Controller.md)
-    - [3.4.2 Controller Reset](Floppy_Drive_Controller.md)
-    - [3.4.3 Drive Selection](Floppy_Drive_Controller.md)
-    - [3.4.4 Detecting Media](Floppy_Drive_Controller.md)
-    - [3.4.5 Waiting](Floppy_Drive_Controller.md)
-    - [3.4.6 The Proper Way to issue a command](Floppy_Drive_Controller.md)
-  + [3.5 Commands](Floppy_Drive_Controller.md)
-    - [3.5.1 "Deleted sectors"](Floppy_Drive_Controller.md)
-    - [3.5.2 Option bits](Floppy_Drive_Controller.md)
-      * [3.5.2.1 Bit MT](Floppy_Drive_Controller.md)
-      * [3.5.2.2 Bit MF](Floppy_Drive_Controller.md)
-      * [3.5.2.3 Bit SK](Floppy_Drive_Controller.md)
-    - [3.5.3 Status Registers](Floppy_Drive_Controller.md)
-      * [3.5.3.1 st0](Floppy_Drive_Controller.md)
-      * [3.5.3.2 st1](Floppy_Drive_Controller.md)
-      * [3.5.3.3 st2](Floppy_Drive_Controller.md)
-    - [3.5.4 Configure](Floppy_Drive_Controller.md)
-    - [3.5.5 Version](Floppy_Drive_Controller.md)
-    - [3.5.6 Lock](Floppy_Drive_Controller.md)
-    - [3.5.7 Specify](Floppy_Drive_Controller.md)
-      * [3.5.7.1 SRT, HLT and HUT](Floppy_Drive_Controller.md)
-    - [3.5.8 Sense Interrupt](Floppy_Drive_Controller.md)
-    - [3.5.9 Recalibrate](Floppy_Drive_Controller.md)
-    - [3.5.10 Seek](Floppy_Drive_Controller.md)
-      * [3.5.10.1 Relative seek](Floppy_Drive_Controller.md)
-    - [3.5.11 Read/Write](Floppy_Drive_Controller.md)
-  + [3.6 Perpendicular Mode and 2.88M floppies](Floppy_Drive_Controller.md)
-  + [3.7 Additional Programming Notes](Floppy_Drive_Controller.md)
-* [4 Code Examples](Floppy_Drive_Controller.md)
-  + [4.1 A common coding error example](Floppy_Drive_Controller.md)
-* [5 Related Links](Floppy_Drive_Controller.md)
-  + [5.1 Articles](Floppy_Drive_Controller.md)
-  + [5.2 Reference Documents](Floppy_Drive_Controller.md)
-  + [5.3 Forum Posts](Floppy_Drive_Controller.md)
-  + [5.4 Implementations](Floppy_Drive_Controller.md)
+* [1 Overview and Documentation](#overview-and-documentation)
+  + [1.1 Accessing Floppies in Real Mode](#accessing-floppies-in-real-mode)
+  + [1.2 Accessing USB Floppy Drives](#accessing-usb-floppy-drives)
+  + [1.3 The Floppy Subsystem is Ugly](#the-floppy-subsystem-is-ugly)
+  + [1.4 How Many Controllers? One! Usually.](#how-many-controllers-one-usually)
+  + [1.5 How Many Drives?](#how-many-drives)
+  + [1.6 The Actual Drive](#the-actual-drive)
+  + [1.7 CHS](#chs)
+  + [1.8 DMA Data Transfers](#dma-data-transfers)
+  + [1.9 PIO Data Transfers](#pio-data-transfers)
+    - [1.9.1 Bochs Can't Handle Polling PIO](#bochs-cant-handle-polling-pio)
+  + [1.10 There are 3 "Modes"](#there-are-3-modes)
+  + [1.11 Most Commands Run "Silently"](#most-commands-run-silently)
+  + [1.12 Timing Issues](#timing-issues)
+  + [1.13 Reliability](#reliability)
+* [2 Registers](#registers)
+  + [2.1 FIFO](#fifo)
+  + [2.2 Tape Drive Register](#tape-drive-register)
+  + [2.3 DOR bitflag definitions](#dor-bitflag-definitions)
+  + [2.4 MSR bitflag definitions](#msr-bitflag-definitions)
+  + [2.5 CCR and DSR](#ccr-and-dsr)
+  + [2.6 DIR register, Disk Change bit](#dir-register-disk-change-bit)
+* [3 Programming Details](#programming-details)
+  + [3.1 Motor Delays](#motor-delays)
+  + [3.2 Gap Lengths](#gap-lengths)
+  + [3.3 Hardware Control of Bad Cylinders](#hardware-control-of-bad-cylinders)
+  + [3.4 Procedures](#procedures)
+    - [3.4.1 Reinitialization](#reinitialization)
+    - [3.4.2 Controller Reset](#controller-reset)
+    - [3.4.3 Drive Selection](#drive-selection)
+    - [3.4.4 Detecting Media](#detecting-media)
+    - [3.4.5 Waiting](#waiting)
+    - [3.4.6 The Proper Way to issue a command](#the-proper-way-to-issue-a-command)
+  + [3.5 Commands](#commands)
+    - [3.5.1 "Deleted sectors"](#deleted-sectors)
+    - [3.5.2 Option bits](#option-bits)
+      * [3.5.2.1 Bit MT](#bit-mt)
+      * [3.5.2.2 Bit MF](#bit-mf)
+      * [3.5.2.3 Bit SK](#bit-sk)
+    - [3.5.3 Status Registers](#status-registers)
+      * [3.5.3.1 st0](#st0)
+      * [3.5.3.2 st1](#st1)
+      * [3.5.3.3 st2](#st2)
+    - [3.5.4 Configure](#configure)
+    - [3.5.5 Version](#version)
+    - [3.5.6 Lock](#lock)
+    - [3.5.7 Specify](#specify)
+      * [3.5.7.1 SRT, HLT and HUT](#srt-hlt-and-hut)
+    - [3.5.8 Sense Interrupt](#sense-interrupt)
+    - [3.5.9 Recalibrate](#recalibrate)
+    - [3.5.10 Seek](#seek)
+      * [3.5.10.1 Relative seek](#relative-seek)
+    - [3.5.11 Read/Write](#readwrite)
+  + [3.6 Perpendicular Mode and 2.88M floppies](#perpendicular-mode-and-288m-floppies)
+  + [3.7 Additional Programming Notes](#additional-programming-notes)
+* [4 Code Examples](#code-examples)
+  + [4.1 A common coding error example](#a-common-coding-error-example)
+* [5 Related Links](#related-links)
+  + [5.1 Articles](#articles)
+  + [5.2 Reference Documents](#reference-documents)
+  + [5.3 Forum Posts](#forum-posts)
+  + [5.4 Implementations](#implementations)
 
 ## Overview and Documentation
 
@@ -736,7 +736,7 @@ a 0x80, and then lock up the controller until you do a Reset.
 * Sense Interrupt command = 0x8
 * No parameter bytes.
 * No interrupt.
-* First result byte = [st0](Floppy_Drive_Controller.md)
+* First result byte = [st0](#st0)
 * Second result byte = controller's idea of the current cylinder
 
 Note: if you try to read the result bytes without waiting for RQM to set, then you are likely to always get an incorrect result value
@@ -753,7 +753,7 @@ complete before selecting a different drive, and sending another Recalibrate com
 to work).
 
 It is possible for a normal 1.44M floppy to be formatted with 83 cylinders. So, theoretically, it may take two (or more) Recalibrates
-to move the head back to cylinder 0. It is a good idea to test bit 5 (value = 0x20) in [st0](Floppy_Drive_Controller.md) after the Sense Interrupt, and
+to move the head back to cylinder 0. It is a good idea to test bit 5 (value = 0x20) in [st0](#st0) after the Sense Interrupt, and
 retry the Recalibrate command if that bit is clear.
 
 * Recalibrate command = 0x7
@@ -812,9 +812,9 @@ Note: Remember that this is in CHS format, so the sector number starts at 1.
 * Seventh parameter byte = 0x1b (GAP1 default size)
 * Eighth parameter byte = 0xff (all floppy drives use 512bytes per sector)
 
-* First result byte = [st0](Floppy_Drive_Controller.md) status register
-* Second result byte = [st1](Floppy_Drive_Controller.md) status register
-* Third result byte = [st2](Floppy_Drive_Controller.md) status register
+* First result byte = [st0](#st0) status register
+* Second result byte = [st1](#st1) status register
+* Third result byte = [st2](#st2) status register
 * Fourth result byte = cylinder number
 * Fifth result byte = ending head number
 * Sixth result byte = ending sector number

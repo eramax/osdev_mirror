@@ -4,9 +4,9 @@ date: "28 April 2015, at 13:44."
 ---
 
 * [File](Ghost-ui-preview.png.md)
-* [File history](Ghost-ui-preview.png.md)
-* [File usage](Ghost-ui-preview.png.md)
-* [Metadata](Ghost-ui-preview.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Ghost-ui-preview.png](../assets/images/Ghost-ui-preview.png)](../images/2/2e/Ghost-ui-preview.png)
 

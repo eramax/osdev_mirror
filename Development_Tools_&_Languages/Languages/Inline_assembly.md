@@ -7,21 +7,21 @@ The idea behind **Inline Assembly** is to embed assembler instructions in your C
 
 ## Contents
 
-* [1 Overview](Inline_assembly.md)
-* [2 Syntax](Inline_assembly.md)
-  + [2.1 Assembler Template](Inline_assembly.md)
-  + [2.2 Output Operands](Inline_assembly.md)
-  + [2.3 Input Operands](Inline_assembly.md)
-  + [2.4 Clobbered Registers List](Inline_assembly.md)
-  + [2.5 Wildcards: How you can let the compiler choose](Inline_assembly.md)
-* [3 Using C99](Inline_assembly.md)
-* [4 Assigning Labels](Inline_assembly.md)
-* [5 asm goto](Inline_assembly.md)
-* [6 Intel Syntax](Inline_assembly.md)
-* [7 See Also](Inline_assembly.md)
-  + [7.1 Articles](Inline_assembly.md)
-  + [7.2 Forum Threads](Inline_assembly.md)
-  + [7.3 External](Inline_assembly.md)
+* [1 Overview](#overview)
+* [2 Syntax](#syntax)
+  + [2.1 Assembler Template](#assembler-template)
+  + [2.2 Output Operands](#output-operands)
+  + [2.3 Input Operands](#input-operands)
+  + [2.4 Clobbered Registers List](#clobbered-registers-list)
+  + [2.5 Wildcards: How you can let the compiler choose](#wildcards-how-you-can-let-the-compiler-choose)
+* [3 Using C99](#using-c99)
+* [4 Assigning Labels](#assigning-labels)
+* [5 asm goto](#asm-goto)
+* [6 Intel Syntax](#intel-syntax)
+* [7 See Also](#see-also)
+  + [7.1 Articles](#articles)
+  + [7.2 Forum Threads](#forum-threads)
+  + [7.3 External](#external)
 
 ## Overview
 

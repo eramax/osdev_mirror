@@ -9,21 +9,21 @@ In UEFI mode, instead, one uses the [GOP](GOP.md "GOP") (Graphics Output Protoco
 
 ## Contents
 
-* [1 VESA Functions](VESA.md)
-* [2 Will it work with Bochs?](VESA.md)
-* [3 How to pick the mode I wish?](VESA.md)
-* [4 Common Mistakes](VESA.md)
-  + [4.1 VESA Defined Mode Numbers](VESA.md)
-  + [4.2 Use "Bytes Between Lines"](VESA.md)
-  + [4.3 Don't Assume Pixel Formats](VESA.md)
-  + [4.4 Don't Assume Unused Bits Are Unused](VESA.md)
-  + [4.5 Don't Assume VGA Compatibility](VESA.md)
-  + [4.6 Don't Assume The Monitor Supports A Video Mode](VESA.md)
-  + [4.7 Don't Read From Video Memory](VESA.md)
-* [5 See Also](VESA.md)
-  + [5.1 Articles](VESA.md)
-  + [5.2 Threads](VESA.md)
-  + [5.3 External Links](VESA.md)
+* [1 VESA Functions](#vesa-functions)
+* [2 Will it work with Bochs?](#will-it-work-with-bochs)
+* [3 How to pick the mode I wish?](#how-to-pick-the-mode-i-wish)
+* [4 Common Mistakes](#common-mistakes)
+  + [4.1 VESA Defined Mode Numbers](#vesa-defined-mode-numbers)
+  + [4.2 Use "Bytes Between Lines"](#use-bytes-between-lines)
+  + [4.3 Don't Assume Pixel Formats](#dont-assume-pixel-formats)
+  + [4.4 Don't Assume Unused Bits Are Unused](#dont-assume-unused-bits-are-unused)
+  + [4.5 Don't Assume VGA Compatibility](#dont-assume-vga-compatibility)
+  + [4.6 Don't Assume The Monitor Supports A Video Mode](#dont-assume-the-monitor-supports-a-video-mode)
+  + [4.7 Don't Read From Video Memory](#dont-read-from-video-memory)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 Threads](#threads)
+  + [5.3 External Links](#external-links)
 
 ## VESA Functions
 

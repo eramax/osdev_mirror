@@ -7,10 +7,10 @@ Mutual exclusion is a word commonly used in the context of synchronization (e.g.
 
 ## Contents
 
-* [1 What](Mutual_Exclusion.md)
-* [2 Mutex](Mutual_Exclusion.md)
-* [3 See Also](Mutual_Exclusion.md)
-  + [3.1 Articles](Mutual_Exclusion.md)
+* [1 What](#what)
+* [2 Mutex](#mutex)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
 
 ## What
 

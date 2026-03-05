@@ -7,119 +7,119 @@ The Universal Serial Bus was first introduced in 1994 with the intention of repl
 
 ## Contents
 
-* [1 Introduction](Universal_Serial_Bus.md)
-  + [1.1 What this text covers](Universal_Serial_Bus.md)
-  + [1.2 What this text does not cover](Universal_Serial_Bus.md)
-* [2 Host Controllers](Universal_Serial_Bus.md)
-  + [2.1 USB 1.0 Host Controllers](Universal_Serial_Bus.md)
-  + [2.2 USB 2.0 Host Controllers](Universal_Serial_Bus.md)
-  + [2.3 USB 3.0 Host Controllers](Universal_Serial_Bus.md)
-* [3 Basic Concepts and Nomenclature](Universal_Serial_Bus.md)
-  + [3.1 USB System](Universal_Serial_Bus.md)
-    - [3.1.1 USB Device(s)](Universal_Serial_Bus.md)
-      * [3.1.1.1 Functions](Universal_Serial_Bus.md)
-      * [3.1.1.2 Hubs](Universal_Serial_Bus.md)
-    - [3.1.2 USB Interconnect](Universal_Serial_Bus.md)
-    - [3.1.3 USB Host](Universal_Serial_Bus.md)
-  + [3.2 USB Communication Flow](Universal_Serial_Bus.md)
-    - [3.2.1 Device Endpoints and Endpoint Numbers](Universal_Serial_Bus.md)
-    - [3.2.2 Endpoint Zero](Universal_Serial_Bus.md)
-    - [3.2.3 Pipes](Universal_Serial_Bus.md)
-    - [3.2.4 Default Control Pipe](Universal_Serial_Bus.md)
-  + [3.3 Basics of USB Transfers](Universal_Serial_Bus.md)
-    - [3.3.1 Control Transfers](Universal_Serial_Bus.md)
-      * [3.3.1.1 Maximum Data Payload Size](Universal_Serial_Bus.md)
-      * [3.3.1.2 Transmission Errors](Universal_Serial_Bus.md)
-        + [3.3.1.2.1 Too Much Data](Universal_Serial_Bus.md)
-        + [3.3.1.2.2 Bus Errors](Universal_Serial_Bus.md)
-        + [3.3.1.2.3 Halt Conditions](Universal_Serial_Bus.md)
-    - [3.3.2 Bulk Data Transfers](Universal_Serial_Bus.md)
-      * [3.3.2.1 Maximum Data Payload Size](Universal_Serial_Bus.md)
-      * [3.3.2.2 Transmission Errors](Universal_Serial_Bus.md)
-    - [3.3.3 Interrupt Data Transfers](Universal_Serial_Bus.md)
-      * [3.3.3.1 Maximum Data Payload Size](Universal_Serial_Bus.md)
-      * [3.3.3.2 Transmission Errors](Universal_Serial_Bus.md)
-    - [3.3.4 Isochronous Data Transfers](Universal_Serial_Bus.md)
-      * [3.3.4.1 Maximum Data Payload Size](Universal_Serial_Bus.md)
-      * [3.3.4.2 Transmission Errors](Universal_Serial_Bus.md)
-* [4 Advanced USB Concepts](Universal_Serial_Bus.md)
-  + [4.1 Distribution of Bus Access Time](Universal_Serial_Bus.md)
-    - [4.1.1 Frames and Microframes](Universal_Serial_Bus.md)
-    - [4.1.2 Bus Time Rationing](Universal_Serial_Bus.md)
-  + [4.2 High-Speed, High-Bandwidth Endpoints](Universal_Serial_Bus.md)
-  + [4.3 Supporting Isochronous Transfers](Universal_Serial_Bus.md)
-    - [4.3.1 Synchronization](Universal_Serial_Bus.md)
-      * [4.3.1.1 Asynchronous Endpoints](Universal_Serial_Bus.md)
-      * [4.3.1.2 Synchronous Endpoints](Universal_Serial_Bus.md)
-      * [4.3.1.3 Adaptive Endpoints](Universal_Serial_Bus.md)
-    - [4.3.2 Handling Errors](Universal_Serial_Bus.md)
-* [5 USB Protocol](Universal_Serial_Bus.md)
-  + [5.1 Packets](Universal_Serial_Bus.md)
-    - [5.1.1 SYNC Field](Universal_Serial_Bus.md)
-    - [5.1.2 Packet Identifier Field](Universal_Serial_Bus.md)
-    - [5.1.3 Address Fields](Universal_Serial_Bus.md)
-      * [5.1.3.1 Address Field](Universal_Serial_Bus.md)
-      * [5.1.3.2 Endpoint Field](Universal_Serial_Bus.md)
-    - [5.1.4 Data Field](Universal_Serial_Bus.md)
-    - [5.1.5 Cyclic Redundancy Checks](Universal_Serial_Bus.md)
-  + [5.2 Handshakes](Universal_Serial_Bus.md)
-    - [5.2.1 Handshake Packets](Universal_Serial_Bus.md)
-      * [5.2.1.1 ACK](Universal_Serial_Bus.md)
-      * [5.2.1.2 NAK](Universal_Serial_Bus.md)
-      * [5.2.1.3 STALL](Universal_Serial_Bus.md)
-      * [5.2.1.4 NYET](Universal_Serial_Bus.md)
-      * [5.2.1.5 ERR](Universal_Serial_Bus.md)
-    - [5.2.2 Function/Host Response Circumstances](Universal_Serial_Bus.md)
-      * [5.2.2.1 Function Response to IN Transactions](Universal_Serial_Bus.md)
-      * [5.2.2.2 Host Response to IN Transactions](Universal_Serial_Bus.md)
-      * [5.2.2.3 Function Response to OUT Transactions](Universal_Serial_Bus.md)
-      * [5.2.2.4 Function Response to SETUP Transactions](Universal_Serial_Bus.md)
-  + [5.3 PING Transaction Protocol](Universal_Serial_Bus.md)
-  + [5.4 Data Toggle Synchronization](Universal_Serial_Bus.md)
-    - [5.4.1 Successful transmissions](Universal_Serial_Bus.md)
-    - [5.4.2 Failed or corrupted data transmissions](Universal_Serial_Bus.md)
-    - [5.4.3 Failed or corrupted ACK handshake](Universal_Serial_Bus.md)
-  + [5.5 USB Transfers Revisited](Universal_Serial_Bus.md)
-    - [5.5.1 Control Transfers](Universal_Serial_Bus.md)
-    - [5.5.2 Bulk and Interrupt Transfers](Universal_Serial_Bus.md)
-    - [5.5.3 Isochronous Transfers](Universal_Serial_Bus.md)
-    - [5.5.4 High-Speed, High-Bandwidth Isochronous Transfers](Universal_Serial_Bus.md)
-* [6 USB Device Framework](Universal_Serial_Bus.md)
-  + [6.1 Functions, Configurations, Interfaces, and Endpoints](Universal_Serial_Bus.md)
-  + [6.2 USB Device States](Universal_Serial_Bus.md)
-  + [6.3 Remote Wakeup Capability](Universal_Serial_Bus.md)
-  + [6.4 USB Device Enumeration](Universal_Serial_Bus.md)
-  + [6.5 USB Device Requests](Universal_Serial_Bus.md)
-  + [6.6 Standard Requests](Universal_Serial_Bus.md)
-    - [6.6.1 SET\_ADDRESS](Universal_Serial_Bus.md)
-    - [6.6.2 GET\_DESCRIPTOR](Universal_Serial_Bus.md)
-    - [6.6.3 SET\_DESCRIPTOR](Universal_Serial_Bus.md)
-    - [6.6.4 GET\_CONFIGURATION](Universal_Serial_Bus.md)
-    - [6.6.5 SET\_CONFIGURATION](Universal_Serial_Bus.md)
-    - [6.6.6 GET\_INTERFACE](Universal_Serial_Bus.md)
-    - [6.6.7 SET\_INTERFACE](Universal_Serial_Bus.md)
-    - [6.6.8 CLEAR\_FEATURE](Universal_Serial_Bus.md)
-    - [6.6.9 SET\_FEATURE](Universal_Serial_Bus.md)
-    - [6.6.10 GET\_STATUS](Universal_Serial_Bus.md)
-      * [6.6.10.1 Device Recipient](Universal_Serial_Bus.md)
-      * [6.6.10.2 Interface Recipient](Universal_Serial_Bus.md)
-      * [6.6.10.3 Endpoint Recipient](Universal_Serial_Bus.md)
-    - [6.6.11 SYNCH\_FRAME](Universal_Serial_Bus.md)
-  + [6.7 Standard USB Descriptors](Universal_Serial_Bus.md)
-    - [6.7.1 DEVICE](Universal_Serial_Bus.md)
-    - [6.7.2 DEVICE\_QUALIFIER](Universal_Serial_Bus.md)
-    - [6.7.3 CONFIGURATION](Universal_Serial_Bus.md)
-    - [6.7.4 OTHER\_SPEED\_CONFIGURATION](Universal_Serial_Bus.md)
-    - [6.7.5 INTERFACE](Universal_Serial_Bus.md)
-    - [6.7.6 ENDPOINT](Universal_Serial_Bus.md)
-    - [6.7.7 STRING](Universal_Serial_Bus.md)
-* [7 Typical organization of system software](Universal_Serial_Bus.md)
-  + [7.1 USB Device Drivers](Universal_Serial_Bus.md)
-  + [7.2 USB Driver](Universal_Serial_Bus.md)
-  + [7.3 USB Hub Driver](Universal_Serial_Bus.md)
-  + [7.4 Host Controller Driver](Universal_Serial_Bus.md)
-* [8 See Also](Universal_Serial_Bus.md)
-  + [8.1 External Links](Universal_Serial_Bus.md)
+* [1 Introduction](#introduction)
+  + [1.1 What this text covers](#what-this-text-covers)
+  + [1.2 What this text does not cover](#what-this-text-does-not-cover)
+* [2 Host Controllers](#host-controllers)
+  + [2.1 USB 1.0 Host Controllers](#usb-10-host-controllers)
+  + [2.2 USB 2.0 Host Controllers](#usb-20-host-controllers)
+  + [2.3 USB 3.0 Host Controllers](#usb-30-host-controllers)
+* [3 Basic Concepts and Nomenclature](#basic-concepts-and-nomenclature)
+  + [3.1 USB System](#usb-system)
+    - [3.1.1 USB Device(s)](#usb-devices)
+      * [3.1.1.1 Functions](#functions)
+      * [3.1.1.2 Hubs](#hubs)
+    - [3.1.2 USB Interconnect](#usb-interconnect)
+    - [3.1.3 USB Host](#usb-host)
+  + [3.2 USB Communication Flow](#usb-communication-flow)
+    - [3.2.1 Device Endpoints and Endpoint Numbers](#device-endpoints-and-endpoint-numbers)
+    - [3.2.2 Endpoint Zero](#endpoint-zero)
+    - [3.2.3 Pipes](#pipes)
+    - [3.2.4 Default Control Pipe](#default-control-pipe)
+  + [3.3 Basics of USB Transfers](#basics-of-usb-transfers)
+    - [3.3.1 Control Transfers](#control-transfers)
+      * [3.3.1.1 Maximum Data Payload Size](#maximum-data-payload-size)
+      * [3.3.1.2 Transmission Errors](#transmission-errors)
+        + [3.3.1.2.1 Too Much Data](#too-much-data)
+        + [3.3.1.2.2 Bus Errors](#bus-errors)
+        + [3.3.1.2.3 Halt Conditions](#halt-conditions)
+    - [3.3.2 Bulk Data Transfers](#bulk-data-transfers)
+      * [3.3.2.1 Maximum Data Payload Size](#maximum-data-payload-size)
+      * [3.3.2.2 Transmission Errors](#transmission-errors)
+    - [3.3.3 Interrupt Data Transfers](#interrupt-data-transfers)
+      * [3.3.3.1 Maximum Data Payload Size](#maximum-data-payload-size)
+      * [3.3.3.2 Transmission Errors](#transmission-errors)
+    - [3.3.4 Isochronous Data Transfers](#isochronous-data-transfers)
+      * [3.3.4.1 Maximum Data Payload Size](#maximum-data-payload-size)
+      * [3.3.4.2 Transmission Errors](#transmission-errors)
+* [4 Advanced USB Concepts](#advanced-usb-concepts)
+  + [4.1 Distribution of Bus Access Time](#distribution-of-bus-access-time)
+    - [4.1.1 Frames and Microframes](#frames-and-microframes)
+    - [4.1.2 Bus Time Rationing](#bus-time-rationing)
+  + [4.2 High-Speed, High-Bandwidth Endpoints](#high-speed-high-bandwidth-endpoints)
+  + [4.3 Supporting Isochronous Transfers](#supporting-isochronous-transfers)
+    - [4.3.1 Synchronization](#synchronization)
+      * [4.3.1.1 Asynchronous Endpoints](#asynchronous-endpoints)
+      * [4.3.1.2 Synchronous Endpoints](#synchronous-endpoints)
+      * [4.3.1.3 Adaptive Endpoints](#adaptive-endpoints)
+    - [4.3.2 Handling Errors](#handling-errors)
+* [5 USB Protocol](#usb-protocol)
+  + [5.1 Packets](#packets)
+    - [5.1.1 SYNC Field](#sync-field)
+    - [5.1.2 Packet Identifier Field](#packet-identifier-field)
+    - [5.1.3 Address Fields](#address-fields)
+      * [5.1.3.1 Address Field](#address-field)
+      * [5.1.3.2 Endpoint Field](#endpoint-field)
+    - [5.1.4 Data Field](#data-field)
+    - [5.1.5 Cyclic Redundancy Checks](#cyclic-redundancy-checks)
+  + [5.2 Handshakes](#handshakes)
+    - [5.2.1 Handshake Packets](#handshake-packets)
+      * [5.2.1.1 ACK](#ack)
+      * [5.2.1.2 NAK](#nak)
+      * [5.2.1.3 STALL](#stall)
+      * [5.2.1.4 NYET](#nyet)
+      * [5.2.1.5 ERR](#err)
+    - [5.2.2 Function/Host Response Circumstances](#functionhost-response-circumstances)
+      * [5.2.2.1 Function Response to IN Transactions](#function-response-to-in-transactions)
+      * [5.2.2.2 Host Response to IN Transactions](#host-response-to-in-transactions)
+      * [5.2.2.3 Function Response to OUT Transactions](#function-response-to-out-transactions)
+      * [5.2.2.4 Function Response to SETUP Transactions](#function-response-to-setup-transactions)
+  + [5.3 PING Transaction Protocol](#ping-transaction-protocol)
+  + [5.4 Data Toggle Synchronization](#data-toggle-synchronization)
+    - [5.4.1 Successful transmissions](#successful-transmissions)
+    - [5.4.2 Failed or corrupted data transmissions](#failed-or-corrupted-data-transmissions)
+    - [5.4.3 Failed or corrupted ACK handshake](#failed-or-corrupted-ack-handshake)
+  + [5.5 USB Transfers Revisited](#usb-transfers-revisited)
+    - [5.5.1 Control Transfers](#control-transfers)
+    - [5.5.2 Bulk and Interrupt Transfers](#bulk-and-interrupt-transfers)
+    - [5.5.3 Isochronous Transfers](#isochronous-transfers)
+    - [5.5.4 High-Speed, High-Bandwidth Isochronous Transfers](#high-speed-high-bandwidth-isochronous-transfers)
+* [6 USB Device Framework](#usb-device-framework)
+  + [6.1 Functions, Configurations, Interfaces, and Endpoints](#functions-configurations-interfaces-and-endpoints)
+  + [6.2 USB Device States](#usb-device-states)
+  + [6.3 Remote Wakeup Capability](#remote-wakeup-capability)
+  + [6.4 USB Device Enumeration](#usb-device-enumeration)
+  + [6.5 USB Device Requests](#usb-device-requests)
+  + [6.6 Standard Requests](#standard-requests)
+    - [6.6.1 SET\_ADDRESS](#set_address)
+    - [6.6.2 GET\_DESCRIPTOR](#get_descriptor)
+    - [6.6.3 SET\_DESCRIPTOR](#set_descriptor)
+    - [6.6.4 GET\_CONFIGURATION](#get_configuration)
+    - [6.6.5 SET\_CONFIGURATION](#set_configuration)
+    - [6.6.6 GET\_INTERFACE](#get_interface)
+    - [6.6.7 SET\_INTERFACE](#set_interface)
+    - [6.6.8 CLEAR\_FEATURE](#clear_feature)
+    - [6.6.9 SET\_FEATURE](#set_feature)
+    - [6.6.10 GET\_STATUS](#get_status)
+      * [6.6.10.1 Device Recipient](#device-recipient)
+      * [6.6.10.2 Interface Recipient](#interface-recipient)
+      * [6.6.10.3 Endpoint Recipient](#endpoint-recipient)
+    - [6.6.11 SYNCH\_FRAME](#synch_frame)
+  + [6.7 Standard USB Descriptors](#standard-usb-descriptors)
+    - [6.7.1 DEVICE](#device)
+    - [6.7.2 DEVICE\_QUALIFIER](#device_qualifier)
+    - [6.7.3 CONFIGURATION](#configuration)
+    - [6.7.4 OTHER\_SPEED\_CONFIGURATION](#other_speed_configuration)
+    - [6.7.5 INTERFACE](#interface)
+    - [6.7.6 ENDPOINT](#endpoint)
+    - [6.7.7 STRING](#string)
+* [7 Typical organization of system software](#typical-organization-of-system-software)
+  + [7.1 USB Device Drivers](#usb-device-drivers)
+  + [7.2 USB Driver](#usb-driver)
+  + [7.3 USB Hub Driver](#usb-hub-driver)
+  + [7.4 Host Controller Driver](#host-controller-driver)
+* [8 See Also](#see-also)
+  + [8.1 External Links](#external-links)
 
 ## Introduction
 
@@ -137,7 +137,7 @@ Fortunately, all of the necessary documentation is available for free (see [Link
 
 ### What this text does not cover
 
-Please note that USB, unlike other standards like [VGA](../Hardware_&_Drivers/Video/VGA.md "VGA") or [PCI](../Hardware_&_Drivers/Bus/PCI.md "PCI"), is agnostic of the hardware interface to the system bus (and, by extension, to the operating system). Such an interface is provided by one or more [USB host controllers](Universal_Serial_Bus.md) and is defined by the appropriate documentation. Therefore, one should not expect this text to discuss specifics or code samples (e.g., as one finds in the wiki entries about [VGA](../Hardware_&_Drivers/Video/VGA.md "VGA") or [PCI](../Hardware_&_Drivers/Bus/PCI.md "PCI")) detailing how the operating system initiates and maintains communication with USB devices. Although such information may be found on wiki entries discussing a particular [Host Controller Driver](Universal_Serial_Bus.md), those wiki entries assume an understanding of the concepts and terms discussed here.
+Please note that USB, unlike other standards like [VGA](../Hardware_&_Drivers/Video/VGA.md "VGA") or [PCI](../Hardware_&_Drivers/Bus/PCI.md "PCI"), is agnostic of the hardware interface to the system bus (and, by extension, to the operating system). Such an interface is provided by one or more [USB host controllers](Universal_Serial_Bus.md) and is defined by the appropriate documentation. Therefore, one should not expect this text to discuss specifics or code samples (e.g., as one finds in the wiki entries about [VGA](../Hardware_&_Drivers/Video/VGA.md "VGA") or [PCI](../Hardware_&_Drivers/Bus/PCI.md "PCI")) detailing how the operating system initiates and maintains communication with USB devices. Although such information may be found on wiki entries discussing a particular [Host Controller Driver](#host-controller-driver), those wiki entries assume an understanding of the concepts and terms discussed here.
 
 ## Host Controllers
 
@@ -160,7 +160,7 @@ Figure 1: Block Diagram of Port Routing Behavior
 
 In designing USB 2.0, the USB-IF insisted on a single implementation. That single implementation is Intel's **Enhanced Host Controller Interface** (**EHCI**). However, even though the USB 2.0 specification requires that a USB 2.0 interface support USB 1.0 devices, this doesn't mean that the EHCI must support USB 1.0 devices, and in fact, it doesn't. Each EHCI host controller is accompanied by (usually several) UHCI and/or OHCI host controllers. When a USB 1.0 device is attached, the EHCI simply hands control over to a **companion controller**. Refer to figure 1 for a simple block diagram implementation of this behavior. Therefore, the system programmer must support all three standards in order to support USB 2.0.
 
-The EHCI host controller only handles USB 1.0 devices if they are attached indirectly through a USB 2.0 hub. The specifics of handling USB 1.0 devices attached to a USB 2.0 hub are briefly discussed and illustrated in the [hubs](Universal_Serial_Bus.md) section, and in more detail in the wiki entry for [USB Hubs](../Hardware_&_Drivers/Bus/USB_Hubs.md "USB Hubs"). Note that some newer chipsets like the Intel 5-series chipsets do not have companion controllers at all and instead have internal "rate matching" hubs that all USB devices go through.
+The EHCI host controller only handles USB 1.0 devices if they are attached indirectly through a USB 2.0 hub. The specifics of handling USB 1.0 devices attached to a USB 2.0 hub are briefly discussed and illustrated in the [hubs](#hubs) section, and in more detail in the wiki entry for [USB Hubs](../Hardware_&_Drivers/Bus/USB_Hubs.md "USB Hubs"). Note that some newer chipsets like the Intel 5-series chipsets do not have companion controllers at all and instead have internal "rate matching" hubs that all USB devices go through.
 
 ### USB 3.0 Host Controllers
 
@@ -605,7 +605,7 @@ The endpoint field is specified for the following PIDs:
 * OUT
 * PING
 
-The endpoint field is 4 bits wide and illustrated below. All functions must support at least endpoint number 0 (the default control pipe). Low-speed functions may only implement 2 additional pipes, while full- and high-speed devices are only limited by the width of the endpoint field. In other words, the width of the endpoint field is the reason that full- and high-speed devices are limited to implementing up to 15 additional IN endpoints, and 15 additional OUT endpoints, as noted above under [Device Endpoints and Endpoint Numbers](Universal_Serial_Bus.md).
+The endpoint field is 4 bits wide and illustrated below. All functions must support at least endpoint number 0 (the default control pipe). Low-speed functions may only implement 2 additional pipes, while full- and high-speed devices are only limited by the width of the endpoint field. In other words, the width of the endpoint field is the reason that full- and high-speed devices are limited to implementing up to 15 additional IN endpoints, and 15 additional OUT endpoints, as noted above under [Device Endpoints and Endpoint Numbers](#device-endpoints-and-endpoint-numbers).
 
 Endpoint Field
 
@@ -634,7 +634,7 @@ Handshakes are always returned in the handshake phase of a transaction, but may 
 
 #### Handshake Packets
 
-All of the handshake packet types were listed previously and briefly in [Packet Identifier Field](Universal_Serial_Bus.md). This section discusses those packet types in greater detail.
+All of the handshake packet types were listed previously and briefly in [Packet Identifier Field](#packet-identifier-field). This section discusses those packet types in greater detail.
 
 ##### ACK
 
@@ -743,7 +743,7 @@ A function must always accept data in a SETUP transaction, and must never issue 
 
 ### PING Transaction Protocol
 
-Consider a USB mass storage device. During a transfer from the host to the function, the function's buffer fills up with data that is pending being committed to the physical media. When the function's buffer is full, the function cannot accept new data until some of the buffer is committed, so if the host continues sending OUT transactions, the function must [NAK](Universal_Serial_Bus.md) them.
+Consider a USB mass storage device. During a transfer from the host to the function, the function's buffer fills up with data that is pending being committed to the physical media. When the function's buffer is full, the function cannot accept new data until some of the buffer is committed, so if the host continues sending OUT transactions, the function must [NAK](#nak) them.
 
 The problem with this OUT/NAK model is that a function must wait for the handshake stage of the OUT transaction before responding with a NAK. Since the handshake stage occurs after the data stage, this can waste a significant amount of bandwidth. Low- and full-speed buses suffer from this problem, but the USB 2.0 specification introduced the PING transaction protocol for high-speed buses.
 
@@ -788,7 +788,7 @@ Figure 13: Illustration of how the sender and receiver manage their data toggle 
 
 Figure 13 illustrates a failed or corrupted data transmission. Both devices have data toggle bits set to 0 at the beginning of transfer i. Accordingly, the sending device issues a DATA0 PID followed by the data packet. The receiving device either does not see the data packet, or reads a corrupted data packet. The receiver maintains its data toggle bit and issues a NAK handshake. The sender successfully sees the NAK handshake and thus does not toggle its data toggle bit.
 
-At the beginning of the next transfer, both the sending and receiving device have data toggle bits still set to 0. Supposing this transfer completes successfully, it is carried as as described above, under [successful transmissions](Universal_Serial_Bus.md).
+At the beginning of the next transfer, both the sending and receiving device have data toggle bits still set to 0. Supposing this transfer completes successfully, it is carried as as described above, under [successful transmissions](#successful-transmissions).
 
 #### Failed or corrupted ACK handshake
 
@@ -804,11 +804,11 @@ Supposing that the next transfer occurs without error, it begins with both devic
 
 ### USB Transfers Revisited
 
-A lot of information has been introduced since [Basics of USB Transfers](Universal_Serial_Bus.md), and it is very easy to get lost in the details. With even a decent understanding of the four types of USB transfers, it is often difficult to extrapolate from the intricacies of the USB protocol to an understanding of just how everything fits together. For these reasons, this section intends to clarify some potentially confusing concepts both explicitly and implicitly by revisiting the four transfer types in context of all the information covered since first discussing them.
+A lot of information has been introduced since [Basics of USB Transfers](#basics-of-usb-transfers), and it is very easy to get lost in the details. With even a decent understanding of the four types of USB transfers, it is often difficult to extrapolate from the intricacies of the USB protocol to an understanding of just how everything fits together. For these reasons, this section intends to clarify some potentially confusing concepts both explicitly and implicitly by revisiting the four transfer types in context of all the information covered since first discussing them.
 
 An apprehensive reader may have noticed that some terms like SETUP and DATA are used both in referring to [packet identifiers](Universal_Serial_Bus.md), and in referring to types of transactions. This wiki entry may very well be the first and only source of USB information that takes a moment to specifically differentiate between the two.
 
-Under [Basics of USB Transfers](Universal_Serial_Bus.md), USB transactions were mentioned only briefly as has been reproduced below:
+Under [Basics of USB Transfers](#basics-of-usb-transfers), USB transactions were mentioned only briefly as has been reproduced below:
 
 ```
 Most USB transactions consist of three packets:
@@ -819,7 +819,7 @@ Most USB transactions consist of three packets:
 * The receiving device responds with a handshake packet to indicate if the transfer was successful.
 ```
 
-Then, under [Packets](Universal_Serial_Bus.md), a packet was described as "the atomic unit of data transfer."
+Then, under [Packets](#packets), a packet was described as "the atomic unit of data transfer."
 
 If a packet is an atom, then a transaction would be a molecule. That is, a transaction is made up of several packets in a specific order, and the packets which make up a transaction cannot be reordered or separated and still yield the same transaction. Transactions are normally named after their token packet (or their "special" packet, in the case of PING or SPLIT because these special packets play the same role as token packets), with the exception that IN or OUT transactions are often referred to, collectively, as DATA transactions. In examples, transactions that contain a data stage often indicate the type of DATA PID used by either appending 0, 1, 2, or M to the name, or adding it in parenthesis (e.g, SETUP(0) or SETUP0, OUT1 or OUT(1)).
 
@@ -829,7 +829,7 @@ Figure 15: Illustrates a SETUP transaction, which consists of a SETUP packet, a 
 
 An example of a single SETUP transaction is depicted in figure 15. This transaction contains the typical three packets. The token packet has a SETUP PID, the data packet has a DATA0 PID (recall that a SETUP packet initializes both the function's and the host's data toggle bits to 0), and the handshake response has an ACK PID.
 
-Transfers are made up of transactions. Transactions may not be reordered within a transfer but, as discussed in [Frames and Microframes](Universal_Serial_Bus.md), the transactions of a particular transfer may or may not be sent over the bus in a continuous fashion. The rest of this section looks at the transactions involved in the four transfer types.
+Transfers are made up of transactions. Transactions may not be reordered within a transfer but, as discussed in [Frames and Microframes](#frames-and-microframes), the transactions of a particular transfer may or may not be sent over the bus in a continuous fashion. The rest of this section looks at the transactions involved in the four transfer types.
 
 #### Control Transfers
 
@@ -847,7 +847,7 @@ Figure 16: Control read and write sequences
 
 #### Bulk and Interrupt Transfers
 
-In the context of the USB protocol, the only difference between bulk and interrupt transfers is that bulk transfers, when operating at high-speed, support the [PING Transaction Protocol](Universal_Serial_Bus.md). Note that in a general context, these two transfer types are also different in that they are scheduled differently by the host (refer to [Bus Time Rationing](Universal_Serial_Bus.md)).
+In the context of the USB protocol, the only difference between bulk and interrupt transfers is that bulk transfers, when operating at high-speed, support the [PING Transaction Protocol](#ping-transaction-protocol). Note that in a general context, these two transfer types are also different in that they are scheduled differently by the host (refer to [Bus Time Rationing](#bus-time-rationing)).
 
 All bulk and interrupt endpoints transfer in one direction. The data toggle bits for these endpoints are initialized to zero after any configuration event. Figure 17 is taken from Figure 8-35 of the USB 2.0 specification and illustrates the bulk and interrupt transactions for both IN and OUT endpoints. Note that, even though the figure only mentions bulk reads and bulk writes, the USB 2.0 specification references the same figure from section 8.5.4, on Interrupt Transactions.
 
@@ -928,7 +928,7 @@ The following describes the process of bus enumeration, which occurs after a dev
 
 ### USB Device Requests
 
-Standard, class-specific, and vendor-specific requests are made to the USB device over the default control pipe. The SETUP transaction always has a data payload size of 8 bytes, as noted in the [Maximum Data Payload Size](Universal_Serial_Bus.md) section of [Control Transfers](Universal_Serial_Bus.md). The format of the setup data is as follows:
+Standard, class-specific, and vendor-specific requests are made to the USB device over the default control pipe. The SETUP transaction always has a data payload size of 8 bytes, as noted in the [Maximum Data Payload Size](#maximum-data-payload-size) section of [Control Transfers](#control-transfers). The format of the setup data is as follows:
 
 | Offset | Field | Size | Type | Description |
 | --- | --- | --- | --- | --- |
@@ -946,18 +946,18 @@ When a device receives a request that is undefined, is inappropriate given the c
 
 | bRequest | Value |
 | --- | --- |
-| [GET\_STATUS](Universal_Serial_Bus.md) | 0 |
-| [CLEAR\_FEATURE](Universal_Serial_Bus.md) | 1 |
+| [GET\_STATUS](#get_status) | 0 |
+| [CLEAR\_FEATURE](#clear_feature) | 1 |
 | *Reserved* | 2 |
-| [SET\_FEATURE](Universal_Serial_Bus.md) | 3 |
+| [SET\_FEATURE](#set_feature) | 3 |
 | *Reserved* | 4 |
-| [SET\_ADDRESS](Universal_Serial_Bus.md) | 5 |
-| [GET\_DESCRIPTOR](Universal_Serial_Bus.md) | 6 |
-| [SET\_DESCRIPTOR](Universal_Serial_Bus.md) | 7 |
-| [GET\_CONFIGURATION](Universal_Serial_Bus.md) | 8 |
-| [SET\_CONFIGURATION](Universal_Serial_Bus.md) | 9 |
-| [GET\_INTERFACE](Universal_Serial_Bus.md) | 10 |
-| [SET\_INTERFACE](Universal_Serial_Bus.md) | 11 |
+| [SET\_ADDRESS](#set_address) | 5 |
+| [GET\_DESCRIPTOR](#get_descriptor) | 6 |
+| [SET\_DESCRIPTOR](#set_descriptor) | 7 |
+| [GET\_CONFIGURATION](#get_configuration) | 8 |
+| [SET\_CONFIGURATION](#set_configuration) | 9 |
+| [GET\_INTERFACE](#get_interface) | 10 |
+| [SET\_INTERFACE](#set_interface) | 11 |
 | [SYNC\_FRAME](Universal_Serial_Bus.md) | 12 |
 
 The standard requests are defined for all USB devices, and all USB devices must respond to these standard requests even if the device hasn't been assigned an address, or the device hasn't been configured. To issue a certain request, the software creates the SETUP stage's DATA packet using the appropriate **request code**, a valid bmRequestType, the appropriate parameter values (or zero, if not applicable) for wValue and wIndex, and the amount of data bytes to be transfered for wLength. To the right are the standard USB device request codes, and the remainder of this section discusses each request.
@@ -990,13 +990,13 @@ This is the only request that is complete after the STATUS stage completes succe
 
 | Descriptor Type | Value |
 | --- | --- |
-| [DEVICE](Universal_Serial_Bus.md) | 1 |
-| [CONFIGURATION](Universal_Serial_Bus.md) | 2 |
-| [STRING](Universal_Serial_Bus.md) | 3 |
-| [INTERFACE](Universal_Serial_Bus.md) | 4 |
-| [ENDPOINT](Universal_Serial_Bus.md) | 5 |
-| [DEVICE\_QUALIFIER](Universal_Serial_Bus.md) | 6 |
-| [OTHER\_SPEED\_CONFIGURATION](Universal_Serial_Bus.md) | 7 |
+| [DEVICE](#device) | 1 |
+| [CONFIGURATION](#configuration) | 2 |
+| [STRING](#string) | 3 |
+| [INTERFACE](#interface) | 4 |
+| [ENDPOINT](#endpoint) | 5 |
+| [DEVICE\_QUALIFIER](#device_qualifier) | 6 |
+| [OTHER\_SPEED\_CONFIGURATION](#other_speed_configuration) | 7 |
 | INTERFACE\_POWER | 8 |
 
 The GET\_DESCRIPTOR request has the following SETUP DATA packet format:
@@ -1081,7 +1081,7 @@ The GET\_INTERFACE request has the following SETUP DATA packet format:
 | --- | --- | --- | --- | --- |
 | 10000001b | GET\_INTERFACE 10 | Zero | Interface | One |
 
-The host uses this request to determine which alternate setting (as described in [Functions, Configurations, Interfaces, and Endpoints](Universal_Serial_Bus.md)) is used for a particular interface of the current configuration. The device responds with a one-byte long DATA packet during the data phase, the transfered byte being the alternate setting value for the interface specified in this request.
+The host uses this request to determine which alternate setting (as described in [Functions, Configurations, Interfaces, and Endpoints](#functions-configurations-interfaces-and-endpoints)) is used for a particular interface of the current configuration. The device responds with a one-byte long DATA packet during the data phase, the transfered byte being the alternate setting value for the interface specified in this request.
 
 If *wValue* is not zero, *wLength* is not one, *wIndex* specifies an invalid interface, or the device is in the address state, then the device responds with a Request Error.
 
@@ -1099,7 +1099,7 @@ The SET\_INTERFACE request has the following SETUP DATA packet format:
 | --- | --- | --- | --- | --- |
 | 00000001b | SET\_INTERFACE 11 | Alternate Setting | Interface | Zero |
 
-The host uses this request to select an alternate setting (as described in [Functions, Configurations, Interfaces, and Endpoints](Universal_Serial_Bus.md)) to be used for a particular interface of the current configuration. If the interface specified only supports a default setting, then the device may return a STALL handshake during the STATUS stage of the request.
+The host uses this request to select an alternate setting (as described in [Functions, Configurations, Interfaces, and Endpoints](#functions-configurations-interfaces-and-endpoints)) to be used for a particular interface of the current configuration. If the interface specified only supports a default setting, then the device may return a STALL handshake during the STATUS stage of the request.
 
 If the interface or alternate setting do not exist, or if the device is in the address state, then the device responds with a Request Error. The behavior of the device is undefined if *wLength* is not zero, or the device is in the default state.
 
@@ -1204,7 +1204,7 @@ When the recipient was a device, the two bytes describe the status as follows:
 
 The *Self Powered* field is set to 1 to indicate that the device is currently powered by an external power source, or 0 to indicate that the device is currently running on power supplied by the bus.
 
-The *Remote Wakeup* field is set to 0 when the device is reset and indicates whether or not the device is currently enabled to perform remote wakeup signaling (see [Remote Wakeup Capability](Universal_Serial_Bus.md)). The host may modify the value of the *Remote Wakeup* field by issuing either a CLEAR\_FEATURE or SET\_FEATURE request using the DEVICE\_REMOTE\_WAKEUP feature selector.
+The *Remote Wakeup* field is set to 0 when the device is reset and indicates whether or not the device is currently enabled to perform remote wakeup signaling (see [Remote Wakeup Capability](#remote-wakeup-capability)). The host may modify the value of the *Remote Wakeup* field by issuing either a CLEAR\_FEATURE or SET\_FEATURE request using the DEVICE\_REMOTE\_WAKEUP feature selector.
 
 ##### Interface Recipient
 
@@ -1264,7 +1264,7 @@ If the second byte of a descriptor identifies that descriptor as one of the stan
 
 If class- or vendor-specific descriptors use the same format as standard descriptors (i.e, the two mandatory bytes at the beginning of the descriptor), then the class- or vendor-specific descriptors are interleaved within the results when the host requests a CONFIGURATION descriptor. Otherwise, the class- or vendor-specific descriptors are accessed by passing a class- or vendor-specific descriptor type in a GET\_DESCRIPTOR request.
 
-The remainder of this section serves to catalog the standard USB device descriptors and very closely mirrors section 9.6 of the USB 2.0 specifications. These descriptor definitions supplement the [GET\_DESCRIPTOR](Universal_Serial_Bus.md) request.
+The remainder of this section serves to catalog the standard USB device descriptors and very closely mirrors section 9.6 of the USB 2.0 specifications. These descriptor definitions supplement the [GET\_DESCRIPTOR](#get_descriptor) request.
 
 #### DEVICE
 
@@ -1356,8 +1356,8 @@ Each endpoint used for a particular interface has a descriptor which follows aft
 | 1 | bDescriptorType | 1 | Constant | ENDPOINT Descriptor Type |
 | 2 | bEndpointAddress | 1 | Endpoint | The address of the endpoint on the USB device described by this descriptor. This field has the following format:  |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 |  |  |  | | --- | --- | | **D7** | **Direction** (ignored for control endpoints)  * 0 = OUT endpoint * 1 = IN endpoint | | **D6...4** | *Reserved, reset to zero* | | **D3...0** | **Endpoint Number** | |
 | 3 | bmAttributes | 1 | Bitmap | This field describes the endpoint's attributes as follows:  |  |  |  |  |  |  |  |  | | --- | --- | --- | --- | --- | --- | --- | --- | | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 |  |  |  | | --- | --- | | **D7...6** | *Reserved, reset to zero* | | **D5...4** | **Usage Type** (Isochronous endpoints only; reserved and reset to zero for other endpoints)  * 00 = Data endpoint * 01 = Feedback endpoint * 10 = Implicit feedback data endpoint * 11 = Reserved | | **D3...2** | **Synchronization Type** (Isochronous endpoints only; reserved and reset to zero for other endpoint types)  * 00 = No synchronization * 01 = Asynchronous * 10 = Adaptive * 11 = Synchronous | | **D1...0** | **Transfer Type**  * 00 = Control * 01 = Isochronous * 10 = Bulk * 11 = Interrupt | |
-| 4 | wMaxPacketSize | 2 | Number | Maximum packet size that this endpoint is capable of sending or receiving.  * For isochronous endpoints, this value is used to reserve bus time; the pipe, however, may not always use all of the reserved bus time. * Bits 10...0 specify the maximum packet size in bytes. * For high-speed isochronous and interrupt endpoints, bits 12...11 specify the number of additional transaction opportunities per microframe (see [High-Speed, High-Bandwidth Endpoints](Universal_Serial_Bus.md)). The format is as follows:   + 00 = None (1 transaction per microframe)   + 01 = 1 additional (2 transactions per microframe)   + 10 = 2 additional (3 transactions per microframe)   + 11 = Reserved * Bits 15...13 are reserved and must be reset to zero. |
-| 6 | bInterval | 1 | Number | Interval for polling a device during a data transfer, expressed in units of microframes for high-speed devices, and frames for low- and full-speed devices. The exact meaning of the value in this field depends on the endpoint type and the operating speed of the device:  * Full- and High-speed isochronous endpoints, and high-speed interrupt endpoints:   + This field must be in the range from 1 to 16.   + This field is used to calculate the period as 2*bInterval* - 1. That is, a value of 4 calculates to 24 - 1 = 23 = 8. * Full- and Low-speed interrupt endpoints:   + This field must be in the range from 1 to 255. * High-speed bulk and control OUT endpoints:   + This field must be in the range from 0 to 255.   + This field specifies the maximum NAK rate of the endpoint.   + A value of zero indicates that the endpoint never NAKs   + Other values indicate at most 1 NAK each *bInterval* number of microframes.   + See [PING Transaction Protocol](Universal_Serial_Bus.md) |
+| 4 | wMaxPacketSize | 2 | Number | Maximum packet size that this endpoint is capable of sending or receiving.  * For isochronous endpoints, this value is used to reserve bus time; the pipe, however, may not always use all of the reserved bus time. * Bits 10...0 specify the maximum packet size in bytes. * For high-speed isochronous and interrupt endpoints, bits 12...11 specify the number of additional transaction opportunities per microframe (see [High-Speed, High-Bandwidth Endpoints](#high-speed-high-bandwidth-endpoints)). The format is as follows:   + 00 = None (1 transaction per microframe)   + 01 = 1 additional (2 transactions per microframe)   + 10 = 2 additional (3 transactions per microframe)   + 11 = Reserved * Bits 15...13 are reserved and must be reset to zero. |
+| 6 | bInterval | 1 | Number | Interval for polling a device during a data transfer, expressed in units of microframes for high-speed devices, and frames for low- and full-speed devices. The exact meaning of the value in this field depends on the endpoint type and the operating speed of the device:  * Full- and High-speed isochronous endpoints, and high-speed interrupt endpoints:   + This field must be in the range from 1 to 16.   + This field is used to calculate the period as 2*bInterval* - 1. That is, a value of 4 calculates to 24 - 1 = 23 = 8. * Full- and Low-speed interrupt endpoints:   + This field must be in the range from 1 to 255. * High-speed bulk and control OUT endpoints:   + This field must be in the range from 0 to 255.   + This field specifies the maximum NAK rate of the endpoint.   + A value of zero indicates that the endpoint never NAKs   + Other values indicate at most 1 NAK each *bInterval* number of microframes.   + See [PING Transaction Protocol](#ping-transaction-protocol) |
 
 #### STRING
 

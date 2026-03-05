@@ -13,18 +13,18 @@ CSS addresses are real, this means that all addresses are physical and are not b
 
 ## Contents
 
-* [1 Command words](Command_SubSystem.md)
-* [2 Command types](Command_SubSystem.md)
-  + [2.1 SEEK (0x07)](Command_SubSystem.md)
-  + [2.2 SEARCH (0x31)](Command_SubSystem.md)
-  + [2.3 Transfer In Channel (0x08)](Command_SubSystem.md)
-  + [2.4 Read key and Data (0x0E)](Command_SubSystem.md)
-  + [2.5 Enable (0x27)](Command_SubSystem.md)
-* [3 Examples](Command_SubSystem.md)
-  + [3.1 Start Channel](Command_SubSystem.md)
-  + [3.2 Store Channel](Command_SubSystem.md)
-  + [3.3 Modify Channel](Command_SubSystem.md)
-  + [3.4 Test Channel](Command_SubSystem.md)
+* [1 Command words](#command-words)
+* [2 Command types](#command-types)
+  + [2.1 SEEK (0x07)](#seek-0x07)
+  + [2.2 SEARCH (0x31)](#search-0x31)
+  + [2.3 Transfer In Channel (0x08)](#transfer-in-channel-0x08)
+  + [2.4 Read key and Data (0x0E)](#read-key-and-data-0x0e)
+  + [2.5 Enable (0x27)](#enable-0x27)
+* [3 Examples](#examples)
+  + [3.1 Start Channel](#start-channel)
+  + [3.2 Store Channel](#store-channel)
+  + [3.3 Modify Channel](#modify-channel)
+  + [3.4 Test Channel](#test-channel)
 
 ## Command words
 

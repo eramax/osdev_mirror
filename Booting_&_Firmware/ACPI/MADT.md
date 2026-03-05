@@ -18,17 +18,17 @@ The **Multiple APIC Description Table** (**MADT**) is an [ACPI](ACPI.md "ACPI") 
 
 ## Contents
 
-* [1 Introduction](MADT.md)
-* [2 Table Structure](MADT.md)
-* [3 Entry Type 0: Processor Local APIC](MADT.md)
-* [4 Entry Type 1: I/O APIC](MADT.md)
-* [5 Entry Type 2: I/O APIC Interrupt Source Override](MADT.md)
-* [6 Entry type 3: I/O APIC Non-maskable interrupt source](MADT.md)
-* [7 Entry Type 4: Local APIC Non-maskable interrupts](MADT.md)
-* [8 Entry Type 5: Local APIC Address Override](MADT.md)
-* [9 Entry Type 9: Processor Local x2APIC](MADT.md)
-* [10 Flags](MADT.md)
-* [11 See also](MADT.md)
+* [1 Introduction](#introduction)
+* [2 Table Structure](#table-structure)
+* [3 Entry Type 0: Processor Local APIC](#entry-type-0-processor-local-apic)
+* [4 Entry Type 1: I/O APIC](#entry-type-1-io-apic)
+* [5 Entry Type 2: I/O APIC Interrupt Source Override](#entry-type-2-io-apic-interrupt-source-override)
+* [6 Entry type 3: I/O APIC Non-maskable interrupt source](#entry-type-3-io-apic-non-maskable-interrupt-source)
+* [7 Entry Type 4: Local APIC Non-maskable interrupts](#entry-type-4-local-apic-non-maskable-interrupts)
+* [8 Entry Type 5: Local APIC Address Override](#entry-type-5-local-apic-address-override)
+* [9 Entry Type 9: Processor Local x2APIC](#entry-type-9-processor-local-x2apic)
+* [10 Flags](#flags)
+* [11 See also](#see-also)
 
 ## Introduction
 

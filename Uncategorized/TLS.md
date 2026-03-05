@@ -17,16 +17,16 @@ There are a few tools that can assist you when developing your own TLS layer. Fi
 
 ## Contents
 
-* [1 Cryptography recap](TLS.md)
-* [2 Cipher Suites](TLS.md)
-* [3 TLS Packets](TLS.md)
-  + [3.1 Record Types](TLS.md)
-  + [3.2 Handshake Records](TLS.md)
-* [4 TLS Handshake](TLS.md)
-* [5 TLS Encryption](TLS.md)
-* [6 Math operations on large integers](TLS.md)
-  + [6.1 Mind the endian](TLS.md)
-* [7 See Also](TLS.md)
+* [1 Cryptography recap](#cryptography-recap)
+* [2 Cipher Suites](#cipher-suites)
+* [3 TLS Packets](#tls-packets)
+  + [3.1 Record Types](#record-types)
+  + [3.2 Handshake Records](#handshake-records)
+* [4 TLS Handshake](#tls-handshake)
+* [5 TLS Encryption](#tls-encryption)
+* [6 Math operations on large integers](#math-operations-on-large-integers)
+  + [6.1 Mind the endian](#mind-the-endian)
+* [7 See Also](#see-also)
 
 ## Cryptography recap
 

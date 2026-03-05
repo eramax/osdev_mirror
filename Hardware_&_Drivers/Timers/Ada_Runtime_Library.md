@@ -10,17 +10,17 @@ For other architectures, AdaCore provides pre-made run-time libraries and board 
 
 ## Contents
 
-* [1 Background](Ada_Runtime_Library.md)
-* [2 Anatomy of a run-time library](Ada_Runtime_Library.md)
-* [3 Creating a run-time library suitable for x86 operating-system development](Ada_Runtime_Library.md)
-  + [3.1 System.ads](Ada_Runtime_Library.md)
-  + [3.2 Platform-specific support code](Ada_Runtime_Library.md)
-  + [3.3 System initialization code](Ada_Runtime_Library.md)
-  + [3.4 Exceptions](Ada_Runtime_Library.md)
-  + [3.5 Elaboration](Ada_Runtime_Library.md)
-  + [3.6 Image attributes](Ada_Runtime_Library.md)
-* [4 Initialization](Ada_Runtime_Library.md)
-* [5 Additional Resources](Ada_Runtime_Library.md)
+* [1 Background](#background)
+* [2 Anatomy of a run-time library](#anatomy-of-a-run-time-library)
+* [3 Creating a run-time library suitable for x86 operating-system development](#creating-a-run-time-library-suitable-for-x86-operating-system-development)
+  + [3.1 System.ads](#systemads)
+  + [3.2 Platform-specific support code](#platform-specific-support-code)
+  + [3.3 System initialization code](#system-initialization-code)
+  + [3.4 Exceptions](#exceptions)
+  + [3.5 Elaboration](#elaboration)
+  + [3.6 Image attributes](#image-attributes)
+* [4 Initialization](#initialization)
+* [5 Additional Resources](#additional-resources)
 
 ## Background
 

@@ -5,15 +5,15 @@ date: "12 July 2018, at 03:00."
 
 ## Contents
 
-* [1 Basics](Printing_To_Screen.md)
-  + [1.1 Color Table](Printing_To_Screen.md)
-* [2 Printing Strings](Printing_To_Screen.md)
-* [3 Printing Integers](Printing_To_Screen.md)
-* [4 Troubleshooting](Printing_To_Screen.md)
-  + [4.1 Nothing is Displayed](Printing_To_Screen.md)
-  + [4.2 Printing a Character](Printing_To_Screen.md)
-  + [4.3 Missing Strings](Printing_To_Screen.md)
-* [5 See Also](Printing_To_Screen.md)
+* [1 Basics](#basics)
+  + [1.1 Color Table](#color-table)
+* [2 Printing Strings](#printing-strings)
+* [3 Printing Integers](#printing-integers)
+* [4 Troubleshooting](#troubleshooting)
+  + [4.1 Nothing is Displayed](#nothing-is-displayed)
+  + [4.2 Printing a Character](#printing-a-character)
+  + [4.3 Missing Strings](#missing-strings)
+* [5 See Also](#see-also)
 
 ## Basics
 

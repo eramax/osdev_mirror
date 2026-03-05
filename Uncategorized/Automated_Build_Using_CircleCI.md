@@ -11,11 +11,11 @@ This tutorial will show you how to set up an automated build environment using [
 
 ## Contents
 
-* [1 Setting up your project on CircleCI](Automated_Build_Using_CircleCI.md)
-* [2 Add a build script for the toolchain](Automated_Build_Using_CircleCI.md)
-* [3 Set up the build](Automated_Build_Using_CircleCI.md)
-* [4 Publish outputs on the web](Automated_Build_Using_CircleCI.md)
-* [5 Links](Automated_Build_Using_CircleCI.md)
+* [1 Setting up your project on CircleCI](#setting-up-your-project-on-circleci)
+* [2 Add a build script for the toolchain](#add-a-build-script-for-the-toolchain)
+* [3 Set up the build](#set-up-the-build)
+* [4 Publish outputs on the web](#publish-outputs-on-the-web)
+* [5 Links](#links)
 
 ## Setting up your project on CircleCI
 

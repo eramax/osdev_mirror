@@ -23,15 +23,15 @@ The problem with porting Python is that the Python build process actually wants 
 
 ## Contents
 
-* [1 Prerequisites](Porting_Python.md)
-* [2 Freebies](Porting_Python.md)
-* [3 The Process (for Python3)](Porting_Python.md)
-* [4 The Process (for Python2)](Porting_Python.md)
-* [5 setup.py](Porting_Python.md)
-* [6 Caveats](Porting_Python.md)
-* [7 What if my host toolchain uses a different shared object format?](Porting_Python.md)
-* [8 Works On](Porting_Python.md)
-* [9 Final Word](Porting_Python.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Freebies](#freebies)
+* [3 The Process (for Python3)](#the-process-for-python3)
+* [4 The Process (for Python2)](#the-process-for-python2)
+* [5 setup.py](#setuppy)
+* [6 Caveats](#caveats)
+* [7 What if my host toolchain uses a different shared object format?](#what-if-my-host-toolchain-uses-a-different-shared-object-format)
+* [8 Works On](#works-on)
+* [9 Final Word](#final-word)
 
 ## Prerequisites
 

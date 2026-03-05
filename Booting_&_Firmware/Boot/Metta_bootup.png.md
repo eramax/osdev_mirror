@@ -4,8 +4,8 @@ date: "10 August 2013, at 09:30."
 ---
 
 * [File](Metta_bootup.png.md)
-* [File history](Metta_bootup.png.md)
-* [File usage](Metta_bootup.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Metta bootup.png](../../assets/images/Metta_bootup.png)](../images/1/1f/Metta_bootup.png)
 

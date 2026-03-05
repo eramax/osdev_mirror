@@ -4,9 +4,9 @@ date: "13 December 2017, at 13:27."
 ---
 
 * [File](Icon_floppy.png.md)
-* [File history](Icon_floppy.png.md)
-* [File usage](Icon_floppy.png.md)
-* [Metadata](Icon_floppy.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Icon floppy.png](../../assets/images/Icon_floppy.png)](../images/b/bd/Icon_floppy.png)
 

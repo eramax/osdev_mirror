@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:02."
 ---
 
 * [File](SnowdropOS.png.md)
-* [File history](SnowdropOS.png.md)
-* [File usage](SnowdropOS.png.md)
-* [Metadata](SnowdropOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:SnowdropOS.png](../assets/images/SnowdropOS.png)](../images/7/71/SnowdropOS.png)
 

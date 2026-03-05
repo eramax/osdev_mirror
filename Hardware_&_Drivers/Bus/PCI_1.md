@@ -5,10 +5,10 @@ date: "9 April 2010, at 07:05."
 
 ## Contents
 
-* [1 Configuration Methods](PCI_1.md)
-* [2 IRQ routing](PCI_1.md)
-* [3 Disclaimer Can Be Removed](PCI_1.md)
-* [4 CardBus structure](PCI_1.md)
+* [1 Configuration Methods](#configuration-methods)
+* [2 IRQ routing](#irq-routing)
+* [3 Disclaimer Can Be Removed](#disclaimer-can-be-removed)
+* [4 CardBus structure](#cardbus-structure)
 
 ## Configuration Methods
 

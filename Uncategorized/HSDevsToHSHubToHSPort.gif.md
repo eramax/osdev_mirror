@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:12."
 ---
 
 * [File](HSDevsToHSHubToHSPort.gif.md)
-* [File history](HSDevsToHSHubToHSPort.gif.md)
-* [File usage](HSDevsToHSHubToHSPort.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:HSDevsToHSHubToHSPort.gif](../assets/images/HSDevsToHSHubToHSPort.gif)](../images/0/0a/HSDevsToHSHubToHSPort.gif)
 

@@ -7,12 +7,12 @@ Any OS needs a format for "time". There would seem to be no real standard for wh
 
 ## Contents
 
-* [1 Basic Definition](Julian_Day_Number.md)
-* [2 Date Calculations](Julian_Day_Number.md)
-* [3 Code Examples](Julian_Day_Number.md)
-* [4 See Also](Julian_Day_Number.md)
-  + [4.1 Articles](Julian_Day_Number.md)
-  + [4.2 External Links](Julian_Day_Number.md)
+* [1 Basic Definition](#basic-definition)
+* [2 Date Calculations](#date-calculations)
+* [3 Code Examples](#code-examples)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Basic Definition
 

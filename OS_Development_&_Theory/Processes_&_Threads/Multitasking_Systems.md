@@ -7,13 +7,13 @@ Multitasking Systems are operating systems (or even system extensions) which sha
 
 ## Contents
 
-* [1 Types of Multitasking Systems](Multitasking_Systems.md)
-  + [1.1 Cooperative Multitasking](Multitasking_Systems.md)
-  + [1.2 Preemptive Multitasking](Multitasking_Systems.md)
-  + [1.3 Real-Time Multitasking](Multitasking_Systems.md)
-* [2 See Also](Multitasking_Systems.md)
-  + [2.1 Articles](Multitasking_Systems.md)
-  + [2.2 External Links](Multitasking_Systems.md)
+* [1 Types of Multitasking Systems](#types-of-multitasking-systems)
+  + [1.1 Cooperative Multitasking](#cooperative-multitasking)
+  + [1.2 Preemptive Multitasking](#preemptive-multitasking)
+  + [1.3 Real-Time Multitasking](#real-time-multitasking)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Types of Multitasking Systems
 

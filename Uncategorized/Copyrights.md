@@ -7,11 +7,11 @@ All content of this wiki, added since June 6 of 2011, is licensed under [CC0](ht
 
 ## Contents
 
-* [1 Statement of Purpose](Copyrights.md)
-* [2 Copyright and Related Rights](Copyrights.md)
-* [3 Waiver](Copyrights.md)
-* [4 Public License Fallback](Copyrights.md)
-* [5 Limitations and Disclaimers](Copyrights.md)
+* [1 Statement of Purpose](#statement-of-purpose)
+* [2 Copyright and Related Rights](#copyright-and-related-rights)
+* [3 Waiver](#waiver)
+* [4 Public License Fallback](#public-license-fallback)
+* [5 Limitations and Disclaimers](#limitations-and-disclaimers)
 
 # Statement of Purpose
 

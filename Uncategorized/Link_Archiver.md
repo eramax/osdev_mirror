@@ -16,10 +16,10 @@ GNU **ar** is a utility that archives a series of files and is part of the [binu
 
 ## Contents
 
-* [1 Usage](Link_Archiver.md)
-* [2 See Also](Link_Archiver.md)
-  + [2.1 Articles](Link_Archiver.md)
-  + [2.2 External Links](Link_Archiver.md)
+* [1 Usage](#usage)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Usage
 

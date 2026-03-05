@@ -4,8 +4,8 @@ date: "31 January 2010, at 22:25."
 ---
 
 * [File](Core_spec-8.gif.md)
-* [File history](Core_spec-8.gif.md)
-* [File usage](Core_spec-8.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Core spec-8.gif](../assets/images/Core_spec-8.gif)](../images/7/70/Core_spec-8.gif)
 

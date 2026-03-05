@@ -25,7 +25,7 @@ The **American Standard Code for Information Interchange** (**ASCII**) is a plai
 
 ## IBM Extended ASCII
 
-IBM created an "Extended ASCII" character set to utilize the eighth bit provided by 8-bit bytes that was unused by the 7-bit ASCII standard. This meant another 128 possible character spaces were free and usable. The Extended ASCII set is the one used in the text mode of IBM-compatible x86 BIOSes and/or video cards. These characters include European language accented vowels, Greek symbols, and the IBM box drawing characters. A table of the Extended ASCII characters can be found in one of the pages in the [external links](ASCII.md) section below.
+IBM created an "Extended ASCII" character set to utilize the eighth bit provided by 8-bit bytes that was unused by the 7-bit ASCII standard. This meant another 128 possible character spaces were free and usable. The Extended ASCII set is the one used in the text mode of IBM-compatible x86 BIOSes and/or video cards. These characters include European language accented vowels, Greek symbols, and the IBM box drawing characters. A table of the Extended ASCII characters can be found in one of the pages in the [external links](#external-links) section below.
 
 ## External Links
 

@@ -4,8 +4,8 @@ date: "21 June 2025, at 10:37."
 ---
 
 * [File](CoolPotOS.png.md)
-* [File history](CoolPotOS.png.md)
-* [File usage](CoolPotOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:CoolPotOS.png](../assets/images/776px-CoolPotOS.png)](../images/f/f4/CoolPotOS.png)
 

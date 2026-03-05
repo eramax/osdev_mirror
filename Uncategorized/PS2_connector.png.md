@@ -4,8 +4,8 @@ date: "29 November 2008, at 00:32."
 ---
 
 * [File](PS2_connector.png.md)
-* [File history](PS2_connector.png.md)
-* [File usage](PS2_connector.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:PS2 connector.png](../assets/images/PS2_connector.png)](../images/1/19/PS2_connector.png)
 

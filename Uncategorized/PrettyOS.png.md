@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:02."
 ---
 
 * [File](PrettyOS.png.md)
-* [File history](PrettyOS.png.md)
-* [File usage](PrettyOS.png.md)
-* [Metadata](PrettyOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:PrettyOS.png](../assets/images/PrettyOS.png)](../images/6/6b/PrettyOS.png)
 

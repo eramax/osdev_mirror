@@ -27,15 +27,15 @@ Versatile Express development board for the Cortex-A15.
 
 ## Contents
 
-* [1 Rationale](ARMv7-A_Bare_Bones.md)
-  + [1.1 Why ARMv7-A?](ARMv7-A_Bare_Bones.md)
-  + [1.2 Why the Cortex-A15?](ARMv7-A_Bare_Bones.md)
-  + [1.3 Why the Versatile Express?](ARMv7-A_Bare_Bones.md)
-* [2 Toolchain](ARMv7-A_Bare_Bones.md)
-* [3 Code](ARMv7-A_Bare_Bones.md)
-* [4 Building and Running](ARMv7-A_Bare_Bones.md)
-* [5 See Also](ARMv7-A_Bare_Bones.md)
-  + [5.1 External Links](ARMv7-A_Bare_Bones.md)
+* [1 Rationale](#rationale)
+  + [1.1 Why ARMv7-A?](#why-armv7-a)
+  + [1.2 Why the Cortex-A15?](#why-the-cortex-a15)
+  + [1.3 Why the Versatile Express?](#why-the-versatile-express)
+* [2 Toolchain](#toolchain)
+* [3 Code](#code)
+* [4 Building and Running](#building-and-running)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Rationale
 

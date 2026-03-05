@@ -5,11 +5,11 @@ date: "10 January 2024, at 16:33."
 
 ## Contents
 
-* [1 Inaccuraccies](FAT_1.md)
-* [2 Style](FAT_1.md)
-* [3 exFAT](FAT_1.md)
-* [4 Long file names](FAT_1.md)
-* [5 Adding information](FAT_1.md)
+* [1 Inaccuraccies](#inaccuraccies)
+* [2 Style](#style)
+* [3 exFAT](#exfat)
+* [4 Long file names](#long-file-names)
+* [5 Adding information](#adding-information)
 
 ## Inaccuraccies
 

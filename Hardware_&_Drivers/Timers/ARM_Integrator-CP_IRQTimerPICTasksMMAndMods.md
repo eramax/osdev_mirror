@@ -9,17 +9,17 @@ date: "9 July 2023, at 17:45."
 
 ## Contents
 
-* [1 ARM Integrator-CP IRQ, Timer, PIC, Tasks, Modules, And ELF32](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-  + [1.1 Author](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-  + [1.2 Intro](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-  + [1.3 Attaching A Module](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-    - [1.3.1 Python Script](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-    - [1.3.2 Module Enumeration Code](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-  + [1.4 Loading An Elf Module](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-    - [1.4.1 ELF Binary Code](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-    - [1.4.2 Kernel Code](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-* [2 Full Source](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
-* [3 Going Further](ARM_Integrator-CP_IRQTimerPICTasksMMAndMods.md)
+* [1 ARM Integrator-CP IRQ, Timer, PIC, Tasks, Modules, And ELF32](#arm-integrator-cp-irq-timer-pic-tasks-modules-and-elf32)
+  + [1.1 Author](#author)
+  + [1.2 Intro](#intro)
+  + [1.3 Attaching A Module](#attaching-a-module)
+    - [1.3.1 Python Script](#python-script)
+    - [1.3.2 Module Enumeration Code](#module-enumeration-code)
+  + [1.4 Loading An Elf Module](#loading-an-elf-module)
+    - [1.4.1 ELF Binary Code](#elf-binary-code)
+    - [1.4.2 Kernel Code](#kernel-code)
+* [2 Full Source](#full-source)
+* [3 Going Further](#going-further)
 
 ## ARM Integrator-CP IRQ, Timer, PIC, Tasks, Modules, And ELF32
 

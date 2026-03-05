@@ -7,18 +7,18 @@ The C preprocessor is the first step in the process of translating C/C++ source 
 
 ## Contents
 
-* [1 General](C_preprocessor.md)
-* [2 Includes](C_preprocessor.md)
-* [3 Preprocessor Macros, pt. 1](C_preprocessor.md)
-* [4 Conditional Compilation](C_preprocessor.md)
-* [5 Header Guards](C_preprocessor.md)
-* [6 Preprocessor Macros, pt. 2](C_preprocessor.md)
-* [7 #undef](C_preprocessor.md)
-* [8 Predefined Tokens](C_preprocessor.md)
-* [9 assert()](C_preprocessor.md)
-* [10 See also](C_preprocessor.md)
-  + [10.1 Articles](C_preprocessor.md)
-  + [10.2 External Links](C_preprocessor.md)
+* [1 General](#general)
+* [2 Includes](#includes)
+* [3 Preprocessor Macros, pt. 1](#preprocessor-macros-pt-1)
+* [4 Conditional Compilation](#conditional-compilation)
+* [5 Header Guards](#header-guards)
+* [6 Preprocessor Macros, pt. 2](#preprocessor-macros-pt-2)
+* [7 #undef](#undef)
+* [8 Predefined Tokens](#predefined-tokens)
+* [9 assert()](#assert)
+* [10 See also](#see-also)
+  + [10.1 Articles](#articles)
+  + [10.2 External Links](#external-links)
 
 ## General
 

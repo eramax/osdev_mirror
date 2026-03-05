@@ -24,10 +24,10 @@ Tar archives may be written direct to floppy disks or partitions. It's designed 
 
 ## Contents
 
-* [1 Format Details](USTAR.md)
-* [2 Example Code](USTAR.md)
-* [3 See Also](USTAR.md)
-  + [3.1 External Links](USTAR.md)
+* [1 Format Details](#format-details)
+* [2 Example Code](#example-code)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Format Details
 

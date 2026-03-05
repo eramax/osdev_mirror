@@ -5,16 +5,16 @@ date: "20 February 2017, at 14:13."
 
 ## Contents
 
-* [1 Targeting Multiple ARM Based Devices](ARM_TargetingMultipleDevices.md)
-  + [1.1 ARM Devices](ARM_TargetingMultipleDevices.md)
-  + [1.2 Booting Of ARM Processor](ARM_TargetingMultipleDevices.md)
-  + [1.3 No BIOS On ARM](ARM_TargetingMultipleDevices.md)
-  + [1.4 Three Major Problems](ARM_TargetingMultipleDevices.md)
-  + [1.5 Different Hardware And Memory](ARM_TargetingMultipleDevices.md)
-  + [1.6 ROM/FLASH Protection Mechanisms](ARM_TargetingMultipleDevices.md)
-  + [1.7 Secondary Image (Kernel) Protection Mechanisms](ARM_TargetingMultipleDevices.md)
-    - [1.7.1 Physical Protection Mechanism Or Access Issues](ARM_TargetingMultipleDevices.md)
-    - [1.7.2 Software Protection Mechanism Or Access Issues](ARM_TargetingMultipleDevices.md)
+* [1 Targeting Multiple ARM Based Devices](#targeting-multiple-arm-based-devices)
+  + [1.1 ARM Devices](#arm-devices)
+  + [1.2 Booting Of ARM Processor](#booting-of-arm-processor)
+  + [1.3 No BIOS On ARM](#no-bios-on-arm)
+  + [1.4 Three Major Problems](#three-major-problems)
+  + [1.5 Different Hardware And Memory](#different-hardware-and-memory)
+  + [1.6 ROM/FLASH Protection Mechanisms](#romflash-protection-mechanisms)
+  + [1.7 Secondary Image (Kernel) Protection Mechanisms](#secondary-image-kernel-protection-mechanisms)
+    - [1.7.1 Physical Protection Mechanism Or Access Issues](#physical-protection-mechanism-or-access-issues)
+    - [1.7.2 Software Protection Mechanism Or Access Issues](#software-protection-mechanism-or-access-issues)
 
 # Targeting Multiple ARM Based Devices
 

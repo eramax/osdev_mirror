@@ -7,10 +7,10 @@ An executable format is the file format created by the compiler and linker, and 
 
 ## Contents
 
-* [1 Definitions](Executable_Formats.md)
-* [2 See Also](Executable_Formats.md)
-  + [2.1 Articles](Executable_Formats.md)
-  + [2.2 External Links](Executable_Formats.md)
+* [1 Definitions](#definitions)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Definitions
 

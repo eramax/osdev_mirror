@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:46."
 ---
 
 * [File](Physics.png.md)
-* [File history](Physics.png.md)
-* [File usage](Physics.png.md)
-* [Metadata](Physics.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Physics.png](../assets/images/Physics.png)](../images/3/37/Physics.png)
 

@@ -4,9 +4,9 @@ date: "15 March 2025, at 16:15."
 ---
 
 * [File](GloireJWM.png.md)
-* [File history](GloireJWM.png.md)
-* [File usage](GloireJWM.png.md)
-* [Metadata](GloireJWM.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:GloireJWM.png](../assets/images/800px-GloireJWM.png)](../images/f/fa/GloireJWM.png)
 

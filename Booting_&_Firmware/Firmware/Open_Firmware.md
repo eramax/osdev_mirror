@@ -11,13 +11,13 @@ date: "4 March 2024, at 07:14."
 
 ## Contents
 
-* [1 Implementations](Open_Firmware.md)
-* [2 Existing Examples of Use](Open_Firmware.md)
-* [3 See Also](Open_Firmware.md)
-  + [3.1 Articles](Open_Firmware.md)
-  + [3.2 Reading](Open_Firmware.md)
-  + [3.3 Links](Open_Firmware.md)
-* [4 References](Open_Firmware.md)
+* [1 Implementations](#implementations)
+* [2 Existing Examples of Use](#existing-examples-of-use)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Reading](#reading)
+  + [3.3 Links](#links)
+* [4 References](#references)
 
 ## Implementations
 

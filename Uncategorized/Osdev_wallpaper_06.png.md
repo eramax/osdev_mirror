@@ -4,8 +4,8 @@ date: "16 December 2006, at 15:34."
 ---
 
 * [File](Osdev_wallpaper_06.png.md)
-* [File history](Osdev_wallpaper_06.png.md)
-* [File usage](Osdev_wallpaper_06.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Osdev wallpaper 06.png](../assets/images/800px-Osdev_wallpaper_06.png)](../images/b/b5/Osdev_wallpaper_06.png)
 

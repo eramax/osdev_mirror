@@ -4,8 +4,8 @@ date: "27 November 2006, at 23:27."
 ---
 
 * [File](Microkernel.png.md)
-* [File history](Microkernel.png.md)
-* [File usage](Microkernel.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Microkernel.png](../../assets/images/Microkernel.png)](../images/2/28/Microkernel.png)
 

@@ -14,17 +14,17 @@ The x86 FPU was originally an optional addition to the processor that was able t
 
 ## Contents
 
-* [1 x86 FPU Legacy](FPU.md)
-* [2 FPU configuration](FPU.md)
-* [3 Detecting an FPU](FPU.md)
-* [4 FPU control](FPU.md)
-* [5 Vector unit](FPU.md)
-* [6 Long Mode](FPU.md)
-* [7 FPU state](FPU.md)
-* [8 Programming the FPU](FPU.md)
-* [9 Rent-a-coder](FPU.md)
-* [10 See Also](FPU.md)
-  + [10.1 External Links](FPU.md)
+* [1 x86 FPU Legacy](#x86-fpu-legacy)
+* [2 FPU configuration](#fpu-configuration)
+* [3 Detecting an FPU](#detecting-an-fpu)
+* [4 FPU control](#fpu-control)
+* [5 Vector unit](#vector-unit)
+* [6 Long Mode](#long-mode)
+* [7 FPU state](#fpu-state)
+* [8 Programming the FPU](#programming-the-fpu)
+* [9 Rent-a-coder](#rent-a-coder)
+* [10 See Also](#see-also)
+  + [10.1 External Links](#external-links)
 
 ## x86 FPU Legacy
 

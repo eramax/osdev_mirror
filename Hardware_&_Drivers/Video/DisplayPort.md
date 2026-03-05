@@ -11,15 +11,15 @@ DisplayPort is a protocol (link) and bus (physical) standard for transporting vi
 
 ## Contents
 
-* [1 Link Layer](DisplayPort.md)
-  + [1.1 Auxiliary Channel](DisplayPort.md)
-    - [1.1.1 Native AUX CH](DisplayPort.md)
-      * [1.1.1.1 Request header format](DisplayPort.md)
-      * [1.1.1.2 Reply header format](DisplayPort.md)
-    - [1.1.2 I²C](DisplayPort.md)
-      * [1.1.2.1 Request header format](DisplayPort.md)
-      * [1.1.2.2 Reply header format](DisplayPort.md)
-* [2 See also](DisplayPort.md)
+* [1 Link Layer](#link-layer)
+  + [1.1 Auxiliary Channel](#auxiliary-channel)
+    - [1.1.1 Native AUX CH](#native-aux-ch)
+      * [1.1.1.1 Request header format](#request-header-format)
+      * [1.1.1.2 Reply header format](#reply-header-format)
+    - [1.1.2 I²C](#i²c)
+      * [1.1.2.1 Request header format](#request-header-format)
+      * [1.1.2.2 Reply header format](#reply-header-format)
+* [2 See also](#see-also)
 
 ## Link Layer
 

@@ -7,18 +7,18 @@ This is the new standard for UEFI that superseded [VESA](VESA.md "VESA") (BIOS) 
 
 ## Contents
 
-* [1 Graphics Output Protocol](GOP.md)
-  + [1.1 Detecting GOP](GOP.md)
-  + [1.2 Get the Current Mode](GOP.md)
-  + [1.3 Query Available Video Modes](GOP.md)
-  + [1.4 Set Video Mode and Get the Framebuffer](GOP.md)
-  + [1.5 Plotting Pixels](GOP.md)
-  + [1.6 Don't Read From Video Memory](GOP.md)
-* [2 Acceleration](GOP.md)
-  + [2.1 Modes](GOP.md)
-* [3 See Also](GOP.md)
-  + [3.1 Articles](GOP.md)
-  + [3.2 External Links](GOP.md)
+* [1 Graphics Output Protocol](#graphics-output-protocol)
+  + [1.1 Detecting GOP](#detecting-gop)
+  + [1.2 Get the Current Mode](#get-the-current-mode)
+  + [1.3 Query Available Video Modes](#query-available-video-modes)
+  + [1.4 Set Video Mode and Get the Framebuffer](#set-video-mode-and-get-the-framebuffer)
+  + [1.5 Plotting Pixels](#plotting-pixels)
+  + [1.6 Don't Read From Video Memory](#dont-read-from-video-memory)
+* [2 Acceleration](#acceleration)
+  + [2.1 Modes](#modes)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 External Links](#external-links)
 
 ## Graphics Output Protocol
 

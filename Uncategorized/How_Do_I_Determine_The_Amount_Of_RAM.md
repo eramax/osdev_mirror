@@ -29,34 +29,34 @@ See [Memory Map (x86)](../OS_Development_&_Theory/Memory_Management/Memory_Map_(
 
 ## Contents
 
-* [1 Detecting Low Memory](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [2 Detecting Upper Memory](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [2.1 BIOS Function: INT 0x15, EAX = 0xE820](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [2.2 Other Methods](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.1 PnP](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.2 SMBIOS](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.3 BIOS Function: INT 0x15, AX = 0xE881](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.4 BIOS Function: INT 0x15, AX = 0xE801](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.5 BIOS Function: INT 0x15, AX = 0xDA88](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.6 BIOS Function: INT 0x15, AH = 0x88](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.7 BIOS Function: INT 0x15, AH = 0x8A](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.8 BIOS Function: INT 0x15, AH = 0xC7](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.9 CMOS](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.10 E820h](How_Do_I_Determine_The_Amount_Of_RAM.md)
-    - [2.2.11 Manual Probing](How_Do_I_Determine_The_Amount_Of_RAM.md)
-      * [2.2.11.1 Theoretical introduction](How_Do_I_Determine_The_Amount_Of_RAM.md)
-      * [2.2.11.2 Practical obstacles to memory probing](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [3 Memory Map Via GRUB](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [4 Memory Detection in Emulators](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [5 What about on UEFI?](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [6 Code Examples](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [6.1 Getting a GRUB Memory Map](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [6.2 Getting an E820 Memory Map](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [6.3 Getting an UEFI Memory Map](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [6.4 Manual Probing in C](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [6.5 Manual Probing in ASM](How_Do_I_Determine_The_Amount_Of_RAM.md)
-* [7 See Also](How_Do_I_Determine_The_Amount_Of_RAM.md)
-  + [7.1 Threads](How_Do_I_Determine_The_Amount_Of_RAM.md)
+* [1 Detecting Low Memory](#detecting-low-memory)
+* [2 Detecting Upper Memory](#detecting-upper-memory)
+  + [2.1 BIOS Function: INT 0x15, EAX = 0xE820](#bios-function-int-0x15-eax-0xe820)
+  + [2.2 Other Methods](#other-methods)
+    - [2.2.1 PnP](#pnp)
+    - [2.2.2 SMBIOS](#smbios)
+    - [2.2.3 BIOS Function: INT 0x15, AX = 0xE881](#bios-function-int-0x15-ax-0xe881)
+    - [2.2.4 BIOS Function: INT 0x15, AX = 0xE801](#bios-function-int-0x15-ax-0xe801)
+    - [2.2.5 BIOS Function: INT 0x15, AX = 0xDA88](#bios-function-int-0x15-ax-0xda88)
+    - [2.2.6 BIOS Function: INT 0x15, AH = 0x88](#bios-function-int-0x15-ah-0x88)
+    - [2.2.7 BIOS Function: INT 0x15, AH = 0x8A](#bios-function-int-0x15-ah-0x8a)
+    - [2.2.8 BIOS Function: INT 0x15, AH = 0xC7](#bios-function-int-0x15-ah-0xc7)
+    - [2.2.9 CMOS](#cmos)
+    - [2.2.10 E820h](#e820h)
+    - [2.2.11 Manual Probing](#manual-probing)
+      * [2.2.11.1 Theoretical introduction](#theoretical-introduction)
+      * [2.2.11.2 Practical obstacles to memory probing](#practical-obstacles-to-memory-probing)
+* [3 Memory Map Via GRUB](#memory-map-via-grub)
+* [4 Memory Detection in Emulators](#memory-detection-in-emulators)
+* [5 What about on UEFI?](#what-about-on-uefi)
+* [6 Code Examples](#code-examples)
+  + [6.1 Getting a GRUB Memory Map](#getting-a-grub-memory-map)
+  + [6.2 Getting an E820 Memory Map](#getting-an-e820-memory-map)
+  + [6.3 Getting an UEFI Memory Map](#getting-an-uefi-memory-map)
+  + [6.4 Manual Probing in C](#manual-probing-in-c)
+  + [6.5 Manual Probing in ASM](#manual-probing-in-asm)
+* [7 See Also](#see-also)
+  + [7.1 Threads](#threads)
 
 ## Detecting Low Memory
 
@@ -127,7 +127,7 @@ When you reach the end of the list, EBX may reset to 0. If you call the function
 over. If EBX does not reset to 0, the function will return with Carry set when you try to access the entry after the last
 valid entry.
 
-(See the [code examples](How_Do_I_Determine_The_Amount_Of_RAM.md) below for a detailed ASM example, implementing the algorithm.)
+(See the [code examples](#code-examples) below for a detailed ASM example, implementing the algorithm.)
 
 Notes:
 

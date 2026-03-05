@@ -4,8 +4,8 @@ date: "14 June 2010, at 05:43."
 ---
 
 * [File](FailedDataTx.gif.md)
-* [File history](FailedDataTx.gif.md)
-* [File usage](FailedDataTx.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:FailedDataTx.gif](../assets/images/700px-FailedDataTx.gif)](../images/6/6e/FailedDataTx.gif)
 

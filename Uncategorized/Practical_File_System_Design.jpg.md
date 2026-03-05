@@ -4,9 +4,9 @@ date: "10 May 2011, at 09:02."
 ---
 
 * [File](Practical_File_System_Design.jpg.md)
-* [File history](Practical_File_System_Design.jpg.md)
-* [File usage](Practical_File_System_Design.jpg.md)
-* [Metadata](Practical_File_System_Design.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Practical File System Design.jpg](../assets/images/Practical_File_System_Design.jpg)](../images/8/8f/Practical_File_System_Design.jpg)
 

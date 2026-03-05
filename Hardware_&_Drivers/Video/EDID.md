@@ -7,11 +7,11 @@ date: "10 July 2023, at 22:03."
 
 ## Contents
 
-* [1 Reading EDID](EDID.md)
-* [2 EDID Data](EDID.md)
-* [3 Get preferred resolution](EDID.md)
-* [4 See Also](EDID.md)
-  + [4.1 External Links](EDID.md)
+* [1 Reading EDID](#reading-edid)
+* [2 EDID Data](#edid-data)
+* [3 Get preferred resolution](#get-preferred-resolution)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Reading EDID
 

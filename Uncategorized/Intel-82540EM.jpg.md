@@ -4,9 +4,9 @@ date: "17 January 2010, at 02:23."
 ---
 
 * [File](Intel-82540EM.jpg.md)
-* [File history](Intel-82540EM.jpg.md)
-* [File usage](Intel-82540EM.jpg.md)
-* [Metadata](Intel-82540EM.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Intel-82540EM.jpg](../assets/images/Intel-82540EM.jpg)](../images/4/4c/Intel-82540EM.jpg)
 

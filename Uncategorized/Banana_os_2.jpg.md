@@ -4,9 +4,9 @@ date: "27 March 2022, at 05:15."
 ---
 
 * [File](Banana_os_2.jpg.md)
-* [File history](Banana_os_2.jpg.md)
-* [File usage](Banana_os_2.jpg.md)
-* [Metadata](Banana_os_2.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Banana os 2.jpg](../assets/images/800px-Banana_os_2.jpg)](../images/a/ae/Banana_os_2.jpg)
 

@@ -4,8 +4,8 @@ date: "8 December 2006, at 07:28."
 ---
 
 * [File](Elfdiagram.png.md)
-* [File history](Elfdiagram.png.md)
-* [File usage](Elfdiagram.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Elfdiagram.png](../assets/images/Elfdiagram.png)](../images/f/fe/Elfdiagram.png)
 

@@ -7,14 +7,14 @@ The Virtual-8086 Monitor is a piece of code you need to set up and control tasks
 
 ## Contents
 
-* [1 Requirements](Virtual_Monitor.md)
-* [2 Workings](Virtual_Monitor.md)
-* [3 Role of General Protection Faults](Virtual_Monitor.md)
-* [4 How should I proceed?](Virtual_Monitor.md)
-* [5 Hardware interrupts without IF-related instructions](Virtual_Monitor.md)
-* [6 See Also](Virtual_Monitor.md)
-  + [6.1 External Links](Virtual_Monitor.md)
-  + [6.2 Forum](Virtual_Monitor.md)
+* [1 Requirements](#requirements)
+* [2 Workings](#workings)
+* [3 Role of General Protection Faults](#role-of-general-protection-faults)
+* [4 How should I proceed?](#how-should-i-proceed)
+* [5 Hardware interrupts without IF-related instructions](#hardware-interrupts-without-if-related-instructions)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
+  + [6.2 Forum](#forum)
 
 ## Requirements
 

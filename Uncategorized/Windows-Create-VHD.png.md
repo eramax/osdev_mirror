@@ -4,8 +4,8 @@ date: "10 July 2023, at 19:03."
 ---
 
 * [File](Windows-Create-VHD.png.md)
-* [File history](Windows-Create-VHD.png.md)
-* [File usage](Windows-Create-VHD.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Windows-Create-VHD.png](../assets/images/Windows-Create-VHD.png)](../images/9/90/Windows-Create-VHD.png)
 

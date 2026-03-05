@@ -37,10 +37,10 @@ Tools needed to build the project:
 
 ## Contents
 
-* [1 Overview](Rave_Bare_Bones.md)
-* [2 boot.asm](Rave_Bare_Bones.md)
-* [3 kernel.rave](Rave_Bare_Bones.md)
-* [4 linker.ld](Rave_Bare_Bones.md)
+* [1 Overview](#overview)
+* [2 boot.asm](#bootasm)
+* [3 kernel.rave](#kernelrave)
+* [4 linker.ld](#linkerld)
 
 ## Overview
 

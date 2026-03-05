@@ -4,9 +4,9 @@ date: "13 December 2017, at 16:39."
 ---
 
 * [File](Icon_license.png.md)
-* [File history](Icon_license.png.md)
-* [File usage](Icon_license.png.md)
-* [Metadata](Icon_license.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Icon license.png](../assets/images/Icon_license.png)](../images/3/38/Icon_license.png)
 

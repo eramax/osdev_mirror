@@ -9,9 +9,9 @@ You need a C standard library implementation with the necessary features to run 
 
 ## Contents
 
-* [1 Freestanding and Hosted](Libc.md)
-* [2 Implementations](Libc.md)
-  + [2.1 MyOS libc](Libc.md)
+* [1 Freestanding and Hosted](#freestanding-and-hosted)
+* [2 Implementations](#implementations)
+  + [2.1 MyOS libc](#myos-libc)
   + [2.2 Glibc](Libc.md)
   + [2.3 Musl](Libc.md)
   + [2.4 Newlib](Libc.md)
@@ -23,10 +23,10 @@ You need a C standard library implementation with the necessary features to run 
   + [2.10 Libc11](Libc.md)
   + [2.11 mlibc](Libc.md)
   + [2.12 PDPCLIB](Libc.md)
-* [3 Standards](Libc.md)
-  + [3.1 Specification Stores](Libc.md)
-  + [3.2 Specifications](Libc.md)
-* [4 Literature](Libc.md)
+* [3 Standards](#standards)
+  + [3.1 Specification Stores](#specification-stores)
+  + [3.2 Specifications](#specifications)
+* [4 Literature](#literature)
 
 ## Freestanding and Hosted
 

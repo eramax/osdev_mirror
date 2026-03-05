@@ -17,14 +17,14 @@ The existence of projects like ANGLE and DXVK, which implement OpenGL and Direct
 
 ## Contents
 
-* [1 Structure of a Vulkan Application](Vulkan.md)
-  + [1.1 Render Pipeline](Vulkan.md)
-  + [1.2 Shaders](Vulkan.md)
-    - [1.2.1 Pipleline Layout](Vulkan.md)
-    - [1.2.2 Render Pass](Vulkan.md)
-  + [1.3 Framebuffer](Vulkan.md)
-  + [1.4 Command Queues](Vulkan.md)
-  + [1.5 Synchronisation](Vulkan.md)
+* [1 Structure of a Vulkan Application](#structure-of-a-vulkan-application)
+  + [1.1 Render Pipeline](#render-pipeline)
+  + [1.2 Shaders](#shaders)
+    - [1.2.1 Pipleline Layout](#pipleline-layout)
+    - [1.2.2 Render Pass](#render-pass)
+  + [1.3 Framebuffer](#framebuffer)
+  + [1.4 Command Queues](#command-queues)
+  + [1.5 Synchronisation](#synchronisation)
 
 ## Structure of a Vulkan Application
 

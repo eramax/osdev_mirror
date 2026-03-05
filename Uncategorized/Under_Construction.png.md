@@ -4,8 +4,8 @@ date: "1 May 2010, at 14:52."
 ---
 
 * [File](Under_Construction.png.md)
-* [File history](Under_Construction.png.md)
-* [File usage](Under_Construction.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Under Construction.png](../assets/images/Under_Construction.png)](../images/1/14/Under_Construction.png)
 

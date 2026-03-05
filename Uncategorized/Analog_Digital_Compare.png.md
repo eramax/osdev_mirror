@@ -4,9 +4,9 @@ date: "4 March 2020, at 17:56."
 ---
 
 * [File](Analog_Digital_Compare.png.md)
-* [File history](Analog_Digital_Compare.png.md)
-* [File usage](Analog_Digital_Compare.png.md)
-* [Metadata](Analog_Digital_Compare.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Analog Digital Compare.png](../assets/images/Analog_Digital_Compare.png)](../images/d/da/Analog_Digital_Compare.png)
 

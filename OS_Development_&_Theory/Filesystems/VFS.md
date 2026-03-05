@@ -18,19 +18,19 @@ date: "30 December 2024, at 14:15."
 
 ## Contents
 
-* [1 Introduction](VFS.md)
-  + [1.1 Disambiguation of the underlying semantics of a VFS](VFS.md)
-* [2 VFS Models](VFS.md)
-  + [2.1 Indexed (\*-DOS/NT)](VFS.md)
-  + [2.2 Mount Point List](VFS.md)
-  + [2.3 Node Graph (Unix)](VFS.md)
-  + [2.4 Compromise](VFS.md)
-* [3 File Abstraction](VFS.md)
-  + [3.1 Opening a file](VFS.md)
-  + [3.2 Reading or writing](VFS.md)
-  + [3.3 Closing a file](VFS.md)
-* [4 See Also](VFS.md)
-  + [4.1 External Links](VFS.md)
+* [1 Introduction](#introduction)
+  + [1.1 Disambiguation of the underlying semantics of a VFS](#disambiguation-of-the-underlying-semantics-of-a-vfs)
+* [2 VFS Models](#vfs-models)
+  + [2.1 Indexed (\*-DOS/NT)](#indexed-dosnt)
+  + [2.2 Mount Point List](#mount-point-list)
+  + [2.3 Node Graph (Unix)](#node-graph-unix)
+  + [2.4 Compromise](#compromise)
+* [3 File Abstraction](#file-abstraction)
+  + [3.1 Opening a file](#opening-a-file)
+  + [3.2 Reading or writing](#reading-or-writing)
+  + [3.3 Closing a file](#closing-a-file)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Introduction
 

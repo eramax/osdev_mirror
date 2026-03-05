@@ -4,8 +4,8 @@ date: "25 January 2020, at 20:37."
 ---
 
 * [File](Latest_gui.png.md)
-* [File history](Latest_gui.png.md)
-* [File usage](Latest_gui.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Latest gui.png](../assets/images/800px-Latest_gui.png)](../images/9/9a/Latest_gui.png)
 

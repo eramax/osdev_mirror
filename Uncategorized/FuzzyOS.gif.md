@@ -4,9 +4,9 @@ date: "25 October 2021, at 20:40."
 ---
 
 * [File](FuzzyOS.gif.md)
-* [File history](FuzzyOS.gif.md)
-* [File usage](FuzzyOS.gif.md)
-* [Metadata](FuzzyOS.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:FuzzyOS.gif](../assets/images/FuzzyOS.gif)](../images/0/01/FuzzyOS.gif)
 

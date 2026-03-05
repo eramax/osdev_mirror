@@ -9,17 +9,17 @@ date: "9 July 2023, at 17:47."
 
 ## Contents
 
-* [1 ARM Integrator-CP IRQ, Timer, PIC, And Task Switching](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.1 Author](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.2 Notes](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.3 Tools](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.4 Author](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.5 Source](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.6 Linker Script (file: link.ld)](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.7 Compile And Link](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.8 Test](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.9 Next Phase](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
-  + [1.10 Going Further](ARM_Integrator-CP_IRQTimerAndPICAndTaskSwitch.md)
+* [1 ARM Integrator-CP IRQ, Timer, PIC, And Task Switching](#arm-integrator-cp-irq-timer-pic-and-task-switching)
+  + [1.1 Author](#author)
+  + [1.2 Notes](#notes)
+  + [1.3 Tools](#tools)
+  + [1.4 Author](#author)
+  + [1.5 Source](#source)
+  + [1.6 Linker Script (file: link.ld)](#linker-script-file-linkld)
+  + [1.7 Compile And Link](#compile-and-link)
+  + [1.8 Test](#test)
+  + [1.9 Next Phase](#next-phase)
+  + [1.10 Going Further](#going-further)
 
 ## ARM Integrator-CP IRQ, Timer, PIC, And Task Switching
 

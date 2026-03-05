@@ -11,16 +11,16 @@ We will assume the use of the GCC compiler for your HLL development, and the use
 
 ## Contents
 
-* [1 C++ Name Mangling](C++_to_ASM_linkage_in_GCC.md)
-  + [1.1 Why Mangle Symbol Names?](C++_to_ASM_linkage_in_GCC.md)
-* [2 Essentially, then, What is 'Linking' to external an external function, or variable?](C++_to_ASM_linkage_in_GCC.md)
-  + [2.1 Global Symbols](C++_to_ASM_linkage_in_GCC.md)
-  + [2.2 Local Symbols](C++_to_ASM_linkage_in_GCC.md)
-* [3 Linking to External Symbols in C++](C++_to_ASM_linkage_in_GCC.md)
-  + [3.1 "C" Linkage](C++_to_ASM_linkage_in_GCC.md)
-  + [3.2 "C++" Linkage](C++_to_ASM_linkage_in_GCC.md)
-* [4 C++ - Assembly linkage](C++_to_ASM_linkage_in_GCC.md)
-* [5 See Also](C++_to_ASM_linkage_in_GCC.md)
+* [1 C++ Name Mangling](#c-name-mangling)
+  + [1.1 Why Mangle Symbol Names?](#why-mangle-symbol-names)
+* [2 Essentially, then, What is 'Linking' to external an external function, or variable?](#essentially-then-what-is-linking-to-external-an-external-function-or-variable)
+  + [2.1 Global Symbols](#global-symbols)
+  + [2.2 Local Symbols](#local-symbols)
+* [3 Linking to External Symbols in C++](#linking-to-external-symbols-in-c)
+  + [3.1 "C" Linkage](#c-linkage)
+  + [3.2 "C++" Linkage](#c-linkage)
+* [4 C++ - Assembly linkage](#c-assembly-linkage)
+* [5 See Also](#see-also)
 
 ## C++ Name Mangling
 

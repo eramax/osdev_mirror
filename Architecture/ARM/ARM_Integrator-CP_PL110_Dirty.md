@@ -9,15 +9,15 @@ date: "9 July 2023, at 19:14."
 
 ## Contents
 
-* [1 Integrator-CP QEMU PL110 16-Bit Color Example](ARM_Integrator-CP_PL110_Dirty.md)
-* [2 Prerequisites](ARM_Integrator-CP_PL110_Dirty.md)
-* [3 Memory](ARM_Integrator-CP_PL110_Dirty.md)
-* [4 C Code](ARM_Integrator-CP_PL110_Dirty.md)
-* [5 Assembly](ARM_Integrator-CP_PL110_Dirty.md)
-* [6 More Flexible Compile/Link](ARM_Integrator-CP_PL110_Dirty.md)
-  + [6.1 link.ld](ARM_Integrator-CP_PL110_Dirty.md)
-  + [6.2 script](ARM_Integrator-CP_PL110_Dirty.md)
-* [7 Explanation](ARM_Integrator-CP_PL110_Dirty.md)
+* [1 Integrator-CP QEMU PL110 16-Bit Color Example](#integrator-cp-qemu-pl110-16-bit-color-example)
+* [2 Prerequisites](#prerequisites)
+* [3 Memory](#memory)
+* [4 C Code](#c-code)
+* [5 Assembly](#assembly)
+* [6 More Flexible Compile/Link](#more-flexible-compilelink)
+  + [6.1 link.ld](#linkld)
+  + [6.2 script](#script)
+* [7 Explanation](#explanation)
 
 ### Integrator-CP QEMU PL110 16-Bit Color Example
 

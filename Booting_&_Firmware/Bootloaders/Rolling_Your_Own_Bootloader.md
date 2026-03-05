@@ -11,22 +11,22 @@ Some people prefer to use their own software for everything, or wish to try thei
 
 ## Contents
 
-* [1 What and Why](Rolling_Your_Own_Bootloader.md)
-  + [1.1 Disclaimer](Rolling_Your_Own_Bootloader.md)
-  + [1.2 What you need to do](Rolling_Your_Own_Bootloader.md)
-  + [1.3 What you could wish to add](Rolling_Your_Own_Bootloader.md)
-* [2 Loading... Please wait...](Rolling_Your_Own_Bootloader.md)
-  + [2.1 Where will you load your kernel?](Rolling_Your_Own_Bootloader.md)
-  + [2.2 How will you find your kernel?](Rolling_Your_Own_Bootloader.md)
-  + [2.3 What else could you need to load?](Rolling_Your_Own_Bootloader.md)
-  + [2.4 What if I get beyond the 512 bytes of the boot sector?](Rolling_Your_Own_Bootloader.md)
-  + [2.5 What if I wish to offer the user the option to boot several OSes?](Rolling_Your_Own_Bootloader.md)
-  + [2.6 How do I actually load bytes](Rolling_Your_Own_Bootloader.md)
-* [3 Loaded. Gathering Information](Rolling_Your_Own_Bootloader.md)
+* [1 What and Why](#what-and-why)
+  + [1.1 Disclaimer](#disclaimer)
+  + [1.2 What you need to do](#what-you-need-to-do)
+  + [1.3 What you could wish to add](#what-you-could-wish-to-add)
+* [2 Loading... Please wait...](#loading-please-wait)
+  + [2.1 Where will you load your kernel?](#where-will-you-load-your-kernel)
+  + [2.2 How will you find your kernel?](#how-will-you-find-your-kernel)
+  + [2.3 What else could you need to load?](#what-else-could-you-need-to-load)
+  + [2.4 What if I get beyond the 512 bytes of the boot sector?](#what-if-i-get-beyond-the-512-bytes-of-the-boot-sector)
+  + [2.5 What if I wish to offer the user the option to boot several OSes?](#what-if-i-wish-to-offer-the-user-the-option-to-boot-several-oses)
+  + [2.6 How do I actually load bytes](#how-do-i-actually-load-bytes)
+* [3 Loaded. Gathering Information](#loaded-gathering-information)
 * [4 Ready. Entering Protected Mode ...](Rolling_Your_Own_Bootloader.md)
-* [5 You have long way to continue...](Rolling_Your_Own_Bootloader.md)
-* [6 Help I'm Stuck!](Rolling_Your_Own_Bootloader.md)
-* [7 A list of things you might want to do](Rolling_Your_Own_Bootloader.md)
+* [5 You have long way to continue...](#you-have-long-way-to-continue)
+* [6 Help I'm Stuck!](#help-im-stuck)
+* [7 A list of things you might want to do](#a-list-of-things-you-might-want-to-do)
 
 ## What and Why
 

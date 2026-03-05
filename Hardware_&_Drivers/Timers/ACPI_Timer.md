@@ -7,13 +7,13 @@ The ACPI Power Management Timer is a very simple timer which runs at 3.579545 MH
 
 ## Contents
 
-* [1 Detecting the ACPI Power Management Timer](ACPI_Timer.md)
-* [2 24-bit and 32-bit mode](ACPI_Timer.md)
-* [3 Reading the counter value](ACPI_Timer.md)
-* [4 Counter value](ACPI_Timer.md)
-* [5 IRQs](ACPI_Timer.md)
-* [6 See Also](ACPI_Timer.md)
-  + [6.1 External Links](ACPI_Timer.md)
+* [1 Detecting the ACPI Power Management Timer](#detecting-the-acpi-power-management-timer)
+* [2 24-bit and 32-bit mode](#24-bit-and-32-bit-mode)
+* [3 Reading the counter value](#reading-the-counter-value)
+* [4 Counter value](#counter-value)
+* [5 IRQs](#irqs)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Detecting the ACPI Power Management Timer
 

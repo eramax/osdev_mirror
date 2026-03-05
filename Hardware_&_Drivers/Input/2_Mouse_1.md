@@ -7,17 +7,17 @@ Also be sure to read [Mouse Input](Mouse_Input_1.md "Mouse Input").
 
 ## Contents
 
-* [1 Overview](2_Mouse_1.md)
-* [2 Mouse Device Over PS/2](2_Mouse_1.md)
-  + [2.1 Set Sample Rate Example](2_Mouse_1.md)
-* [3 Mouse Extensions](2_Mouse_1.md)
-  + [3.1 Z-axis](2_Mouse_1.md)
-  + [3.2 5 buttons](2_Mouse_1.md)
-  + [3.3 Emulation](2_Mouse_1.md)
-* [4 See Also](2_Mouse_1.md)
-  + [4.1 Articles](2_Mouse_1.md)
-  + [4.2 External Links](2_Mouse_1.md)
-  + [4.3 Implementations](2_Mouse_1.md)
+* [1 Overview](#overview)
+* [2 Mouse Device Over PS/2](#mouse-device-over-ps2)
+  + [2.1 Set Sample Rate Example](#set-sample-rate-example)
+* [3 Mouse Extensions](#mouse-extensions)
+  + [3.1 Z-axis](#z-axis)
+  + [3.2 5 buttons](#5-buttons)
+  + [3.3 Emulation](#emulation)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
+  + [4.3 Implementations](#implementations)
 
 ## Overview
 

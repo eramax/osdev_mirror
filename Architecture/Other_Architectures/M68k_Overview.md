@@ -11,20 +11,20 @@ The Motorola 68000 (m68k) family of processors were very popular in home compute
 
 ## Contents
 
-* [1 Architecture Overview](M68k_Overview.md)
-  + [1.1 Registers](M68k_Overview.md)
-  + [1.2 Addressing Modes](M68k_Overview.md)
-  + [1.3 Instruction Set](M68k_Overview.md)
-  + [1.4 Architecture Iterations](M68k_Overview.md)
-    - [1.4.1 68000](M68k_Overview.md)
-    - [1.4.2 68010](M68k_Overview.md)
-    - [1.4.3 68020](M68k_Overview.md)
-    - [1.4.4 68030](M68k_Overview.md)
-    - [1.4.5 68040](M68k_Overview.md)
-    - [1.4.6 68060](M68k_Overview.md)
-    - [1.4.7 DragonBall](M68k_Overview.md)
-    - [1.4.8 ColdFire](M68k_Overview.md)
-* [2 References](M68k_Overview.md)
+* [1 Architecture Overview](#architecture-overview)
+  + [1.1 Registers](#registers)
+  + [1.2 Addressing Modes](#addressing-modes)
+  + [1.3 Instruction Set](#instruction-set)
+  + [1.4 Architecture Iterations](#architecture-iterations)
+    - [1.4.1 68000](#68000)
+    - [1.4.2 68010](#68010)
+    - [1.4.3 68020](#68020)
+    - [1.4.4 68030](#68030)
+    - [1.4.5 68040](#68040)
+    - [1.4.6 68060](#68060)
+    - [1.4.7 DragonBall](#dragonball)
+    - [1.4.8 ColdFire](#coldfire)
+* [2 References](#references)
 
 # Architecture Overview
 

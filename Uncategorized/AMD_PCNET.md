@@ -7,24 +7,24 @@ The **AMD PCNET** family of network interface chips are supported by most popula
 
 ## Contents
 
-* [1 Overview](AMD_PCNET.md)
-* [2 Initialization and Register Access](AMD_PCNET.md)
-  + [2.1 PCI Configuration](AMD_PCNET.md)
-  + [2.2 Card register access](AMD_PCNET.md)
-  + [2.3 Interrupt handling](AMD_PCNET.md)
-  + [2.4 SWSTYLE](AMD_PCNET.md)
-  + [2.5 ASEL](AMD_PCNET.md)
-  + [2.6 Ring buffers](AMD_PCNET.md)
-  + [2.7 Card registers setup](AMD_PCNET.md)
-* [3 Sending packets](AMD_PCNET.md)
-* [4 Handling interrupts and receiving packets](AMD_PCNET.md)
-* [5 Important Registers](AMD_PCNET.md)
-  + [5.1 CSR0: "The Controller Status Register"](AMD_PCNET.md)
-  + [5.2 CSR1 and CSR2: "Initialization Block Addresses"](AMD_PCNET.md)
-  + [5.3 CSR3: "Interrupt Masks and Deferral Control"](AMD_PCNET.md)
-  + [5.4 CSR58: "Software Style"](AMD_PCNET.md)
-* [6 See Also](AMD_PCNET.md)
-  + [6.1 External Links](AMD_PCNET.md)
+* [1 Overview](#overview)
+* [2 Initialization and Register Access](#initialization-and-register-access)
+  + [2.1 PCI Configuration](#pci-configuration)
+  + [2.2 Card register access](#card-register-access)
+  + [2.3 Interrupt handling](#interrupt-handling)
+  + [2.4 SWSTYLE](#swstyle)
+  + [2.5 ASEL](#asel)
+  + [2.6 Ring buffers](#ring-buffers)
+  + [2.7 Card registers setup](#card-registers-setup)
+* [3 Sending packets](#sending-packets)
+* [4 Handling interrupts and receiving packets](#handling-interrupts-and-receiving-packets)
+* [5 Important Registers](#important-registers)
+  + [5.1 CSR0: "The Controller Status Register"](#csr0-the-controller-status-register)
+  + [5.2 CSR1 and CSR2: "Initialization Block Addresses"](#csr1-and-csr2-initialization-block-addresses)
+  + [5.3 CSR3: "Interrupt Masks and Deferral Control"](#csr3-interrupt-masks-and-deferral-control)
+  + [5.4 CSR58: "Software Style"](#csr58-software-style)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Overview
 
@@ -381,7 +381,7 @@ The CSR0 is a register that contains flags indicating the cause of an interrupt.
 
 ### CSR1 and CSR2: "Initialization Block Addresses"
 
-As mentioned in [Card registers setup](AMD_PCNET.md) these registers are used to provide the physical address of the initialization struct.
+As mentioned in [Card registers setup](#card-registers-setup) these registers are used to provide the physical address of the initialization struct.
 
 CSR1
 
@@ -422,7 +422,7 @@ This register is used to control the various masks of the interrupts the card ge
 
 ### CSR58: "Software Style"
 
-As mentioned in [SWSTYLE](AMD_PCNET.md) allows the driver to set various behaviors of the card. In the above example we set bit 2 and clear the other bits 0-7 to set SWSTYLE=2, ie. use 32-bit structures.
+As mentioned in [SWSTYLE](#swstyle) allows the driver to set various behaviors of the card. In the above example we set bit 2 and clear the other bits 0-7 to set SWSTYLE=2, ie. use 32-bit structures.
 
 | Bit | Name | Description |
 | --- | --- | --- |

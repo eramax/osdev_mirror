@@ -5,12 +5,12 @@ date: "20 September 2021, at 13:41."
 
 ## Contents
 
-* [1 BROKEN: Creating disk images, linux, root not required](UEFI_1.md)
-* [2 Rewriting some content](UEFI_1.md)
-* [3 GPT](UEFI_1.md)
-* [4 GCC Cross-Compiler Target](UEFI_1.md)
-* [5 32- vs. 64-bit](UEFI_1.md)
-* [6 Arm UEFI calling convention](UEFI_1.md)
+* [1 BROKEN: Creating disk images, linux, root not required](#broken-creating-disk-images-linux-root-not-required)
+* [2 Rewriting some content](#rewriting-some-content)
+* [3 GPT](#gpt)
+* [4 GCC Cross-Compiler Target](#gcc-cross-compiler-target)
+* [5 32- vs. 64-bit](#32-vs-64-bit)
+* [6 Arm UEFI calling convention](#arm-uefi-calling-convention)
 
 ## BROKEN: Creating disk images, linux, root not required
 

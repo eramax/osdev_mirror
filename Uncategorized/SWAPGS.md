@@ -5,13 +5,13 @@ date: "9 July 2023, at 17:34."
 
 ## Contents
 
-* [1 FS and GS](SWAPGS.md)
-* [2 GSBase, KernelGSBase, and FSBase MSRs](SWAPGS.md)
-* [3 Loading a Null Selector into FS or GS](SWAPGS.md)
-* [4 SWAPGS](SWAPGS.md)
-* [5 Complications](SWAPGS.md)
-* [6 Complications, Part 2](SWAPGS.md)
-  + [6.1 External Links](SWAPGS.md)
+* [1 FS and GS](#fs-and-gs)
+* [2 GSBase, KernelGSBase, and FSBase MSRs](#gsbase-kernelgsbase-and-fsbase-msrs)
+* [3 Loading a Null Selector into FS or GS](#loading-a-null-selector-into-fs-or-gs)
+* [4 SWAPGS](#swapgs)
+* [5 Complications](#complications)
+* [6 Complications, Part 2](#complications-part-2)
+  + [6.1 External Links](#external-links)
 
 ## FS and GS
 

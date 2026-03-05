@@ -16,14 +16,14 @@ which just tell where to buy the specs.
 
 ## Contents
 
-* [1 Transport](Optical_Drive.md)
-* [2 SCSI Transactions](Optical_Drive.md)
-* [3 Readable Disc Content](Optical_Drive.md)
-  + [3.1 Getting an Overview of the Medium](Optical_Drive.md)
-* [4 Random Access Operation of DVD-RAM, DVD+RW, DVD-RW, BD-RE](Optical_Drive.md)
-* [5 See Also](Optical_Drive.md)
-  + [5.1 Articles](Optical_Drive.md)
-  + [5.2 External Links](Optical_Drive.md)
+* [1 Transport](#transport)
+* [2 SCSI Transactions](#scsi-transactions)
+* [3 Readable Disc Content](#readable-disc-content)
+  + [3.1 Getting an Overview of the Medium](#getting-an-overview-of-the-medium)
+* [4 Random Access Operation of DVD-RAM, DVD+RW, DVD-RW, BD-RE](#random-access-operation-of-dvd-ram-dvdrw-dvd-rw-bd-re)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## Transport
 

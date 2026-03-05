@@ -20,12 +20,12 @@ The Macintosh File System, or MFS, is the original Macintosh filesystem created 
 
 ## Contents
 
-* [1 Overview](MFS.md)
-* [2 Boot Block](MFS.md)
-* [3 Master Directory Block](MFS.md)
-* [4 File Directory Blocks](MFS.md)
-* [5 Backup Master Directory Block](MFS.md)
-* [6 Links](MFS.md)
+* [1 Overview](#overview)
+* [2 Boot Block](#boot-block)
+* [3 Master Directory Block](#master-directory-block)
+* [4 File Directory Blocks](#file-directory-blocks)
+* [5 Backup Master Directory Block](#backup-master-directory-block)
+* [6 Links](#links)
 
 # Overview
 

@@ -22,12 +22,12 @@ date: "10 September 2018, at 03:27."
 
 ## Contents
 
-* [1 Required Tools](ARM_Integrator-CP_Bare_Bones.md)
-* [2 start.s](ARM_Integrator-CP_Bare_Bones.md)
-* [3 main.c](ARM_Integrator-CP_Bare_Bones.md)
-* [4 link.ld](ARM_Integrator-CP_Bare_Bones.md)
-* [5 Booting](ARM_Integrator-CP_Bare_Bones.md)
-* [6 Links](ARM_Integrator-CP_Bare_Bones.md)
+* [1 Required Tools](#required-tools)
+* [2 start.s](#starts)
+* [3 main.c](#mainc)
+* [4 link.ld](#linkld)
+* [5 Booting](#booting)
+* [6 Links](#links)
 
 ## Required Tools
 

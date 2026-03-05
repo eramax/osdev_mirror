@@ -11,14 +11,14 @@ EDK2 is the official development environment for [UEFI](UEFI.md "UEFI") applicat
 
 ## Contents
 
-* [1 What is EDK2?](EDK2.md)
-* [2 Structure of EDK2](EDK2.md)
-  + [2.1 Directory structure](EDK2.md)
-* [3 Building EDK2's base](EDK2.md)
-  + [3.1 Building without edk2-platforms](EDK2.md)
-  + [3.2 Building with edk2-platforms](EDK2.md)
-* [4 Building an EDK2 UEFI application](EDK2.md)
-* [5 Building OVMF and ArmVirt](EDK2.md)
+* [1 What is EDK2?](#what-is-edk2)
+* [2 Structure of EDK2](#structure-of-edk2)
+  + [2.1 Directory structure](#directory-structure)
+* [3 Building EDK2's base](#building-edk2s-base)
+  + [3.1 Building without edk2-platforms](#building-without-edk2-platforms)
+  + [3.2 Building with edk2-platforms](#building-with-edk2-platforms)
+* [4 Building an EDK2 UEFI application](#building-an-edk2-uefi-application)
+* [5 Building OVMF and ArmVirt](#building-ovmf-and-armvirt)
 
 ## What is EDK2?
 

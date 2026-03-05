@@ -21,12 +21,12 @@ The source code written for any assembler is defined to be "Assembly language." 
 
 ## Contents
 
-* [1 Assembly Syntax](Assembly.md)
-  + [1.1 Intel Syntax](Assembly.md)
-  + [1.2 AT&T Syntax](Assembly.md)
-* [2 See Also](Assembly.md)
-  + [2.1 Articles](Assembly.md)
-  + [2.2 External Links](Assembly.md)
+* [1 Assembly Syntax](#assembly-syntax)
+  + [1.1 Intel Syntax](#intel-syntax)
+  + [1.2 AT&T Syntax](#att-syntax)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Assembly Syntax
 

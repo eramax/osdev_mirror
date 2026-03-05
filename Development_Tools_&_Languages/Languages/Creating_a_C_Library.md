@@ -11,15 +11,15 @@ This tutorial will discuss implementing your own Standard C Library (libc). Whil
 
 ## Contents
 
-* [1 Building](Creating_a_C_Library.md)
-* [2 Program Initialization](Creating_a_C_Library.md)
-  + [2.1 crt0.o](Creating_a_C_Library.md)
-  + [2.2 crtbegin.o, crtend.o, crti.o, and crtn.o](Creating_a_C_Library.md)
-* [3 Implementing](Creating_a_C_Library.md)
-* [4 Standards](Creating_a_C_Library.md)
-* [5 Include Guards](Creating_a_C_Library.md)
-* [6 Repeated Declarations](Creating_a_C_Library.md)
-* [7 C++ Compatibility](Creating_a_C_Library.md)
+* [1 Building](#building)
+* [2 Program Initialization](#program-initialization)
+  + [2.1 crt0.o](#crt0o)
+  + [2.2 crtbegin.o, crtend.o, crti.o, and crtn.o](#crtbegino-crtendo-crtio-and-crtno)
+* [3 Implementing](#implementing)
+* [4 Standards](#standards)
+* [5 Include Guards](#include-guards)
+* [6 Repeated Declarations](#repeated-declarations)
+* [7 C++ Compatibility](#c-compatibility)
 
 ## Building
 

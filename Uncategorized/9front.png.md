@@ -4,9 +4,9 @@ date: "4 January 2018, at 09:58."
 ---
 
 * [File](9front.png.md)
-* [File history](9front.png.md)
-* [File usage](9front.png.md)
-* [Metadata](9front.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:9front.png](../assets/images/800px-9front.png)](../images/5/53/9front.png)
 

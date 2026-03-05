@@ -4,9 +4,9 @@ date: "9 July 2023, at 02:47."
 ---
 
 * [File](Access2.png.md)
-* [File history](Access2.png.md)
-* [File usage](Access2.png.md)
-* [Metadata](Access2.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Access2.png](../assets/images/Access2.png)](../images/7/7b/Access2.png)
 

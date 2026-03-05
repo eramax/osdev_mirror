@@ -4,9 +4,9 @@ date: "29 June 2024, at 14:31."
 ---
 
 * [File](GreenteaOS-preview.jpg.md)
-* [File history](GreenteaOS-preview.jpg.md)
-* [File usage](GreenteaOS-preview.jpg.md)
-* [Metadata](GreenteaOS-preview.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:GreenteaOS-preview.jpg](../assets/images/800px-GreenteaOS-preview.jpg)](../images/5/57/GreenteaOS-preview.jpg)
 

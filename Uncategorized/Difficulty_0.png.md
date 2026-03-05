@@ -4,9 +4,9 @@ date: "24 June 2023, at 18:19."
 ---
 
 * [File](Difficulty_0.png.md)
-* [File history](Difficulty_0.png.md)
-* [File usage](Difficulty_0.png.md)
-* [Metadata](Difficulty_0.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Difficulty 0.png](../assets/images/Difficulty_0.png)](../images/5/59/Difficulty_0.png)
 

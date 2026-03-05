@@ -15,14 +15,14 @@ While the forum has several flamewars about BASIC, it is a turing-complete langu
 
 ## Contents
 
-* [1 About FreeBasic and the Runtime](FreeBasic_Bare_Bones.md)
-* [2 Pointers for Beginners](FreeBasic_Bare_Bones.md)
-* [3 Tuning FreeBasic for OS Development](FreeBasic_Bare_Bones.md)
-* [4 The code](FreeBasic_Bare_Bones.md)
-  + [4.1 kernel.bas](FreeBasic_Bare_Bones.md)
-  + [4.2 link.ld](FreeBasic_Bare_Bones.md)
-  + [4.3 Build instructions](FreeBasic_Bare_Bones.md)
-* [5 Getting the Runtime to work](FreeBasic_Bare_Bones.md)
+* [1 About FreeBasic and the Runtime](#about-freebasic-and-the-runtime)
+* [2 Pointers for Beginners](#pointers-for-beginners)
+* [3 Tuning FreeBasic for OS Development](#tuning-freebasic-for-os-development)
+* [4 The code](#the-code)
+  + [4.1 kernel.bas](#kernelbas)
+  + [4.2 link.ld](#linkld)
+  + [4.3 Build instructions](#build-instructions)
+* [5 Getting the Runtime to work](#getting-the-runtime-to-work)
 
 ## About FreeBasic and the Runtime
 

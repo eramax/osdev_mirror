@@ -14,15 +14,15 @@ date: "13 June 2011, at 09:17."
 
 ## Contents
 
-* [1 Introduction](Kernel.md)
-* [2 Main Kernel Models](Kernel.md)
-  + [2.1 Monolithic Kernel](Kernel.md)
-  + [2.2 Microkernel](Kernel.md)
-* [3 Subset Kernel Models](Kernel.md)
-  + [3.1 Hybrid Kernel](Kernel.md)
-  + [3.2 Modular Kernel](Kernel.md)
-  + [3.3 Nanokernel](Kernel.md)
-  + [3.4 Exokernel](Kernel.md)
+* [1 Introduction](#introduction)
+* [2 Main Kernel Models](#main-kernel-models)
+  + [2.1 Monolithic Kernel](#monolithic-kernel)
+  + [2.2 Microkernel](#microkernel)
+* [3 Subset Kernel Models](#subset-kernel-models)
+  + [3.1 Hybrid Kernel](#hybrid-kernel)
+  + [3.2 Modular Kernel](#modular-kernel)
+  + [3.3 Nanokernel](#nanokernel)
+  + [3.4 Exokernel](#exokernel)
 
 ## Introduction
 

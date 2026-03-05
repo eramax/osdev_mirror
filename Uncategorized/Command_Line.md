@@ -11,11 +11,11 @@ The **Command Line Interface** or **CLI** is an interface which accepts commands
 
 ## Contents
 
-* [1 Implementation](Command_Line.md)
-* [2 Advantages](Command_Line.md)
-* [3 Disadvantages](Command_Line.md)
-  + [3.1 Serial-related bugs](Command_Line.md)
-  + [3.2 Usability Issues](Command_Line.md)
+* [1 Implementation](#implementation)
+* [2 Advantages](#advantages)
+* [3 Disadvantages](#disadvantages)
+  + [3.1 Serial-related bugs](#serial-related-bugs)
+  + [3.2 Usability Issues](#usability-issues)
 
 ## Implementation
 

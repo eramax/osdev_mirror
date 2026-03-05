@@ -7,19 +7,19 @@ This page serves as a repository of information about any aspect of the system f
 
 ## Contents
 
-* [1 El Torito boot](Broken_UEFI_implementations.md)
-* [2 BGRT Table](Broken_UEFI_implementations.md)
-  + [2.1 Lenovo X1 Carbon (1st gen, 346035U)](Broken_UEFI_implementations.md)
-  + [2.2 Intel strawberry mountain (DQ67SW)](Broken_UEFI_implementations.md)
-* [3 The Lenovo ThinkCentre M92p and maybe some related products](Broken_UEFI_implementations.md)
-* [4 Apple](Broken_UEFI_implementations.md)
-  + [4.1 There's additional UI presented mixed in with BDS](Broken_UEFI_implementations.md)
-  + [4.2 CDs are wild and crazy](Broken_UEFI_implementations.md)
-* [5 GIGABYTE Hybrid EFI](Broken_UEFI_implementations.md)
-* [6 Piles and piles of Acer hardware](Broken_UEFI_implementations.md)
-* [7 MSI motherboards with AMI firmware](Broken_UEFI_implementations.md)
-* [8 Dell Wyse 3040](Broken_UEFI_implementations.md)
-* [9 Runtime services accessing boot services memory](Broken_UEFI_implementations.md)
+* [1 El Torito boot](#el-torito-boot)
+* [2 BGRT Table](#bgrt-table)
+  + [2.1 Lenovo X1 Carbon (1st gen, 346035U)](#lenovo-x1-carbon-1st-gen-346035u)
+  + [2.2 Intel strawberry mountain (DQ67SW)](#intel-strawberry-mountain-dq67sw)
+* [3 The Lenovo ThinkCentre M92p and maybe some related products](#the-lenovo-thinkcentre-m92p-and-maybe-some-related-products)
+* [4 Apple](#apple)
+  + [4.1 There's additional UI presented mixed in with BDS](#theres-additional-ui-presented-mixed-in-with-bds)
+  + [4.2 CDs are wild and crazy](#cds-are-wild-and-crazy)
+* [5 GIGABYTE Hybrid EFI](#gigabyte-hybrid-efi)
+* [6 Piles and piles of Acer hardware](#piles-and-piles-of-acer-hardware)
+* [7 MSI motherboards with AMI firmware](#msi-motherboards-with-ami-firmware)
+* [8 Dell Wyse 3040](#dell-wyse-3040)
+* [9 Runtime services accessing boot services memory](#runtime-services-accessing-boot-services-memory)
 
 # El Torito boot
 

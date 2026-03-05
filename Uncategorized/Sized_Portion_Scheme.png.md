@@ -4,8 +4,8 @@ date: "12 April 2007, at 18:25."
 ---
 
 * [File](Sized_Portion_Scheme.png.md)
-* [File history](Sized_Portion_Scheme.png.md)
-* [File usage](Sized_Portion_Scheme.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Sized Portion Scheme.png](../assets/images/Sized_Portion_Scheme.png)](../images/d/d2/Sized_Portion_Scheme.png)
 

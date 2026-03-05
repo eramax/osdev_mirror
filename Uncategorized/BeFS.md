@@ -20,14 +20,14 @@ date: "7 January 2026, at 06:35."
 
 ## Contents
 
-* [1 Basic Details](BeFS.md)
-* [2 On-Disk Structure](BeFS.md)
-  + [2.1 Superblock](BeFS.md)
-  + [2.2 Block Runs](BeFS.md)
-  + [2.3 Inode Structure](BeFS.md)
-* [3 OS Support](BeFS.md)
-* [4 Performance Characteristics](BeFS.md)
-* [5 See Also](BeFS.md)
+* [1 Basic Details](#basic-details)
+* [2 On-Disk Structure](#on-disk-structure)
+  + [2.1 Superblock](#superblock)
+  + [2.2 Block Runs](#block-runs)
+  + [2.3 Inode Structure](#inode-structure)
+* [3 OS Support](#os-support)
+* [4 Performance Characteristics](#performance-characteristics)
+* [5 See Also](#see-also)
 
 ## Basic Details
 

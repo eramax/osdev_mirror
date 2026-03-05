@@ -4,8 +4,8 @@ date: "28 June 2008, at 15:01."
 ---
 
 * [File](Ps2-kbc.png.md)
-* [File history](Ps2-kbc.png.md)
-* [File usage](Ps2-kbc.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Ps2-kbc.png](../assets/images/Ps2-kbc.png)](../images/5/55/Ps2-kbc.png)
 

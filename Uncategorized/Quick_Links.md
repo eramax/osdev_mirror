@@ -7,21 +7,21 @@ This page maintains a list of resources related to operating system development.
 
 ## Contents
 
-* [1 Operating System Development](Quick_Links.md)
-* [2 Hardware Specifications](Quick_Links.md)
-  + [2.1 Processors](Quick_Links.md)
-  + [2.2 BIOS](Quick_Links.md)
-  + [2.3 Motherboard Devices](Quick_Links.md)
-  + [2.4 Human Input Devices](Quick_Links.md)
-  + [2.5 Video](Quick_Links.md)
-  + [2.6 Storage](Quick_Links.md)
-  + [2.7 Audio](Quick_Links.md)
-  + [2.8 Network and Communication ports](Quick_Links.md)
-  + [2.9 Buses](Quick_Links.md)
-* [3 Software Specifications](Quick_Links.md)
-* [4 Other Specifications](Quick_Links.md)
-* [5 Source Code](Quick_Links.md)
-* [6 University Courses](Quick_Links.md)
+* [1 Operating System Development](#operating-system-development)
+* [2 Hardware Specifications](#hardware-specifications)
+  + [2.1 Processors](#processors)
+  + [2.2 BIOS](#bios)
+  + [2.3 Motherboard Devices](#motherboard-devices)
+  + [2.4 Human Input Devices](#human-input-devices)
+  + [2.5 Video](#video)
+  + [2.6 Storage](#storage)
+  + [2.7 Audio](#audio)
+  + [2.8 Network and Communication ports](#network-and-communication-ports)
+  + [2.9 Buses](#buses)
+* [3 Software Specifications](#software-specifications)
+* [4 Other Specifications](#other-specifications)
+* [5 Source Code](#source-code)
+* [6 University Courses](#university-courses)
 
 ## Operating System Development
 

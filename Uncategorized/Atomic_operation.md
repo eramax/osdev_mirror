@@ -7,10 +7,10 @@ An **atomic operation** is an operation that will always be executed without any
 
 ## Contents
 
-* [1 Methods for ensuring an operation is atomic](Atomic_operation.md)
-  + [1.1 Single processor-single core systems](Atomic_operation.md)
-  + [1.2 Multiprocessor or multicore systems](Atomic_operation.md)
-* [2 Implementation](Atomic_operation.md)
+* [1 Methods for ensuring an operation is atomic](#methods-for-ensuring-an-operation-is-atomic)
+  + [1.1 Single processor-single core systems](#single-processor-single-core-systems)
+  + [1.2 Multiprocessor or multicore systems](#multiprocessor-or-multicore-systems)
+* [2 Implementation](#implementation)
 
 ## Methods for ensuring an operation is atomic
 

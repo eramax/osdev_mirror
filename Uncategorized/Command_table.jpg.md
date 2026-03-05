@@ -4,9 +4,9 @@ date: "22 September 2010, at 14:32."
 ---
 
 * [File](Command_table.jpg.md)
-* [File history](Command_table.jpg.md)
-* [File usage](Command_table.jpg.md)
-* [Metadata](Command_table.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Command table.jpg](../assets/images/685px-Command_table.jpg)](../images/5/5b/Command_table.jpg)
 

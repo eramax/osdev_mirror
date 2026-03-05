@@ -13,17 +13,17 @@ date: "12 August 2021, at 23:52."
 
 ## Contents
 
-* [1 Question: Where Can I Find Information About Ports?](Where_Can_I_Find_Information_About_Ports.md)
-  + [1.1 Legacy Hardware And Backwards Compatibility](Where_Can_I_Find_Information_About_Ports.md)
-  + [1.2 Legacy Software Interfaces](Where_Can_I_Find_Information_About_Ports.md)
-  + [1.3 Standard Interfaces](Where_Can_I_Find_Information_About_Ports.md)
-  + [1.4 Supporting Devices Is Difficult](Where_Can_I_Find_Information_About_Ports.md)
-  + [1.5 Keep It Minimal](Where_Can_I_Find_Information_About_Ports.md)
-* [2 Question: Shutdown, Graphics, Network, and Others](Where_Can_I_Find_Information_About_Ports.md)
-  + [2.1 Shutdown (APM or ACPI)](Where_Can_I_Find_Information_About_Ports.md)
-  + [2.2 Video (BIOS, VESA/VBE, VGA Interface, or Native)](Where_Can_I_Find_Information_About_Ports.md)
-  + [2.3 Network Cards](Where_Can_I_Find_Information_About_Ports.md)
-  + [2.4 Source](Where_Can_I_Find_Information_About_Ports.md)
+* [1 Question: Where Can I Find Information About Ports?](#question-where-can-i-find-information-about-ports)
+  + [1.1 Legacy Hardware And Backwards Compatibility](#legacy-hardware-and-backwards-compatibility)
+  + [1.2 Legacy Software Interfaces](#legacy-software-interfaces)
+  + [1.3 Standard Interfaces](#standard-interfaces)
+  + [1.4 Supporting Devices Is Difficult](#supporting-devices-is-difficult)
+  + [1.5 Keep It Minimal](#keep-it-minimal)
+* [2 Question: Shutdown, Graphics, Network, and Others](#question-shutdown-graphics-network-and-others)
+  + [2.1 Shutdown (APM or ACPI)](#shutdown-apm-or-acpi)
+  + [2.2 Video (BIOS, VESA/VBE, VGA Interface, or Native)](#video-bios-vesavbe-vga-interface-or-native)
+  + [2.3 Network Cards](#network-cards)
+  + [2.4 Source](#source)
 
 ## Question: Where Can I Find Information About Ports?
 

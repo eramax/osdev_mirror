@@ -26,22 +26,22 @@ For details on specific filesystems, browse [this list](Filesystems_1.md "Catego
 
 ## Contents
 
-* [1 File System Theory](File_Systems.md)
-  + [1.1 Indexing Methods](File_Systems.md)
-    - [1.1.1 inodes](File_Systems.md)
-    - [1.1.2 FAT](File_Systems.md)
-* [2 Workings of File Systems](File_Systems.md)
-  + [2.1 Allocation Table](File_Systems.md)
-  + [2.2 Separate file and system areas](File_Systems.md)
-  + [2.3 Other methods](File_Systems.md)
-* [3 Network File Systems](File_Systems.md)
-* [4 File systems for OSDevers](File_Systems.md)
-  + [4.1 "Beginners" filesystems](File_Systems.md)
-  + [4.2 Rolling your own](File_Systems.md)
-    - [4.2.1 Guidelines if you do decide to roll your own](File_Systems.md)
-  + [4.3 Expert filesystems](File_Systems.md)
-* [5 See Also](File_Systems.md)
-  + [5.1 External links](File_Systems.md)
+* [1 File System Theory](#file-system-theory)
+  + [1.1 Indexing Methods](#indexing-methods)
+    - [1.1.1 inodes](#inodes)
+    - [1.1.2 FAT](#fat)
+* [2 Workings of File Systems](#workings-of-file-systems)
+  + [2.1 Allocation Table](#allocation-table)
+  + [2.2 Separate file and system areas](#separate-file-and-system-areas)
+  + [2.3 Other methods](#other-methods)
+* [3 Network File Systems](#network-file-systems)
+* [4 File systems for OSDevers](#file-systems-for-osdevers)
+  + [4.1 "Beginners" filesystems](#beginners-filesystems)
+  + [4.2 Rolling your own](#rolling-your-own)
+    - [4.2.1 Guidelines if you do decide to roll your own](#guidelines-if-you-do-decide-to-roll-your-own)
+  + [4.3 Expert filesystems](#expert-filesystems)
+* [5 See Also](#see-also)
+  + [5.1 External links](#external-links)
 
 ## File System Theory
 

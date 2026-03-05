@@ -4,8 +4,8 @@ date: "3 June 2020, at 05:50."
 ---
 
 * [File](SerenityOS-8ea4375.png.md)
-* [File history](SerenityOS-8ea4375.png.md)
-* [File usage](SerenityOS-8ea4375.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:SerenityOS-8ea4375.png](../assets/images/750px-SerenityOS-8ea4375.png)](../images/4/42/SerenityOS-8ea4375.png)
 

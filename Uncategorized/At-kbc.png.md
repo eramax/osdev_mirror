@@ -4,8 +4,8 @@ date: "28 June 2008, at 15:05."
 ---
 
 * [File](At-kbc.png.md)
-* [File history](At-kbc.png.md)
-* [File usage](At-kbc.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:At-kbc.png](../assets/images/At-kbc.png)](../images/3/39/At-kbc.png)
 

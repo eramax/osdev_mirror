@@ -13,16 +13,16 @@ The free space will subsequently be used for kernel data structures, application
 
 ## Contents
 
-* [1 The Big Picture](Memory_Allocation.md)
-* [2 A very very simple Memory Manager](Memory_Allocation.md)
-* [3 Fixed size allocation](Memory_Allocation.md)
-* [4 Tips to go further](Memory_Allocation.md)
-* [5 Memory & Microkernels](Memory_Allocation.md)
-* [6 Porting an existing Memory Allocator](Memory_Allocation.md)
-  + [6.1 Choosing a Memory Allocator](Memory_Allocation.md)
-* [7 See Also](Memory_Allocation.md)
-  + [7.1 Tutorials](Memory_Allocation.md)
-  + [7.2 External Links](Memory_Allocation.md)
+* [1 The Big Picture](#the-big-picture)
+* [2 A very very simple Memory Manager](#a-very-very-simple-memory-manager)
+* [3 Fixed size allocation](#fixed-size-allocation)
+* [4 Tips to go further](#tips-to-go-further)
+* [5 Memory & Microkernels](#memory-microkernels)
+* [6 Porting an existing Memory Allocator](#porting-an-existing-memory-allocator)
+  + [6.1 Choosing a Memory Allocator](#choosing-a-memory-allocator)
+* [7 See Also](#see-also)
+  + [7.1 Tutorials](#tutorials)
+  + [7.2 External Links](#external-links)
 
 ## The Big Picture
 

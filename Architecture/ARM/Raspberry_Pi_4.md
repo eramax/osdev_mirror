@@ -5,12 +5,12 @@ date: "10 February 2023, at 11:39."
 
 ## Contents
 
-* [1 Raspberry Pi 4](Raspberry_Pi_4.md)
-* [2 Hardware](Raspberry_Pi_4.md)
-* [3 Device memory map](Raspberry_Pi_4.md)
-* [4 Devices as found by Linux, with addresses and Linux driver name](Raspberry_Pi_4.md)
-* [5 Still to write into text](Raspberry_Pi_4.md)
-* [6 See Also](Raspberry_Pi_4.md)
+* [1 Raspberry Pi 4](#raspberry-pi-4)
+* [2 Hardware](#hardware)
+* [3 Device memory map](#device-memory-map)
+* [4 Devices as found by Linux, with addresses and Linux driver name](#devices-as-found-by-linux-with-addresses-and-linux-driver-name)
+* [5 Still to write into text](#still-to-write-into-text)
+* [6 See Also](#see-also)
 
 ## Raspberry Pi 4
 

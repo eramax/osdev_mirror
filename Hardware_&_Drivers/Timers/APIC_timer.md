@@ -7,19 +7,19 @@ The great benefit of the Local [APIC](../../OS_Development_&_Theory/Interrupts/A
 
 ## Contents
 
-* [1 APIC Timer Modes](APIC_timer.md)
-  + [1.1 Periodic Mode](APIC_timer.md)
-  + [1.2 One-Shot Mode](APIC_timer.md)
-  + [1.3 TSC-Deadline mode](APIC_timer.md)
-* [2 Enabling APIC Timer](APIC_timer.md)
-* [3 Initializing](APIC_timer.md)
-  + [3.1 Prerequisites](APIC_timer.md)
-  + [3.2 Example code in ASM](APIC_timer.md)
-  + [3.3 Example code in C](APIC_timer.md)
-* [4 See also](APIC_timer.md)
-  + [4.1 Articles](APIC_timer.md)
-  + [4.2 Threads](APIC_timer.md)
-  + [4.3 External Links](APIC_timer.md)
+* [1 APIC Timer Modes](#apic-timer-modes)
+  + [1.1 Periodic Mode](#periodic-mode)
+  + [1.2 One-Shot Mode](#one-shot-mode)
+  + [1.3 TSC-Deadline mode](#tsc-deadline-mode)
+* [2 Enabling APIC Timer](#enabling-apic-timer)
+* [3 Initializing](#initializing)
+  + [3.1 Prerequisites](#prerequisites)
+  + [3.2 Example code in ASM](#example-code-in-asm)
+  + [3.3 Example code in C](#example-code-in-c)
+* [4 See also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## APIC Timer Modes
 

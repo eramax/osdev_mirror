@@ -21,13 +21,13 @@ The basic goal remains however the same: keep what is loaded at boot-time minima
 
 ## Contents
 
-* [1 What are some advantages and disadvantages for a Modular Kernel?](Modular_Kernel.md)
-  + [1.1 Advantages](Modular_Kernel.md)
-  + [1.2 Disadvantages](Modular_Kernel.md)
-* [2 What does a Modular Kernel look like ?](Modular_Kernel.md)
-* [3 How can such a system boot in first place ?](Modular_Kernel.md)
-* [4 See Also](Modular_Kernel.md)
-  + [4.1 Forum Threads](Modular_Kernel.md)
+* [1 What are some advantages and disadvantages for a Modular Kernel?](#what-are-some-advantages-and-disadvantages-for-a-modular-kernel)
+  + [1.1 Advantages](#advantages)
+  + [1.2 Disadvantages](#disadvantages)
+* [2 What does a Modular Kernel look like ?](#what-does-a-modular-kernel-look-like)
+* [3 How can such a system boot in first place ?](#how-can-such-a-system-boot-in-first-place)
+* [4 See Also](#see-also)
+  + [4.1 Forum Threads](#forum-threads)
 
 ## What are some advantages and disadvantages for a Modular Kernel?
 

@@ -26,18 +26,18 @@ While the ext4 filesystem originated a series of patches to the [ext3](Ext3.md "
 
 ## Contents
 
-* [1 Basic Concepts](Ext4.md)
-* [2 Superblock](Ext4.md)
-* [3 Block Group Descriptor](Ext4.md)
-  + [3.1 Locating the Block Group Descriptors](Ext4.md)
-  + [3.2 Block Group Descriptor](Ext4.md)
-* [4 Multiple Mount Protection](Ext4.md)
-  + [4.1 MMP structure](Ext4.md)
-* [5 Journaling](Ext4.md)
-  + [5.1 Journal Superblock Fields](Ext4.md)
-  + [5.2 Journal Header](Ext4.md)
-* [6 See Also](Ext4.md)
-  + [6.1 External Links](Ext4.md)
+* [1 Basic Concepts](#basic-concepts)
+* [2 Superblock](#superblock)
+* [3 Block Group Descriptor](#block-group-descriptor)
+  + [3.1 Locating the Block Group Descriptors](#locating-the-block-group-descriptors)
+  + [3.2 Block Group Descriptor](#block-group-descriptor)
+* [4 Multiple Mount Protection](#multiple-mount-protection)
+  + [4.1 MMP structure](#mmp-structure)
+* [5 Journaling](#journaling)
+  + [5.1 Journal Superblock Fields](#journal-superblock-fields)
+  + [5.2 Journal Header](#journal-header)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Basic Concepts
 

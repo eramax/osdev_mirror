@@ -20,16 +20,16 @@ date: "7 January 2026, at 05:54."
 
 ## Contents
 
-* [1 Basic Specifications](XFS.md)
-* [2 On-disk Structure](XFS.md)
-  + [2.1 On disk Header Info](XFS.md)
-  + [2.2 Allocation Group B+ Tree Blocks](XFS.md)
-  + [2.3 Block Headers](XFS.md)
-* [3 xfsprogs](XFS.md)
-* [4 OS Support](XFS.md)
-* [5 Shrinking XFS Volumes](XFS.md)
-* [6 Further Reading](XFS.md)
-* [7 References](XFS.md)
+* [1 Basic Specifications](#basic-specifications)
+* [2 On-disk Structure](#on-disk-structure)
+  + [2.1 On disk Header Info](#on-disk-header-info)
+  + [2.2 Allocation Group B+ Tree Blocks](#allocation-group-b-tree-blocks)
+  + [2.3 Block Headers](#block-headers)
+* [3 xfsprogs](#xfsprogs)
+* [4 OS Support](#os-support)
+* [5 Shrinking XFS Volumes](#shrinking-xfs-volumes)
+* [6 Further Reading](#further-reading)
+* [7 References](#references)
 
 ## Basic Specifications
 

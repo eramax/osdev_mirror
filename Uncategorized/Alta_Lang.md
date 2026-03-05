@@ -7,10 +7,10 @@ Why would anyone want to write something as complex as an operating system in so
 
 ## Contents
 
-* [1 Elegant Notation for Elegant Design](Alta_Lang.md)
-  + [1.1 Alta's Bookshelf](Alta_Lang.md)
-  + [1.2 Alta's Critics](Alta_Lang.md)
-  + [1.3 People and OSes related to Alta Lang](Alta_Lang.md)
+* [1 Elegant Notation for Elegant Design](#elegant-notation-for-elegant-design)
+  + [1.1 Alta's Bookshelf](#altas-bookshelf)
+  + [1.2 Alta's Critics](#altas-critics)
+  + [1.3 People and OSes related to Alta Lang](#people-and-oses-related-to-alta-lang)
 
 ## Elegant Notation for Elegant Design
 

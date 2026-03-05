@@ -30,21 +30,21 @@ Additionally, it is highly recommended to check out [this repository](https://co
 
 ## Contents
 
-* [1 Overview](Limine_Bare_Bones.md)
-  + [1.1 src/main.c](Limine_Bare_Bones.md)
-  + [1.2 linker.lds](Limine_Bare_Bones.md)
-* [2 Building the kernel and creating an image](Limine_Bare_Bones.md)
-  + [2.1 GNUmakefile](Limine_Bare_Bones.md)
-  + [2.2 limine.conf](Limine_Bare_Bones.md)
-  + [2.3 Compiling the kernel](Limine_Bare_Bones.md)
-  + [2.4 Compiling the kernel on macOS](Limine_Bare_Bones.md)
-  + [2.5 Creating the image](Limine_Bare_Bones.md)
-    - [2.5.1 Creating an ISO](Limine_Bare_Bones.md)
-    - [2.5.2 Creating a hard disk/USB drive image](Limine_Bare_Bones.md)
-* [3 Conclusions](Limine_Bare_Bones.md)
-* [4 See Also](Limine_Bare_Bones.md)
-  + [4.1 Articles](Limine_Bare_Bones.md)
-  + [4.2 External Links](Limine_Bare_Bones.md)
+* [1 Overview](#overview)
+  + [1.1 src/main.c](#srcmainc)
+  + [1.2 linker.lds](#linkerlds)
+* [2 Building the kernel and creating an image](#building-the-kernel-and-creating-an-image)
+  + [2.1 GNUmakefile](#gnumakefile)
+  + [2.2 limine.conf](#limineconf)
+  + [2.3 Compiling the kernel](#compiling-the-kernel)
+  + [2.4 Compiling the kernel on macOS](#compiling-the-kernel-on-macos)
+  + [2.5 Creating the image](#creating-the-image)
+    - [2.5.1 Creating an ISO](#creating-an-iso)
+    - [2.5.2 Creating a hard disk/USB drive image](#creating-a-hard-diskusb-drive-image)
+* [3 Conclusions](#conclusions)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Overview
 

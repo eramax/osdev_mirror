@@ -7,18 +7,18 @@ VirtIO is a standardized interface which allows virtual machines access to simpl
 
 ## Contents
 
-* [1 Technical Details](Virtio.md)
-* [2 I/O Registers](Virtio.md)
-* [3 Device Specific Registers](Virtio.md)
-  + [3.1 Network Device Registers](Virtio.md)
-  + [3.2 Block Device Registers](Virtio.md)
-* [4 Configuration](Virtio.md)
-  + [4.1 Virtual Queue Descriptor](Virtio.md)
-* [5 Communication](Virtio.md)
-  + [5.1 Network Packets](Virtio.md)
-  + [5.2 Block Device Packets](Virtio.md)
-* [6 See Also](Virtio.md)
-  + [6.1 External Links](Virtio.md)
+* [1 Technical Details](#technical-details)
+* [2 I/O Registers](#io-registers)
+* [3 Device Specific Registers](#device-specific-registers)
+  + [3.1 Network Device Registers](#network-device-registers)
+  + [3.2 Block Device Registers](#block-device-registers)
+* [4 Configuration](#configuration)
+  + [4.1 Virtual Queue Descriptor](#virtual-queue-descriptor)
+* [5 Communication](#communication)
+  + [5.1 Network Packets](#network-packets)
+  + [5.2 Block Device Packets](#block-device-packets)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Technical Details
 

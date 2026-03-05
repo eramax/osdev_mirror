@@ -5,13 +5,13 @@ date: "17 December 2017, at 15:50."
 
 ## Contents
 
-* [1 Mirroring](Projects_1.md)
-* [2 Format](Projects_1.md)
-* [3 TODO](Projects_1.md)
-* [4 Dating](Projects_1.md)
-* [5 Entry Template](Projects_1.md)
-* [6 Dead Websites](Projects_1.md)
-* [7 About dead websites](Projects_1.md)
+* [1 Mirroring](#mirroring)
+* [2 Format](#format)
+* [3 TODO](#todo)
+* [4 Dating](#dating)
+* [5 Entry Template](#entry-template)
+* [6 Dead Websites](#dead-websites)
+* [7 About dead websites](#about-dead-websites)
 
 ## Mirroring
 

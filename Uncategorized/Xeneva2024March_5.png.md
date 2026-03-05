@@ -4,9 +4,9 @@ date: "30 March 2024, at 03:03."
 ---
 
 * [File](Xeneva2024March_5.png.md)
-* [File history](Xeneva2024March_5.png.md)
-* [File usage](Xeneva2024March_5.png.md)
-* [Metadata](Xeneva2024March_5.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Xeneva2024March 5.png](../assets/images/800px-Xeneva2024March_5.png)](../images/8/87/Xeneva2024March_5.png)
 

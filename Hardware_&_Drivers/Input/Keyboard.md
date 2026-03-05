@@ -5,21 +5,21 @@ date: "22 June 2025, at 22:43."
 
 ## Contents
 
-* [1 Overview](Keyboard.md)
-* [2 Commands](Keyboard.md)
-* [3 Special Bytes](Keyboard.md)
-* [4 Driver Model](Keyboard.md)
-  + [4.1 Command Queue and State Machine](Keyboard.md)
-  + [4.2 Scan Code Sets, Scan Codes and Key Codes](Keyboard.md)
-  + [4.3 Key Codes, Key States and Key Mappings](Keyboard.md)
-* [5 Scan Code Sets](Keyboard.md)
-  + [5.1 Scan Code Set 1](Keyboard.md)
-  + [5.2 Scan Code Set 2](Keyboard.md)
-  + [5.3 Scan Code Set 3](Keyboard.md)
-* [6 See Also](Keyboard.md)
-  + [6.1 Forum Threads](Keyboard.md)
-  + [6.2 External Links](Keyboard.md)
-    - [6.2.1 Implementations](Keyboard.md)
+* [1 Overview](#overview)
+* [2 Commands](#commands)
+* [3 Special Bytes](#special-bytes)
+* [4 Driver Model](#driver-model)
+  + [4.1 Command Queue and State Machine](#command-queue-and-state-machine)
+  + [4.2 Scan Code Sets, Scan Codes and Key Codes](#scan-code-sets-scan-codes-and-key-codes)
+  + [4.3 Key Codes, Key States and Key Mappings](#key-codes-key-states-and-key-mappings)
+* [5 Scan Code Sets](#scan-code-sets)
+  + [5.1 Scan Code Set 1](#scan-code-set-1)
+  + [5.2 Scan Code Set 2](#scan-code-set-2)
+  + [5.3 Scan Code Set 3](#scan-code-set-3)
+* [6 See Also](#see-also)
+  + [6.1 Forum Threads](#forum-threads)
+  + [6.2 External Links](#external-links)
+    - [6.2.1 Implementations](#implementations)
 
 ## Overview
 

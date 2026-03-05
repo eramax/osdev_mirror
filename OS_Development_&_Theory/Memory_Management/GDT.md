@@ -9,14 +9,14 @@ It is recommended to read the [GDT Tutorial](../../Misc_&_Community/Tutorials/GD
 
 ## Contents
 
-* [1 GDTR](GDT.md)
-* [2 Table](GDT.md)
-* [3 Segment Descriptor](GDT.md)
-* [4 System Segment Descriptor](GDT.md)
-* [5 Long Mode System Segment Descriptor](GDT.md)
-* [6 See Also](GDT.md)
-  + [6.1 Articles](GDT.md)
-  + [6.2 External references](GDT.md)
+* [1 GDTR](#gdtr)
+* [2 Table](#table)
+* [3 Segment Descriptor](#segment-descriptor)
+* [4 System Segment Descriptor](#system-segment-descriptor)
+* [5 Long Mode System Segment Descriptor](#long-mode-system-segment-descriptor)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 External references](#external-references)
 
 ## GDTR
 

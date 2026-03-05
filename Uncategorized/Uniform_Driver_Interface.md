@@ -17,20 +17,20 @@ While Microsoft Windows gets all the hardware drivers they want, and GNU discour
 
 ## Contents
 
-* [1 Why UDI?](Uniform_Driver_Interface.md)
-  + [1.1 Advantages](Uniform_Driver_Interface.md)
-  + [1.2 Disadvantages](Uniform_Driver_Interface.md)
-* [2 Core components of UDI Drivers](Uniform_Driver_Interface.md)
-  + [2.1 Modules](Uniform_Driver_Interface.md)
-  + [2.2 Regions](Uniform_Driver_Interface.md)
-  + [2.3 Channels](Uniform_Driver_Interface.md)
-  + [2.4 Metalanguages](Uniform_Driver_Interface.md)
-* [3 Driver configuration](Uniform_Driver_Interface.md)
-* [4 Programming Model](Uniform_Driver_Interface.md)
-* [5 Driver failures](Uniform_Driver_Interface.md)
-* [6 See also](Uniform_Driver_Interface.md)
-* [7 Existing Implementations](Uniform_Driver_Interface.md)
-* [8 External Links](Uniform_Driver_Interface.md)
+* [1 Why UDI?](#why-udi)
+  + [1.1 Advantages](#advantages)
+  + [1.2 Disadvantages](#disadvantages)
+* [2 Core components of UDI Drivers](#core-components-of-udi-drivers)
+  + [2.1 Modules](#modules)
+  + [2.2 Regions](#regions)
+  + [2.3 Channels](#channels)
+  + [2.4 Metalanguages](#metalanguages)
+* [3 Driver configuration](#driver-configuration)
+* [4 Programming Model](#programming-model)
+* [5 Driver failures](#driver-failures)
+* [6 See also](#see-also)
+* [7 Existing Implementations](#existing-implementations)
+* [8 External Links](#external-links)
 
 ## Why UDI?
 

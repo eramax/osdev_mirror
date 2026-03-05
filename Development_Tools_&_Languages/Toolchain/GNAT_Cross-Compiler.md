@@ -15,15 +15,15 @@ As of the time of writing, GNAT remains the most fully-featured freely available
 
 ## Contents
 
-* [1 Prerequisites](GNAT_Cross-Compiler.md)
-  + [1.1 Installing Build Dependencies](GNAT_Cross-Compiler.md)
-* [2 Build](GNAT_Cross-Compiler.md)
-  + [2.1 Preparation](GNAT_Cross-Compiler.md)
-  + [2.2 Binutils](GNAT_Cross-Compiler.md)
-  + [2.3 GCC](GNAT_Cross-Compiler.md)
-  + [2.4 GNAT](GNAT_Cross-Compiler.md)
-* [3 Final Setup](GNAT_Cross-Compiler.md)
-* [4 GPRbuild Integration](GNAT_Cross-Compiler.md)
+* [1 Prerequisites](#prerequisites)
+  + [1.1 Installing Build Dependencies](#installing-build-dependencies)
+* [2 Build](#build)
+  + [2.1 Preparation](#preparation)
+  + [2.2 Binutils](#binutils)
+  + [2.3 GCC](#gcc)
+  + [2.4 GNAT](#gnat)
+* [3 Final Setup](#final-setup)
+* [4 GPRbuild Integration](#gprbuild-integration)
 
 ## Prerequisites
 

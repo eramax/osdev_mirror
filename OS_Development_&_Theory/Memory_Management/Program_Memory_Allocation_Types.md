@@ -11,11 +11,11 @@ There are four general models of memory usage in most programs, including operat
 
 ## Contents
 
-* [1 Read-Only Memory](Program_Memory_Allocation_Types.md)
-* [2 Global Memory](Program_Memory_Allocation_Types.md)
-* [3 Lexically-allocated memory](Program_Memory_Allocation_Types.md)
-  + [3.1 Stack Allocation](Program_Memory_Allocation_Types.md)
-* [4 Dynamically Allocated Memory](Program_Memory_Allocation_Types.md)
+* [1 Read-Only Memory](#read-only-memory)
+* [2 Global Memory](#global-memory)
+* [3 Lexically-allocated memory](#lexically-allocated-memory)
+  + [3.1 Stack Allocation](#stack-allocation)
+* [4 Dynamically Allocated Memory](#dynamically-allocated-memory)
 
 ## Read-Only Memory
 

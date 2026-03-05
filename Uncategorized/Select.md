@@ -9,11 +9,11 @@ Another solution is provided in most unix implementations : the select system c
 
 ## Contents
 
-* [1 Advantages & inconvenients](Select.md)
-* [2 Implementation](Select.md)
-* [3 Timeout](Select.md)
-* [4 See Also](Select.md)
-  + [4.1 External links](Select.md)
+* [1 Advantages & inconvenients](#advantages-inconvenients)
+* [2 Implementation](#implementation)
+* [3 Timeout](#timeout)
+* [4 See Also](#see-also)
+  + [4.1 External links](#external-links)
 
 ## Advantages & inconvenients
 

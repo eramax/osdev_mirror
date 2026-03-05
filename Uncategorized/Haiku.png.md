@@ -4,8 +4,8 @@ date: "21 December 2018, at 21:33."
 ---
 
 * [File](Haiku.png.md)
-* [File history](Haiku.png.md)
-* [File usage](Haiku.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Haiku.png](../assets/images/800px-Haiku.png)](../images/0/01/Haiku.png)
 

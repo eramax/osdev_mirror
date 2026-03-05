@@ -9,15 +9,15 @@ While debugging system code is not its intended use, it does a fine job of it; i
 
 ## Contents
 
-* [1 Remote Debugging](GDB.md)
-  + [1.1 Implementing GDB Stub](GDB.md)
-  + [1.2 Using Emulator Stubs](GDB.md)
-* [2 Starting GDB](GDB.md)
-  + [2.1 gdbinit files](GDB.md)
-  + [2.2 GDB in Emacs](GDB.md)
-  + [2.3 Virtual Serial Ports](GDB.md)
-* [3 See Also](GDB.md)
-  + [3.1 External Links](GDB.md)
+* [1 Remote Debugging](#remote-debugging)
+  + [1.1 Implementing GDB Stub](#implementing-gdb-stub)
+  + [1.2 Using Emulator Stubs](#using-emulator-stubs)
+* [2 Starting GDB](#starting-gdb)
+  + [2.1 gdbinit files](#gdbinit-files)
+  + [2.2 GDB in Emacs](#gdb-in-emacs)
+  + [2.3 Virtual Serial Ports](#virtual-serial-ports)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Remote Debugging
 

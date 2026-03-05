@@ -7,10 +7,10 @@ date: "1 December 2020, at 00:08."
 
 ## Contents
 
-* [1 Obtaining the Runtime Services Pointer](Using_UEFI_Runtime_Services_in_your_Kernel.md)
-  + [1.1 Bootloader](Using_UEFI_Runtime_Services_in_your_Kernel.md)
-  + [1.2 Obtaining](Using_UEFI_Runtime_Services_in_your_Kernel.md)
-* [2 Using the Runtime Services](Using_UEFI_Runtime_Services_in_your_Kernel.md)
+* [1 Obtaining the Runtime Services Pointer](#obtaining-the-runtime-services-pointer)
+  + [1.1 Bootloader](#bootloader)
+  + [1.2 Obtaining](#obtaining)
+* [2 Using the Runtime Services](#using-the-runtime-services)
 
 ## Obtaining the Runtime Services Pointer
 

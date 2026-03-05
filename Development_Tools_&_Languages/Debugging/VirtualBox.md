@@ -16,16 +16,16 @@ date: "23 January 2019, at 18:58."
 
 ## Contents
 
-* [1 Features](VirtualBox.md)
-* [2 64-bit guest](VirtualBox.md)
-* [3 Virtualized Hardware](VirtualBox.md)
-  + [3.1 Audio](VirtualBox.md)
-  + [3.2 Chipset](VirtualBox.md)
-  + [3.3 Networking](VirtualBox.md)
-* [4 Guest Additions](VirtualBox.md)
-* [5 See Also](VirtualBox.md)
-  + [5.1 External Links](VirtualBox.md)
-  + [5.2 Issues](VirtualBox.md)
+* [1 Features](#features)
+* [2 64-bit guest](#64-bit-guest)
+* [3 Virtualized Hardware](#virtualized-hardware)
+  + [3.1 Audio](#audio)
+  + [3.2 Chipset](#chipset)
+  + [3.3 Networking](#networking)
+* [4 Guest Additions](#guest-additions)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
+  + [5.2 Issues](#issues)
 
 ## Features
 

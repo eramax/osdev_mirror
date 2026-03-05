@@ -18,12 +18,12 @@ The Boot Graphics Record Table (BGRT) is an optional [ACPI](../Booting_&_Firmwar
 
 ## Contents
 
-* [1 Table structure](BGRT.md)
-* [2 Fields](BGRT.md)
-  + [2.1 Status](BGRT.md)
-  + [2.2 Image type](BGRT.md)
-  + [2.3 Image address](BGRT.md)
-  + [2.4 Image offsets](BGRT.md)
+* [1 Table structure](#table-structure)
+* [2 Fields](#fields)
+  + [2.1 Status](#status)
+  + [2.2 Image type](#image-type)
+  + [2.3 Image address](#image-address)
+  + [2.4 Image offsets](#image-offsets)
 
 ## Table structure
 

@@ -7,11 +7,11 @@ MagicISO is a proprietary CD/DVD image editing utility. The unregistered version
 
 ## Contents
 
-* [1 Features](MagicISO.md)
-* [2 Supported File Systems](MagicISO.md)
-* [3 Supported Image Formats](MagicISO.md)
-* [4 See Also](MagicISO.md)
-  + [4.1 External Links](MagicISO.md)
+* [1 Features](#features)
+* [2 Supported File Systems](#supported-file-systems)
+* [3 Supported Image Formats](#supported-image-formats)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Features
 

@@ -15,11 +15,11 @@ Note that Dithering and Anti-aliasing are opposite functions. Dithering uses spa
 
 ## Contents
 
-* [1 Error Diffusion](Dithering.md)
-  + [1.1 Basic Form](Dithering.md)
-  + [1.2 Floyd–Steinberg Dithering](Dithering.md)
-* [2 Other Dithering types](Dithering.md)
-* [3 External Links](Dithering.md)
+* [1 Error Diffusion](#error-diffusion)
+  + [1.1 Basic Form](#basic-form)
+  + [1.2 Floyd–Steinberg Dithering](#floydsteinberg-dithering)
+* [2 Other Dithering types](#other-dithering-types)
+* [3 External Links](#external-links)
 
 ## Error Diffusion
 

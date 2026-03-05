@@ -9,16 +9,16 @@ Some of what is described here is imposed by the x86 architecture, some is speci
 
 ## Contents
 
-* [1 Basics](Calling_Conventions.md)
-* [2 Cheat Sheets](Calling_Conventions.md)
-* [3 System V ABI](Calling_Conventions.md)
-* [4 External References](Calling_Conventions.md)
-* [5 Name Mangling](Calling_Conventions.md)
-* [6 Registers](Calling_Conventions.md)
-* [7 Passing Function Arguments](Calling_Conventions.md)
-* [8 Accessing Function Arguments](Calling_Conventions.md)
-* [9 See Also](Calling_Conventions.md)
-  + [9.1 External Links](Calling_Conventions.md)
+* [1 Basics](#basics)
+* [2 Cheat Sheets](#cheat-sheets)
+* [3 System V ABI](#system-v-abi)
+* [4 External References](#external-references)
+* [5 Name Mangling](#name-mangling)
+* [6 Registers](#registers)
+* [7 Passing Function Arguments](#passing-function-arguments)
+* [8 Accessing Function Arguments](#accessing-function-arguments)
+* [9 See Also](#see-also)
+  + [9.1 External Links](#external-links)
 
 ## Basics
 

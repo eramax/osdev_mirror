@@ -4,8 +4,8 @@ date: "26 November 2006, at 19:21."
 ---
 
 * [File](Os-projects.png.md)
-* [File history](Os-projects.png.md)
-* [File usage](Os-projects.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Os-projects.png](../../assets/images/Os-projects.png)](../images/b/be/Os-projects.png)
 

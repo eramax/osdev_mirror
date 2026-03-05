@@ -15,16 +15,16 @@ In the [X86 architecture](../Architecture/x86/X86_1.md "Category:X86"), and many
 
 ## Contents
 
-* [1 Stack theory](Stack.md)
-  + [1.1 Stack example on the X86 architecture](Stack.md)
-  + [1.2 Set up the stack](Stack.md)
-  + [1.3 Security](Stack.md)
-* [2 Stack trace](Stack.md)
-* [3 Unwinding the stack](Stack.md)
-* [4 See Also](Stack.md)
-  + [4.1 Articles](Stack.md)
-  + [4.2 Threads](Stack.md)
-  + [4.3 External Links](Stack.md)
+* [1 Stack theory](#stack-theory)
+  + [1.1 Stack example on the X86 architecture](#stack-example-on-the-x86-architecture)
+  + [1.2 Set up the stack](#set-up-the-stack)
+  + [1.3 Security](#security)
+* [2 Stack trace](#stack-trace)
+* [3 Unwinding the stack](#unwinding-the-stack)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## Stack theory
 

@@ -4,9 +4,9 @@ date: "17 January 2020, at 20:34."
 ---
 
 * [File](Abstraction_Layers.png.md)
-* [File history](Abstraction_Layers.png.md)
-* [File usage](Abstraction_Layers.png.md)
-* [Metadata](Abstraction_Layers.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Abstraction Layers.png](../assets/images/326px-Abstraction_Layers.png)](../images/b/b5/Abstraction_Layers.png)
 

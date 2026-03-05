@@ -5,18 +5,18 @@ date: "25 April 2025, at 16:45."
 
 ## Contents
 
-* [1 Introduction](RTC.md)
-* [2 Capabilities](RTC.md)
-* [3 Programming the RTC](RTC.md)
-  + [3.1 Avoiding NMI and Other Interrupts While Programming](RTC.md)
-  + [3.2 Setting the Registers](RTC.md)
-  + [3.3 IRQ Danger](RTC.md)
-  + [3.4 Turning on IRQ 8](RTC.md)
-  + [3.5 Changing Interrupt Rate](RTC.md)
-  + [3.6 Interrupts and Register C](RTC.md)
-* [4 Problems?](RTC.md)
-* [5 See Also](RTC.md)
-  + [5.1 External Links](RTC.md)
+* [1 Introduction](#introduction)
+* [2 Capabilities](#capabilities)
+* [3 Programming the RTC](#programming-the-rtc)
+  + [3.1 Avoiding NMI and Other Interrupts While Programming](#avoiding-nmi-and-other-interrupts-while-programming)
+  + [3.2 Setting the Registers](#setting-the-registers)
+  + [3.3 IRQ Danger](#irq-danger)
+  + [3.4 Turning on IRQ 8](#turning-on-irq-8)
+  + [3.5 Changing Interrupt Rate](#changing-interrupt-rate)
+  + [3.6 Interrupts and Register C](#interrupts-and-register-c)
+* [4 Problems?](#problems)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Introduction
 

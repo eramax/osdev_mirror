@@ -4,8 +4,8 @@ date: "25 June 2009, at 17:22."
 ---
 
 * [File](SETUPTransaction.gif.md)
-* [File history](SETUPTransaction.gif.md)
-* [File usage](SETUPTransaction.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:SETUPTransaction.gif](../assets/images/SETUPTransaction.gif)](../images/4/49/SETUPTransaction.gif)
 

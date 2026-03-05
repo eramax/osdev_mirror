@@ -7,16 +7,16 @@ If the g++ that targets your operating system follows the [Itanium C++ ABI](http
 
 ## Contents
 
-* [1 Introduction](C++_Exception_Support.md)
-* [2 Port libcxxrt](C++_Exception_Support.md)
-* [3 Port libgcc\_eh](C++_Exception_Support.md)
-* [4 Rolling your own](C++_Exception_Support.md)
-* [5 Function stubs](C++_Exception_Support.md)
-  + [5.1 malloc](C++_Exception_Support.md)
-  + [5.2 pthread](C++_Exception_Support.md)
-  + [5.3 dladdr](C++_Exception_Support.md)
-* [6 Link Script](C++_Exception_Support.md)
-* [7 See Also](C++_Exception_Support.md)
+* [1 Introduction](#introduction)
+* [2 Port libcxxrt](#port-libcxxrt)
+* [3 Port libgcc\_eh](#port-libgcc_eh)
+* [4 Rolling your own](#rolling-your-own)
+* [5 Function stubs](#function-stubs)
+  + [5.1 malloc](#malloc)
+  + [5.2 pthread](#pthread)
+  + [5.3 dladdr](#dladdr)
+* [6 Link Script](#link-script)
+* [7 See Also](#see-also)
 
 ## Introduction
 

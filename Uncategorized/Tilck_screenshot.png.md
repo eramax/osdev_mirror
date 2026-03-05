@@ -4,9 +4,9 @@ date: "19 January 2021, at 17:17."
 ---
 
 * [File](Tilck_screenshot.png.md)
-* [File history](Tilck_screenshot.png.md)
-* [File usage](Tilck_screenshot.png.md)
-* [Metadata](Tilck_screenshot.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Tilck screenshot.png](../assets/images/723px-Tilck_screenshot.png)](../images/a/ae/Tilck_screenshot.png)
 

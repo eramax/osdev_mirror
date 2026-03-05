@@ -4,9 +4,9 @@ date: "13 December 2017, at 14:33."
 ---
 
 * [File](Icon_phone.png.md)
-* [File history](Icon_phone.png.md)
-* [File usage](Icon_phone.png.md)
-* [Metadata](Icon_phone.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Icon phone.png](../assets/images/Icon_phone.png)](../images/4/4a/Icon_phone.png)
 

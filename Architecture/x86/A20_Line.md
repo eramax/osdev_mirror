@@ -11,18 +11,18 @@ For an operating system developer (or [Bootloader](../../Booting_&_Firmware/Boot
 
 ## Contents
 
-* [1 Keyboard Controller](A20_Line.md)
-* [2 Testing the A20 line](A20_Line.md)
-  + [2.1 Testing The A20 Line From Protected Mode](A20_Line.md)
-* [3 Enabling](A20_Line.md)
-  + [3.1 Keyboard Controller](A20_Line.md)
-  + [3.2 Fast A20 Gate](A20_Line.md)
-  + [3.3 INT 15](A20_Line.md)
-  + [3.4 Access of 0xee](A20_Line.md)
-  + [3.5 Recommended Method](A20_Line.md)
-  + [3.6 Final code example](A20_Line.md)
-* [4 See Also](A20_Line.md)
-  + [4.1 External links](A20_Line.md)
+* [1 Keyboard Controller](#keyboard-controller)
+* [2 Testing the A20 line](#testing-the-a20-line)
+  + [2.1 Testing The A20 Line From Protected Mode](#testing-the-a20-line-from-protected-mode)
+* [3 Enabling](#enabling)
+  + [3.1 Keyboard Controller](#keyboard-controller)
+  + [3.2 Fast A20 Gate](#fast-a20-gate)
+  + [3.3 INT 15](#int-15)
+  + [3.4 Access of 0xee](#access-of-0xee)
+  + [3.5 Recommended Method](#recommended-method)
+  + [3.6 Final code example](#final-code-example)
+* [4 See Also](#see-also)
+  + [4.1 External links](#external-links)
 
 ## Keyboard Controller
 

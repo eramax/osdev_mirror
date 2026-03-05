@@ -5,10 +5,10 @@ date: "26 September 2007, at 21:11."
 
 ## Contents
 
-* [1 Archived discussions from OSRC](Merge_Archive.md)
-  + [1.1 Merger](Merge_Archive.md)
-* [2 Archived discussion from Quick Links](Merge_Archive.md)
-* [3 Archived discussion from Specifications](Merge_Archive.md)
+* [1 Archived discussions from OSRC](#archived-discussions-from-osrc)
+  + [1.1 Merger](#merger)
+* [2 Archived discussion from Quick Links](#archived-discussion-from-quick-links)
+* [3 Archived discussion from Specifications](#archived-discussion-from-specifications)
 
 ## Archived discussions from OSRC
 

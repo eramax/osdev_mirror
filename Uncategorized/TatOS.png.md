@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:03."
 ---
 
 * [File](TatOS.png.md)
-* [File history](TatOS.png.md)
-* [File usage](TatOS.png.md)
-* [Metadata](TatOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:TatOS.png](../assets/images/TatOS.png)](../images/c/ca/TatOS.png)
 

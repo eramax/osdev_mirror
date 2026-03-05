@@ -4,9 +4,9 @@ date: "10 July 2023, at 19:01."
 ---
 
 * [File](Windows-Computer-Management.png.md)
-* [File history](Windows-Computer-Management.png.md)
-* [File usage](Windows-Computer-Management.png.md)
-* [Metadata](Windows-Computer-Management.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Windows-Computer-Management.png](../assets/images/Windows-Computer-Management.png)](../images/4/46/Windows-Computer-Management.png)
 

@@ -9,10 +9,10 @@ After the AudioPCI was released, Ensoniq was acquired by Creative Labs, which re
 
 ## Contents
 
-* [1 I/O Registers](Ensoniq_AudioPCI.md)
-* [2 Playing Audio](Ensoniq_AudioPCI.md)
-* [3 Sample Rate Converter](Ensoniq_AudioPCI.md)
-  + [3.1 External Links](Ensoniq_AudioPCI.md)
+* [1 I/O Registers](#io-registers)
+* [2 Playing Audio](#playing-audio)
+* [3 Sample Rate Converter](#sample-rate-converter)
+  + [3.1 External Links](#external-links)
 
 ## I/O Registers
 

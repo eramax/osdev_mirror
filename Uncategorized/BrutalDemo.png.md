@@ -4,8 +4,8 @@ date: "11 April 2022, at 13:34."
 ---
 
 * [File](BrutalDemo.png.md)
-* [File history](BrutalDemo.png.md)
-* [File usage](BrutalDemo.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:BrutalDemo.png](../assets/images/BrutalDemo.png)](../images/9/92/BrutalDemo.png)
 

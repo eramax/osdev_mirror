@@ -7,11 +7,11 @@ date: "17 January 2026, at 16:50."
 
 ## Contents
 
-* [1 About](Smlrl.md)
-  + [1.1 Advantages](Smlrl.md)
-  + [1.2 Disadvantages](Smlrl.md)
-* [2 See Also](Smlrl.md)
-  + [2.1 External](Smlrl.md)
+* [1 About](#about)
+  + [1.1 Advantages](#advantages)
+  + [1.2 Disadvantages](#disadvantages)
+* [2 See Also](#see-also)
+  + [2.1 External](#external)
 
 ## About
 

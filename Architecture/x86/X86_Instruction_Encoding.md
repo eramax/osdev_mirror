@@ -7,51 +7,51 @@ This article describes how x86 and x86-64 instructions are encoded.
 
 ## Contents
 
-* [1 General Overview](X86_Instruction_Encoding.md)
-* [2 Registers](X86_Instruction_Encoding.md)
-* [3 Legacy Prefixes](X86_Instruction_Encoding.md)
-  + [3.1 LOCK prefix](X86_Instruction_Encoding.md)
-  + [3.2 REPNE/REPNZ, REP and REPE/REPZ prefixes](X86_Instruction_Encoding.md)
-  + [3.3 CS, SS, DS, ES, FS and GS segment override prefixes](X86_Instruction_Encoding.md)
-  + [3.4 Branch taken/not taken prefixes](X86_Instruction_Encoding.md)
-  + [3.5 Operand-size and address-size override prefix](X86_Instruction_Encoding.md)
-    - [3.5.1 NASM](X86_Instruction_Encoding.md)
-* [4 Opcode](X86_Instruction_Encoding.md)
-  + [4.1 Legacy opcodes](X86_Instruction_Encoding.md)
-    - [4.1.1 Mandatory prefix](X86_Instruction_Encoding.md)
-    - [4.1.2 REX prefix](X86_Instruction_Encoding.md)
-      * [4.1.2.1 Usage](X86_Instruction_Encoding.md)
-      * [4.1.2.2 Encoding](X86_Instruction_Encoding.md)
-    - [4.1.3 Opcode](X86_Instruction_Encoding.md)
-  + [4.2 VEX/XOP opcodes](X86_Instruction_Encoding.md)
-    - [4.2.1 Three byte VEX escape prefix](X86_Instruction_Encoding.md)
-    - [4.2.2 Three byte XOP escape prefix](X86_Instruction_Encoding.md)
-    - [4.2.3 Two byte VEX escape prefix](X86_Instruction_Encoding.md)
-  + [4.3 3DNow! opcodes](X86_Instruction_Encoding.md)
-    - [4.3.1 Fixed opcode](X86_Instruction_Encoding.md)
-    - [4.3.2 Immediate opcode byte](X86_Instruction_Encoding.md)
-* [5 ModR/M and SIB bytes](X86_Instruction_Encoding.md)
-  + [5.1 ModR/M](X86_Instruction_Encoding.md)
-    - [5.1.1 16-bit addressing](X86_Instruction_Encoding.md)
-    - [5.1.2 32/64-bit addressing](X86_Instruction_Encoding.md)
-      * [5.1.2.1 RIP/EIP-relative addressing](X86_Instruction_Encoding.md)
-  + [5.2 SIB](X86_Instruction_Encoding.md)
-    - [5.2.1 32/64-bit addressing](X86_Instruction_Encoding.md)
-* [6 Displacement](X86_Instruction_Encoding.md)
-* [7 Immediate](X86_Instruction_Encoding.md)
-* [8 See Also](X86_Instruction_Encoding.md)
-  + [8.1 External References](X86_Instruction_Encoding.md)
+* [1 General Overview](#general-overview)
+* [2 Registers](#registers)
+* [3 Legacy Prefixes](#legacy-prefixes)
+  + [3.1 LOCK prefix](#lock-prefix)
+  + [3.2 REPNE/REPNZ, REP and REPE/REPZ prefixes](#repnerepnz-rep-and-reperepz-prefixes)
+  + [3.3 CS, SS, DS, ES, FS and GS segment override prefixes](#cs-ss-ds-es-fs-and-gs-segment-override-prefixes)
+  + [3.4 Branch taken/not taken prefixes](#branch-takennot-taken-prefixes)
+  + [3.5 Operand-size and address-size override prefix](#operand-size-and-address-size-override-prefix)
+    - [3.5.1 NASM](#nasm)
+* [4 Opcode](#opcode)
+  + [4.1 Legacy opcodes](#legacy-opcodes)
+    - [4.1.1 Mandatory prefix](#mandatory-prefix)
+    - [4.1.2 REX prefix](#rex-prefix)
+      * [4.1.2.1 Usage](#usage)
+      * [4.1.2.2 Encoding](#encoding)
+    - [4.1.3 Opcode](#opcode)
+  + [4.2 VEX/XOP opcodes](#vexxop-opcodes)
+    - [4.2.1 Three byte VEX escape prefix](#three-byte-vex-escape-prefix)
+    - [4.2.2 Three byte XOP escape prefix](#three-byte-xop-escape-prefix)
+    - [4.2.3 Two byte VEX escape prefix](#two-byte-vex-escape-prefix)
+  + [4.3 3DNow! opcodes](#3dnow-opcodes)
+    - [4.3.1 Fixed opcode](#fixed-opcode)
+    - [4.3.2 Immediate opcode byte](#immediate-opcode-byte)
+* [5 ModR/M and SIB bytes](#modrm-and-sib-bytes)
+  + [5.1 ModR/M](#modrm)
+    - [5.1.1 16-bit addressing](#16-bit-addressing)
+    - [5.1.2 32/64-bit addressing](#3264-bit-addressing)
+      * [5.1.2.1 RIP/EIP-relative addressing](#ripeip-relative-addressing)
+  + [5.2 SIB](#sib)
+    - [5.2.1 32/64-bit addressing](#3264-bit-addressing)
+* [6 Displacement](#displacement)
+* [7 Immediate](#immediate)
+* [8 See Also](#see-also)
+  + [8.1 External References](#external-references)
 
 ## General Overview
 
 An x86-64 instruction may be at most 15 bytes in length. It consists of the following components in the given order, where the prefixes are at the least-significant (lowest) address in memory:
 
-* [Legacy prefixes](X86_Instruction_Encoding.md) (1-4 bytes, optional)
+* [Legacy prefixes](#legacy-prefixes) (1-4 bytes, optional)
 * [Opcode with prefixes](X86_Instruction_Encoding.md) (1-4 bytes, required)
-* [ModR/M](X86_Instruction_Encoding.md) (1 byte, if required)
-* [SIB](X86_Instruction_Encoding.md) (1 byte, if required)
-* [Displacement](X86_Instruction_Encoding.md) (1, 2, 4 or 8 bytes, if required)
-* [Immediate](X86_Instruction_Encoding.md) (1, 2, 4 or 8 bytes, if required)
+* [ModR/M](#modrm) (1 byte, if required)
+* [SIB](#sib) (1 byte, if required)
+* [Displacement](#displacement) (1, 2, 4 or 8 bytes, if required)
+* [Immediate](#immediate) (1, 2, 4 or 8 bytes, if required)
 
 ## Registers
 
@@ -213,7 +213,7 @@ The layout is as follows:
 | --- | --- | --- |
 | 0100 | 4 bits | Fixed bit pattern |
 | W | 1 bit | When 1, a 64-bit operand size is used. Otherwise, when 0, the default operand size is used (which is 32-bit for most but not all instructions, see [this table](X86_Instruction_Encoding.md)). |
-| R | 1 bit | This 1-bit value is an extension to the *MODRM.reg* field. See [Registers](X86_Instruction_Encoding.md). |
+| R | 1 bit | This 1-bit value is an extension to the *MODRM.reg* field. See [Registers](#registers). |
 | X | 1 bit | This 1-bit value is an extension to the *SIB.index* field. See [64-bit addressing](X86_Instruction_Encoding.md). |
 | B | 1 bit | This 1-bit value is an extension to the *MODRM.rm* field or the *SIB.base* field. See [64-bit addressing](X86_Instruction_Encoding.md). |
 
@@ -249,12 +249,12 @@ There are many VEX and XOP instructions, all of which can be encoded using the t
 | Field | Length | Description |
 | --- | --- | --- |
 | VEX/XOP prefix | 8 bits | Prefix.  | Prefix | Opcode map and encoding | | --- | --- | | 0xC4 | Three-byte VEX | | 0xC5 | Two-byte VEX | | 0x8F | Three-byte XOP | |
-| ~R | 1 bit | This 1-bit value is an 'inverted' extension to the *MODRM.reg* field. The inverse of REX.R. See [Registers](X86_Instruction_Encoding.md). |
+| ~R | 1 bit | This 1-bit value is an 'inverted' extension to the *MODRM.reg* field. The inverse of REX.R. See [Registers](#registers). |
 | ~X | 1 bit | This 1-bit value is an 'inverted' extension to the *SIB.index* field. The inverse of REX.X. See [64-bit addressing](X86_Instruction_Encoding.md). |
 | ~B | 1 bit | This 1-bit value is an 'inverted' extension to the *MODRM.rm* field or the *SIB.base* field. The inverse of REX.B. See [64-bit addressing](X86_Instruction_Encoding.md). |
 | map\_select | 5 bits | Specifies the opcode map to use. |
 | W/E | 1 bit | For integer instructions: when 1, a 64-bit operand size is used; otherwise, when 0, the default operand size is used (equivalent with REX.W). For non-integer instructions, this bit is a general opcode extension bit. |
-| ~vvvv | 4 bits | An additional operand for the instruction. The value of the XMM or YMM register (see [Registers](X86_Instruction_Encoding.md)) is 'inverted'. |
+| ~vvvv | 4 bits | An additional operand for the instruction. The value of the XMM or YMM register (see [Registers](#registers)) is 'inverted'. |
 | L | 1 bit | When 0, a 128-bit vector lengh is used. Otherwise, when 1, a 256-bit vector length is used. |
 | pp | 2 bits | Specifies an implied mandatory prefix for the opcode.  | Value (binary) | Implied mandatory prefix | | --- | --- | | 00 | none | | 01 | 0x66 | | 10 | 0xF3 | | 11 | 0xF2 | |
 
@@ -269,7 +269,7 @@ The layout is as follows, starting with a byte with value 0xC4:
 +---+---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+---+
 ```
 
-A VEX instruction whose values for certain fields are VEX.~X == 1, VEX.~B == 1, VEX.W/E == 0 and map\_select == b00001 may be encoded using the [two byte VEX escape prefix](X86_Instruction_Encoding.md).
+A VEX instruction whose values for certain fields are VEX.~X == 1, VEX.~B == 1, VEX.W/E == 0 and map\_select == b00001 may be encoded using the [two byte VEX escape prefix](#two-byte-vex-escape-prefix).
 
 #### Three byte XOP escape prefix
 
@@ -329,12 +329,12 @@ The ModR/M byte encodes a register or an opcode extension, and a register or a m
 | Field | Length | Description |
 | --- | --- | --- |
 | MODRM.mod | 2 bits | In general, when this field is b11, then register-direct addressing mode is used; otherwise register-indirect addressing mode is used. |
-| MODRM.reg | 3 bits | This field can have one of two values:  * A 3-bit opcode extension, which is used by some instructions but has no further meaning other than distinguishing the instruction from other instructions. * A 3-bit register reference, which can be used as the source or the destination of an instruction (depending on the instruction). The referenced register depends on the [operand-size](X86_Instruction_Encoding.md) of the instruction and the instruction itself. See [Registers](X86_Instruction_Encoding.md) for the values to use for each of the registers. The REX.R, VEX.~R or XOP.~R field can extend this field with 1 most-significant bit to 4 bits total. |
+| MODRM.reg | 3 bits | This field can have one of two values:  * A 3-bit opcode extension, which is used by some instructions but has no further meaning other than distinguishing the instruction from other instructions. * A 3-bit register reference, which can be used as the source or the destination of an instruction (depending on the instruction). The referenced register depends on the [operand-size](X86_Instruction_Encoding.md) of the instruction and the instruction itself. See [Registers](#registers) for the values to use for each of the registers. The REX.R, VEX.~R or XOP.~R field can extend this field with 1 most-significant bit to 4 bits total. |
 | MODRM.rm | 3 bits | Specifies a direct or indirect register operand, optionally with a displacement. The REX.B, VEX.~B or XOP.~B field can extend this field with 1 most-significant bit to 4 bits total. |
 
 #### 16-bit addressing
 
-These are the meanings of the *Mod* (vertically) and *REX/VEX/XOP.B* and *R/M* bits (horizontally) for [16-bit addressing](X86_Instruction_Encoding.md). *B.R/M* and *Mod* are in binary. The SIB-byte is not used in 16-bit addressing. In *Long processing mode* there is no way to specify 16-bit addresses.
+These are the meanings of the *Mod* (vertically) and *REX/VEX/XOP.B* and *R/M* bits (horizontally) for [16-bit addressing](#16-bit-addressing). *B.R/M* and *Mod* are in binary. The SIB-byte is not used in 16-bit addressing. In *Long processing mode* there is no way to specify 16-bit addresses.
 
 | 16-bit | B.R/M | | | | | | | | | | | | | | | |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -377,8 +377,8 @@ The SIB byte has the following fields:
 | Field | Length | Description |
 | --- | --- | --- |
 | SIB.scale | 2 bits | This field indicates the scaling factor of SIB.index, where *s* (as used in the tables) equals 2SIB.scale.  | SIB.scale | factor *s* | | --- | --- | | b00 | 1 | | b01 | 2 | | b10 | 4 | | b11 | 8 | |
-| SIB.index | 3 bits | The index register to use. See [Registers](X86_Instruction_Encoding.md) for the values to use for each of the registers. The REX.X, VEX.~X or XOP.~X field can extend this field with 1 most-significant bit to 4 bits total. |
-| SIB.base | 3 bits | The base register to use. See [Registers](X86_Instruction_Encoding.md) for the values to use for each of the registers. The REX.B, VEX.~B or XOP.~B field can extend this field with 1 most-significant bit to 4 bits total. |
+| SIB.index | 3 bits | The index register to use. See [Registers](#registers) for the values to use for each of the registers. The REX.X, VEX.~X or XOP.~X field can extend this field with 1 most-significant bit to 4 bits total. |
+| SIB.base | 3 bits | The base register to use. See [Registers](#registers) for the values to use for each of the registers. The REX.B, VEX.~B or XOP.~B field can extend this field with 1 most-significant bit to 4 bits total. |
 
 #### 32/64-bit addressing
 

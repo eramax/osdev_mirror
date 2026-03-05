@@ -9,17 +9,17 @@ This page intends to answer the most frequent questions related to writing a boo
 
 ## Contents
 
-* [1 GRUB or custom bootloader?](Bootloader_FAQ.md)
-  + [1.1 GRUB](Bootloader_FAQ.md)
-  + [1.2 Custom bootloader](Bootloader_FAQ.md)
-* [2 BIOS or UEFI?](Bootloader_FAQ.md)
-* [3 How do I load the kernel (BIOS)?](Bootloader_FAQ.md)
-  + [3.1 Hard disks](Bootloader_FAQ.md)
-  + [3.2 Floppies](Bootloader_FAQ.md)
-  + [3.3 CDs](Bootloader_FAQ.md)
-  + [3.4 USB drives](Bootloader_FAQ.md)
-  + [3.5 Network](Bootloader_FAQ.md)
-* [4 What should my bootloader support?](Bootloader_FAQ.md)
+* [1 GRUB or custom bootloader?](#grub-or-custom-bootloader)
+  + [1.1 GRUB](#grub)
+  + [1.2 Custom bootloader](#custom-bootloader)
+* [2 BIOS or UEFI?](#bios-or-uefi)
+* [3 How do I load the kernel (BIOS)?](#how-do-i-load-the-kernel-bios)
+  + [3.1 Hard disks](#hard-disks)
+  + [3.2 Floppies](#floppies)
+  + [3.3 CDs](#cds)
+  + [3.4 USB drives](#usb-drives)
+  + [3.5 Network](#network)
+* [4 What should my bootloader support?](#what-should-my-bootloader-support)
 
 ## GRUB or custom bootloader?
 
@@ -36,7 +36,7 @@ Arguments in favour of using GRUB as your bootloader are:
 
 Apart from the "Not Invented Here" syndrome and the "enjoying doing fun things" argument, there are technical arguments in favour of doing a custom bootloader:
 
-* Better control over the booting process. See also [What should my bootloader support?](Bootloader_FAQ.md) for things a bootloader should do. Hint: GRUB probably doesn't do half of them.
+* Better control over the booting process. See also [What should my bootloader support?](#what-should-my-bootloader-support) for things a bootloader should do. Hint: GRUB probably doesn't do half of them.
 * Less external dependencies, which may be desirable as internal components can be patched at any time whenever the need arises. This also allows to easily add features to your bootloader at your own pace.
 * If your OS is not UNIX-like, a custom bootloader may make it easier to integrate it as part of the OS installation process, as GRUB's installer requires some level of "UNIX-ness" to work.
 * Less bloat. Let's admit it, GRUB is not only a bootloader, but also a boot manager. A bootloader is (should be) OS-dependent, while a boot manager is (should be) able to chainload any bootloader the user selects. In other words, it's two separate concerns.
@@ -49,7 +49,7 @@ Apart from the "Not Invented Here" syndrome and the "enjoying doing fun things" 
 
 You probably followed a tutorial that shows how to write a "bootloader" that prints "Hello, World!" using the BIOS. Now you naturally ask how to load the kernel, which is indeed the intended purpose of a bootloader.
 
-Unfortunately, loading the kernel isn't quite a simple thing, as seen from [What should my bootloader support?](Bootloader_FAQ.md) Of course, these things won't fit in the 512 bytes you got in your stage-1, so you need to load more sectors before even initialising the environment for the kernel.
+Unfortunately, loading the kernel isn't quite a simple thing, as seen from [What should my bootloader support?](#what-should-my-bootloader-support) Of course, these things won't fit in the 512 bytes you got in your stage-1, so you need to load more sectors before even initialising the environment for the kernel.
 
 Depending on the media, the boot process is differentiated enough to make sense to have different bootloaders for each supported media. Initially, however, it's probably a good idea to start with a single media (e.g. CDs), go up to the point where an initial kernel can be started and then support more media.
 

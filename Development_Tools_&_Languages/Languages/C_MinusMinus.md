@@ -11,14 +11,14 @@ It was originally developed by Peter Cellik in Canada and then has been extended
 
 ## Contents
 
-* [1 Pros](C_MinusMinus.md)
-* [2 Cons](C_MinusMinus.md)
-* [3 Examples](C_MinusMinus.md)
-  + [3.1 Take over interrupt](C_MinusMinus.md)
-  + [3.2 read, write](C_MinusMinus.md)
-  + [3.3 Disk IO](C_MinusMinus.md)
-  + [3.4 Enable Protected Mode](C_MinusMinus.md)
-* [4 References](C_MinusMinus.md)
+* [1 Pros](#pros)
+* [2 Cons](#cons)
+* [3 Examples](#examples)
+  + [3.1 Take over interrupt](#take-over-interrupt)
+  + [3.2 read, write](#read-write)
+  + [3.3 Disk IO](#disk-io)
+  + [3.4 Enable Protected Mode](#enable-protected-mode)
+* [4 References](#references)
 
 ## Pros
 

@@ -9,10 +9,10 @@ This page won't describe the pros and cons or the features of using Haskell for 
 
 ## Contents
 
-* [1 Getting started](Haskell.md)
-* [2 Compilers](Haskell.md)
-* [3 Operating Systems in Haskell](Haskell.md)
-* [4 See Also](Haskell.md)
+* [1 Getting started](#getting-started)
+* [2 Compilers](#compilers)
+* [3 Operating Systems in Haskell](#operating-systems-in-haskell)
+* [4 See Also](#see-also)
 
 ## Getting started
 

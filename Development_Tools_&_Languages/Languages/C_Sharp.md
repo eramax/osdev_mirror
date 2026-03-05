@@ -9,13 +9,13 @@ C# is an object-oriented programming language developed by the .NET Foundation a
 
 ## Contents
 
-* [1 Why write a kernel in C#?](C_Sharp.md)
-* [2 Compiling your kernel to machine code](C_Sharp.md)
-* [3 The runtime](C_Sharp.md)
-* [4 The standard library](C_Sharp.md)
-* [5 See Also](C_Sharp.md)
-  + [5.1 Articles](C_Sharp.md)
-  + [5.2 External Links](C_Sharp.md)
+* [1 Why write a kernel in C#?](#why-write-a-kernel-in-c)
+* [2 Compiling your kernel to machine code](#compiling-your-kernel-to-machine-code)
+* [3 The runtime](#the-runtime)
+* [4 The standard library](#the-standard-library)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 External Links](#external-links)
 
 ## Why write a kernel in C#?
 

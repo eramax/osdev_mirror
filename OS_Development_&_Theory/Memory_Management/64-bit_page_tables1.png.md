@@ -4,9 +4,9 @@ date: "17 October 2021, at 05:43."
 ---
 
 * [File](64-bit_page_tables1.png.md)
-* [File history](64-bit_page_tables1.png.md)
-* [File usage](64-bit_page_tables1.png.md)
-* [Metadata](64-bit_page_tables1.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:64-bit page tables1.png](../../assets/images/662px-64-bit_page_tables1.png)](../images/4/41/64-bit_page_tables1.png)
 

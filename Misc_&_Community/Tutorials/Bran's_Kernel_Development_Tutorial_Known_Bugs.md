@@ -9,13 +9,13 @@ NOTE: osdever.net, the site that contains Bran's tutorial, went down for an exte
 
 ## Contents
 
-* [1 As soon as I add strings, things go wrong.](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [2 timer\_wait never returns](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [3 Does not properly set up PIT](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [4 Does not use Cross-Compiler](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [5 Divide by zero interrupt does not get raised](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [6 Compiler error: unknown type name ‘size\_t'](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
-* [7 References](Bran's_Kernel_Development_Tutorial_Known_Bugs.md)
+* [1 As soon as I add strings, things go wrong.](#as-soon-as-i-add-strings-things-go-wrong)
+* [2 timer\_wait never returns](#timer_wait-never-returns)
+* [3 Does not properly set up PIT](#does-not-properly-set-up-pit)
+* [4 Does not use Cross-Compiler](#does-not-use-cross-compiler)
+* [5 Divide by zero interrupt does not get raised](#divide-by-zero-interrupt-does-not-get-raised)
+* [6 Compiler error: unknown type name ‘size\_t'](#compiler-error-unknown-type-name-size_t)
+* [7 References](#references)
 
 ### As soon as I add strings, things go wrong.
 

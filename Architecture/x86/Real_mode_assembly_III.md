@@ -11,10 +11,10 @@ In installment number three of the real mode assembly bare bones series, we're c
 
 ## Contents
 
-* [1 Timing: Fun in a Few Interrupts](Real_mode_assembly_III.md)
-* [2 INT 15h](Real_mode_assembly_III.md)
-  + [2.1 AH=86h - Microsecond Timing](Real_mode_assembly_III.md)
-  + [2.2 AH=0xC2 - PS/2 Mouse](Real_mode_assembly_III.md)
+* [1 Timing: Fun in a Few Interrupts](#timing-fun-in-a-few-interrupts)
+* [2 INT 15h](#int-15h)
+  + [2.1 AH=86h - Microsecond Timing](#ah86h-microsecond-timing)
+  + [2.2 AH=0xC2 - PS/2 Mouse](#ah0xc2-ps2-mouse)
 
 ## Timing: Fun in a Few Interrupts
 

@@ -9,18 +9,18 @@ The purpose of this page is to forewarn beginners so that they don't become unsu
 
 ## Contents
 
-* [1 BIOS Is Deprecated](Real_Mode_OS_Warning.md)
-* [2 BIOS Does Not Support All Devices](Real_Mode_OS_Warning.md)
-* [3 BIOS Does Not Support Any Device Well](Real_Mode_OS_Warning.md)
-  + [3.1 Time And Timers](Real_Mode_OS_Warning.md)
-  + [3.2 Serial Ports](Real_Mode_OS_Warning.md)
-  + [3.3 Video](Real_Mode_OS_Warning.md)
-  + [3.4 Keyboard](Real_Mode_OS_Warning.md)
-  + [3.5 Disk/Storage Devices](Real_Mode_OS_Warning.md)
-  + [3.6 CPUs](Real_Mode_OS_Warning.md)
-* [4 BIOS Prevents You From Doing Anything Right](Real_Mode_OS_Warning.md)
-* [5 BIOS Prevents You From Learning Anything Useful](Real_Mode_OS_Warning.md)
-* [6 BIOS Leads You To Extremely Poor Design](Real_Mode_OS_Warning.md)
+* [1 BIOS Is Deprecated](#bios-is-deprecated)
+* [2 BIOS Does Not Support All Devices](#bios-does-not-support-all-devices)
+* [3 BIOS Does Not Support Any Device Well](#bios-does-not-support-any-device-well)
+  + [3.1 Time And Timers](#time-and-timers)
+  + [3.2 Serial Ports](#serial-ports)
+  + [3.3 Video](#video)
+  + [3.4 Keyboard](#keyboard)
+  + [3.5 Disk/Storage Devices](#diskstorage-devices)
+  + [3.6 CPUs](#cpus)
+* [4 BIOS Prevents You From Doing Anything Right](#bios-prevents-you-from-doing-anything-right)
+* [5 BIOS Prevents You From Learning Anything Useful](#bios-prevents-you-from-learning-anything-useful)
+* [6 BIOS Leads You To Extremely Poor Design](#bios-leads-you-to-extremely-poor-design)
 
 ## BIOS Is Deprecated
 

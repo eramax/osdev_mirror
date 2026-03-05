@@ -8,19 +8,19 @@ Since DOS has no file extension mapping, the extension is hardwired to '.BAT' it
 
 ## Contents
 
-* [1 Contents Of A Batch File](Batch_File.md)
-  + [1.1 Labels And GOTO](Batch_File.md)
-  + [1.2 Echo](Batch_File.md)
-  + [1.3 Pause](Batch_File.md)
-  + [1.4 Comments](Batch_File.md)
-  + [1.5 SET](Batch_File.md)
-  + [1.6 IF](Batch_File.md)
-  + [1.7 Input](Batch_File.md)
-  + [1.8 Reading Command Line Arguments](Batch_File.md)
-  + [1.9 Mathematical Equations](Batch_File.md)
-* [2 Example](Batch_File.md)
-* [3 See Also](Batch_File.md)
-  + [3.1 External Links](Batch_File.md)
+* [1 Contents Of A Batch File](#contents-of-a-batch-file)
+  + [1.1 Labels And GOTO](#labels-and-goto)
+  + [1.2 Echo](#echo)
+  + [1.3 Pause](#pause)
+  + [1.4 Comments](#comments)
+  + [1.5 SET](#set)
+  + [1.6 IF](#if)
+  + [1.7 Input](#input)
+  + [1.8 Reading Command Line Arguments](#reading-command-line-arguments)
+  + [1.9 Mathematical Equations](#mathematical-equations)
+* [2 Example](#example)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Contents Of A Batch File
 

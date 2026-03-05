@@ -19,10 +19,10 @@ Sparc comes with a few oddities of its own, including a non-trivial bootsector i
 
 ## Contents
 
-* [1 Tools](SPARC_Barebones.md)
-* [2 Bootsector](SPARC_Barebones.md)
-* [3 Building](SPARC_Barebones.md)
-* [4 Source Code](SPARC_Barebones.md)
+* [1 Tools](#tools)
+* [2 Bootsector](#bootsector)
+* [3 Building](#building)
+* [4 Source Code](#source-code)
 
 # Tools
 

@@ -13,20 +13,20 @@ The **Industry Standard Architecture** (ISA) bus was created for the original IB
 
 ## Contents
 
-* [1 Device Conflicts](ISA.md)
-  + [1.1 Decode Problems](ISA.md)
-* [2 ISA Plug-and-Play Overview](ISA.md)
-  + [2.1 I/O Ports and Initiation](ISA.md)
-  + [2.2 Isolation and CSNs](ISA.md)
-  + [2.3 Card Control Space](ISA.md)
-    - [2.3.1 Waking Up Cards](ISA.md)
-    - [2.3.2 Configuring READ\_DATA](ISA.md)
-    - [2.3.3 Resource Data](ISA.md)
-  + [2.4 Logical Device Local Control](ISA.md)
-    - [2.4.1 Activation](ISA.md)
-  + [2.5 Resource Configuration](ISA.md)
-  + [2.6 Supporting ISA PnP](ISA.md)
-* [3 External Links](ISA.md)
+* [1 Device Conflicts](#device-conflicts)
+  + [1.1 Decode Problems](#decode-problems)
+* [2 ISA Plug-and-Play Overview](#isa-plug-and-play-overview)
+  + [2.1 I/O Ports and Initiation](#io-ports-and-initiation)
+  + [2.2 Isolation and CSNs](#isolation-and-csns)
+  + [2.3 Card Control Space](#card-control-space)
+    - [2.3.1 Waking Up Cards](#waking-up-cards)
+    - [2.3.2 Configuring READ\_DATA](#configuring-read_data)
+    - [2.3.3 Resource Data](#resource-data)
+  + [2.4 Logical Device Local Control](#logical-device-local-control)
+    - [2.4.1 Activation](#activation)
+  + [2.5 Resource Configuration](#resource-configuration)
+  + [2.6 Supporting ISA PnP](#supporting-isa-pnp)
+* [3 External Links](#external-links)
 
 # Device Conflicts
 

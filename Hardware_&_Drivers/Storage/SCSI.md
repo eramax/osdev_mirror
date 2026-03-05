@@ -7,13 +7,13 @@ SCSI stands for "Small Computer Systems Interface" though the original name is r
 
 ## Contents
 
-* [1 Introduction](SCSI.md)
-* [2 Standards](SCSI.md)
-* [3 Physical Attachment](SCSI.md)
-  + [3.1 Interfaces](SCSI.md)
-  + [3.2 Cabling](SCSI.md)
-* [4 See Also](SCSI.md)
-  + [4.1 External Links](SCSI.md)
+* [1 Introduction](#introduction)
+* [2 Standards](#standards)
+* [3 Physical Attachment](#physical-attachment)
+  + [3.1 Interfaces](#interfaces)
+  + [3.2 Cabling](#cabling)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Introduction
 

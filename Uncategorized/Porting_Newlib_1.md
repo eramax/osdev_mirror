@@ -5,10 +5,10 @@ date: "24 July 2020, at 20:14."
 
 ## Contents
 
-* [1 Neutral](Porting_Newlib_1.md)
-* [2 Building newlib with ARM cross-compiler on Fedora 10](Porting_Newlib_1.md)
-* [3 Automake 1.14 ?](Porting_Newlib_1.md)
-* [4 Hack at end](Porting_Newlib_1.md)
+* [1 Neutral](#neutral)
+* [2 Building newlib with ARM cross-compiler on Fedora 10](#building-newlib-with-arm-cross-compiler-on-fedora-10)
+* [3 Automake 1.14 ?](#automake-114)
+* [4 Hack at end](#hack-at-end)
 
 ## Neutral
 

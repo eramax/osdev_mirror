@@ -7,11 +7,11 @@ Lizzy prefers a single big kernel all compiled at once.
 
 ## Contents
 
-* [1 Pro's & Con's](Mono_Lizzy.md)
-* [2 Going further than Lizzy](Mono_Lizzy.md)
-* [3 Lizzy's bookshelf](Mono_Lizzy.md)
-* [4 Lizzy's opponents position](Mono_Lizzy.md)
-* [5 People and OSes related to Lizzy](Mono_Lizzy.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Going further than Lizzy](#going-further-than-lizzy)
+* [3 Lizzy's bookshelf](#lizzys-bookshelf)
+* [4 Lizzy's opponents position](#lizzys-opponents-position)
+* [5 People and OSes related to Lizzy](#people-and-oses-related-to-lizzy)
 
 ## Pro's & Con's
 

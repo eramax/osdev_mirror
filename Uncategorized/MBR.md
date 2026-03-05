@@ -13,21 +13,21 @@ for a [Real Mode](../Architecture/x86/Real_Mode.md "Real Mode") program (such as
 
 ## Contents
 
-* [1 MBR Bootstrap](MBR.md)
-* [2 MBR Format](MBR.md)
-* [3 Partition table entry format](MBR.md)
-* [4 Traditional MBR](MBR.md)
-* [5 Dual Booting](MBR.md)
-* [6 Generic MBRs](MBR.md)
-* [7 Building a Custom MBR Bootstrap program](MBR.md)
-  + [7.1 Initial Environment](MBR.md)
-  + [7.2 Immediate Priorities](MBR.md)
-* [8 Storing an MBR to the disk](MBR.md)
-* [9 x86 Examples](MBR.md)
-* [10 Comments](MBR.md)
-* [11 See Also](MBR.md)
-  + [11.1 Articles](MBR.md)
-  + [11.2 External Links](MBR.md)
+* [1 MBR Bootstrap](#mbr-bootstrap)
+* [2 MBR Format](#mbr-format)
+* [3 Partition table entry format](#partition-table-entry-format)
+* [4 Traditional MBR](#traditional-mbr)
+* [5 Dual Booting](#dual-booting)
+* [6 Generic MBRs](#generic-mbrs)
+* [7 Building a Custom MBR Bootstrap program](#building-a-custom-mbr-bootstrap-program)
+  + [7.1 Initial Environment](#initial-environment)
+  + [7.2 Immediate Priorities](#immediate-priorities)
+* [8 Storing an MBR to the disk](#storing-an-mbr-to-the-disk)
+* [9 x86 Examples](#x86-examples)
+* [10 Comments](#comments)
+* [11 See Also](#see-also)
+  + [11.1 Articles](#articles)
+  + [11.2 External Links](#external-links)
 
 ## MBR Bootstrap
 
@@ -122,7 +122,7 @@ However, the standard x86 boot sequence will only ever boot the MBR from the "C:
 partition on that disk, and will only ever boot that one partition. This is really completely inadequate.
 
 It is not possible to modify the BIOS/CMOS boot sequence -- but you *can* change the MBR. So, one solution is to replace the standard MBR
-with a "custom, Dual Booting" MBR. (For a good example, see John Fine's SMBMBR in the [External Links](MBR.md), below.)
+with a "custom, Dual Booting" MBR. (For a good example, see John Fine's SMBMBR in the [External Links](#external-links), below.)
 
 A simple dual booting MBR will allow the user to select any partition on the current drive, to boot. A more
 complicated dual booting MBR will also allow the user to select other hard disks, or even to specifically

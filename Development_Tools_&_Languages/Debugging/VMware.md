@@ -22,13 +22,13 @@ Both VMware Workstation Pro and VMware Fusion Pro are free for personal use as o
 
 ## Contents
 
-* [1 Versions](VMware.md)
-* [2 Guest debugging](VMware.md)
-* [3 Triple faults](VMware.md)
-* [4 Guest Tools](VMware.md)
-* [5 Compatibility with IDEs](VMware.md)
-* [6 See Also](VMware.md)
-  + [6.1 External Links](VMware.md)
+* [1 Versions](#versions)
+* [2 Guest debugging](#guest-debugging)
+* [3 Triple faults](#triple-faults)
+* [4 Guest Tools](#guest-tools)
+* [5 Compatibility with IDEs](#compatibility-with-ides)
+* [6 See Also](#see-also)
+  + [6.1 External Links](#external-links)
 
 ## Versions
 

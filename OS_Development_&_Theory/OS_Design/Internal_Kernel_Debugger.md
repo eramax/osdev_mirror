@@ -11,10 +11,10 @@ An Internal Kernel Debugger (which will be referred to as the IKD from now on) i
 
 ## Contents
 
-* [1 Preexisting Tools](Internal_Kernel_Debugger.md)
-  + [1.1 Minidbg](Internal_Kernel_Debugger.md)
-* [2 Making Your Own IKD](Internal_Kernel_Debugger.md)
-  + [2.1 What Does an IKD Do?](Internal_Kernel_Debugger.md)
+* [1 Preexisting Tools](#preexisting-tools)
+  + [1.1 Minidbg](#minidbg)
+* [2 Making Your Own IKD](#making-your-own-ikd)
+  + [2.1 What Does an IKD Do?](#what-does-an-ikd-do)
 
 ## Preexisting Tools
 

@@ -5,21 +5,21 @@ date: "8 February 2021, at 17:43."
 
 ## Contents
 
-* [1 Introduction](Native_Intel_graphics.md)
-  + [1.1 Prerequisites](Native_Intel_graphics.md)
-* [2 Getting EDID via DDC](Native_Intel_graphics.md)
-* [3 Generation 4 GMA desktop chips (aka Intel G45)](Native_Intel_graphics.md)
-  + [3.1 Architecture overview](Native_Intel_graphics.md)
-  + [3.2 Documentation](Native_Intel_graphics.md)
-  + [3.3 Mode setting](Native_Intel_graphics.md)
-    - [3.3.1 Programming the DPLL](Native_Intel_graphics.md)
-    - [3.3.2 Programming the display pipes](Native_Intel_graphics.md)
-    - [3.3.3 Handling planes](Native_Intel_graphics.md)
-    - [3.3.4 Enabling and disabling connectors](Native_Intel_graphics.md)
-    - [3.3.5 Disabling the legacy VGA emulation](Native_Intel_graphics.md)
-* [4 Intel HD Graphics](Native_Intel_graphics.md)
-* [5 Debugging tips](Native_Intel_graphics.md)
-* [6 Implementations in hobby OSs](Native_Intel_graphics.md)
+* [1 Introduction](#introduction)
+  + [1.1 Prerequisites](#prerequisites)
+* [2 Getting EDID via DDC](#getting-edid-via-ddc)
+* [3 Generation 4 GMA desktop chips (aka Intel G45)](#generation-4-gma-desktop-chips-aka-intel-g45)
+  + [3.1 Architecture overview](#architecture-overview)
+  + [3.2 Documentation](#documentation)
+  + [3.3 Mode setting](#mode-setting)
+    - [3.3.1 Programming the DPLL](#programming-the-dpll)
+    - [3.3.2 Programming the display pipes](#programming-the-display-pipes)
+    - [3.3.3 Handling planes](#handling-planes)
+    - [3.3.4 Enabling and disabling connectors](#enabling-and-disabling-connectors)
+    - [3.3.5 Disabling the legacy VGA emulation](#disabling-the-legacy-vga-emulation)
+* [4 Intel HD Graphics](#intel-hd-graphics)
+* [5 Debugging tips](#debugging-tips)
+* [6 Implementations in hobby OSs](#implementations-in-hobby-oss)
 
 ## Introduction
 

@@ -4,8 +4,8 @@ date: "26 June 2009, at 00:07."
 ---
 
 * [File](BulkInterruptTx.gif.md)
-* [File history](BulkInterruptTx.gif.md)
-* [File usage](BulkInterruptTx.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:BulkInterruptTx.gif](../../assets/images/BulkInterruptTx.gif)](../images/e/e8/BulkInterruptTx.gif)
 

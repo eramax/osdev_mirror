@@ -4,9 +4,9 @@ date: "4 January 2018, at 09:59."
 ---
 
 * [File](KolibriOS.png.md)
-* [File history](KolibriOS.png.md)
-* [File usage](KolibriOS.png.md)
-* [Metadata](KolibriOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:KolibriOS.png](../assets/images/750px-KolibriOS.png)](../images/f/f2/KolibriOS.png)
 

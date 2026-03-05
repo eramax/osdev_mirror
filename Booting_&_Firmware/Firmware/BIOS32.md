@@ -9,15 +9,15 @@ date: "14 May 2022, at 12:26."
 
 ## Contents
 
-* [1 Introduction](BIOS32.md)
-* [2 Interface](BIOS32.md)
-  + [2.1 Locating](BIOS32.md)
-  + [2.2 Structure](BIOS32.md)
-  + [2.3 Service Availability](BIOS32.md)
-* [3 Well Known Services](BIOS32.md)
-* [4 See Also](BIOS32.md)
-  + [4.1 On the Wiki](BIOS32.md)
-  + [4.2 External references](BIOS32.md)
+* [1 Introduction](#introduction)
+* [2 Interface](#interface)
+  + [2.1 Locating](#locating)
+  + [2.2 Structure](#structure)
+  + [2.3 Service Availability](#service-availability)
+* [3 Well Known Services](#well-known-services)
+* [4 See Also](#see-also)
+  + [4.1 On the Wiki](#on-the-wiki)
+  + [4.2 External references](#external-references)
 
 ## Introduction
 

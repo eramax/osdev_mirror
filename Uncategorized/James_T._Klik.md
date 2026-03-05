@@ -7,18 +7,18 @@ Look through the window ... See that background with alpha-blending and my anti-
 
 ## Contents
 
-* [1 Reaching Klik's level](James_T._Klik.md)
-  + [1.1 Step 1: Documenting on video](James_T._Klik.md)
-  + [1.2 Step 2: Getting input](James_T._Klik.md)
-  + [1.3 Step 3: Populating your screen](James_T._Klik.md)
-* [2 Outrunning James T. Klik](James_T._Klik.md)
-  + [2.1 Have programs loaded in memory](James_T._Klik.md)
-  + [2.2 Have user-level programs executed when requested](James_T._Klik.md)
-  + [2.3 Have the kernel access hardware](James_T._Klik.md)
-  + [2.4 Build the menu at run time](James_T._Klik.md)
-* [3 James' Bookshelf](James_T._Klik.md)
-* [4 James T. Klik opponents' position](James_T._Klik.md)
-* [5 People and OSes related to James T. Klik](James_T._Klik.md)
+* [1 Reaching Klik's level](#reaching-kliks-level)
+  + [1.1 Step 1: Documenting on video](#step-1-documenting-on-video)
+  + [1.2 Step 2: Getting input](#step-2-getting-input)
+  + [1.3 Step 3: Populating your screen](#step-3-populating-your-screen)
+* [2 Outrunning James T. Klik](#outrunning-james-t-klik)
+  + [2.1 Have programs loaded in memory](#have-programs-loaded-in-memory)
+  + [2.2 Have user-level programs executed when requested](#have-user-level-programs-executed-when-requested)
+  + [2.3 Have the kernel access hardware](#have-the-kernel-access-hardware)
+  + [2.4 Build the menu at run time](#build-the-menu-at-run-time)
+* [3 James' Bookshelf](#james-bookshelf)
+* [4 James T. Klik opponents' position](#james-t-klik-opponents-position)
+* [5 People and OSes related to James T. Klik](#people-and-oses-related-to-james-t-klik)
 
 ## Reaching Klik's level
 

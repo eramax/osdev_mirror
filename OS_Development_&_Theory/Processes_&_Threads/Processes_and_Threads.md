@@ -5,11 +5,11 @@ date: "27 October 2021, at 21:12."
 
 ## Contents
 
-* [1 Processes/Tasks](Processes_and_Threads.md)
-* [2 Threads](Processes_and_Threads.md)
-* [3 Task Models](Processes_and_Threads.md)
-* [4 Scheduling](Processes_and_Threads.md)
-* [5 See Also](Processes_and_Threads.md)
+* [1 Processes/Tasks](#processestasks)
+* [2 Threads](#threads)
+* [3 Task Models](#task-models)
+* [4 Scheduling](#scheduling)
+* [5 See Also](#see-also)
 
 ## Processes/Tasks
 

@@ -7,17 +7,17 @@ Now that you know how you can easily write text to the screen using Hardware VGA
 
 ## Contents
 
-* [1 Graphics Modes](Drawing_In_a_Linear_Framebuffer.md)
-* [2 Switching](Drawing_In_a_Linear_Framebuffer.md)
-* [3 Locating Video Memory](Drawing_In_a_Linear_Framebuffer.md)
-* [4 Plotting Pixels](Drawing_In_a_Linear_Framebuffer.md)
-  + [4.1 Location](Drawing_In_a_Linear_Framebuffer.md)
-  + [4.2 Color](Drawing_In_a_Linear_Framebuffer.md)
-  + [4.3 Optimizations](Drawing_In_a_Linear_Framebuffer.md)
-* [5 Drawing Text](Drawing_In_a_Linear_Framebuffer.md)
-* [6 Drawing Icons](Drawing_In_a_Linear_Framebuffer.md)
-* [7 See Also](Drawing_In_a_Linear_Framebuffer.md)
-* [8 External Links](Drawing_In_a_Linear_Framebuffer.md)
+* [1 Graphics Modes](#graphics-modes)
+* [2 Switching](#switching)
+* [3 Locating Video Memory](#locating-video-memory)
+* [4 Plotting Pixels](#plotting-pixels)
+  + [4.1 Location](#location)
+  + [4.2 Color](#color)
+  + [4.3 Optimizations](#optimizations)
+* [5 Drawing Text](#drawing-text)
+* [6 Drawing Icons](#drawing-icons)
+* [7 See Also](#see-also)
+* [8 External Links](#external-links)
 
 ## Graphics Modes
 

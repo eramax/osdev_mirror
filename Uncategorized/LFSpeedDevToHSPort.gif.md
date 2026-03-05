@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:08."
 ---
 
 * [File](LFSpeedDevToHSPort.gif.md)
-* [File history](LFSpeedDevToHSPort.gif.md)
-* [File usage](LFSpeedDevToHSPort.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:LFSpeedDevToHSPort.gif](../assets/images/LFSpeedDevToHSPort.gif)](../images/7/72/LFSpeedDevToHSPort.gif)
 

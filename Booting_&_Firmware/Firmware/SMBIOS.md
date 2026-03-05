@@ -9,17 +9,17 @@ It was first designed for Intel, and released in 1995. Nowadays it supports most
 
 ## Contents
 
-* [1 Entry Point Structure](SMBIOS.md)
-  + [1.1 Format](SMBIOS.md)
-  + [1.2 Locating the entry point structure](SMBIOS.md)
-    - [1.2.1 Non-UEFI systems](SMBIOS.md)
-    - [1.2.2 UEFI systems](SMBIOS.md)
-* [2 Structure Table](SMBIOS.md)
-* [3 Header Types](SMBIOS.md)
-* [4 See Also](SMBIOS.md)
-  + [4.1 Articles](SMBIOS.md)
-  + [4.2 Forum Threads](SMBIOS.md)
-  + [4.3 External Links](SMBIOS.md)
+* [1 Entry Point Structure](#entry-point-structure)
+  + [1.1 Format](#format)
+  + [1.2 Locating the entry point structure](#locating-the-entry-point-structure)
+    - [1.2.1 Non-UEFI systems](#non-uefi-systems)
+    - [1.2.2 UEFI systems](#uefi-systems)
+* [2 Structure Table](#structure-table)
+* [3 Header Types](#header-types)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Forum Threads](#forum-threads)
+  + [4.3 External Links](#external-links)
 
 ## Entry Point Structure
 

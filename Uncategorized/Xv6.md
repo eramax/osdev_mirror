@@ -7,10 +7,10 @@ Originally [Minix](http://www.minix.org), just like Xv6, was designed for educat
 
 ## Contents
 
-* [1 History](Xv6.md)
-* [2 Advantages](Xv6.md)
-* [3 Disadvantages](Xv6.md)
-* [4 External Links](Xv6.md)
+* [1 History](#history)
+* [2 Advantages](#advantages)
+* [3 Disadvantages](#disadvantages)
+* [4 External Links](#external-links)
 
 ## History
 

@@ -7,10 +7,10 @@ Tkisem is "an instructional emulator for version 8 of the SPARC instruction set 
 
 ## Contents
 
-* [1 Running Tkisem](TKisem.md)
-* [2 Installation](TKisem.md)
-* [3 Tips](TKisem.md)
-* [4 Web Links](TKisem.md)
+* [1 Running Tkisem](#running-tkisem)
+* [2 Installation](#installation)
+* [3 Tips](#tips)
+* [4 Web Links](#web-links)
 
 ## Running Tkisem
 

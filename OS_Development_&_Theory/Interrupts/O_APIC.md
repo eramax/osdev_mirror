@@ -7,17 +7,17 @@ The Intel I/O Advanced Programmable Interrupt Controller is used to distribute e
 
 ## Contents
 
-* [1 Detecting I/O APIC](O_APIC.md)
-* [2 Programming the I/O APIC](O_APIC.md)
-  + [2.1 IOAPICID](O_APIC.md)
-  + [2.2 IOAPICVER](O_APIC.md)
-  + [2.3 IOAPICARB](O_APIC.md)
-  + [2.4 IOREDTBL](O_APIC.md)
-  + [2.5 IOREGSEL and IOWIN](O_APIC.md)
-* [3 IO APIC Inputs](O_APIC.md)
-* [4 External Links](O_APIC.md)
-  + [4.1 MP Tables](O_APIC.md)
-  + [4.2 I/O APIC](O_APIC.md)
+* [1 Detecting I/O APIC](#detecting-io-apic)
+* [2 Programming the I/O APIC](#programming-the-io-apic)
+  + [2.1 IOAPICID](#ioapicid)
+  + [2.2 IOAPICVER](#ioapicver)
+  + [2.3 IOAPICARB](#ioapicarb)
+  + [2.4 IOREDTBL](#ioredtbl)
+  + [2.5 IOREGSEL and IOWIN](#ioregsel-and-iowin)
+* [3 IO APIC Inputs](#io-apic-inputs)
+* [4 External Links](#external-links)
+  + [4.1 MP Tables](#mp-tables)
+  + [4.2 I/O APIC](#io-apic)
 
 ## Detecting I/O APIC
 

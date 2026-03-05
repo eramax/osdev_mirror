@@ -9,12 +9,12 @@ In order to boot up your kernel by network, you need a DHCP server, a TFTP serve
 
 ## Contents
 
-* [1 The GRUB Legacy Way](Diskless_Booting.md)
-* [2 The PXELINUX Way](Diskless_Booting.md)
-* [3 The gPXE + GRUB Way](Diskless_Booting.md)
-* [4 The Direct Way](Diskless_Booting.md)
-* [5 See Also](Diskless_Booting.md)
-  + [5.1 External Links](Diskless_Booting.md)
+* [1 The GRUB Legacy Way](#the-grub-legacy-way)
+* [2 The PXELINUX Way](#the-pxelinux-way)
+* [3 The gPXE + GRUB Way](#the-gpxe-grub-way)
+* [4 The Direct Way](#the-direct-way)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## The GRUB Legacy Way
 

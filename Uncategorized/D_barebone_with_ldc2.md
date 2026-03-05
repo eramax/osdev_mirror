@@ -21,13 +21,13 @@ date: "2 November 2021, at 00:27."
 
 ## Contents
 
-* [1 Requirements](D_barebone_with_ldc2.md)
-* [2 References](D_barebone_with_ldc2.md)
-* [3 Instructions to build the kernel](D_barebone_with_ldc2.md)
-* [4 boot.s](D_barebone_with_ldc2.md)
-* [5 load.s](D_barebone_with_ldc2.md)
-* [6 defines.mac](D_barebone_with_ldc2.md)
-* [7 kmain.d](D_barebone_with_ldc2.md)
+* [1 Requirements](#requirements)
+* [2 References](#references)
+* [3 Instructions to build the kernel](#instructions-to-build-the-kernel)
+* [4 boot.s](#boots)
+* [5 load.s](#loads)
+* [6 defines.mac](#definesmac)
+* [7 kmain.d](#kmaind)
 
 ## Requirements
 

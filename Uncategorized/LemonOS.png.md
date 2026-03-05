@@ -4,9 +4,9 @@ date: "5 March 2021, at 22:20."
 ---
 
 * [File](LemonOS.png.md)
-* [File history](LemonOS.png.md)
-* [File usage](LemonOS.png.md)
-* [Metadata](LemonOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:LemonOS.png](../assets/images/800px-LemonOS.png)](../images/9/93/LemonOS.png)
 

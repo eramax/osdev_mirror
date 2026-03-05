@@ -5,20 +5,20 @@ date: "10 July 2023, at 18:50."
 
 ## Contents
 
-* [1 Physical Memory Allocators](Page_Frame_Allocation.md)
-  + [1.1 Bitmap](Page_Frame_Allocation.md)
-  + [1.2 Stack/List of pages](Page_Frame_Allocation.md)
-  + [1.3 Sized Portion Scheme](Page_Frame_Allocation.md)
-  + [1.4 Buddy Allocation System](Page_Frame_Allocation.md)
-  + [1.5 Hybrid scheme](Page_Frame_Allocation.md)
-  + [1.6 Hybrid scheme #2](Page_Frame_Allocation.md)
-* [2 Virtual Addresses Allocator](Page_Frame_Allocation.md)
-  + [2.1 Flat List](Page_Frame_Allocation.md)
-  + [2.2 Tree-based approach](Page_Frame_Allocation.md)
-* [3 See Also](Page_Frame_Allocation.md)
-  + [3.1 Articles](Page_Frame_Allocation.md)
-  + [3.2 Threads](Page_Frame_Allocation.md)
-  + [3.3 External Links](Page_Frame_Allocation.md)
+* [1 Physical Memory Allocators](#physical-memory-allocators)
+  + [1.1 Bitmap](#bitmap)
+  + [1.2 Stack/List of pages](#stacklist-of-pages)
+  + [1.3 Sized Portion Scheme](#sized-portion-scheme)
+  + [1.4 Buddy Allocation System](#buddy-allocation-system)
+  + [1.5 Hybrid scheme](#hybrid-scheme)
+  + [1.6 Hybrid scheme #2](#hybrid-scheme-2)
+* [2 Virtual Addresses Allocator](#virtual-addresses-allocator)
+  + [2.1 Flat List](#flat-list)
+  + [2.2 Tree-based approach](#tree-based-approach)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Threads](#threads)
+  + [3.3 External Links](#external-links)
 
 ## Physical Memory Allocators
 

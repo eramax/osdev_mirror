@@ -30,21 +30,21 @@ Additionally, it is highly recommended to check out [this repository](https://co
 
 ## Contents
 
-* [1 Overview](Stivale.md)
-  + [1.1 src/main.c](Stivale.md)
-  + [1.2 linker.lds](Stivale.md)
-* [2 Building the kernel and creating an image](Stivale.md)
-  + [2.1 GNUmakefile](Stivale.md)
-  + [2.2 limine.conf](Stivale.md)
-  + [2.3 Compiling the kernel](Stivale.md)
-  + [2.4 Compiling the kernel on macOS](Stivale.md)
-  + [2.5 Creating the image](Stivale.md)
-    - [2.5.1 Creating an ISO](Stivale.md)
-    - [2.5.2 Creating a hard disk/USB drive image](Stivale.md)
-* [3 Conclusions](Stivale.md)
-* [4 See Also](Stivale.md)
-  + [4.1 Articles](Stivale.md)
-  + [4.2 External Links](Stivale.md)
+* [1 Overview](#overview)
+  + [1.1 src/main.c](#srcmainc)
+  + [1.2 linker.lds](#linkerlds)
+* [2 Building the kernel and creating an image](#building-the-kernel-and-creating-an-image)
+  + [2.1 GNUmakefile](#gnumakefile)
+  + [2.2 limine.conf](#limineconf)
+  + [2.3 Compiling the kernel](#compiling-the-kernel)
+  + [2.4 Compiling the kernel on macOS](#compiling-the-kernel-on-macos)
+  + [2.5 Creating the image](#creating-the-image)
+    - [2.5.1 Creating an ISO](#creating-an-iso)
+    - [2.5.2 Creating a hard disk/USB drive image](#creating-a-hard-diskusb-drive-image)
+* [3 Conclusions](#conclusions)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Overview
 

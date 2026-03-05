@@ -9,13 +9,13 @@ date: "9 July 2023, at 16:06."
 
 ## Contents
 
-* [1 Introduction](Java_For_Starters.md)
-* [2 The problem with OS development in Java](Java_For_Starters.md)
-* [3 How to run you without a car?](Java_For_Starters.md)
-* [4 Here are some tools available for Java OS developers.](Java_For_Starters.md)
-* [5 A bit of theory](Java_For_Starters.md)
-* [6 How it works.](Java_For_Starters.md)
-* [7 What's next.](Java_For_Starters.md)
+* [1 Introduction](#introduction)
+* [2 The problem with OS development in Java](#the-problem-with-os-development-in-java)
+* [3 How to run you without a car?](#how-to-run-you-without-a-car)
+* [4 Here are some tools available for Java OS developers.](#here-are-some-tools-available-for-java-os-developers)
+* [5 A bit of theory](#a-bit-of-theory)
+* [6 How it works.](#how-it-works)
+* [7 What's next.](#whats-next)
 
 ## Introduction
 

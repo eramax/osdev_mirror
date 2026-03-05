@@ -4,9 +4,9 @@ date: "30 November 2016, at 03:26."
 ---
 
 * [File](Tupai-0-1-0.png.md)
-* [File history](Tupai-0-1-0.png.md)
-* [File usage](Tupai-0-1-0.png.md)
-* [Metadata](Tupai-0-1-0.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Tupai-0-1-0.png](../assets/images/Tupai-0-1-0.png)](../images/7/76/Tupai-0-1-0.png)
 

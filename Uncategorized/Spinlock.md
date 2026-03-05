@@ -5,17 +5,17 @@ date: "13 January 2023, at 03:08."
 
 ## Contents
 
-* [1 Overview](Spinlock.md)
-* [2 Lock Construction](Spinlock.md)
-  + [2.1 Basic Lock](Spinlock.md)
-  + [2.2 Improved Lock](Spinlock.md)
-  + [2.3 Lock Location](Spinlock.md)
-  + [2.4 Lock Debugging](Spinlock.md)
-* [3 Spinlocks in C](Spinlock.md)
-* [4 See Also](Spinlock.md)
-  + [4.1 Articles](Spinlock.md)
-  + [4.2 Threads](Spinlock.md)
-  + [4.3 External Links](Spinlock.md)
+* [1 Overview](#overview)
+* [2 Lock Construction](#lock-construction)
+  + [2.1 Basic Lock](#basic-lock)
+  + [2.2 Improved Lock](#improved-lock)
+  + [2.3 Lock Location](#lock-location)
+  + [2.4 Lock Debugging](#lock-debugging)
+* [3 Spinlocks in C](#spinlocks-in-c)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## Overview
 

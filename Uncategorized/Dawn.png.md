@@ -4,9 +4,9 @@ date: "15 March 2017, at 03:40."
 ---
 
 * [File](Dawn.png.md)
-* [File history](Dawn.png.md)
-* [File usage](Dawn.png.md)
-* [Metadata](Dawn.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Dawn.png](../assets/images/800px-Dawn.png)](../images/8/8e/Dawn.png)
 

@@ -16,10 +16,10 @@ date: "12 January 2026, at 03:39."
 
 ## Contents
 
-* [1 Overview](MMX.md)
-  + [1.1 Technical Details](MMX.md)
-  + [1.2 Detection](MMX.md)
-* [2 Current status](MMX.md)
+* [1 Overview](#overview)
+  + [1.1 Technical Details](#technical-details)
+  + [1.2 Detection](#detection)
+* [2 Current status](#current-status)
 
 # Overview
 

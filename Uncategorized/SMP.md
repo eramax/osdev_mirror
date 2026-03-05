@@ -11,20 +11,20 @@ date: "4 January 2026, at 12:46."
 
 ## Contents
 
-* [1 Initialisation of an old SMP system](SMP.md)
-* [2 Finding information using MP Table](SMP.md)
-* [3 Finding information using ACPI](SMP.md)
-* [4 AP startup](SMP.md)
-  + [4.1 Startup Sequence](SMP.md)
-  + [4.2 Timing](SMP.md)
-  + [4.3 Sending IPIs](SMP.md)
-* [5 Example Code](SMP.md)
-  + [5.1 BSP Initialization Code](SMP.md)
-  + [5.2 AP Initialization Code](SMP.md)
-* [6 See Also](SMP.md)
-  + [6.1 Articles](SMP.md)
-  + [6.2 Threads](SMP.md)
-  + [6.3 External Links](SMP.md)
+* [1 Initialisation of an old SMP system](#initialisation-of-an-old-smp-system)
+* [2 Finding information using MP Table](#finding-information-using-mp-table)
+* [3 Finding information using ACPI](#finding-information-using-acpi)
+* [4 AP startup](#ap-startup)
+  + [4.1 Startup Sequence](#startup-sequence)
+  + [4.2 Timing](#timing)
+  + [4.3 Sending IPIs](#sending-ipis)
+* [5 Example Code](#example-code)
+  + [5.1 BSP Initialization Code](#bsp-initialization-code)
+  + [5.2 AP Initialization Code](#ap-initialization-code)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Threads](#threads)
+  + [6.3 External Links](#external-links)
 
 ## Initialisation of an old SMP system
 

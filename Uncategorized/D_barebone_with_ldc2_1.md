@@ -5,14 +5,14 @@ date: "10 September 2018, at 00:02."
 
 ## Contents
 
-* [1 D Barebone using ldc2](D_barebone_with_ldc2_1.md)
-  + [1.1 Requirements](D_barebone_with_ldc2_1.md)
-  + [1.2 References](D_barebone_with_ldc2_1.md)
-  + [1.3 Instructions to build the kernel](D_barebone_with_ldc2_1.md)
-  + [1.4 boot.s](D_barebone_with_ldc2_1.md)
-  + [1.5 load.s](D_barebone_with_ldc2_1.md)
-  + [1.6 defines.mac](D_barebone_with_ldc2_1.md)
-  + [1.7 kmain.d](D_barebone_with_ldc2_1.md)
+* [1 D Barebone using ldc2](#d-barebone-using-ldc2)
+  + [1.1 Requirements](#requirements)
+  + [1.2 References](#references)
+  + [1.3 Instructions to build the kernel](#instructions-to-build-the-kernel)
+  + [1.4 boot.s](#boots)
+  + [1.5 load.s](#loads)
+  + [1.6 defines.mac](#definesmac)
+  + [1.7 kmain.d](#kmaind)
 
 ## D Barebone using ldc2
 

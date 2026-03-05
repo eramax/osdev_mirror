@@ -7,15 +7,15 @@ If you consider writing a [Microkernel](../OS_Design/Microkernel.md "Microkernel
 
 ## Contents
 
-* [1 Reliable vs Best-Effort](Message_Passing.md)
-* [2 Synchronous vs Asynchronous](Message_Passing.md)
-* [3 The "Port" abstraction](Message_Passing.md)
-* [4 Mailboxes](Message_Passing.md)
-* [5 Variable or Fixed Messages Size](Message_Passing.md)
-* [6 See Also](Message_Passing.md)
-  + [6.1 Articles](Message_Passing.md)
-  + [6.2 Threads](Message_Passing.md)
-  + [6.3 External Links](Message_Passing.md)
+* [1 Reliable vs Best-Effort](#reliable-vs-best-effort)
+* [2 Synchronous vs Asynchronous](#synchronous-vs-asynchronous)
+* [3 The "Port" abstraction](#the-port-abstraction)
+* [4 Mailboxes](#mailboxes)
+* [5 Variable or Fixed Messages Size](#variable-or-fixed-messages-size)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Threads](#threads)
+  + [6.3 External Links](#external-links)
 
 ## Reliable vs Best-Effort
 

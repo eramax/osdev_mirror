@@ -5,16 +5,16 @@ date: "9 July 2023, at 17:41."
 
 ## Contents
 
-* [1 References](UDI_IRQ_Model.md)
-* [2 Core interface](UDI_IRQ_Model.md)
-  + [2.1 Service Calls](UDI_IRQ_Model.md)
-  + [2.2 Control block messages](UDI_IRQ_Model.md)
-* [3 IRQ Routing, IRQ controllers and Bus-IRQ mapping](UDI_IRQ_Model.md)
-  + [3.1 Types of IRQs](UDI_IRQ_Model.md)
-  + [3.2 The slow move from pin-based IRQs to MSI IRQs](UDI_IRQ_Model.md)
-  + [3.3 IRQ Routing modes](UDI_IRQ_Model.md)
-  + [3.4 Buses, IRQs and Bus <-> device IRQ mapping](UDI_IRQ_Model.md)
-* [4 General sequence for managing IRQs](UDI_IRQ_Model.md)
+* [1 References](#references)
+* [2 Core interface](#core-interface)
+  + [2.1 Service Calls](#service-calls)
+  + [2.2 Control block messages](#control-block-messages)
+* [3 IRQ Routing, IRQ controllers and Bus-IRQ mapping](#irq-routing-irq-controllers-and-bus-irq-mapping)
+  + [3.1 Types of IRQs](#types-of-irqs)
+  + [3.2 The slow move from pin-based IRQs to MSI IRQs](#the-slow-move-from-pin-based-irqs-to-msi-irqs)
+  + [3.3 IRQ Routing modes](#irq-routing-modes)
+  + [3.4 Buses, IRQs and Bus <-> device IRQ mapping](#buses-irqs-and-bus-device-irq-mapping)
+* [4 General sequence for managing IRQs](#general-sequence-for-managing-irqs)
 
 # References
 

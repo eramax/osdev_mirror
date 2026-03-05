@@ -4,8 +4,8 @@ date: "19 December 2021, at 06:45."
 ---
 
 * [File](HistoricalCuriosity.png.md)
-* [File history](HistoricalCuriosity.png.md)
-* [File usage](HistoricalCuriosity.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:HistoricalCuriosity.png](../assets/images/HistoricalCuriosity.png)](../images/2/2a/HistoricalCuriosity.png)
 

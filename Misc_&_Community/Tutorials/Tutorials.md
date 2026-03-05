@@ -7,21 +7,21 @@ There are several OS development related tutorials on this wiki. This page is an
 
 ## Contents
 
-* [1 Rating System](Tutorials.md)
-* [2 Kernel Basics](Tutorials.md)
-  + [2.1 Bare Bones](Tutorials.md)
-  + [2.2 Alternate Programming Languages](Tutorials.md)
-  + [2.3 Alternate ISAs and Platforms](Tutorials.md)
-* [3 Basics](Tutorials.md)
-* [4 Memory Management](Tutorials.md)
-* [5 Processes and Threads](Tutorials.md)
-* [6 Graphics & Video](Tutorials.md)
-* [7 Booting](Tutorials.md)
-* [8 Building](Tutorials.md)
-* [9 Compilers](Tutorials.md)
-* [10 Executable File Formats](Tutorials.md)
-* [11 Porting Software](Tutorials.md)
-* [12 Third Party Tutorials](Tutorials.md)
+* [1 Rating System](#rating-system)
+* [2 Kernel Basics](#kernel-basics)
+  + [2.1 Bare Bones](#bare-bones)
+  + [2.2 Alternate Programming Languages](#alternate-programming-languages)
+  + [2.3 Alternate ISAs and Platforms](#alternate-isas-and-platforms)
+* [3 Basics](#basics)
+* [4 Memory Management](#memory-management)
+* [5 Processes and Threads](#processes-and-threads)
+* [6 Graphics & Video](#graphics-video)
+* [7 Booting](#booting)
+* [8 Building](#building)
+* [9 Compilers](#compilers)
+* [10 Executable File Formats](#executable-file-formats)
+* [11 Porting Software](#porting-software)
+* [12 Third Party Tutorials](#third-party-tutorials)
 
 ## Rating System
 

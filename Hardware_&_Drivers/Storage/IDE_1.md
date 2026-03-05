@@ -28,10 +28,10 @@ We already have a complete set of articles on ATA PIO Mode, ATAPI, SATA, and ATA
 
 ## Contents
 
-* [1 Registry trashing](IDE_1.md)
-* [2 Non-standard outb argument order](IDE_1.md)
-* [3 PCI BAR detection](IDE_1.md)
-* [4 Control Offset Incorrect](IDE_1.md)
+* [1 Registry trashing](#registry-trashing)
+* [2 Non-standard outb argument order](#non-standard-outb-argument-order)
+* [3 PCI BAR detection](#pci-bar-detection)
+* [4 Control Offset Incorrect](#control-offset-incorrect)
 
 ## Registry trashing
 

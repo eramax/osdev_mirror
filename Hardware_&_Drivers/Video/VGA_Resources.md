@@ -5,10 +5,10 @@ date: "19 November 2020, at 20:15."
 
 ## Contents
 
-* [1 VGA Resources](VGA_Resources.md)
+* [1 VGA Resources](#vga-resources)
   + [1.1 Free VGA](VGA_Resources.md)
-* [2 SVGA resources](VGA_Resources.md)
-  + [2.1 Selected coding tricks](VGA_Resources.md)
+* [2 SVGA resources](#svga-resources)
+  + [2.1 Selected coding tricks](#selected-coding-tricks)
 
 ## VGA Resources
 

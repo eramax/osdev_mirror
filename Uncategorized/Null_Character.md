@@ -15,11 +15,11 @@ It is important to mention that encoding a NULL value to indicate an end is not 
 
 ## Contents
 
-* [1 How to use and detect a null terminator](Null_Character.md)
-* [2 In assembly](Null_Character.md)
-* [3 OS design considerations](Null_Character.md)
-* [4 See also](Null_Character.md)
-  + [4.1 External Links](Null_Character.md)
+* [1 How to use and detect a null terminator](#how-to-use-and-detect-a-null-terminator)
+* [2 In assembly](#in-assembly)
+* [3 OS design considerations](#os-design-considerations)
+* [4 See also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## How to use and detect a null terminator
 

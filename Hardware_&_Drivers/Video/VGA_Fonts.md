@@ -11,18 +11,18 @@ But how do you know what to draw? It's stored in data matrix called bitmap fonts
 
 ## Contents
 
-* [1 Decoding of bitmap fonts](VGA_Fonts.md)
-* [2 How to get fonts?](VGA_Fonts.md)
-  + [2.1 Store it in an array](VGA_Fonts.md)
-  + [2.2 Store it in a file](VGA_Fonts.md)
-  + [2.3 Get the copy stored in the VGA BIOS](VGA_Fonts.md)
-  + [2.4 Get from VGA RAM directly](VGA_Fonts.md)
-* [3 Set VGA fonts](VGA_Fonts.md)
-  + [3.1 Set fonts via BIOS](VGA_Fonts.md)
-  + [3.2 Set fonts directly](VGA_Fonts.md)
-* [4 Displaying a character](VGA_Fonts.md)
-* [5 See Also](VGA_Fonts.md)
-* [6 External Links](VGA_Fonts.md)
+* [1 Decoding of bitmap fonts](#decoding-of-bitmap-fonts)
+* [2 How to get fonts?](#how-to-get-fonts)
+  + [2.1 Store it in an array](#store-it-in-an-array)
+  + [2.2 Store it in a file](#store-it-in-a-file)
+  + [2.3 Get the copy stored in the VGA BIOS](#get-the-copy-stored-in-the-vga-bios)
+  + [2.4 Get from VGA RAM directly](#get-from-vga-ram-directly)
+* [3 Set VGA fonts](#set-vga-fonts)
+  + [3.1 Set fonts via BIOS](#set-fonts-via-bios)
+  + [3.2 Set fonts directly](#set-fonts-directly)
+* [4 Displaying a character](#displaying-a-character)
+* [5 See Also](#see-also)
+* [6 External Links](#external-links)
 
 ## Decoding of bitmap fonts
 

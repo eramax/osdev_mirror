@@ -4,9 +4,9 @@ date: "22 September 2010, at 14:32."
 ---
 
 * [File](HBA_registers.jpg.md)
-* [File history](HBA_registers.jpg.md)
-* [File usage](HBA_registers.jpg.md)
-* [Metadata](HBA_registers.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:HBA registers.jpg](../assets/images/733px-HBA_registers.jpg)](../images/d/d4/HBA_registers.jpg)
 

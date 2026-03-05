@@ -4,9 +4,9 @@ date: "25 February 2021, at 20:42."
 ---
 
 * [File](OS-on-kaleid.png.md)
-* [File history](OS-on-kaleid.png.md)
-* [File usage](OS-on-kaleid.png.md)
-* [Metadata](OS-on-kaleid.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:OS-on-kaleid.png](../assets/images/OS-on-kaleid.png)](../images/7/70/OS-on-kaleid.png)
 

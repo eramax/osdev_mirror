@@ -7,16 +7,16 @@ While it is nice to have some graphics on the screen, it would be even nicer to 
 
 ## Contents
 
-* [1 Cards with documentation](Accelerated_Graphic_Cards.md)
-  + [1.1 3Dfx](Accelerated_Graphic_Cards.md)
-  + [1.2 Intel Integrated Graphics](Accelerated_Graphic_Cards.md)
-  + [1.3 ATI/AMD](Accelerated_Graphic_Cards.md)
-  + [1.4 NVIDIA](Accelerated_Graphic_Cards.md)
-  + [1.5 VMware SVGA-II](Accelerated_Graphic_Cards.md)
-* [2 Where can I find low-level information about NVIDIA, AMD, and other graphic cards?](Accelerated_Graphic_Cards.md)
-* [3 What can 2D acceleration do for me?](Accelerated_Graphic_Cards.md)
-* [4 How do 3D-accelerated programs talk to 3D-accelerating hardware?](Accelerated_Graphic_Cards.md)
-* [5 External links](Accelerated_Graphic_Cards.md)
+* [1 Cards with documentation](#cards-with-documentation)
+  + [1.1 3Dfx](#3dfx)
+  + [1.2 Intel Integrated Graphics](#intel-integrated-graphics)
+  + [1.3 ATI/AMD](#atiamd)
+  + [1.4 NVIDIA](#nvidia)
+  + [1.5 VMware SVGA-II](#vmware-svga-ii)
+* [2 Where can I find low-level information about NVIDIA, AMD, and other graphic cards?](#where-can-i-find-low-level-information-about-nvidia-amd-and-other-graphic-cards)
+* [3 What can 2D acceleration do for me?](#what-can-2d-acceleration-do-for-me)
+* [4 How do 3D-accelerated programs talk to 3D-accelerating hardware?](#how-do-3d-accelerated-programs-talk-to-3d-accelerating-hardware)
+* [5 External links](#external-links)
 
 ## Cards with documentation
 

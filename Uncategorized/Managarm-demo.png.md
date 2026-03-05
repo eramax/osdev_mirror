@@ -4,8 +4,8 @@ date: "5 August 2020, at 18:12."
 ---
 
 * [File](Managarm-demo.png.md)
-* [File history](Managarm-demo.png.md)
-* [File usage](Managarm-demo.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Managarm-demo.png](../assets/images/742px-Managarm-demo.png)](../images/8/82/Managarm-demo.png)
 

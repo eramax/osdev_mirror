@@ -7,20 +7,20 @@ date: "30 April 2024, at 10:23."
 
 ## Contents
 
-* [1 Rationale](WebAssembly.md)
-* [2 Comparison to Other Bytecode Formats](WebAssembly.md)
-  + [2.1 Lua](WebAssembly.md)
-  + [2.2 Python](WebAssembly.md)
-  + [2.3 Java](WebAssembly.md)
-  + [2.4 WebAssembly](WebAssembly.md)
-* [3 WebAssembly Interpreter Parlance](WebAssembly.md)
-* [4 Linking](WebAssembly.md)
-* [5 Binary Format](WebAssembly.md)
-* [6 See Also](WebAssembly.md)
-  + [6.1 Specifications](WebAssembly.md)
-  + [6.2 Compilers](WebAssembly.md)
-  + [6.3 Interpeters](WebAssembly.md)
-  + [6.4 Examples](WebAssembly.md)
+* [1 Rationale](#rationale)
+* [2 Comparison to Other Bytecode Formats](#comparison-to-other-bytecode-formats)
+  + [2.1 Lua](#lua)
+  + [2.2 Python](#python)
+  + [2.3 Java](#java)
+  + [2.4 WebAssembly](#webassembly)
+* [3 WebAssembly Interpreter Parlance](#webassembly-interpreter-parlance)
+* [4 Linking](#linking)
+* [5 Binary Format](#binary-format)
+* [6 See Also](#see-also)
+  + [6.1 Specifications](#specifications)
+  + [6.2 Compilers](#compilers)
+  + [6.3 Interpeters](#interpeters)
+  + [6.4 Examples](#examples)
 
 ## Rationale
 

@@ -15,16 +15,16 @@ In this tutorial, we'll make a simple hello world kernel in Zig for x86 PCs.
 
 ## Contents
 
-* [1 Prerequisites](Zig_Bare_Bones.md)
-* [2 Code](Zig_Bare_Bones.md)
-  + [2.1 build.zig](Zig_Bare_Bones.md)
-  + [2.2 src/main.zig](Zig_Bare_Bones.md)
-  + [2.3 src/console.zig](Zig_Bare_Bones.md)
-  + [2.4 src/linker.ld](Zig_Bare_Bones.md)
-* [3 Build](Zig_Bare_Bones.md)
-* [4 Verifying Multiboot](Zig_Bare_Bones.md)
-* [5 Booting the Kernel](Zig_Bare_Bones.md)
-  + [5.1 Testing your operating system (QEMU)](Zig_Bare_Bones.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Code](#code)
+  + [2.1 build.zig](#buildzig)
+  + [2.2 src/main.zig](#srcmainzig)
+  + [2.3 src/console.zig](#srcconsolezig)
+  + [2.4 src/linker.ld](#srclinkerld)
+* [3 Build](#build)
+* [4 Verifying Multiboot](#verifying-multiboot)
+* [5 Booting the Kernel](#booting-the-kernel)
+  + [5.1 Testing your operating system (QEMU)](#testing-your-operating-system-qemu)
 
 ## Prerequisites
 

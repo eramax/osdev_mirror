@@ -7,11 +7,11 @@ Since you can't link standard C++ runtime to your kernel, you'll need several fu
 
 ## Contents
 
-* [1 Call Constructors For Global Static Variables](Visual_C++_Runtime.md)
-* [2 new And delete Operators](Visual_C++_Runtime.md)
-* [3 See Also](Visual_C++_Runtime.md)
-  + [3.1 Articles](Visual_C++_Runtime.md)
-  + [3.2 External Links](Visual_C++_Runtime.md)
+* [1 Call Constructors For Global Static Variables](#call-constructors-for-global-static-variables)
+* [2 new And delete Operators](#new-and-delete-operators)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 External Links](#external-links)
 
 ## Call Constructors For Global Static Variables
 

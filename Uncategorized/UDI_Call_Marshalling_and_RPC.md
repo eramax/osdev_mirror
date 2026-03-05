@@ -5,12 +5,12 @@ date: "29 October 2014, at 10:23."
 
 ## Contents
 
-* [1 Prerequisite reading](UDI_Call_Marshalling_and_RPC.md)
-* [2 UDI Call Marshalling](UDI_Call_Marshalling_and_RPC.md)
-  + [2.1 What provisions does UDI make for Call Marshalling?](UDI_Call_Marshalling_and_RPC.md)
-  + [2.2 How are calls to be marshalled in a UDI compliant manner?](UDI_Call_Marshalling_and_RPC.md)
-  + [2.3 Control Block Marshalling](UDI_Call_Marshalling_and_RPC.md)
-* [3 UDI Layout Descriptors](UDI_Call_Marshalling_and_RPC.md)
+* [1 Prerequisite reading](#prerequisite-reading)
+* [2 UDI Call Marshalling](#udi-call-marshalling)
+  + [2.1 What provisions does UDI make for Call Marshalling?](#what-provisions-does-udi-make-for-call-marshalling)
+  + [2.2 How are calls to be marshalled in a UDI compliant manner?](#how-are-calls-to-be-marshalled-in-a-udi-compliant-manner)
+  + [2.3 Control Block Marshalling](#control-block-marshalling)
+* [3 UDI Layout Descriptors](#udi-layout-descriptors)
 
 # Prerequisite reading
 

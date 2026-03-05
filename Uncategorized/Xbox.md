@@ -7,10 +7,10 @@ This article will be an introduction for you, to the wonderful world of Microsof
 
 ## Contents
 
-* [1 But it already has an OS?](Xbox.md)
-* [2 Specifications](Xbox.md)
-  + [2.1 Development Unit](Xbox.md)
-* [3 OS Development](Xbox.md)
+* [1 But it already has an OS?](#but-it-already-has-an-os)
+* [2 Specifications](#specifications)
+  + [2.1 Development Unit](#development-unit)
+* [3 OS Development](#os-development)
 
 ## But it already has an OS?
 

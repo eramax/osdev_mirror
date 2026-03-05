@@ -7,15 +7,15 @@ The BOOTBOOT loader has exactly the opposite philosophy than [GRUB](GRUB.md "GRU
 
 ## Contents
 
-* [1 History](BOOTBOOT.md)
-* [2 Supported Platforms](BOOTBOOT.md)
-* [3 Supported Sources](BOOTBOOT.md)
-* [4 Your Kernel](BOOTBOOT.md)
-* [5 Console](BOOTBOOT.md)
-* [6 How to Install](BOOTBOOT.md)
-* [7 There's more...](BOOTBOOT.md)
-* [8 Threads](BOOTBOOT.md)
-* [9 External Links](BOOTBOOT.md)
+* [1 History](#history)
+* [2 Supported Platforms](#supported-platforms)
+* [3 Supported Sources](#supported-sources)
+* [4 Your Kernel](#your-kernel)
+* [5 Console](#console)
+* [6 How to Install](#how-to-install)
+* [7 There's more...](#theres-more)
+* [8 Threads](#threads)
+* [9 External Links](#external-links)
 
 ## History
 

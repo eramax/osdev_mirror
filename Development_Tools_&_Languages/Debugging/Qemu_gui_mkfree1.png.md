@@ -4,9 +4,9 @@ date: "25 June 2020, at 12:06."
 ---
 
 * [File](Qemu_gui_mkfree1.png.md)
-* [File history](Qemu_gui_mkfree1.png.md)
-* [File usage](Qemu_gui_mkfree1.png.md)
-* [Metadata](Qemu_gui_mkfree1.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Qemu gui mkfree1.png](../../assets/images/760px-Qemu_gui_mkfree1.png)](../images/7/73/Qemu_gui_mkfree1.png)
 

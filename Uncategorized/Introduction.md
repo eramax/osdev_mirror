@@ -5,16 +5,16 @@ date: "19 November 2024, at 19:10."
 
 ## Contents
 
-* [1 Welcome](Introduction.md)
-* [2 What is an Operating System?](Introduction.md)
-* [3 What is a kernel?](Introduction.md)
-* [4 What is a shell?](Introduction.md)
-* [5 What is a GUI about?](Introduction.md)
-  + [5.1 Desktop Environment, Window Manager, Widget Library](Introduction.md)
-  + [5.2 GUI-related forum threads](Introduction.md)
-* [6 Why develop an OS?](Introduction.md)
-* [7 See Also](Introduction.md)
-  + [7.1 Articles](Introduction.md)
+* [1 Welcome](#welcome)
+* [2 What is an Operating System?](#what-is-an-operating-system)
+* [3 What is a kernel?](#what-is-a-kernel)
+* [4 What is a shell?](#what-is-a-shell)
+* [5 What is a GUI about?](#what-is-a-gui-about)
+  + [5.1 Desktop Environment, Window Manager, Widget Library](#desktop-environment-window-manager-widget-library)
+  + [5.2 GUI-related forum threads](#gui-related-forum-threads)
+* [6 Why develop an OS?](#why-develop-an-os)
+* [7 See Also](#see-also)
+  + [7.1 Articles](#articles)
 
 ## Welcome
 

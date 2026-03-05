@@ -4,9 +4,9 @@ date: "4 July 2025, at 20:06."
 ---
 
 * [File](Foton_v0.638.png.md)
-* [File history](Foton_v0.638.png.md)
-* [File usage](Foton_v0.638.png.md)
-* [Metadata](Foton_v0.638.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Foton v0.638.png](../assets/images/800px-Foton_v0.638.png)](../images/1/1c/Foton_v0.638.png)
 

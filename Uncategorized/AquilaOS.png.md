@@ -4,9 +4,9 @@ date: "7 May 2018, at 18:59."
 ---
 
 * [File](AquilaOS.png.md)
-* [File history](AquilaOS.png.md)
-* [File usage](AquilaOS.png.md)
-* [Metadata](AquilaOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:AquilaOS.png](../assets/images/AquilaOS.png)](../images/f/f9/AquilaOS.png)
 

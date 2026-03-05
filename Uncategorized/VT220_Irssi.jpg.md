@@ -4,8 +4,8 @@ date: "19 February 2021, at 12:09."
 ---
 
 * [File](VT220_Irssi.jpg.md)
-* [File history](VT220_Irssi.jpg.md)
-* [File usage](VT220_Irssi.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:VT220 Irssi.jpg](../assets/images/800px-VT220_Irssi.jpg)](../images/3/3d/VT220_Irssi.jpg)
 

@@ -7,21 +7,21 @@ This is a question of style. You can start at the start and dig straight in, wri
 
 ## Contents
 
-* [1 For the starter](What_Order_Should_I_Make_Things_In.md)
-* [2 Style Extremes](What_Order_Should_I_Make_Things_In.md)
-  + [2.1 Lino Commando](What_Order_Should_I_Make_Things_In.md)
-  + [2.2 Nick Stacky](What_Order_Should_I_Make_Things_In.md)
-  + [2.3 James T. Klik](What_Order_Should_I_Make_Things_In.md)
-  + [2.4 Eleanore Semaphore](What_Order_Should_I_Make_Things_In.md)
-  + [2.5 Alta Lang](What_Order_Should_I_Make_Things_In.md)
-  + [2.6 Stan Dard](What_Order_Should_I_Make_Things_In.md)
-  + [2.7 Richard Theseus](What_Order_Should_I_Make_Things_In.md)
-  + [2.8 Mister Perfect](What_Order_Should_I_Make_Things_In.md)
-  + [2.9 Andy Microbaum](What_Order_Should_I_Make_Things_In.md)
-  + [2.10 Dizz Tracked](What_Order_Should_I_Make_Things_In.md)
-  + [2.11 Mono Lizzy](What_Order_Should_I_Make_Things_In.md)
-  + [2.12 Ideas for new Archetypes](What_Order_Should_I_Make_Things_In.md)
-  + [2.13 Archetypes to avoid](What_Order_Should_I_Make_Things_In.md)
+* [1 For the starter](#for-the-starter)
+* [2 Style Extremes](#style-extremes)
+  + [2.1 Lino Commando](#lino-commando)
+  + [2.2 Nick Stacky](#nick-stacky)
+  + [2.3 James T. Klik](#james-t-klik)
+  + [2.4 Eleanore Semaphore](#eleanore-semaphore)
+  + [2.5 Alta Lang](#alta-lang)
+  + [2.6 Stan Dard](#stan-dard)
+  + [2.7 Richard Theseus](#richard-theseus)
+  + [2.8 Mister Perfect](#mister-perfect)
+  + [2.9 Andy Microbaum](#andy-microbaum)
+  + [2.10 Dizz Tracked](#dizz-tracked)
+  + [2.11 Mono Lizzy](#mono-lizzy)
+  + [2.12 Ideas for new Archetypes](#ideas-for-new-archetypes)
+  + [2.13 Archetypes to avoid](#archetypes-to-avoid)
 
 ## For the starter
 

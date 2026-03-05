@@ -5,15 +5,15 @@ date: "9 July 2023, at 15:07."
 
 ## Contents
 
-* [1 Kernel](How_kernel,_compiler,_and_C_library_work_together.md)
-* [2 C Library](How_kernel,_compiler,_and_C_library_work_together.md)
-* [3 Compiler / Assembler](How_kernel,_compiler,_and_C_library_work_together.md)
-* [4 Linker](How_kernel,_compiler,_and_C_library_work_together.md)
-  + [4.1 Static Linking](How_kernel,_compiler,_and_C_library_work_together.md)
-  + [4.2 Dynamic Linking](How_kernel,_compiler,_and_C_library_work_together.md)
-  + [4.3 Shared Libraries](How_kernel,_compiler,_and_C_library_work_together.md)
-  + [4.4 ABI - Application Binary Interface](How_kernel,_compiler,_and_C_library_work_together.md)
-  + [4.5 Unresolved Symbols](How_kernel,_compiler,_and_C_library_work_together.md)
+* [1 Kernel](#kernel)
+* [2 C Library](#c-library)
+* [3 Compiler / Assembler](#compiler-assembler)
+* [4 Linker](#linker)
+  + [4.1 Static Linking](#static-linking)
+  + [4.2 Dynamic Linking](#dynamic-linking)
+  + [4.3 Shared Libraries](#shared-libraries)
+  + [4.4 ABI - Application Binary Interface](#abi-application-binary-interface)
+  + [4.5 Unresolved Symbols](#unresolved-symbols)
 
 ## Kernel
 

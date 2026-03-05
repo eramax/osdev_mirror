@@ -5,11 +5,11 @@ date: "15 December 2023, at 19:31."
 
 ## Contents
 
-* [1 Introduction](Which_assembler_should_I_use.md)
-* [2 GAS](Which_assembler_should_I_use.md)
-* [3 NASM](Which_assembler_should_I_use.md)
-* [4 FASM](Which_assembler_should_I_use.md)
-* [5 Conclusion](Which_assembler_should_I_use.md)
+* [1 Introduction](#introduction)
+* [2 GAS](#gas)
+* [3 NASM](#nasm)
+* [4 FASM](#fasm)
+* [5 Conclusion](#conclusion)
 
 ## Introduction
 

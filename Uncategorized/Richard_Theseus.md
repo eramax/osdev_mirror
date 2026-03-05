@@ -7,12 +7,12 @@ Richard likes his current OS very much, except for one thing: it's not written b
 
 ## Contents
 
-* [1 Pro's & Con's](Richard_Theseus.md)
-* [2 Subtypes](Richard_Theseus.md)
-* [3 Going further than Richard](Richard_Theseus.md)
-* [4 Richard's bookshelf](Richard_Theseus.md)
-* [5 Richard Theseus's opponents position](Richard_Theseus.md)
-* [6 People and OSes related to Richard Theseus](Richard_Theseus.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Subtypes](#subtypes)
+* [3 Going further than Richard](#going-further-than-richard)
+* [4 Richard's bookshelf](#richards-bookshelf)
+* [5 Richard Theseus's opponents position](#richard-theseuss-opponents-position)
+* [6 People and OSes related to Richard Theseus](#people-and-oses-related-to-richard-theseus)
 
 ## Pro's & Con's
 

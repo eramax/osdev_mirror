@@ -9,10 +9,10 @@ If you want to help the wiki out or have some spare time, feel free to log in an
 
 ## Contents
 
-* [1 Urgent (High Priority)](Wish_List.md)
-* [2 Less Urgent (Normal Priority)](Wish_List.md)
-* [3 Not Very Urgent (Low Priority)](Wish_List.md)
-* [4 Other](Wish_List.md)
+* [1 Urgent (High Priority)](#urgent-high-priority)
+* [2 Less Urgent (Normal Priority)](#less-urgent-normal-priority)
+* [3 Not Very Urgent (Low Priority)](#not-very-urgent-low-priority)
+* [4 Other](#other)
 
 ## Urgent (High Priority)
 

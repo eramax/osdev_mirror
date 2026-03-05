@@ -26,14 +26,14 @@ The GNU Compiler Collection is an advanced piece of software with dependencies. 
 
 ## Contents
 
-* [1 Installing Dependencies](Preparing_GCC_Build.md)
-* [2 Downloading the Source Code](Preparing_GCC_Build.md)
-* [3 Linux Users building a System Compiler](Preparing_GCC_Build.md)
-* [4 Gentoo Users](Preparing_GCC_Build.md)
-* [5 Nix(OS) Users](Preparing_GCC_Build.md)
-* [6 macOS Users](Preparing_GCC_Build.md)
-* [7 Windows Users](Preparing_GCC_Build.md)
-* [8 OpenBSD Users](Preparing_GCC_Build.md)
+* [1 Installing Dependencies](#installing-dependencies)
+* [2 Downloading the Source Code](#downloading-the-source-code)
+* [3 Linux Users building a System Compiler](#linux-users-building-a-system-compiler)
+* [4 Gentoo Users](#gentoo-users)
+* [5 Nix(OS) Users](#nixos-users)
+* [6 macOS Users](#macos-users)
+* [7 Windows Users](#windows-users)
+* [8 OpenBSD Users](#openbsd-users)
 
 ### Installing Dependencies
 

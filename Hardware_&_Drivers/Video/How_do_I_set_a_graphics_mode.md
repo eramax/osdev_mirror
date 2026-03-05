@@ -7,10 +7,10 @@ When a PC first boots up, it is set to a standard, known VGA text mode. But at s
 
 ## Contents
 
-* [1 Using the UEFI](How_do_I_set_a_graphics_mode.md)
-* [2 Using the BIOS](How_do_I_set_a_graphics_mode.md)
-  + [2.1 Methods for drawing via the BIOS](How_do_I_set_a_graphics_mode.md)
-* [3 Writing specific drivers](How_do_I_set_a_graphics_mode.md)
+* [1 Using the UEFI](#using-the-uefi)
+* [2 Using the BIOS](#using-the-bios)
+  + [2.1 Methods for drawing via the BIOS](#methods-for-drawing-via-the-bios)
+* [3 Writing specific drivers](#writing-specific-drivers)
 
 ## Using the UEFI
 

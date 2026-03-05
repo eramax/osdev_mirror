@@ -7,14 +7,14 @@ He's been impressed by the "naked beauty" of DOS/Unix times. The first thing he 
 
 ## Contents
 
-* [1 Reaching Lino's level](Lino_Commando.md)
-  + [1.1 A first shell](Lino_Commando.md)
-  + [1.2 Starting programs](Lino_Commando.md)
-  + [1.3 More things](Lino_Commando.md)
-* [2 Going further than Lino](Lino_Commando.md)
-* [3 Lino's bookshelf](Lino_Commando.md)
-* [4 Lino Commando's opponents position](Lino_Commando.md)
-* [5 People and OSes related to Lino Commando](Lino_Commando.md)
+* [1 Reaching Lino's level](#reaching-linos-level)
+  + [1.1 A first shell](#a-first-shell)
+  + [1.2 Starting programs](#starting-programs)
+  + [1.3 More things](#more-things)
+* [2 Going further than Lino](#going-further-than-lino)
+* [3 Lino's bookshelf](#linos-bookshelf)
+* [4 Lino Commando's opponents position](#lino-commandos-opponents-position)
+* [5 People and OSes related to Lino Commando](#people-and-oses-related-to-lino-commando)
 
 ## Reaching Lino's level
 

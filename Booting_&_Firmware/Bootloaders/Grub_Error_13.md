@@ -5,12 +5,12 @@ date: "26 February 2025, at 23:15."
 
 ## Contents
 
-* [1 GRUB Error 13: Invalid or unsupported executable format:](Grub_Error_13.md)
-* [2 Example Source](Grub_Error_13.md)
-* [3 See Also](Grub_Error_13.md)
-  + [3.1 Articles](Grub_Error_13.md)
-  + [3.2 Forum Threads](Grub_Error_13.md)
-  + [3.3 External Links](Grub_Error_13.md)
+* [1 GRUB Error 13: Invalid or unsupported executable format:](#grub-error-13-invalid-or-unsupported-executable-format)
+* [2 Example Source](#example-source)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Forum Threads](#forum-threads)
+  + [3.3 External Links](#external-links)
 
 ## GRUB Error 13: Invalid or unsupported executable format:
 

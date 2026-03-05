@@ -7,11 +7,11 @@ Mister Perfect is always searching for the optimal code. He overthrows his desig
 
 ## Contents
 
-* [1 Pro's & Con's](Mister_Perfect.md)
-* [2 Going further than Mister Perfect](Mister_Perfect.md)
-* [3 Mister Perfect's bookshelf](Mister_Perfect.md)
-* [4 Mister Perfect's opponents position](Mister_Perfect.md)
-* [5 People and OSes related to Mister Perfect](Mister_Perfect.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Going further than Mister Perfect](#going-further-than-mister-perfect)
+* [3 Mister Perfect's bookshelf](#mister-perfects-bookshelf)
+* [4 Mister Perfect's opponents position](#mister-perfects-opponents-position)
+* [5 People and OSes related to Mister Perfect](#people-and-oses-related-to-mister-perfect)
 
 ## Pro's & Con's
 

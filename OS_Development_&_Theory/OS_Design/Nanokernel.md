@@ -16,16 +16,16 @@ Exokernels are often compared to (or conflated with) hypervisors, and the implem
 
 ## Contents
 
-* [1 Exokernel Concept](Nanokernel.md)
-  + [1.1 Example](Nanokernel.md)
-* [2 Advantages](Nanokernel.md)
-* [3 Disadvantages](Nanokernel.md)
-* [4 Exokernel Derivates](Nanokernel.md)
-  + [4.1 Nanokernel/Picokernel](Nanokernel.md)
-  + [4.2 Cache Kernel](Nanokernel.md)
-  + [4.3 Virtualizing Kernel](Nanokernel.md)
-* [5 See Also](Nanokernel.md)
-  + [5.1 Papers](Nanokernel.md)
+* [1 Exokernel Concept](#exokernel-concept)
+  + [1.1 Example](#example)
+* [2 Advantages](#advantages)
+* [3 Disadvantages](#disadvantages)
+* [4 Exokernel Derivates](#exokernel-derivates)
+  + [4.1 Nanokernel/Picokernel](#nanokernelpicokernel)
+  + [4.2 Cache Kernel](#cache-kernel)
+  + [4.3 Virtualizing Kernel](#virtualizing-kernel)
+* [5 See Also](#see-also)
+  + [5.1 Papers](#papers)
 
 ## Exokernel Concept
 

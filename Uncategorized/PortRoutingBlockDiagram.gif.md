@@ -4,8 +4,8 @@ date: "10 June 2009, at 18:47."
 ---
 
 * [File](PortRoutingBlockDiagram.gif.md)
-* [File history](PortRoutingBlockDiagram.gif.md)
-* [File usage](PortRoutingBlockDiagram.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:PortRoutingBlockDiagram.gif](../assets/images/PortRoutingBlockDiagram.gif)](../images/b/b5/PortRoutingBlockDiagram.gif)
 

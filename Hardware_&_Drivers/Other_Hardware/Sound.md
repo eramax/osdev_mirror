@@ -15,12 +15,12 @@ Sound is never noticed by users, until it isn't there. It forms an integral part
 
 ## Contents
 
-* [1 A Short History of PC Sound](Sound.md)
-* [2 Programming for Sound](Sound.md)
-  + [2.1 The Sound Architecture](Sound.md)
-    - [2.1.1 The Simple Approach](Sound.md)
-    - [2.1.2 The Ring/Hub Approach](Sound.md)
-* [3 Resources](Sound.md)
+* [1 A Short History of PC Sound](#a-short-history-of-pc-sound)
+* [2 Programming for Sound](#programming-for-sound)
+  + [2.1 The Sound Architecture](#the-sound-architecture)
+    - [2.1.1 The Simple Approach](#the-simple-approach)
+    - [2.1.2 The Ring/Hub Approach](#the-ringhub-approach)
+* [3 Resources](#resources)
 
 ## A Short History of PC Sound
 

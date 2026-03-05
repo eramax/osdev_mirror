@@ -15,12 +15,12 @@ Among other examples of real-world problems, we're looking for technique that ca
 
 ## Contents
 
-* [1 Semaphores](Semaphores.md)
-* [2 Mutexes](Semaphores.md)
-* [3 Spinlocks](Semaphores.md)
-* [4 See Also](Semaphores.md)
-  + [4.1 Threads](Semaphores.md)
-  + [4.2 External Links](Semaphores.md)
+* [1 Semaphores](#semaphores)
+* [2 Mutexes](#mutexes)
+* [3 Spinlocks](#spinlocks)
+* [4 See Also](#see-also)
+  + [4.1 Threads](#threads)
+  + [4.2 External Links](#external-links)
 
 ## Semaphores
 

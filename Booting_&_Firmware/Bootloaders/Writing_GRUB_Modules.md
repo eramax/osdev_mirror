@@ -11,14 +11,14 @@ The whole architecture of [GRUB](GRUB.md "GRUB") changed as of version 2. The bi
 
 ## Contents
 
-* [1 Modules](Writing_GRUB_Modules.md)
-  + [1.1 Header files](Writing_GRUB_Modules.md)
-  + [1.2 Special Sections](Writing_GRUB_Modules.md)
-  + [1.3 Initialization](Writing_GRUB_Modules.md)
-  + [1.4 Functions](Writing_GRUB_Modules.md)
-  + [1.5 Building](Writing_GRUB_Modules.md)
-  + [1.6 Loading](Writing_GRUB_Modules.md)
-* [2 External Links](Writing_GRUB_Modules.md)
+* [1 Modules](#modules)
+  + [1.1 Header files](#header-files)
+  + [1.2 Special Sections](#special-sections)
+  + [1.3 Initialization](#initialization)
+  + [1.4 Functions](#functions)
+  + [1.5 Building](#building)
+  + [1.6 Loading](#loading)
+* [2 External Links](#external-links)
 
 ## Modules
 

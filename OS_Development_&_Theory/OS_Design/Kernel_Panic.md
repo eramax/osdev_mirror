@@ -7,21 +7,21 @@ A **kernel panic** is an unrecoverable system error.
 
 ## Contents
 
-* [1 Overview](Kernel_Panic.md)
-  + [1.1 History](Kernel_Panic.md)
-  + [1.2 Purpose](Kernel_Panic.md)
-  + [1.3 Funky side](Kernel_Panic.md)
-* [2 Implementation](Kernel_Panic.md)
-  + [2.1 Explicit Invocation](Kernel_Panic.md)
-  + [2.2 Implicit Invocation](Kernel_Panic.md)
-* [3 Examples](Kernel_Panic.md)
-  + [3.1 Windows NT](Kernel_Panic.md)
-  + [3.2 Mac OS X](Kernel_Panic.md)
-  + [3.3 FreeBSD](Kernel_Panic.md)
-  + [3.4 Linux](Kernel_Panic.md)
-  + [3.5 Hobby OSes](Kernel_Panic.md)
-  + [3.6 Other](Kernel_Panic.md)
-* [4 See Also](Kernel_Panic.md)
+* [1 Overview](#overview)
+  + [1.1 History](#history)
+  + [1.2 Purpose](#purpose)
+  + [1.3 Funky side](#funky-side)
+* [2 Implementation](#implementation)
+  + [2.1 Explicit Invocation](#explicit-invocation)
+  + [2.2 Implicit Invocation](#implicit-invocation)
+* [3 Examples](#examples)
+  + [3.1 Windows NT](#windows-nt)
+  + [3.2 Mac OS X](#mac-os-x)
+  + [3.3 FreeBSD](#freebsd)
+  + [3.4 Linux](#linux)
+  + [3.5 Hobby OSes](#hobby-oses)
+  + [3.6 Other](#other)
+* [4 See Also](#see-also)
 
 ## Overview
 

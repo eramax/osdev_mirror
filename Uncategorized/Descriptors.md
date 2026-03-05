@@ -7,11 +7,11 @@ Descriptors are one of the key structures of Protected Mode. They are used to ho
 
 ## Contents
 
-* [1 Common properties](Descriptors.md)
-* [2 Code/Data Segment Descriptors](Descriptors.md)
-  + [2.1 Type bits for Data segments](Descriptors.md)
-  + [2.2 Type bits for Code segments](Descriptors.md)
-* [3 See Also](Descriptors.md)
+* [1 Common properties](#common-properties)
+* [2 Code/Data Segment Descriptors](#codedata-segment-descriptors)
+  + [2.1 Type bits for Data segments](#type-bits-for-data-segments)
+  + [2.2 Type bits for Code segments](#type-bits-for-code-segments)
+* [3 See Also](#see-also)
 
 ## Common properties
 

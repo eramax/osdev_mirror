@@ -4,9 +4,9 @@ date: "14 October 2021, at 23:15."
 ---
 
 * [File](Page_table_entry.png.md)
-* [File history](Page_table_entry.png.md)
-* [File usage](Page_table_entry.png.md)
-* [Metadata](Page_table_entry.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Page table entry.png](../assets/images/Page_table_entry.png)](../images/6/60/Page_table_entry.png)
 

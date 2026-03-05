@@ -11,11 +11,11 @@ This is a comparison of the various emulators that you can use to [test your ope
 
 ## Contents
 
-* [1 General](Emulator_Comparison.md)
-* [2 Supported Host Platforms](Emulator_Comparison.md)
-* [3 Supported Guest Systems](Emulator_Comparison.md)
-* [4 Supported Hardware](Emulator_Comparison.md)
-* [5 Supported Disk Image Formats](Emulator_Comparison.md)
+* [1 General](#general)
+* [2 Supported Host Platforms](#supported-host-platforms)
+* [3 Supported Guest Systems](#supported-guest-systems)
+* [4 Supported Hardware](#supported-hardware)
+* [5 Supported Disk Image Formats](#supported-disk-image-formats)
 
 ## General
 

@@ -7,18 +7,18 @@ A **Text User Interface** or **TUI** is a user interface where by all output is 
 
 ## Contents
 
-* [1 Popularity and Use](Text_UI.md)
-* [2 Input](Text_UI.md)
-* [3 Video Mode](Text_UI.md)
-* [4 Video Memory](Text_UI.md)
-* [5 Colours](Text_UI.md)
-* [6 Example Console Class](Text_UI.md)
-* [7 C Code to Print a Character on the Screen](Text_UI.md)
-* [8 Scrolling](Text_UI.md)
-* [9 Virtual Terminals](Text_UI.md)
-* [10 Buffering Data](Text_UI.md)
-* [11 See Also](Text_UI.md)
-  + [11.1 External Links](Text_UI.md)
+* [1 Popularity and Use](#popularity-and-use)
+* [2 Input](#input)
+* [3 Video Mode](#video-mode)
+* [4 Video Memory](#video-memory)
+* [5 Colours](#colours)
+* [6 Example Console Class](#example-console-class)
+* [7 C Code to Print a Character on the Screen](#c-code-to-print-a-character-on-the-screen)
+* [8 Scrolling](#scrolling)
+* [9 Virtual Terminals](#virtual-terminals)
+* [10 Buffering Data](#buffering-data)
+* [11 See Also](#see-also)
+  + [11.1 External Links](#external-links)
 
 ## Popularity and Use
 

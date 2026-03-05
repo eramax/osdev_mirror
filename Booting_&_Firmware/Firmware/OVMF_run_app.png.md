@@ -4,9 +4,9 @@ date: "11 November 2015, at 16:53."
 ---
 
 * [File](OVMF_run_app.png.md)
-* [File history](OVMF_run_app.png.md)
-* [File usage](OVMF_run_app.png.md)
-* [Metadata](OVMF_run_app.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:OVMF run app.png](../../assets/images/OVMF_run_app.png)](../images/f/fe/OVMF_run_app.png)
 

@@ -7,11 +7,11 @@ Dae Dreamer spends his all of his free time reading about operating systems, com
 
 ## Contents
 
-* [1 Pros and Cons](Dae_Dreamer.md)
-* [2 Going further than Dae Dreamer](Dae_Dreamer.md)
-* [3 Dae's Bookshelf](Dae_Dreamer.md)
-* [4 Opponents Position](Dae_Dreamer.md)
-* [5 People And OSes Related To Dae](Dae_Dreamer.md)
+* [1 Pros and Cons](#pros-and-cons)
+* [2 Going further than Dae Dreamer](#going-further-than-dae-dreamer)
+* [3 Dae's Bookshelf](#daes-bookshelf)
+* [4 Opponents Position](#opponents-position)
+* [5 People And OSes Related To Dae](#people-and-oses-related-to-dae)
 
 ## Pros and Cons
 

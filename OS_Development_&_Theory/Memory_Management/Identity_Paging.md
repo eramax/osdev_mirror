@@ -7,10 +7,10 @@ Identity Paging, Identity Mapped Paging and 1:1 Paging are terms often used on t
 
 ## Contents
 
-* [1 Advantages](Identity_Paging.md)
-* [2 Example](Identity_Paging.md)
-* [3 See Also](Identity_Paging.md)
-  + [3.1 Articles](Identity_Paging.md)
+* [1 Advantages](#advantages)
+* [2 Example](#example)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
 
 ## Advantages
 

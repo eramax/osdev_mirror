@@ -5,21 +5,21 @@ date: "2 July 2016, at 20:51."
 
 ## Contents
 
-* [1 ISA DMA](ATAPI_using_DMA_1.md)
-* [2 UDMA](ATAPI_using_DMA_1.md)
-  + [2.1 Verifying CRC errors](ATAPI_using_DMA_1.md)
-* [3 The PRD Table](ATAPI_using_DMA_1.md)
-  + [3.1 PRD setup](ATAPI_using_DMA_1.md)
-* [4 The Bus Master Register](ATAPI_using_DMA_1.md)
-  + [4.1 The Command Byte](ATAPI_using_DMA_1.md)
-  + [4.2 The Status Byte](ATAPI_using_DMA_1.md)
-* [5 ATA/ATAPI Commands](ATAPI_using_DMA_1.md)
-* [6 Handling Errors](ATAPI_using_DMA_1.md)
-* [7 Standard Order of Sending Commands](ATAPI_using_DMA_1.md)
-* [8 Comments](ATAPI_using_DMA_1.md)
-* [9 See Also](ATAPI_using_DMA_1.md)
-  + [9.1 Articles](ATAPI_using_DMA_1.md)
-  + [9.2 External Links](ATAPI_using_DMA_1.md)
+* [1 ISA DMA](#isa-dma)
+* [2 UDMA](#udma)
+  + [2.1 Verifying CRC errors](#verifying-crc-errors)
+* [3 The PRD Table](#the-prd-table)
+  + [3.1 PRD setup](#prd-setup)
+* [4 The Bus Master Register](#the-bus-master-register)
+  + [4.1 The Command Byte](#the-command-byte)
+  + [4.2 The Status Byte](#the-status-byte)
+* [5 ATA/ATAPI Commands](#ataatapi-commands)
+* [6 Handling Errors](#handling-errors)
+* [7 Standard Order of Sending Commands](#standard-order-of-sending-commands)
+* [8 Comments](#comments)
+* [9 See Also](#see-also)
+  + [9.1 Articles](#articles)
+  + [9.2 External Links](#external-links)
 
 ## ISA DMA
 

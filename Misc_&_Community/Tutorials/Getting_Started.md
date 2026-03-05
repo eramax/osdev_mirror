@@ -11,22 +11,22 @@ There is no absolute path you have to take when creating an OS. Once you get you
 
 ## Contents
 
-* [1 The Hard Truth](Getting_Started.md)
-* [2 Responsibility](Getting_Started.md)
-* [3 Required Knowledge](Getting_Started.md)
-* [4 Organize your plans](Getting_Started.md)
-* [5 Choosing your development environment](Getting_Started.md)
-  + [5.1 GNU/Linux](Getting_Started.md)
-  + [5.2 Windows](Getting_Started.md)
-  + [5.3 MacOS](Getting_Started.md)
-* [6 Testing your operating system](Getting_Started.md)
-* [7 Protecting your code](Getting_Started.md)
-* [8 Common starting points](Getting_Started.md)
-* [9 Obtaining further knowledge](Getting_Started.md)
-* [10 See Also](Getting_Started.md)
-  + [10.1 Articles](Getting_Started.md)
-  + [10.2 Threads](Getting_Started.md)
-  + [10.3 External Links](Getting_Started.md)
+* [1 The Hard Truth](#the-hard-truth)
+* [2 Responsibility](#responsibility)
+* [3 Required Knowledge](#required-knowledge)
+* [4 Organize your plans](#organize-your-plans)
+* [5 Choosing your development environment](#choosing-your-development-environment)
+  + [5.1 GNU/Linux](#gnulinux)
+  + [5.2 Windows](#windows)
+  + [5.3 MacOS](#macos)
+* [6 Testing your operating system](#testing-your-operating-system)
+* [7 Protecting your code](#protecting-your-code)
+* [8 Common starting points](#common-starting-points)
+* [9 Obtaining further knowledge](#obtaining-further-knowledge)
+* [10 See Also](#see-also)
+  + [10.1 Articles](#articles)
+  + [10.2 Threads](#threads)
+  + [10.3 External Links](#external-links)
 
 ## The Hard Truth
 

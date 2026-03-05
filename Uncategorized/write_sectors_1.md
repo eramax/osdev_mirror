@@ -7,11 +7,11 @@ Since interrupts (like INT 13h) can't be called easily in protected mode or long
 
 ## Contents
 
-* [1 ATA read sectors](write_sectors_1.md)
-  + [1.1 Read in CHS mode](write_sectors_1.md)
-  + [1.2 Read in LBA mode](write_sectors_1.md)
-* [2 ATA write sectors](write_sectors_1.md)
-* [3 See also](write_sectors_1.md)
+* [1 ATA read sectors](#ata-read-sectors)
+  + [1.1 Read in CHS mode](#read-in-chs-mode)
+  + [1.2 Read in LBA mode](#read-in-lba-mode)
+* [2 ATA write sectors](#ata-write-sectors)
+* [3 See also](#see-also)
 
 # ATA read sectors
 

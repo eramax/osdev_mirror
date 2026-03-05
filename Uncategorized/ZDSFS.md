@@ -20,11 +20,11 @@ date: "9 July 2023, at 17:58."
 
 ## Contents
 
-* [1 VTOC](ZDSFS.md)
-* [2 Format 1 DSCB](ZDSFS.md)
-* [3 See also](ZDSFS.md)
-  + [3.1 Source code](ZDSFS.md)
-  + [3.2 External links](ZDSFS.md)
+* [1 VTOC](#vtoc)
+* [2 Format 1 DSCB](#format-1-dscb)
+* [3 See also](#see-also)
+  + [3.1 Source code](#source-code)
+  + [3.2 External links](#external-links)
 
 ## VTOC
 

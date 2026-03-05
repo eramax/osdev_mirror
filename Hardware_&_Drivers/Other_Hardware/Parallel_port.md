@@ -9,17 +9,17 @@ The parallel port is also referred to as the **Centronics port** (after the firs
 
 ## Contents
 
-* [1 IEEE 1284 Connectors](Parallel_port.md)
-* [2 IEEE 1284 Operating Modes](Parallel_port.md)
-* [3 Registers & Common Address](Parallel_port.md)
-* [4 Parallel Port Software Interface](Parallel_port.md)
-  + [4.1 Data Register](Parallel_port.md)
-  + [4.2 Status Register](Parallel_port.md)
-  + [4.3 Control Register](Parallel_port.md)
-* [5 Standard Parallel Port Mode](Parallel_port.md)
-  + [5.1 Centronics Handshaking](Parallel_port.md)
-* [6 See Also](Parallel_port.md)
-  + [6.1 Threads](Parallel_port.md)
+* [1 IEEE 1284 Connectors](#ieee-1284-connectors)
+* [2 IEEE 1284 Operating Modes](#ieee-1284-operating-modes)
+* [3 Registers & Common Address](#registers-common-address)
+* [4 Parallel Port Software Interface](#parallel-port-software-interface)
+  + [4.1 Data Register](#data-register)
+  + [4.2 Status Register](#status-register)
+  + [4.3 Control Register](#control-register)
+* [5 Standard Parallel Port Mode](#standard-parallel-port-mode)
+  + [5.1 Centronics Handshaking](#centronics-handshaking)
+* [6 See Also](#see-also)
+  + [6.1 Threads](#threads)
 
 ## IEEE 1284 Connectors
 

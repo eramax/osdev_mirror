@@ -5,10 +5,10 @@ date: "16 November 2023, at 15:13."
 
 ## Contents
 
-* [1 Idea](Building_Upon_Existing_Software.md)
-  + [1.1 Process Scheduler](Building_Upon_Existing_Software.md)
-  + [1.2 GUI](Building_Upon_Existing_Software.md)
-  + [1.3 Init System](Building_Upon_Existing_Software.md)
+* [1 Idea](#idea)
+  + [1.1 Process Scheduler](#process-scheduler)
+  + [1.2 GUI](#gui)
+  + [1.3 Init System](#init-system)
 
 ## Idea
 

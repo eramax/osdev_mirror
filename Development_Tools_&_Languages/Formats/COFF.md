@@ -15,18 +15,18 @@ Whilst COFF is still around today, it is regarded as being overly complicated an
 
 ## Contents
 
-* [1 Microsoft PE/COFF](COFF.md)
-* [2 File Format](COFF.md)
-  + [2.1 File Header](COFF.md)
-  + [2.2 Optional Header](COFF.md)
-  + [2.3 Section Header](COFF.md)
-  + [2.4 Relocation Entries](COFF.md)
-  + [2.5 Line Number Entries](COFF.md)
-  + [2.6 Symbol Table](COFF.md)
-  + [2.7 String Table](COFF.md)
-* [3 Example](COFF.md)
-* [4 See Also](COFF.md)
-  + [4.1 External Links](COFF.md)
+* [1 Microsoft PE/COFF](#microsoft-pecoff)
+* [2 File Format](#file-format)
+  + [2.1 File Header](#file-header)
+  + [2.2 Optional Header](#optional-header)
+  + [2.3 Section Header](#section-header)
+  + [2.4 Relocation Entries](#relocation-entries)
+  + [2.5 Line Number Entries](#line-number-entries)
+  + [2.6 Symbol Table](#symbol-table)
+  + [2.7 String Table](#string-table)
+* [3 Example](#example)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Microsoft PE/COFF
 

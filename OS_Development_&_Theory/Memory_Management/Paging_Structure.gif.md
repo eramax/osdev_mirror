@@ -4,8 +4,8 @@ date: "27 November 2008, at 02:26."
 ---
 
 * [File](Paging_Structure.gif.md)
-* [File history](Paging_Structure.gif.md)
-* [File usage](Paging_Structure.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Paging Structure.gif](../../assets/images/799px-Paging_Structure.gif)](../images/7/77/Paging_Structure.gif)
 

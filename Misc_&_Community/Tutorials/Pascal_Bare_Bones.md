@@ -19,18 +19,18 @@ Tools needed to build the project:
 
 ## Contents
 
-* [1 stub.asm](Pascal_Bare_Bones.md)
-* [2 kernel.pas](Pascal_Bare_Bones.md)
-* [3 console.pas](Pascal_Bare_Bones.md)
-* [4 multiboot.pas](Pascal_Bare_Bones.md)
-* [5 system.pas](Pascal_Bare_Bones.md)
-* [6 Linker script](Pascal_Bare_Bones.md)
-* [7 Compiling and Linking the modules](Pascal_Bare_Bones.md)
-* [8 makeiso.sh](Pascal_Bare_Bones.md)
-* [9 Alternative compiling: Makefile](Pascal_Bare_Bones.md)
-* [10 Further Steps](Pascal_Bare_Bones.md)
-* [11 See Also](Pascal_Bare_Bones.md)
-  + [11.1 External Links](Pascal_Bare_Bones.md)
+* [1 stub.asm](#stubasm)
+* [2 kernel.pas](#kernelpas)
+* [3 console.pas](#consolepas)
+* [4 multiboot.pas](#multibootpas)
+* [5 system.pas](#systempas)
+* [6 Linker script](#linker-script)
+* [7 Compiling and Linking the modules](#compiling-and-linking-the-modules)
+* [8 makeiso.sh](#makeisosh)
+* [9 Alternative compiling: Makefile](#alternative-compiling-makefile)
+* [10 Further Steps](#further-steps)
+* [11 See Also](#see-also)
+  + [11.1 External Links](#external-links)
 
 ### stub.asm
 

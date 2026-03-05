@@ -22,19 +22,19 @@ skip this step if you aren't using Windows.
 
 ## Contents
 
-* [1 Building TCC with ELF support](TCC.md)
-  + [1.1 Windows](TCC.md)
-  + [1.2 Linux](TCC.md)
-* [2 A small kernel example](TCC.md)
-  + [2.1 start32.asm](TCC.md)
-  + [2.2 kernel.c](TCC.md)
-* [3 Compiling and linking](TCC.md)
-* [4 Inline Assembly](TCC.md)
-* [5 GDT and struct warning](TCC.md)
-* [6 Inline Function Warning](TCC.md)
-* [7 Note on stdint.h](TCC.md)
-* [8 See Also](TCC.md)
-  + [8.1 External Links](TCC.md)
+* [1 Building TCC with ELF support](#building-tcc-with-elf-support)
+  + [1.1 Windows](#windows)
+  + [1.2 Linux](#linux)
+* [2 A small kernel example](#a-small-kernel-example)
+  + [2.1 start32.asm](#start32asm)
+  + [2.2 kernel.c](#kernelc)
+* [3 Compiling and linking](#compiling-and-linking)
+* [4 Inline Assembly](#inline-assembly)
+* [5 GDT and struct warning](#gdt-and-struct-warning)
+* [6 Inline Function Warning](#inline-function-warning)
+* [7 Note on stdint.h](#note-on-stdinth)
+* [8 See Also](#see-also)
+  + [8.1 External Links](#external-links)
 
 ## Building TCC with ELF support
 

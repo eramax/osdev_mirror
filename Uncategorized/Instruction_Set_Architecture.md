@@ -12,13 +12,13 @@ See also [Historical Notes on CISC and RISC](Historical_Notes_on_CISC_and_RISC.m
 
 ## Contents
 
-* [1 Church-Turing Thesis](Instruction_Set_Architecture.md)
-* [2 Flynn's Bottleneck and Fisher's Optimism](Instruction_Set_Architecture.md)
-* [3 One Instruction Set](Instruction_Set_Architecture.md)
-* [4 Minimal Instruction Set](Instruction_Set_Architecture.md)
-* [5 Reduced Instruction Set](Instruction_Set_Architecture.md)
-* [6 Complex Instruction Set](Instruction_Set_Architecture.md)
-* [7 Hybrid Instruction Set](Instruction_Set_Architecture.md)
+* [1 Church-Turing Thesis](#church-turing-thesis)
+* [2 Flynn's Bottleneck and Fisher's Optimism](#flynns-bottleneck-and-fishers-optimism)
+* [3 One Instruction Set](#one-instruction-set)
+* [4 Minimal Instruction Set](#minimal-instruction-set)
+* [5 Reduced Instruction Set](#reduced-instruction-set)
+* [6 Complex Instruction Set](#complex-instruction-set)
+* [7 Hybrid Instruction Set](#hybrid-instruction-set)
 
 ## Church-Turing Thesis
 

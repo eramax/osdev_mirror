@@ -7,21 +7,21 @@ This page maintains a list of resources related to operating system development.
 
 ## Contents
 
-* [1 Operating System Development](Kernels_With_Source.md)
-* [2 Hardware Specifications](Kernels_With_Source.md)
-  + [2.1 Processors](Kernels_With_Source.md)
-  + [2.2 BIOS](Kernels_With_Source.md)
-  + [2.3 Motherboard Devices](Kernels_With_Source.md)
-  + [2.4 Human Input Devices](Kernels_With_Source.md)
-  + [2.5 Video](Kernels_With_Source.md)
-  + [2.6 Storage](Kernels_With_Source.md)
-  + [2.7 Audio](Kernels_With_Source.md)
-  + [2.8 Network and Communication ports](Kernels_With_Source.md)
-  + [2.9 Buses](Kernels_With_Source.md)
-* [3 Software Specifications](Kernels_With_Source.md)
-* [4 Other Specifications](Kernels_With_Source.md)
-* [5 Source Code](Kernels_With_Source.md)
-* [6 University Courses](Kernels_With_Source.md)
+* [1 Operating System Development](#operating-system-development)
+* [2 Hardware Specifications](#hardware-specifications)
+  + [2.1 Processors](#processors)
+  + [2.2 BIOS](#bios)
+  + [2.3 Motherboard Devices](#motherboard-devices)
+  + [2.4 Human Input Devices](#human-input-devices)
+  + [2.5 Video](#video)
+  + [2.6 Storage](#storage)
+  + [2.7 Audio](#audio)
+  + [2.8 Network and Communication ports](#network-and-communication-ports)
+  + [2.9 Buses](#buses)
+* [3 Software Specifications](#software-specifications)
+* [4 Other Specifications](#other-specifications)
+* [5 Source Code](#source-code)
+* [6 University Courses](#university-courses)
 
 ## Operating System Development
 

@@ -4,9 +4,9 @@ date: "24 June 2025, at 16:25."
 ---
 
 * [File](Maestro.png.md)
-* [File history](Maestro.png.md)
-* [File usage](Maestro.png.md)
-* [Metadata](Maestro.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Maestro.png](../assets/images/Maestro.png)](../images/f/fa/Maestro.png)
 

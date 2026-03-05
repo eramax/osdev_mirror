@@ -4,9 +4,9 @@ date: "9 November 2025, at 18:54."
 ---
 
 * [File](Receive_Ring_Structure.png.md)
-* [File history](Receive_Ring_Structure.png.md)
-* [File usage](Receive_Ring_Structure.png.md)
-* [Metadata](Receive_Ring_Structure.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Receive Ring Structure.png](../assets/images/Receive_Ring_Structure.png)](../images/c/c8/Receive_Ring_Structure.png)
 

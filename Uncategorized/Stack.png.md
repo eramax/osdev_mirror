@@ -4,8 +4,8 @@ date: "23 December 2006, at 07:37."
 ---
 
 * [File](Stack.png.md)
-* [File history](Stack.png.md)
-* [File usage](Stack.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Stack.png](../assets/images/Stack.png)](../images/9/9f/Stack.png)
 

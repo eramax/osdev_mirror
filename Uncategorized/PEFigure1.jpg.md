@@ -4,8 +4,8 @@ date: "7 July 2012, at 10:07."
 ---
 
 * [File](PEFigure1.jpg.md)
-* [File history](PEFigure1.jpg.md)
-* [File usage](PEFigure1.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:PEFigure1.jpg](../assets/images/PEFigure1.jpg)](../images/d/dd/PEFigure1.jpg)
 

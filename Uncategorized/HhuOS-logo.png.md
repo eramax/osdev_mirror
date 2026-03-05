@@ -4,9 +4,9 @@ date: "25 September 2023, at 13:45."
 ---
 
 * [File](HhuOS-logo.png.md)
-* [File history](HhuOS-logo.png.md)
-* [File usage](HhuOS-logo.png.md)
-* [Metadata](HhuOS-logo.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:HhuOS-logo.png](../assets/images/HhuOS-logo.png)](../images/6/64/HhuOS-logo.png)
 

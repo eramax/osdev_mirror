@@ -19,11 +19,11 @@ This tutorial directly follows [Raspberry Pi Bare Bones](Raspberry_Pi_Bare_Bones
 
 ## Contents
 
-* [1 Prerequisites](Raspberry_Pi_Bare_Bones_Rust.md)
-* [2 Overview](Raspberry_Pi_Bare_Bones_Rust.md)
-* [3 Setup](Raspberry_Pi_Bare_Bones_Rust.md)
-* [4 Hello](Raspberry_Pi_Bare_Bones_Rust.md)
-* [5 External Resources](Raspberry_Pi_Bare_Bones_Rust.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Overview](#overview)
+* [3 Setup](#setup)
+* [4 Hello](#hello)
+* [5 External Resources](#external-resources)
 
 #### Prerequisites
 

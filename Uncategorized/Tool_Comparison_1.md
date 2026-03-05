@@ -5,12 +5,12 @@ date: "17 November 2012, at 16:17."
 
 ## Contents
 
-* [1 Should AT&T syntax/Intel syntax/elf/a.out/flat link to independent articles?](Tool_Comparison_1.md)
-* [2 16/32/64 bits?](Tool_Comparison_1.md)
-* [3 Other tools](Tool_Comparison_1.md)
-* [4 Visual Studio](Tool_Comparison_1.md)
-* [5 Compiler separation](Tool_Comparison_1.md)
-* [6 Watcom compiler](Tool_Comparison_1.md)
+* [1 Should AT&T syntax/Intel syntax/elf/a.out/flat link to independent articles?](#should-att-syntaxintel-syntaxelfaoutflat-link-to-independent-articles)
+* [2 16/32/64 bits?](#163264-bits)
+* [3 Other tools](#other-tools)
+* [4 Visual Studio](#visual-studio)
+* [5 Compiler separation](#compiler-separation)
+* [6 Watcom compiler](#watcom-compiler)
 
 ## Should AT&T syntax/Intel syntax/elf/a.out/flat link to independent articles?
 

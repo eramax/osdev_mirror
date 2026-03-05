@@ -7,10 +7,10 @@ LBA stands for Linear Block Address. It is a way of determining the position of 
 
 ## Contents
 
-* [1 Uses](LBA.md)
-* [2 Comparison with CHS](LBA.md)
-* [3 See Also](LBA.md)
-  + [3.1 External](LBA.md)
+* [1 Uses](#uses)
+* [2 Comparison with CHS](#comparison-with-chs)
+* [3 See Also](#see-also)
+  + [3.1 External](#external)
 
 ## Uses
 

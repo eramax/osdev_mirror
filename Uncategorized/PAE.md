@@ -7,13 +7,13 @@ This article discusses the Physical Address Extension (PAE) available on many x8
 
 ## Contents
 
-* [1 History](PAE.md)
-* [2 How It Works](PAE.md)
-* [3 Dangers and Pitfalls](PAE.md)
-* [4 Long Mode](PAE.md)
-* [5 See Also](PAE.md)
-  + [5.1 Articles](PAE.md)
-  + [5.2 Wikipedia](PAE.md)
+* [1 History](#history)
+* [2 How It Works](#how-it-works)
+* [3 Dangers and Pitfalls](#dangers-and-pitfalls)
+* [4 Long Mode](#long-mode)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 Wikipedia](#wikipedia)
 
 ## History
 

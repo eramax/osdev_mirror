@@ -7,22 +7,22 @@ The [Bochs](../../Development_Tools_&_Languages/Debugging/Bochs.md "Bochs") VGA 
 
 ## Contents
 
-* [1 Overview](BGA.md)
-* [2 BGA versions](BGA.md)
-* [3 Programming the BGA](BGA.md)
-  + [3.1 Writing registers](BGA.md)
-  + [3.2 Reading registers](BGA.md)
-  + [3.3 Checking availability](BGA.md)
-  + [3.4 Setting display resolution and bit depth](BGA.md)
-  + [3.5 Memory layout of video modes](BGA.md)
-  + [3.6 Using banked mode](BGA.md)
-  + [3.7 Using a linear frame buffer (LFB)](BGA.md)
-  + [3.8 Clearing display memory](BGA.md)
-  + [3.9 Finding out capabilities](BGA.md)
-  + [3.10 8-bit DAC](BGA.md)
-  + [3.11 Virtual display](BGA.md)
-  + [3.12 Example code](BGA.md)
-* [4 External Links](BGA.md)
+* [1 Overview](#overview)
+* [2 BGA versions](#bga-versions)
+* [3 Programming the BGA](#programming-the-bga)
+  + [3.1 Writing registers](#writing-registers)
+  + [3.2 Reading registers](#reading-registers)
+  + [3.3 Checking availability](#checking-availability)
+  + [3.4 Setting display resolution and bit depth](#setting-display-resolution-and-bit-depth)
+  + [3.5 Memory layout of video modes](#memory-layout-of-video-modes)
+  + [3.6 Using banked mode](#using-banked-mode)
+  + [3.7 Using a linear frame buffer (LFB)](#using-a-linear-frame-buffer-lfb)
+  + [3.8 Clearing display memory](#clearing-display-memory)
+  + [3.9 Finding out capabilities](#finding-out-capabilities)
+  + [3.10 8-bit DAC](#8-bit-dac)
+  + [3.11 Virtual display](#virtual-display)
+  + [3.12 Example code](#example-code)
+* [4 External Links](#external-links)
 
 ## Overview
 

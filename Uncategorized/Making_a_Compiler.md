@@ -15,14 +15,14 @@ Still, it can be a fun and/or educational project. Here are some things you shou
 
 ## Contents
 
-* [1 Pros and Cons](Making_a_Compiler.md)
-* [2 Terminology](Making_a_Compiler.md)
-* [3 Internals](Making_a_Compiler.md)
-  + [3.1 Front End](Making_a_Compiler.md)
-  + [3.2 Middle End](Making_a_Compiler.md)
-  + [3.3 Back End](Making_a_Compiler.md)
-* [4 See Also](Making_a_Compiler.md)
-  + [4.1 External Links](Making_a_Compiler.md)
+* [1 Pros and Cons](#pros-and-cons)
+* [2 Terminology](#terminology)
+* [3 Internals](#internals)
+  + [3.1 Front End](#front-end)
+  + [3.2 Middle End](#middle-end)
+  + [3.3 Back End](#back-end)
+* [4 See Also](#see-also)
+  + [4.1 External Links](#external-links)
 
 ## Pros and Cons
 

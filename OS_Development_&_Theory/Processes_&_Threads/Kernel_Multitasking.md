@@ -11,12 +11,12 @@ There are two very different ways of implementing multi-tasking, depending on ho
 
 ## Contents
 
-* [1 Kernel Stack Per Task](Kernel_Multitasking.md)
-* [2 Kernel Stack Per CPU](Kernel_Multitasking.md)
-* [3 See Also](Kernel_Multitasking.md)
-  + [3.1 Articles](Kernel_Multitasking.md)
-  + [3.2 Threads](Kernel_Multitasking.md)
-  + [3.3 External Links](Kernel_Multitasking.md)
+* [1 Kernel Stack Per Task](#kernel-stack-per-task)
+* [2 Kernel Stack Per CPU](#kernel-stack-per-cpu)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 Threads](#threads)
+  + [3.3 External Links](#external-links)
 
 ## Kernel Stack Per Task
 

@@ -4,9 +4,9 @@ date: "13 July 2024, at 18:08."
 ---
 
 * [File](Hypnoticos-screenshot.png.md)
-* [File history](Hypnoticos-screenshot.png.md)
-* [File usage](Hypnoticos-screenshot.png.md)
-* [Metadata](Hypnoticos-screenshot.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Hypnoticos-screenshot.png](../assets/images/Hypnoticos-screenshot.png)](../images/6/60/Hypnoticos-screenshot.png)
 

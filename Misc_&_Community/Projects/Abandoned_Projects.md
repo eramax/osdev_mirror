@@ -7,7 +7,7 @@ This page maintains a list of 76 academic, personal, and small non-commercial op
 
 OSes have a high mortality rate: between 2004 and 2006, 112 of 213 OS Projects disappeared from the Internet. And looking at how often these projects are started by using the [OS Project Announcement forum](http://forum.osdev.org/viewforum.php?f=2 "forum:2"), in that same time period 68 projects were announced! The current total is 175 projects, but just 58 of them are active (as of January 1, 2018) and only 99 have been updated at least once since 2015. Please help keep this list current by correcting it if you see any outdated information.
 
-**Contents:** [A](Abandoned_Projects.md) [B](Abandoned_Projects.md) [C](Abandoned_Projects.md) [D](Abandoned_Projects.md) [E](Abandoned_Projects.md) [F](Abandoned_Projects.md) [G](Abandoned_Projects.md) [H](Abandoned_Projects.md) [I](Abandoned_Projects.md) [J](Abandoned_Projects.md) [K](Abandoned_Projects.md) [L](Abandoned_Projects.md) [M](Abandoned_Projects.md) [N](Abandoned_Projects.md) [O](Abandoned_Projects.md) [P](Abandoned_Projects.md) [Q](Abandoned_Projects.md) [R](Abandoned_Projects.md) [S](Abandoned_Projects.md) [T](Abandoned_Projects.md) [U](Abandoned_Projects.md) [V](Abandoned_Projects.md) [W](Abandoned_Projects.md) [X](Abandoned_Projects.md) [Y](Abandoned_Projects.md) [Z](Abandoned_Projects.md) [9](Abandoned_Projects.md)
+**Contents:** [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [Q](#q) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x) [Y](#y) [Z](#z) [9](#9)
 
 # A
 

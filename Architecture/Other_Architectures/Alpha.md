@@ -15,10 +15,10 @@ Alpha is a 64-bit RISC CPU architecture created by Digital Equipment Corporation
 
 ## Contents
 
-* [1 Features](Alpha.md)
-* [2 Compiler support](Alpha.md)
-* [3 Emulator support](Alpha.md)
-* [4 External links](Alpha.md)
+* [1 Features](#features)
+* [2 Compiler support](#compiler-support)
+* [3 Emulator support](#emulator-support)
+* [4 External links](#external-links)
 
 ## Features
 

@@ -5,11 +5,11 @@ date: "11 February 2017, at 20:51."
 
 ## Contents
 
-* [1 What is SILO](SILO.md)
-* [2 SILO usage](SILO.md)
-* [3 Installation](SILO.md)
-* [4 Caveats](SILO.md)
-* [5 Links](SILO.md)
+* [1 What is SILO](#what-is-silo)
+* [2 SILO usage](#silo-usage)
+* [3 Installation](#installation)
+* [4 Caveats](#caveats)
+* [5 Links](#links)
 
 ## What is SILO
 

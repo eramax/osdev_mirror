@@ -7,10 +7,10 @@ date: "16 March 2025, at 17:29."
 
 ## Contents
 
-* [1 Introduction](SATA.md)
-* [2 Detection and Initialization](SATA.md)
-* [3 See Also](SATA.md)
-  + [3.1 External Links](SATA.md)
+* [1 Introduction](#introduction)
+* [2 Detection and Initialization](#detection-and-initialization)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Introduction
 

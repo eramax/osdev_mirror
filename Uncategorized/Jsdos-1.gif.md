@@ -4,9 +4,9 @@ date: "17 January 2020, at 23:02."
 ---
 
 * [File](Jsdos-1.gif.md)
-* [File history](Jsdos-1.gif.md)
-* [File usage](Jsdos-1.gif.md)
-* [Metadata](Jsdos-1.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Jsdos-1.gif](../assets/images/800px-Jsdos-1.gif)](../images/d/d6/Jsdos-1.gif)
 

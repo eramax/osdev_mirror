@@ -7,21 +7,21 @@ System Calls are used to call a kernel service from user land. The goal is to be
 
 ## Contents
 
-* [1 Possible methods to make a System Call](System_Call.md)
-  + [1.1 Interrupts](System_Call.md)
-  + [1.2 Sysenter/Sysexit (Intel)](System_Call.md)
-  + [1.3 Trap](System_Call.md)
-  + [1.4 Call Gates (Intel)](System_Call.md)
-* [2 Passing Arguments](System_Call.md)
-  + [2.1 Registers](System_Call.md)
-  + [2.2 Stack](System_Call.md)
-  + [2.3 Memory](System_Call.md)
-* [3 Security/safety implications](System_Call.md)
-* [4 On the user land side](System_Call.md)
-* [5 Strategies Conclusion](System_Call.md)
-* [6 See Also](System_Call.md)
-  + [6.1 Threads](System_Call.md)
-  + [6.2 External Links](System_Call.md)
+* [1 Possible methods to make a System Call](#possible-methods-to-make-a-system-call)
+  + [1.1 Interrupts](#interrupts)
+  + [1.2 Sysenter/Sysexit (Intel)](#sysentersysexit-intel)
+  + [1.3 Trap](#trap)
+  + [1.4 Call Gates (Intel)](#call-gates-intel)
+* [2 Passing Arguments](#passing-arguments)
+  + [2.1 Registers](#registers)
+  + [2.2 Stack](#stack)
+  + [2.3 Memory](#memory)
+* [3 Security/safety implications](#securitysafety-implications)
+* [4 On the user land side](#on-the-user-land-side)
+* [5 Strategies Conclusion](#strategies-conclusion)
+* [6 See Also](#see-also)
+  + [6.1 Threads](#threads)
+  + [6.2 External Links](#external-links)
 
 ## Possible methods to make a System Call
 

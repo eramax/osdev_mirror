@@ -4,9 +4,9 @@ date: "28 March 2019, at 04:03."
 ---
 
 * [File](Smmu-stage1-into-stage2-flowchart.png.md)
-* [File history](Smmu-stage1-into-stage2-flowchart.png.md)
-* [File usage](Smmu-stage1-into-stage2-flowchart.png.md)
-* [Metadata](Smmu-stage1-into-stage2-flowchart.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Smmu-stage1-into-stage2-flowchart.png](../assets/images/634px-Smmu-stage1-into-stage2-flowchart.png)](../images/4/4f/Smmu-stage1-into-stage2-flowchart.png)
 

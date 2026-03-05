@@ -7,12 +7,12 @@ For some reason, you might want to switch to 64 bit mode in your bootloader with
 
 ## Contents
 
-* [1 Switching to Long Mode](Entering_Long_Mode_Directly.md)
-  + [1.1 Notes about the above code](Entering_Long_Mode_Directly.md)
-* [2 Example bootsector](Entering_Long_Mode_Directly.md)
-  + [2.1 Notes about the above bootsector](Entering_Long_Mode_Directly.md)
-* [3 See Also](Entering_Long_Mode_Directly.md)
-  + [3.1 Forum Threads](Entering_Long_Mode_Directly.md)
+* [1 Switching to Long Mode](#switching-to-long-mode)
+  + [1.1 Notes about the above code](#notes-about-the-above-code)
+* [2 Example bootsector](#example-bootsector)
+  + [2.1 Notes about the above bootsector](#notes-about-the-above-bootsector)
+* [3 See Also](#see-also)
+  + [3.1 Forum Threads](#forum-threads)
 
 ## Switching to Long Mode
 

@@ -5,15 +5,15 @@ date: "10 July 2023, at 23:29."
 
 ## Contents
 
-* [1 Introduction](CPU_Caches.md)
-* [2 Caches In Systems With Multiple CPUs](CPU_Caches.md)
-* [3 Cache Organization](CPU_Caches.md)
-* [4 Optimizing Cache Efficiency](CPU_Caches.md)
-  + [4.1 Cache Blocking](CPU_Caches.md)
-  + [4.2 Page Colouring](CPU_Caches.md)
-  + [4.3 Preventing Unnecessary Caching](CPU_Caches.md)
-  + [4.4 Prefetching](CPU_Caches.md)
-  + [4.5 Scheduling With Multiple CPUs](CPU_Caches.md)
+* [1 Introduction](#introduction)
+* [2 Caches In Systems With Multiple CPUs](#caches-in-systems-with-multiple-cpus)
+* [3 Cache Organization](#cache-organization)
+* [4 Optimizing Cache Efficiency](#optimizing-cache-efficiency)
+  + [4.1 Cache Blocking](#cache-blocking)
+  + [4.2 Page Colouring](#page-colouring)
+  + [4.3 Preventing Unnecessary Caching](#preventing-unnecessary-caching)
+  + [4.4 Prefetching](#prefetching)
+  + [4.5 Scheduling With Multiple CPUs](#scheduling-with-multiple-cpus)
 
 ## Introduction
 

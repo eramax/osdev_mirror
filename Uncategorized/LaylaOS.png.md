@@ -4,9 +4,9 @@ date: "1 November 2024, at 10:27."
 ---
 
 * [File](LaylaOS.png.md)
-* [File history](LaylaOS.png.md)
-* [File usage](LaylaOS.png.md)
-* [Metadata](LaylaOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:LaylaOS.png](../assets/images/720px-LaylaOS.png)](../images/3/34/LaylaOS.png)
 

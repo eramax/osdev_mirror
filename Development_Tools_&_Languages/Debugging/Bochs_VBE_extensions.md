@@ -7,22 +7,22 @@ The [Bochs](Bochs.md "Bochs") VGA BIOS supports, to an extent, the [VBE](../../U
 
 ## Contents
 
-* [1 Overview](Bochs_VBE_extensions.md)
-* [2 BGA versions](Bochs_VBE_extensions.md)
-* [3 Programming the BGA](Bochs_VBE_extensions.md)
-  + [3.1 Writing registers](Bochs_VBE_extensions.md)
-  + [3.2 Reading registers](Bochs_VBE_extensions.md)
-  + [3.3 Checking availability](Bochs_VBE_extensions.md)
-  + [3.4 Setting display resolution and bit depth](Bochs_VBE_extensions.md)
-  + [3.5 Memory layout of video modes](Bochs_VBE_extensions.md)
-  + [3.6 Using banked mode](Bochs_VBE_extensions.md)
-  + [3.7 Using a linear frame buffer (LFB)](Bochs_VBE_extensions.md)
-  + [3.8 Clearing display memory](Bochs_VBE_extensions.md)
-  + [3.9 Finding out capabilities](Bochs_VBE_extensions.md)
-  + [3.10 8-bit DAC](Bochs_VBE_extensions.md)
-  + [3.11 Virtual display](Bochs_VBE_extensions.md)
-  + [3.12 Example code](Bochs_VBE_extensions.md)
-* [4 External Links](Bochs_VBE_extensions.md)
+* [1 Overview](#overview)
+* [2 BGA versions](#bga-versions)
+* [3 Programming the BGA](#programming-the-bga)
+  + [3.1 Writing registers](#writing-registers)
+  + [3.2 Reading registers](#reading-registers)
+  + [3.3 Checking availability](#checking-availability)
+  + [3.4 Setting display resolution and bit depth](#setting-display-resolution-and-bit-depth)
+  + [3.5 Memory layout of video modes](#memory-layout-of-video-modes)
+  + [3.6 Using banked mode](#using-banked-mode)
+  + [3.7 Using a linear frame buffer (LFB)](#using-a-linear-frame-buffer-lfb)
+  + [3.8 Clearing display memory](#clearing-display-memory)
+  + [3.9 Finding out capabilities](#finding-out-capabilities)
+  + [3.10 8-bit DAC](#8-bit-dac)
+  + [3.11 Virtual display](#virtual-display)
+  + [3.12 Example code](#example-code)
+* [4 External Links](#external-links)
 
 ## Overview
 

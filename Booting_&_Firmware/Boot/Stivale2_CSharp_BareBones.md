@@ -13,21 +13,21 @@ date: "3 April 2022, at 17:43."
 
 ## Contents
 
-* [1 What is Stivale?](Stivale2_CSharp_BareBones.md)
-* [2 What is Limine?](Stivale2_CSharp_BareBones.md)
-* [3 Getting started](Stivale2_CSharp_BareBones.md)
-  + [3.1 Install required packages](Stivale2_CSharp_BareBones.md)
-  + [3.2 Actual code](Stivale2_CSharp_BareBones.md)
-    - [3.2.1 limine.cfg](Stivale2_CSharp_BareBones.md)
-    - [3.2.2 Makefile](Stivale2_CSharp_BareBones.md)
-    - [3.2.3 Linker script](Stivale2_CSharp_BareBones.md)
-    - [3.2.4 Kernel](Stivale2_CSharp_BareBones.md)
-    - [3.2.5 Console](Stivale2_CSharp_BareBones.md)
-    - [3.2.6 Stivale2.cs](Stivale2_CSharp_BareBones.md)
-  + [3.3 Building and running the kernel](Stivale2_CSharp_BareBones.md)
-* [4 See Also](Stivale2_CSharp_BareBones.md)
-  + [4.1 Articles](Stivale2_CSharp_BareBones.md)
-  + [4.2 External Links](Stivale2_CSharp_BareBones.md)
+* [1 What is Stivale?](#what-is-stivale)
+* [2 What is Limine?](#what-is-limine)
+* [3 Getting started](#getting-started)
+  + [3.1 Install required packages](#install-required-packages)
+  + [3.2 Actual code](#actual-code)
+    - [3.2.1 limine.cfg](#liminecfg)
+    - [3.2.2 Makefile](#makefile)
+    - [3.2.3 Linker script](#linker-script)
+    - [3.2.4 Kernel](#kernel)
+    - [3.2.5 Console](#console)
+    - [3.2.6 Stivale2.cs](#stivale2cs)
+  + [3.3 Building and running the kernel](#building-and-running-the-kernel)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## What is Stivale?
 

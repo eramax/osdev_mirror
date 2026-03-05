@@ -7,13 +7,13 @@ This article describes the contents of the computer's physical memory at the mom
 
 ## Contents
 
-* [1 Real mode address space (< 1 MiB)](EBDA.md)
-  + [1.1 Overview](EBDA.md)
-  + [1.2 BIOS Data Area (BDA)](EBDA.md)
-  + [1.3 Extended BIOS Data Area (EBDA)](EBDA.md)
-* [2 Extended Memory (> 1 MiB)](EBDA.md)
-* [3 See Also](EBDA.md)
-  + [3.1 External Links](EBDA.md)
+* [1 Real mode address space (< 1 MiB)](#real-mode-address-space-1-mib)
+  + [1.1 Overview](#overview)
+  + [1.2 BIOS Data Area (BDA)](#bios-data-area-bda)
+  + [1.3 Extended BIOS Data Area (EBDA)](#extended-bios-data-area-ebda)
+* [2 Extended Memory (> 1 MiB)](#extended-memory-1-mib)
+* [3 See Also](#see-also)
+  + [3.1 External Links](#external-links)
 
 ## Real mode address space (< 1 MiB)
 

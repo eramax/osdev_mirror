@@ -9,13 +9,13 @@ The **Register Machine Model** is a *model of computation* used to describe the 
 
 ## Contents
 
-* [1 Computational Models and the History of Computing](Register_Machine_Model_of_Computation.md)
-  + [1.1 Early Models: Recursive Functions, λ-Calculus, and the Universal Turing Machine](Register_Machine_Model_of_Computation.md)
-  + [1.2 Early Electromechanical and Electronic Computers](Register_Machine_Model_of_Computation.md)
-  + [1.3 Linear-Bounded Automata and the Limits of Physical Computation](Register_Machine_Model_of_Computation.md)
-  + [1.4 Finite Automata and the Chomsky Hierarchy](Register_Machine_Model_of_Computation.md)
-  + [1.5 Counters, Accumulators, Stacks, and Registers](Register_Machine_Model_of_Computation.md)
-* [2 The Random Access Machine model](Register_Machine_Model_of_Computation.md)
+* [1 Computational Models and the History of Computing](#computational-models-and-the-history-of-computing)
+  + [1.1 Early Models: Recursive Functions, λ-Calculus, and the Universal Turing Machine](#early-models-recursive-functions-λ-calculus-and-the-universal-turing-machine)
+  + [1.2 Early Electromechanical and Electronic Computers](#early-electromechanical-and-electronic-computers)
+  + [1.3 Linear-Bounded Automata and the Limits of Physical Computation](#linear-bounded-automata-and-the-limits-of-physical-computation)
+  + [1.4 Finite Automata and the Chomsky Hierarchy](#finite-automata-and-the-chomsky-hierarchy)
+  + [1.5 Counters, Accumulators, Stacks, and Registers](#counters-accumulators-stacks-and-registers)
+* [2 The Random Access Machine model](#the-random-access-machine-model)
 
 ## Computational Models and the History of Computing
 

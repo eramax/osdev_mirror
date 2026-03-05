@@ -21,16 +21,16 @@ It contains information about ACPI fixed registers, DSDT pointer, etc.
 
 ## Contents
 
-* [1 Finding the FADT](FADT.md)
-* [2 Structure](FADT.md)
-* [3 GenericAddressStructure](FADT.md)
-* [4 Fields](FADT.md)
-  + [4.1 FirmwareCtrl](FADT.md)
-  + [4.2 Dsdt](FADT.md)
-  + [4.3 PreferredPowerManagementProfile](FADT.md)
-  + [4.4 SCI\_Interrupt](FADT.md)
-  + [4.5 SMI\_CommandPort](FADT.md)
-* [5 What's next?](FADT.md)
+* [1 Finding the FADT](#finding-the-fadt)
+* [2 Structure](#structure)
+* [3 GenericAddressStructure](#genericaddressstructure)
+* [4 Fields](#fields)
+  + [4.1 FirmwareCtrl](#firmwarectrl)
+  + [4.2 Dsdt](#dsdt)
+  + [4.3 PreferredPowerManagementProfile](#preferredpowermanagementprofile)
+  + [4.4 SCI\_Interrupt](#sci_interrupt)
+  + [4.5 SMI\_CommandPort](#smi_commandport)
+* [5 What's next?](#whats-next)
 
 ## Finding the FADT
 

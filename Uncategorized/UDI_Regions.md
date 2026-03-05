@@ -7,20 +7,20 @@ This article seeks to explain a foundational principle to UDI drivers: the UDI R
 
 ## Contents
 
-* [1 Introduction to UDI driver regions](UDI_Regions.md)
-* [2 Threading models for UDI drivers](UDI_Regions.md)
-  + [2.1 One thread per region](UDI_Regions.md)
-    - [2.1.1 Advantages](UDI_Regions.md)
-    - [2.1.2 Disadvantages](UDI_Regions.md)
-  + [2.2 One thread per channel](UDI_Regions.md)
-    - [2.2.1 Advantages](UDI_Regions.md)
-    - [2.2.2 Disadvantages](UDI_Regions.md)
-  + [2.3 One thread per driver](UDI_Regions.md)
-    - [2.3.1 Advantages](UDI_Regions.md)
-    - [2.3.2 Disadvantages](UDI_Regions.md)
-  + [2.4 No threads per driver](UDI_Regions.md)
-    - [2.4.1 Advantages](UDI_Regions.md)
-    - [2.4.2 Disadvantages](UDI_Regions.md)
+* [1 Introduction to UDI driver regions](#introduction-to-udi-driver-regions)
+* [2 Threading models for UDI drivers](#threading-models-for-udi-drivers)
+  + [2.1 One thread per region](#one-thread-per-region)
+    - [2.1.1 Advantages](#advantages)
+    - [2.1.2 Disadvantages](#disadvantages)
+  + [2.2 One thread per channel](#one-thread-per-channel)
+    - [2.2.1 Advantages](#advantages)
+    - [2.2.2 Disadvantages](#disadvantages)
+  + [2.3 One thread per driver](#one-thread-per-driver)
+    - [2.3.1 Advantages](#advantages)
+    - [2.3.2 Disadvantages](#disadvantages)
+  + [2.4 No threads per driver](#no-threads-per-driver)
+    - [2.4.1 Advantages](#advantages)
+    - [2.4.2 Disadvantages](#disadvantages)
 
 # Introduction to UDI driver regions
 

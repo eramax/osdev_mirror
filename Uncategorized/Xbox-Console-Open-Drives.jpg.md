@@ -4,9 +4,9 @@ date: "3 August 2016, at 08:49."
 ---
 
 * [File](Xbox-Console-Open-Drives.jpg.md)
-* [File history](Xbox-Console-Open-Drives.jpg.md)
-* [File usage](Xbox-Console-Open-Drives.jpg.md)
-* [Metadata](Xbox-Console-Open-Drives.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Xbox-Console-Open-Drives.jpg](../assets/images/800px-Xbox-Console-Open-Drives.jpg)](../images/e/e4/Xbox-Console-Open-Drives.jpg)
 

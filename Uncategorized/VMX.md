@@ -11,19 +11,19 @@ date: "9 July 2023, at 20:25."
 
 ## Contents
 
-* [1 Programming](VMX.md)
-  + [1.1 Discovering support](VMX.md)
-  + [1.2 Basic environment](VMX.md)
-  + [1.3 Executing VMXON](VMX.md)
-* [2 VMX instruction error checking](VMX.md)
-* [3 VMCS](VMX.md)
-* [4 Peripheral Emulation](VMX.md)
-  + [4.1 IO framework emulation](VMX.md)
-    - [4.1.1 PIO emulation](VMX.md)
-    - [4.1.2 MMIO emulation](VMX.md)
-  + [4.2 Devices emulation examples](VMX.md)
-* [5 References](VMX.md)
-* [6 Other examples](VMX.md)
+* [1 Programming](#programming)
+  + [1.1 Discovering support](#discovering-support)
+  + [1.2 Basic environment](#basic-environment)
+  + [1.3 Executing VMXON](#executing-vmxon)
+* [2 VMX instruction error checking](#vmx-instruction-error-checking)
+* [3 VMCS](#vmcs)
+* [4 Peripheral Emulation](#peripheral-emulation)
+  + [4.1 IO framework emulation](#io-framework-emulation)
+    - [4.1.1 PIO emulation](#pio-emulation)
+    - [4.1.2 MMIO emulation](#mmio-emulation)
+  + [4.2 Devices emulation examples](#devices-emulation-examples)
+* [5 References](#references)
+* [6 Other examples](#other-examples)
 
 ## Programming
 

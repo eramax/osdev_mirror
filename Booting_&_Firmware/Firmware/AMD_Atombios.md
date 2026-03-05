@@ -7,25 +7,25 @@ A pointer to the AMD Atombios may be found in either the BAR0 or expansion ROM f
 
 ## Contents
 
-* [1 Commands](AMD_Atombios.md)
-* [2 Data](AMD_Atombios.md)
-* [3 Structures](AMD_Atombios.md)
-  + [3.1 Common Header](AMD_Atombios.md)
-  + [3.2 Atom ROM table](AMD_Atombios.md)
-  + [3.3 Command Table](AMD_Atombios.md)
-  + [3.4 Command Format](AMD_Atombios.md)
-  + [3.5 Data Table](AMD_Atombios.md)
-  + [3.6 Firmware Info](AMD_Atombios.md)
-    - [3.6.1 Version 1.1](AMD_Atombios.md)
-    - [3.6.2 Version 1.2](AMD_Atombios.md)
-    - [3.6.3 Version 1.3](AMD_Atombios.md)
-    - [3.6.4 Version 1.4](AMD_Atombios.md)
-    - [3.6.5 Version 2.1](AMD_Atombios.md)
-* [4 Bytecode](AMD_Atombios.md)
-  + [4.1 Instructions](AMD_Atombios.md)
-  + [4.2 Arguments and Conditions](AMD_Atombios.md)
-* [5 See Also](AMD_Atombios.md)
-  + [5.1 External Links](AMD_Atombios.md)
+* [1 Commands](#commands)
+* [2 Data](#data)
+* [3 Structures](#structures)
+  + [3.1 Common Header](#common-header)
+  + [3.2 Atom ROM table](#atom-rom-table)
+  + [3.3 Command Table](#command-table)
+  + [3.4 Command Format](#command-format)
+  + [3.5 Data Table](#data-table)
+  + [3.6 Firmware Info](#firmware-info)
+    - [3.6.1 Version 1.1](#version-11)
+    - [3.6.2 Version 1.2](#version-12)
+    - [3.6.3 Version 1.3](#version-13)
+    - [3.6.4 Version 1.4](#version-14)
+    - [3.6.5 Version 2.1](#version-21)
+* [4 Bytecode](#bytecode)
+  + [4.1 Instructions](#instructions)
+  + [4.2 Arguments and Conditions](#arguments-and-conditions)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Commands
 
@@ -33,7 +33,7 @@ To use execute the commands in the [command tables](AMD_Atombios.md), one needs 
 
 ## Data
 
-The [data table](AMD_Atombios.md) points to other tables which give useful information about the graphics card, like the engine, memory and reference clocks.
+The [data table](#data-table) points to other tables which give useful information about the graphics card, like the engine, memory and reference clocks.
 
 ## Structures
 
@@ -79,11 +79,11 @@ Most tables will have a header with the following structure:
 
 ### Command Table
 
-The offset for this table is found at offset 0x1E of the [Atom ROM table](AMD_Atombios.md). Many of these tables are only internally between functions. All of the values in this table are offsets from the start of the ROM image, except for the header.
+The offset for this table is found at offset 0x1E of the [Atom ROM table](#atom-rom-table). Many of these tables are only internally between functions. All of the values in this table are offsets from the start of the ROM image, except for the header.
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 4 bytes | [Common Header](AMD_Atombios.md) |
+| 0x00 | 4 bytes | [Common Header](#common-header) |
 | 0x04 | x words | Array offsets of commands. See [AMD Atombios Commands](https://wiki.osdev.org/index.php?title=AMD_Atombios_Commands&action=edit&redlink=1 "AMD Atombios Commands (page does not exist)") for a list of commands. |
 
 ### Command Format
@@ -98,11 +98,11 @@ The offset for this table is found at offset 0x1E of the [Atom ROM table](AMD_At
 
 ### Data Table
 
-The offset for this table is found at offset 0x20 of the [Atom ROM table](AMD_Atombios.md). All of the values in this table are offsets from the beginning of the ROM.
+The offset for this table is found at offset 0x20 of the [Atom ROM table](#atom-rom-table). All of the values in this table are offsets from the beginning of the ROM.
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 4 bytes | [Common Header](AMD_Atombios.md) |
+| 0x00 | 4 bytes | [Common Header](#common-header) |
 | 0x04 | Word | UtilityPipeline |
 | 0x06 | Word | MultimediaCapabilityInfo |
 | 0x08 | Word | MultimediaConfigInfo |
@@ -140,13 +140,13 @@ The offset for this table is found at offset 0x20 of the [Atom ROM table](AMD_At
 
 ### Firmware Info
 
-The offset for this table is found at offset 0x0C of the [Data Table](AMD_Atombios.md). Clock values are in 10KHz units. This table has many versions, but many of the fields are the same. In versions other than 1.1, only the changed fields will be listed.
+The offset for this table is found at offset 0x0C of the [Data Table](#data-table). Clock values are in 10KHz units. This table has many versions, but many of the fields are the same. In versions other than 1.1, only the changed fields will be listed.
 
 #### Version 1.1
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 4 bytes | [Common Header](AMD_Atombios.md) |
+| 0x00 | 4 bytes | [Common Header](#common-header) |
 | 0x04 | Dword | Firmware Revision |
 | 0x08 | Dword | Default Engine Clock |
 | 0x0C | Dword | Default Memory Clock |

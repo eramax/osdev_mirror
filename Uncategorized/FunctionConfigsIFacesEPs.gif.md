@@ -4,8 +4,8 @@ date: "30 June 2009, at 20:31."
 ---
 
 * [File](FunctionConfigsIFacesEPs.gif.md)
-* [File history](FunctionConfigsIFacesEPs.gif.md)
-* [File usage](FunctionConfigsIFacesEPs.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:FunctionConfigsIFacesEPs.gif](../assets/images/FunctionConfigsIFacesEPs.gif)](../images/a/af/FunctionConfigsIFacesEPs.gif)
 

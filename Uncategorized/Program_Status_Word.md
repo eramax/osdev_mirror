@@ -31,14 +31,14 @@ While the 390 documentation lists the PSW in Most-Significant-Bit order, the PSW
 
 ## Contents
 
-* [1 Examples](Program_Status_Word.md)
-  + [1.1 Structure (S390)](Program_Status_Word.md)
-  + [1.2 Structure (z/Arch)](Program_Status_Word.md)
-  + [1.3 Portable PSW declaration](Program_Status_Word.md)
-  + [1.4 Service Interrupt handler](Program_Status_Word.md)
-* [2 See also](Program_Status_Word.md)
-  + [2.1 External links](Program_Status_Word.md)
-  + [2.2 Source code](Program_Status_Word.md)
+* [1 Examples](#examples)
+  + [1.1 Structure (S390)](#structure-s390)
+  + [1.2 Structure (z/Arch)](#structure-zarch)
+  + [1.3 Portable PSW declaration](#portable-psw-declaration)
+  + [1.4 Service Interrupt handler](#service-interrupt-handler)
+* [2 See also](#see-also)
+  + [2.1 External links](#external-links)
+  + [2.2 Source code](#source-code)
 
 ## Examples
 

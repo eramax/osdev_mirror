@@ -4,9 +4,9 @@ date: "11 November 2015, at 15:45."
 ---
 
 * [File](OVMF_browse_fs.png.md)
-* [File history](OVMF_browse_fs.png.md)
-* [File usage](OVMF_browse_fs.png.md)
-* [Metadata](OVMF_browse_fs.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:OVMF browse fs.png](../../assets/images/OVMF_browse_fs.png)](../images/7/7f/OVMF_browse_fs.png)
 

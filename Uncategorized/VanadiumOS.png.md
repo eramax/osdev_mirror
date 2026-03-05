@@ -4,9 +4,9 @@ date: "4 January 2018, at 10:04."
 ---
 
 * [File](VanadiumOS.png.md)
-* [File history](VanadiumOS.png.md)
-* [File usage](VanadiumOS.png.md)
-* [Metadata](VanadiumOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:VanadiumOS.png](../assets/images/VanadiumOS.png)](../images/f/ff/VanadiumOS.png)
 

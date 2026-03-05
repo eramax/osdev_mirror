@@ -9,12 +9,12 @@ This article provides a theoretical introduction to the topic of UARTs and their
 
 ## Contents
 
-* [1 Common Implementations](UART.md)
-* [2 Serial Communication](UART.md)
-* [3 Uses](UART.md)
-* [4 See Also](UART.md)
-  + [4.1 Related Articles](UART.md)
-  + [4.2 Related Links](UART.md)
+* [1 Common Implementations](#common-implementations)
+* [2 Serial Communication](#serial-communication)
+* [3 Uses](#uses)
+* [4 See Also](#see-also)
+  + [4.1 Related Articles](#related-articles)
+  + [4.2 Related Links](#related-links)
 
 ## Common Implementations
 

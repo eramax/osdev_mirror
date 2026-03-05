@@ -7,11 +7,11 @@ date: "9 September 2018, at 23:00."
 
 ## Contents
 
-* [1 Binaries](Fat_imgen.md)
-* [2 Source code](Fat_imgen.md)
-* [3 See Also](Fat_imgen.md)
-  + [3.1 Articles](Fat_imgen.md)
-  + [3.2 External Links](Fat_imgen.md)
+* [1 Binaries](#binaries)
+* [2 Source code](#source-code)
+* [3 See Also](#see-also)
+  + [3.1 Articles](#articles)
+  + [3.2 External Links](#external-links)
 
 ## Binaries
 

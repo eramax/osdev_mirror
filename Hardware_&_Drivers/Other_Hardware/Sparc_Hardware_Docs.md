@@ -5,10 +5,10 @@ date: "18 June 2024, at 14:53."
 
 ## Contents
 
-* [1 Leon Sparc Documentation](Sparc_Hardware_Docs.md)
-* [2 Historical Documentation for Sun Sparc Hardware](Sparc_Hardware_Docs.md)
-* [3 I/O Programming](Sparc_Hardware_Docs.md)
-* [4 Note/TODO](Sparc_Hardware_Docs.md)
+* [1 Leon Sparc Documentation](#leon-sparc-documentation)
+* [2 Historical Documentation for Sun Sparc Hardware](#historical-documentation-for-sun-sparc-hardware)
+* [3 I/O Programming](#io-programming)
+* [4 Note/TODO](#notetodo)
 
 ## Leon Sparc Documentation
 

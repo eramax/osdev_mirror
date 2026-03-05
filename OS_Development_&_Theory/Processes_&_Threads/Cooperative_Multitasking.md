@@ -15,11 +15,11 @@ This tutorial will cover the creation of a co-operative (not pre-emptive) kernel
 
 ## Contents
 
-* [1 Requirements](Cooperative_Multitasking.md)
-* [2 *task.h*](Cooperative_Multitasking.md)
-* [3 *task.c*](Cooperative_Multitasking.md)
-* [4 *switch.S*](Cooperative_Multitasking.md)
-* [5 Doing it](Cooperative_Multitasking.md)
+* [1 Requirements](#requirements)
+* [2 *task.h*](#taskh)
+* [3 *task.c*](#taskc)
+* [4 *switch.S*](#switchs)
+* [5 Doing it](#doing-it)
 
 ## Requirements
 

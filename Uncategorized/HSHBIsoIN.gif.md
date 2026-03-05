@@ -4,8 +4,8 @@ date: "26 June 2009, at 02:47."
 ---
 
 * [File](HSHBIsoIN.gif.md)
-* [File history](HSHBIsoIN.gif.md)
-* [File usage](HSHBIsoIN.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:HSHBIsoIN.gif](../assets/images/799px-HSHBIsoIN.gif)](../images/4/42/HSHBIsoIN.gif)
 

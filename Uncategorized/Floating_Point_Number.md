@@ -14,17 +14,17 @@ date: "14 October 2022, at 07:14."
 
 ## Contents
 
-* [1 Introduction](Floating_Point_Number.md)
-* [2 Representation](Floating_Point_Number.md)
-  + [2.1 IEE 754](Floating_Point_Number.md)
-    - [2.1.1 Original (1985)](Floating_Point_Number.md)
-    - [2.1.2 2008](Floating_Point_Number.md)
-* [3 Conversions](Floating_Point_Number.md)
-  + [3.1 Integer conversion](Floating_Point_Number.md)
-* [4 See Also](Floating_Point_Number.md)
-  + [4.1 Articles](Floating_Point_Number.md)
-  + [4.2 Threads](Floating_Point_Number.md)
-  + [4.3 links](Floating_Point_Number.md)
+* [1 Introduction](#introduction)
+* [2 Representation](#representation)
+  + [2.1 IEE 754](#iee-754)
+    - [2.1.1 Original (1985)](#original-1985)
+    - [2.1.2 2008](#2008)
+* [3 Conversions](#conversions)
+  + [3.1 Integer conversion](#integer-conversion)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 links](#links)
 
 ## Introduction
 

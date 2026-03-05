@@ -7,15 +7,15 @@ The **Stack Smashing Protector** (**SSP**) compiler feature helps detect stack b
 
 ## Contents
 
-* [1 Description](GCC_Stack_Smashing_Protector.md)
-* [2 Usage](GCC_Stack_Smashing_Protector.md)
-* [3 Implementation](GCC_Stack_Smashing_Protector.md)
-* [4 Secure Handling](GCC_Stack_Smashing_Protector.md)
-* [5 libssp](GCC_Stack_Smashing_Protector.md)
-* [6 See Also](GCC_Stack_Smashing_Protector.md)
-  + [6.1 Articles](GCC_Stack_Smashing_Protector.md)
-  + [6.2 Threads](GCC_Stack_Smashing_Protector.md)
-  + [6.3 External Links](GCC_Stack_Smashing_Protector.md)
+* [1 Description](#description)
+* [2 Usage](#usage)
+* [3 Implementation](#implementation)
+* [4 Secure Handling](#secure-handling)
+* [5 libssp](#libssp)
+* [6 See Also](#see-also)
+  + [6.1 Articles](#articles)
+  + [6.2 Threads](#threads)
+  + [6.3 External Links](#external-links)
 
 ## Description
 

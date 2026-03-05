@@ -5,11 +5,11 @@ date: "13 November 2015, at 12:17."
 
 ## Contents
 
-* [1 VBR](Volume_Boot_Record.md)
-  + [1.1 Introduction](Volume_Boot_Record.md)
-  + [1.2 Implementations](Volume_Boot_Record.md)
-* [2 See also](Volume_Boot_Record.md)
-  + [2.1 Booting](Volume_Boot_Record.md)
+* [1 VBR](#vbr)
+  + [1.1 Introduction](#introduction)
+  + [1.2 Implementations](#implementations)
+* [2 See also](#see-also)
+  + [2.1 Booting](#booting)
 
 ## VBR
 

@@ -7,16 +7,16 @@ The **Multiboot** specification is an open standard that provides kernels with a
 
 ## Contents
 
-* [1 Multiboot 1](Multiboot.md)
-* [2 Multiboot 2](Multiboot.md)
-  + [2.1 Header Format](Multiboot.md)
-  + [2.2 Information Structure](Multiboot.md)
-* [3 Multiboot 2 modules](Multiboot.md)
-* [4 Placing the Multiboot struct](Multiboot.md)
-* [5 See Also](Multiboot.md)
-  + [5.1 Articles](Multiboot.md)
-  + [5.2 Threads](Multiboot.md)
-  + [5.3 External Links](Multiboot.md)
+* [1 Multiboot 1](#multiboot-1)
+* [2 Multiboot 2](#multiboot-2)
+  + [2.1 Header Format](#header-format)
+  + [2.2 Information Structure](#information-structure)
+* [3 Multiboot 2 modules](#multiboot-2-modules)
+* [4 Placing the Multiboot struct](#placing-the-multiboot-struct)
+* [5 See Also](#see-also)
+  + [5.1 Articles](#articles)
+  + [5.2 Threads](#threads)
+  + [5.3 External Links](#external-links)
 
 ## Multiboot 1
 

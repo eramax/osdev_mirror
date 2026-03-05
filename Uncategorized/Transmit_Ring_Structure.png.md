@@ -4,9 +4,9 @@ date: "9 November 2025, at 18:53."
 ---
 
 * [File](Transmit_Ring_Structure.png.md)
-* [File history](Transmit_Ring_Structure.png.md)
-* [File usage](Transmit_Ring_Structure.png.md)
-* [Metadata](Transmit_Ring_Structure.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Transmit Ring Structure.png](../assets/images/Transmit_Ring_Structure.png)](../images/1/1f/Transmit_Ring_Structure.png)
 

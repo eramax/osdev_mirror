@@ -7,20 +7,20 @@ The Sound Blaster series is a family of sound cards made by Creative. For many y
 
 ## Contents
 
-* [1 Introduction](Sound_Blaster_16.md)
-* [2 Digital Signal Processor](Sound_Blaster_16.md)
-* [3 Operations](Sound_Blaster_16.md)
-  + [3.1 Reseting DSP (detecting DSP)](Sound_Blaster_16.md)
-  + [3.2 Setting IRQ](Sound_Blaster_16.md)
-  + [3.3 Programming DMA](Sound_Blaster_16.md)
-  + [3.4 Writing transfer mode to DSP](Sound_Blaster_16.md)
-  + [3.5 Writing type of sound data to DSP](Sound_Blaster_16.md)
-* [4 Playing sound](Sound_Blaster_16.md)
-* [5 Code](Sound_Blaster_16.md)
-* [6 QEMU support](Sound_Blaster_16.md)
-  + [6.1 Workarounds](Sound_Blaster_16.md)
-* [7 See Also](Sound_Blaster_16.md)
-  + [7.1 External Links](Sound_Blaster_16.md)
+* [1 Introduction](#introduction)
+* [2 Digital Signal Processor](#digital-signal-processor)
+* [3 Operations](#operations)
+  + [3.1 Reseting DSP (detecting DSP)](#reseting-dsp-detecting-dsp)
+  + [3.2 Setting IRQ](#setting-irq)
+  + [3.3 Programming DMA](#programming-dma)
+  + [3.4 Writing transfer mode to DSP](#writing-transfer-mode-to-dsp)
+  + [3.5 Writing type of sound data to DSP](#writing-type-of-sound-data-to-dsp)
+* [4 Playing sound](#playing-sound)
+* [5 Code](#code)
+* [6 QEMU support](#qemu-support)
+  + [6.1 Workarounds](#workarounds)
+* [7 See Also](#see-also)
+  + [7.1 External Links](#external-links)
 
 ## Introduction
 

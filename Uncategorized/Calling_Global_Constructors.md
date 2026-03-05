@@ -9,19 +9,19 @@ On most platforms, the global constructors/destructors are stored in a sorted ar
 
 ## Contents
 
-* [1 GNU Compiler Collection - System V ABI](Calling_Global_Constructors.md)
-  + [1.1 Using global constructors from C](Calling_Global_Constructors.md)
-  + [1.2 Using crti.o, crtbegin.o, crtend.o, and crtn.o in a Kernel](Calling_Global_Constructors.md)
-  + [1.3 Using crti.o, crtbegin.o, crtend.o, and crtn.o in User-Space](Calling_Global_Constructors.md)
-  + [1.4 x86 (32-bit)](Calling_Global_Constructors.md)
-  + [1.5 x86\_64 (64-bit)](Calling_Global_Constructors.md)
-  + [1.6 ARM (BPABI)](Calling_Global_Constructors.md)
-  + [1.7 CTOR/DTOR](Calling_Global_Constructors.md)
-  + [1.8 Stability Issues](Calling_Global_Constructors.md)
-* [2 Clang](Calling_Global_Constructors.md)
-* [3 Other Compilers / Platforms](Calling_Global_Constructors.md)
-* [4 See Also](Calling_Global_Constructors.md)
-  + [4.1 External links](Calling_Global_Constructors.md)
+* [1 GNU Compiler Collection - System V ABI](#gnu-compiler-collection-system-v-abi)
+  + [1.1 Using global constructors from C](#using-global-constructors-from-c)
+  + [1.2 Using crti.o, crtbegin.o, crtend.o, and crtn.o in a Kernel](#using-crtio-crtbegino-crtendo-and-crtno-in-a-kernel)
+  + [1.3 Using crti.o, crtbegin.o, crtend.o, and crtn.o in User-Space](#using-crtio-crtbegino-crtendo-and-crtno-in-user-space)
+  + [1.4 x86 (32-bit)](#x86-32-bit)
+  + [1.5 x86\_64 (64-bit)](#x86_64-64-bit)
+  + [1.6 ARM (BPABI)](#arm-bpabi)
+  + [1.7 CTOR/DTOR](#ctordtor)
+  + [1.8 Stability Issues](#stability-issues)
+* [2 Clang](#clang)
+* [3 Other Compilers / Platforms](#other-compilers-platforms)
+* [4 See Also](#see-also)
+  + [4.1 External links](#external-links)
 
 ## GNU Compiler Collection - System V ABI
 

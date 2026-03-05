@@ -4,9 +4,9 @@ date: "8 December 2009, at 21:50."
 ---
 
 * [File](Udi_color_330x220.jpg.md)
-* [File history](Udi_color_330x220.jpg.md)
-* [File usage](Udi_color_330x220.jpg.md)
-* [Metadata](Udi_color_330x220.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Udi color 330x220.jpg](../assets/images/Udi_color_330x220.jpg)](../images/f/fb/Udi_color_330x220.jpg)
 

@@ -5,10 +5,10 @@ date: "31 October 2018, at 19:39."
 
 ## Contents
 
-* [1 Overview](Brendan's_Memory_Management_Guide.md)
-* [2 "Heap" (Dynamic Memory Management)](Brendan's_Memory_Management_Guide.md)
-* [3 Virtual Memory Management](Brendan's_Memory_Management_Guide.md)
-* [4 Physical Memory Management](Brendan's_Memory_Management_Guide.md)
+* [1 Overview](#overview)
+* [2 "Heap" (Dynamic Memory Management)](#heap-dynamic-memory-management)
+* [3 Virtual Memory Management](#virtual-memory-management)
+* [4 Physical Memory Management](#physical-memory-management)
 
 ## Overview
 

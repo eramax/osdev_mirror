@@ -4,8 +4,8 @@ date: "24 June 2009, at 22:41."
 ---
 
 * [File](FailedACKTx.gif.md)
-* [File history](FailedACKTx.gif.md)
-* [File usage](FailedACKTx.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:FailedACKTx.gif](../assets/images/800px-FailedACKTx.gif)](../images/7/78/FailedACKTx.gif)
 

@@ -4,9 +4,9 @@ date: "4 January 2018, at 09:58."
 ---
 
 * [File](FreeDOS.png.md)
-* [File history](FreeDOS.png.md)
-* [File usage](FreeDOS.png.md)
-* [Metadata](FreeDOS.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:FreeDOS.png](../assets/images/FreeDOS.png)](../images/6/65/FreeDOS.png)
 

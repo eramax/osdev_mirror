@@ -5,18 +5,18 @@ date: "7 June 2024, at 13:37."
 
 ## Contents
 
-* [1 Overview](Problems_Booting_From_USB_Flash.md)
-* [2 History](Problems_Booting_From_USB_Flash.md)
-  + [2.1 Ancient Computers](Problems_Booting_From_USB_Flash.md)
-  + [2.2 Very Old Computers](Problems_Booting_From_USB_Flash.md)
-  + [2.3 Old Computers](Problems_Booting_From_USB_Flash.md)
-  + [2.4 Modern Computers](Problems_Booting_From_USB_Flash.md)
-    - [2.4.1 El Torito](Problems_Booting_From_USB_Flash.md)
-    - [2.4.2 EFI/UEFI Compatibility](Problems_Booting_From_USB_Flash.md)
-* [3 Other Problems](Problems_Booting_From_USB_Flash.md)
-  + [3.1 Firmware Bugs](Problems_Booting_From_USB_Flash.md)
-  + [3.2 Microsoft Disk Signatures](Problems_Booting_From_USB_Flash.md)
-* [4 Booting Reliability](Problems_Booting_From_USB_Flash.md)
+* [1 Overview](#overview)
+* [2 History](#history)
+  + [2.1 Ancient Computers](#ancient-computers)
+  + [2.2 Very Old Computers](#very-old-computers)
+  + [2.3 Old Computers](#old-computers)
+  + [2.4 Modern Computers](#modern-computers)
+    - [2.4.1 El Torito](#el-torito)
+    - [2.4.2 EFI/UEFI Compatibility](#efiuefi-compatibility)
+* [3 Other Problems](#other-problems)
+  + [3.1 Firmware Bugs](#firmware-bugs)
+  + [3.2 Microsoft Disk Signatures](#microsoft-disk-signatures)
+* [4 Booting Reliability](#booting-reliability)
 
 ## Overview
 

@@ -9,10 +9,10 @@ A CPU that is initialized by the [BIOS](../../Booting_&_Firmware/Firmware/BIOS.m
 
 ## Contents
 
-* [1 Entering Protected Mode](Protected_Mode.md)
-* [2 See Also](Protected_Mode.md)
-  + [2.1 Articles](Protected_Mode.md)
-  + [2.2 External Links](Protected_Mode.md)
+* [1 Entering Protected Mode](#entering-protected-mode)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Entering Protected Mode
 

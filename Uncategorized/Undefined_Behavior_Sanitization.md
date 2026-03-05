@@ -7,10 +7,10 @@ Undefined Behavior occurs when running code whose behavior is not described by t
 
 ## Contents
 
-* [1 GCC's Libsanitizer ubsan Implementation](Undefined_Behavior_Sanitization.md)
-* [2 Compiling With ubsan](Undefined_Behavior_Sanitization.md)
-* [3 ubsan Data Structures](Undefined_Behavior_Sanitization.md)
-* [4 Example Hook Implementation](Undefined_Behavior_Sanitization.md)
+* [1 GCC's Libsanitizer ubsan Implementation](#gccs-libsanitizer-ubsan-implementation)
+* [2 Compiling With ubsan](#compiling-with-ubsan)
+* [3 ubsan Data Structures](#ubsan-data-structures)
+* [4 Example Hook Implementation](#example-hook-implementation)
 
 ## GCC's Libsanitizer ubsan Implementation
 

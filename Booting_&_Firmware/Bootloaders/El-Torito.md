@@ -24,17 +24,17 @@ of the
 
 ## Contents
 
-* [1 Document Scope](El-Torito.md)
-* [2 El Torito Structure](El-Torito.md)
-  + [2.1 Creating the Structure in the ISO filesystem](El-Torito.md)
-  + [2.2 Example of ISO Filesystem Production Run for BIOS](El-Torito.md)
-  + [2.3 Hybrid Setup for BIOS and EFI from CD/DVD and USB stick](El-Torito.md)
-* [3 A BareBones Boot Image with Boot Information Table](El-Torito.md)
-  + [3.1 Important note!](El-Torito.md)
-  + [3.2 What Next?](El-Torito.md)
-* [4 See Also](El-Torito.md)
-  + [4.1 Articles](El-Torito.md)
-  + [4.2 External Links](El-Torito.md)
+* [1 Document Scope](#document-scope)
+* [2 El Torito Structure](#el-torito-structure)
+  + [2.1 Creating the Structure in the ISO filesystem](#creating-the-structure-in-the-iso-filesystem)
+  + [2.2 Example of ISO Filesystem Production Run for BIOS](#example-of-iso-filesystem-production-run-for-bios)
+  + [2.3 Hybrid Setup for BIOS and EFI from CD/DVD and USB stick](#hybrid-setup-for-bios-and-efi-from-cddvd-and-usb-stick)
+* [3 A BareBones Boot Image with Boot Information Table](#a-barebones-boot-image-with-boot-information-table)
+  + [3.1 Important note!](#important-note)
+  + [3.2 What Next?](#what-next)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## Document Scope
 

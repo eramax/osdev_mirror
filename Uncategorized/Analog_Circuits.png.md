@@ -4,9 +4,9 @@ date: "18 January 2020, at 09:46."
 ---
 
 * [File](Analog_Circuits.png.md)
-* [File history](Analog_Circuits.png.md)
-* [File usage](Analog_Circuits.png.md)
-* [Metadata](Analog_Circuits.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Analog Circuits.png](../assets/images/Analog_Circuits.png)](../images/9/9b/Analog_Circuits.png)
 

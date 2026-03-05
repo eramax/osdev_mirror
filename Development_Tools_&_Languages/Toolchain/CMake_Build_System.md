@@ -11,19 +11,19 @@ CMake is a cross-platform, multi-environment build system which can remove some 
 
 ## Contents
 
-* [1 About CMake](CMake_Build_System.md)
-  + [1.1 Who uses CMake?](CMake_Build_System.md)
-* [2 Getting Started](CMake_Build_System.md)
-  + [2.1 Design Considerations](CMake_Build_System.md)
-  + [2.2 A Simple CMakeLists.txt](CMake_Build_System.md)
-  + [2.3 Sub-Project Isolation](CMake_Build_System.md)
-* [3 Applying CMake to your Operating System](CMake_Build_System.md)
-  + [3.1 Building Assembly Code](CMake_Build_System.md)
-  + [3.2 Setting Appropriate Build Options](CMake_Build_System.md)
-  + [3.3 Build Profile Detection](CMake_Build_System.md)
-* [4 See Also](CMake_Build_System.md)
-  + [4.1 Articles](CMake_Build_System.md)
-  + [4.2 External Links](CMake_Build_System.md)
+* [1 About CMake](#about-cmake)
+  + [1.1 Who uses CMake?](#who-uses-cmake)
+* [2 Getting Started](#getting-started)
+  + [2.1 Design Considerations](#design-considerations)
+  + [2.2 A Simple CMakeLists.txt](#a-simple-cmakeliststxt)
+  + [2.3 Sub-Project Isolation](#sub-project-isolation)
+* [3 Applying CMake to your Operating System](#applying-cmake-to-your-operating-system)
+  + [3.1 Building Assembly Code](#building-assembly-code)
+  + [3.2 Setting Appropriate Build Options](#setting-appropriate-build-options)
+  + [3.3 Build Profile Detection](#build-profile-detection)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## About CMake
 
@@ -127,7 +127,7 @@ Note that if you chance CMakeLists.txt, you will need to run CMake again. In cas
 
 ### Sub-Project Isolation
 
-The previous section discussed a sort of "Hello World" implementation of CMakeLists.txt. Unfortunately, operating system development is rarely in the same class as "Hello World", and the chances are that you have advanced beyond intro computer science. If you're reading this, you more than likely have an idea of how you want to structure your project, and that probably means breaking it into manageable pieces. If you followed the advice from [Design Considerations](CMake_Build_System.md), then it is very likely that you have thought about this a great deal. The real question is how to put this into practice.
+The previous section discussed a sort of "Hello World" implementation of CMakeLists.txt. Unfortunately, operating system development is rarely in the same class as "Hello World", and the chances are that you have advanced beyond intro computer science. If you're reading this, you more than likely have an idea of how you want to structure your project, and that probably means breaking it into manageable pieces. If you followed the advice from [Design Considerations](#design-considerations), then it is very likely that you have thought about this a great deal. The real question is how to put this into practice.
 
 A common approach involves generating custom build scripts for each sub-project you create. Thus, we have a separate CMakeLists.txt for each sub-project we create, and we link them together in the CMakeLists.txt in the project root. If we adhere to our filesystem layout from above, for instance, we'd have 3 CMakeLists.txt files: one in /, one in /src/kernel, and one in /src/libc. We can link them together with the following:
 

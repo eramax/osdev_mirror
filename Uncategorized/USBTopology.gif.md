@@ -4,8 +4,8 @@ date: "10 June 2009, at 19:20."
 ---
 
 * [File](USBTopology.gif.md)
-* [File history](USBTopology.gif.md)
-* [File usage](USBTopology.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:USBTopology.gif](../assets/images/USBTopology.gif)](../images/8/88/USBTopology.gif)
 

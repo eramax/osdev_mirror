@@ -9,12 +9,12 @@ date: "30 March 2023, at 20:11."
 
 ## Contents
 
-* [1 Network Driver for Intel Ethernet Cards I217 and 82577LM](Intel_Ethernet_i217.md)
-* [2 Card Addresses and Data Structures](Intel_Ethernet_i217.md)
-* [3 The Driver Class Header (Class Definition)](Intel_Ethernet_i217.md)
-* [4 How the Gears Move (Class methods implementation)](Intel_Ethernet_i217.md)
-* [5 Summary and Wrap Up](Intel_Ethernet_i217.md)
-* [6 Manuals](Intel_Ethernet_i217.md)
+* [1 Network Driver for Intel Ethernet Cards I217 and 82577LM](#network-driver-for-intel-ethernet-cards-i217-and-82577lm)
+* [2 Card Addresses and Data Structures](#card-addresses-and-data-structures)
+* [3 The Driver Class Header (Class Definition)](#the-driver-class-header-class-definition)
+* [4 How the Gears Move (Class methods implementation)](#how-the-gears-move-class-methods-implementation)
+* [5 Summary and Wrap Up](#summary-and-wrap-up)
+* [6 Manuals](#manuals)
 
 ## Network Driver for Intel Ethernet Cards I217 and 82577LM
 

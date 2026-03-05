@@ -19,21 +19,21 @@ This tutorial uses the header files and GUID definitions from the [GNU-EFI](../.
 
 ## Contents
 
-* [1 Prerequisites](UEFI_App_Bare_Bones.md)
-* [2 Testing the emulator](UEFI_App_Bare_Bones.md)
-* [3 Preparing the files](UEFI_App_Bare_Bones.md)
-  + [3.1 hello.c](UEFI_App_Bare_Bones.md)
-  + [3.2 gnu-efi/lib/data.c](UEFI_App_Bare_Bones.md)
-  + [3.3 gnu-efi/lib/lib.h](UEFI_App_Bare_Bones.md)
-* [4 Building](UEFI_App_Bare_Bones.md)
-  + [4.1 Under LLVM/clang](UEFI_App_Bare_Bones.md)
-* [5 Creating the FAT image](UEFI_App_Bare_Bones.md)
-  + [5.1 Running as a USB stick image](UEFI_App_Bare_Bones.md)
-  + [5.2 Creating and running the HD image](UEFI_App_Bare_Bones.md)
-  + [5.3 Creating and running the CD image](UEFI_App_Bare_Bones.md)
-* [6 What to do next?](UEFI_App_Bare_Bones.md)
-* [7 Common problems](UEFI_App_Bare_Bones.md)
-* [8 See also](UEFI_App_Bare_Bones.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Testing the emulator](#testing-the-emulator)
+* [3 Preparing the files](#preparing-the-files)
+  + [3.1 hello.c](#helloc)
+  + [3.2 gnu-efi/lib/data.c](#gnu-efilibdatac)
+  + [3.3 gnu-efi/lib/lib.h](#gnu-efiliblibh)
+* [4 Building](#building)
+  + [4.1 Under LLVM/clang](#under-llvmclang)
+* [5 Creating the FAT image](#creating-the-fat-image)
+  + [5.1 Running as a USB stick image](#running-as-a-usb-stick-image)
+  + [5.2 Creating and running the HD image](#creating-and-running-the-hd-image)
+  + [5.3 Creating and running the CD image](#creating-and-running-the-cd-image)
+* [6 What to do next?](#what-to-do-next)
+* [7 Common problems](#common-problems)
+* [8 See also](#see-also)
 
 ## Prerequisites
 

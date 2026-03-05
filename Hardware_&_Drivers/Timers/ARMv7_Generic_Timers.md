@@ -9,22 +9,22 @@ This page is meant to be a quick reference and refresher on the way the ARMv7 ge
 
 ## Contents
 
-* [1 Overview](ARMv7_Generic_Timers.md)
-* [2 System counters](ARMv7_Generic_Timers.md)
-  + [2.1 Registers](ARMv7_Generic_Timers.md)
-    - [2.1.1 CNTKCTL](ARMv7_Generic_Timers.md)
-    - [2.1.2 CNTHCTL](ARMv7_Generic_Timers.md)
-    - [2.1.3 CNTFREQ](ARMv7_Generic_Timers.md)
-    - [2.1.4 CNTPCT](ARMv7_Generic_Timers.md)
-    - [2.1.5 CNTVOFF](ARMv7_Generic_Timers.md)
-    - [2.1.6 CNTVCT](ARMv7_Generic_Timers.md)
-  + [2.2 Virtual counter Event Streams](ARMv7_Generic_Timers.md)
-* [3 Timers](ARMv7_Generic_Timers.md)
-  + [3.1 Security Extentions not implemented](ARMv7_Generic_Timers.md)
-  + [3.2 Security extensions implemented, no Hypervisor extensions implemented](ARMv7_Generic_Timers.md)
-  + [3.3 Security extensions and hypervisor extensions implemented](ARMv7_Generic_Timers.md)
-  + [3.4 Registers](ARMv7_Generic_Timers.md)
-  + [3.5 CNTFREQ](ARMv7_Generic_Timers.md)
+* [1 Overview](#overview)
+* [2 System counters](#system-counters)
+  + [2.1 Registers](#registers)
+    - [2.1.1 CNTKCTL](#cntkctl)
+    - [2.1.2 CNTHCTL](#cnthctl)
+    - [2.1.3 CNTFREQ](#cntfreq)
+    - [2.1.4 CNTPCT](#cntpct)
+    - [2.1.5 CNTVOFF](#cntvoff)
+    - [2.1.6 CNTVCT](#cntvct)
+  + [2.2 Virtual counter Event Streams](#virtual-counter-event-streams)
+* [3 Timers](#timers)
+  + [3.1 Security Extentions not implemented](#security-extentions-not-implemented)
+  + [3.2 Security extensions implemented, no Hypervisor extensions implemented](#security-extensions-implemented-no-hypervisor-extensions-implemented)
+  + [3.3 Security extensions and hypervisor extensions implemented](#security-extensions-and-hypervisor-extensions-implemented)
+  + [3.4 Registers](#registers)
+  + [3.5 CNTFREQ](#cntfreq)
 
 # Overview
 

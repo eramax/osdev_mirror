@@ -11,10 +11,10 @@ date: "10 February 2025, at 07:47."
 
 ## Contents
 
-* [1 Operating System Development](Go.md)
-* [2 Projects](Go.md)
-* [3 See Also](Go.md)
-* [4 External Links](Go.md)
+* [1 Operating System Development](#operating-system-development)
+* [2 Projects](#projects)
+* [3 See Also](#see-also)
+* [4 External Links](#external-links)
 
 ## Operating System Development
 

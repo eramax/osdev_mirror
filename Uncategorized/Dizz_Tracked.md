@@ -7,10 +7,10 @@ Dizz gets distracted by unneccessary side projects. Be it a compiler, a linker, 
 
 ## Contents
 
-* [1 Pro's & Con's](Dizz_Tracked.md)
-* [2 Going further than Dizz Tracked](Dizz_Tracked.md)
-* [3 Dizz Tracked's bookshelf](Dizz_Tracked.md)
-* [4 People and OSes related to Dizz Tracked](Dizz_Tracked.md)
+* [1 Pro's & Con's](#pros-cons)
+* [2 Going further than Dizz Tracked](#going-further-than-dizz-tracked)
+* [3 Dizz Tracked's bookshelf](#dizz-trackeds-bookshelf)
+* [4 People and OSes related to Dizz Tracked](#people-and-oses-related-to-dizz-tracked)
 
 ## Pro's & Con's
 

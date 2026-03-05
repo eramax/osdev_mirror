@@ -11,10 +11,10 @@ ADMA supports Queued and Overlapped ATA command sets, but neither is necessary t
 
 ## Contents
 
-* [1 Detection and Initialization](ADMA.md)
-* [2 See Also](ADMA.md)
-  + [2.1 Articles](ADMA.md)
-  + [2.2 External Links](ADMA.md)
+* [1 Detection and Initialization](#detection-and-initialization)
+* [2 See Also](#see-also)
+  + [2.1 Articles](#articles)
+  + [2.2 External Links](#external-links)
 
 ## Detection and Initialization
 

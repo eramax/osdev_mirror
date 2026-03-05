@@ -7,11 +7,11 @@ RawWrite is a tool for writing and reading raw images from/to floppy disks. The 
 
 ## Contents
 
-* [1 Using RawWrite](Rawwrite.md)
-  + [1.1 Command Line](Rawwrite.md)
-  + [1.2 GUI](Rawwrite.md)
-* [2 See also](Rawwrite.md)
-  + [2.1 External links](Rawwrite.md)
+* [1 Using RawWrite](#using-rawwrite)
+  + [1.1 Command Line](#command-line)
+  + [1.2 GUI](#gui)
+* [2 See also](#see-also)
+  + [2.1 External links](#external-links)
 
 ## Using RawWrite
 

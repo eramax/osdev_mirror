@@ -9,16 +9,16 @@ date: "10 July 2023, at 02:32."
 
 ## Contents
 
-* [1 Introduction](Multiprocessor_Scheduling.md)
-* [2 Scheduler Activations](Multiprocessor_Scheduling.md)
-* [3 Scheduling with each CPU assigned with its own run-queue](Multiprocessor_Scheduling.md)
-* [4 Task Balancing or Run-queue Balancing](Multiprocessor_Scheduling.md)
-* [5 Other facts ...](Multiprocessor_Scheduling.md)
-* [6 A simple method](Multiprocessor_Scheduling.md)
-* [7 See Also](Multiprocessor_Scheduling.md)
-  + [7.1 Articles](Multiprocessor_Scheduling.md)
-  + [7.2 Forum Threads](Multiprocessor_Scheduling.md)
-  + [7.3 External Links](Multiprocessor_Scheduling.md)
+* [1 Introduction](#introduction)
+* [2 Scheduler Activations](#scheduler-activations)
+* [3 Scheduling with each CPU assigned with its own run-queue](#scheduling-with-each-cpu-assigned-with-its-own-run-queue)
+* [4 Task Balancing or Run-queue Balancing](#task-balancing-or-run-queue-balancing)
+* [5 Other facts ...](#other-facts)
+* [6 A simple method](#a-simple-method)
+* [7 See Also](#see-also)
+  + [7.1 Articles](#articles)
+  + [7.2 Forum Threads](#forum-threads)
+  + [7.3 External Links](#external-links)
 
 ## Introduction
 

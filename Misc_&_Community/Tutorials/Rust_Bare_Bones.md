@@ -28,11 +28,11 @@ date: "22 June 2025, at 03:28."
 
 ## Contents
 
-* [1 Cross Compiling](Rust_Bare_Bones.md)
-* [2 Creating a target](Rust_Bare_Bones.md)
-* [3 A minimal executable](Rust_Bare_Bones.md)
-* [4 Notes](Rust_Bare_Bones.md)
-* [5 Examples](Rust_Bare_Bones.md)
+* [1 Cross Compiling](#cross-compiling)
+* [2 Creating a target](#creating-a-target)
+* [3 A minimal executable](#a-minimal-executable)
+* [4 Notes](#notes)
+* [5 Examples](#examples)
 
 ## Cross Compiling
 

@@ -17,12 +17,12 @@ The situation is improving, as [ARM SystemReady](https://wiki.osdev.org/index.ph
 
 ## Contents
 
-* [1 New Features](AArch64.md)
-* [2 Compiler Support](AArch64.md)
-* [3 Emulation Support](AArch64.md)
-* [4 See Also](AArch64.md)
-  + [4.1 Articles](AArch64.md)
-  + [4.2 External Links](AArch64.md)
+* [1 New Features](#new-features)
+* [2 Compiler Support](#compiler-support)
+* [3 Emulation Support](#emulation-support)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 External Links](#external-links)
 
 ## New Features
 

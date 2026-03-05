@@ -9,15 +9,15 @@ Most people will have used ICMP at least once indirectly, by utilising the "ping
 
 ## Contents
 
-* [1 RFC](Internet_Control_Message_Protocol.md)
-* [2 Packet Layout](Internet_Control_Message_Protocol.md)
-* [3 Checksum](Internet_Control_Message_Protocol.md)
-* [4 ICMP Types](Internet_Control_Message_Protocol.md)
-  + [4.1 Echo Request & Reply](Internet_Control_Message_Protocol.md)
-    - [4.1.1 Echo Request (type 8)](Internet_Control_Message_Protocol.md)
-    - [4.1.2 Echo Reply (type 0)](Internet_Control_Message_Protocol.md)
-  + [4.2 Destination Unreachables (type 3)](Internet_Control_Message_Protocol.md)
-    - [4.2.1 Framentation Required (code 4)](Internet_Control_Message_Protocol.md)
+* [1 RFC](#rfc)
+* [2 Packet Layout](#packet-layout)
+* [3 Checksum](#checksum)
+* [4 ICMP Types](#icmp-types)
+  + [4.1 Echo Request & Reply](#echo-request-reply)
+    - [4.1.1 Echo Request (type 8)](#echo-request-type-8)
+    - [4.1.2 Echo Reply (type 0)](#echo-reply-type-0)
+  + [4.2 Destination Unreachables (type 3)](#destination-unreachables-type-3)
+    - [4.2.1 Framentation Required (code 4)](#framentation-required-code-4)
 
 ## RFC
 

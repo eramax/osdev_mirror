@@ -11,19 +11,19 @@ Any TLS communication starts with a TLS handshake, which establishes what protoc
 
 ## Contents
 
-* [1 Handshake Overview](TLS_Handshake.md)
-* [2 Client Hello Message](TLS_Handshake.md)
-* [3 Server Hello Message](TLS_Handshake.md)
-* [4 Certificate Message](TLS_Handshake.md)
-* [5 Key Exchange](TLS_Handshake.md)
-* [6 Server Key Exchange Message](TLS_Handshake.md)
-* [7 Server Hello Done Message](TLS_Handshake.md)
-* [8 Client Key Exchange Message](TLS_Handshake.md)
-* [9 Change Cipher Spec Message](TLS_Handshake.md)
-* [10 Another Key Exchange: Elliptical Curve Diffie Hellman Ephemeral](TLS_Handshake.md)
-* [11 Another Key Exchange: RSA](TLS_Handshake.md)
-* [12 SSL Certificate (optional)](TLS_Handshake.md)
-* [13 Encrypted Handshake Message](TLS_Handshake.md)
+* [1 Handshake Overview](#handshake-overview)
+* [2 Client Hello Message](#client-hello-message)
+* [3 Server Hello Message](#server-hello-message)
+* [4 Certificate Message](#certificate-message)
+* [5 Key Exchange](#key-exchange)
+* [6 Server Key Exchange Message](#server-key-exchange-message)
+* [7 Server Hello Done Message](#server-hello-done-message)
+* [8 Client Key Exchange Message](#client-key-exchange-message)
+* [9 Change Cipher Spec Message](#change-cipher-spec-message)
+* [10 Another Key Exchange: Elliptical Curve Diffie Hellman Ephemeral](#another-key-exchange-elliptical-curve-diffie-hellman-ephemeral)
+* [11 Another Key Exchange: RSA](#another-key-exchange-rsa)
+* [12 SSL Certificate (optional)](#ssl-certificate-optional)
+* [13 Encrypted Handshake Message](#encrypted-handshake-message)
 
 ## Handshake Overview
 

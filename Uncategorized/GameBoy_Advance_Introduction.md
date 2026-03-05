@@ -11,10 +11,10 @@ This article will be an introduction to the world of Nintendo GameBoy Advance.
 
 ## Contents
 
-* [1 But it already has an OS?](GameBoy_Advance_Introduction.md)
-* [2 Specifications](GameBoy_Advance_Introduction.md)
-  + [2.1 Game Boy Advance SP](GameBoy_Advance_Introduction.md)
-  + [2.2 Game Boy Micro](GameBoy_Advance_Introduction.md)
+* [1 But it already has an OS?](#but-it-already-has-an-os)
+* [2 Specifications](#specifications)
+  + [2.1 Game Boy Advance SP](#game-boy-advance-sp)
+  + [2.2 Game Boy Micro](#game-boy-micro)
 
 ## But it already has an OS?
 

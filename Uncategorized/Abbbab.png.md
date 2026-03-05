@@ -4,9 +4,9 @@ date: "15 December 2014, at 03:52."
 ---
 
 * [File](Abbbab.png.md)
-* [File history](Abbbab.png.md)
-* [File usage](Abbbab.png.md)
-* [Metadata](Abbbab.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Abbbab.png](../assets/images/Abbbab.png)](../images/c/c7/Abbbab.png)
 

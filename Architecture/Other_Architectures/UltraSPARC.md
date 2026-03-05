@@ -9,12 +9,12 @@ The latest Sun machine running a UltraSPARC processor is the UltraSPARC IV, rele
 
 ## Contents
 
-* [1 Registers](UltraSPARC.md)
-* [2 Boot Sequence](UltraSPARC.md)
-* [3 Printing to the console](UltraSPARC.md)
-* [4 Sparkle](UltraSPARC.md)
-* [5 See Also](UltraSPARC.md)
-  + [5.1 External Links](UltraSPARC.md)
+* [1 Registers](#registers)
+* [2 Boot Sequence](#boot-sequence)
+* [3 Printing to the console](#printing-to-the-console)
+* [4 Sparkle](#sparkle)
+* [5 See Also](#see-also)
+  + [5.1 External Links](#external-links)
 
 ## Registers
 

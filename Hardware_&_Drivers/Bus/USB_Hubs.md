@@ -15,11 +15,11 @@ Figure 2: USB System Illustration
 
 ## Contents
 
-* [1 Introduction](USB_Hubs.md)
-* [2 USB 2 hub](USB_Hubs.md)
-  + [2.1 Hub Descriptor](USB_Hubs.md)
-  + [2.2 Hub Command Set](USB_Hubs.md)
-* [3 See Also](USB_Hubs.md)
+* [1 Introduction](#introduction)
+* [2 USB 2 hub](#usb-2-hub)
+  + [2.1 Hub Descriptor](#hub-descriptor)
+  + [2.2 Hub Command Set](#hub-command-set)
+* [3 See Also](#see-also)
 
 ## Introduction
 

@@ -4,9 +4,9 @@ date: "14 March 2020, at 10:53."
 ---
 
 * [File](Bsod_mac.jpg.md)
-* [File history](Bsod_mac.jpg.md)
-* [File usage](Bsod_mac.jpg.md)
-* [Metadata](Bsod_mac.jpg.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Bsod mac.jpg](../assets/images/Bsod_mac.jpg)](../images/8/82/Bsod_mac.jpg)
 

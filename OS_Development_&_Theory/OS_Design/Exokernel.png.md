@@ -4,8 +4,8 @@ date: "5 December 2006, at 02:48."
 ---
 
 * [File](Exokernel.png.md)
-* [File history](Exokernel.png.md)
-* [File usage](Exokernel.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Exokernel.png](../../assets/images/Exokernel.png)](../images/6/62/Exokernel.png)
 

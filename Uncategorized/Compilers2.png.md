@@ -4,9 +4,9 @@ date: "29 September 2013, at 22:50."
 ---
 
 * [File](Compilers2.png.md)
-* [File history](Compilers2.png.md)
-* [File usage](Compilers2.png.md)
-* [Metadata](Compilers2.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Compilers2.png](../assets/images/240px-Compilers2.png)](../images/9/99/Compilers2.png)
 

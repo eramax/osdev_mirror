@@ -4,9 +4,9 @@ date: "26 December 2023, at 18:50."
 ---
 
 * [File](MaslOS2-demo.png.md)
-* [File history](MaslOS2-demo.png.md)
-* [File usage](MaslOS2-demo.png.md)
-* [Metadata](MaslOS2-demo.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:MaslOS2-demo.png](../assets/images/800px-MaslOS2-demo.png)](../images/b/bd/MaslOS2-demo.png)
 

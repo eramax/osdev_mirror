@@ -9,13 +9,13 @@ Sample code in this article is provided from ToaruOS and is based on research fr
 
 ## Contents
 
-* [1 VMware Backdoor](VMware_tools.md)
-* [2 Detecting the VMware Backdoor](VMware_tools.md)
-* [3 Absolute Mouse Coordinates](VMware_tools.md)
-* [4 Message Channels](VMware_tools.md)
-  + [4.1 RPCI](VMware_tools.md)
-  + [4.2 TCLO](VMware_tools.md)
-* [5 Automatically Setting the Display Resolution](VMware_tools.md)
+* [1 VMware Backdoor](#vmware-backdoor)
+* [2 Detecting the VMware Backdoor](#detecting-the-vmware-backdoor)
+* [3 Absolute Mouse Coordinates](#absolute-mouse-coordinates)
+* [4 Message Channels](#message-channels)
+  + [4.1 RPCI](#rpci)
+  + [4.2 TCLO](#tclo)
+* [5 Automatically Setting the Display Resolution](#automatically-setting-the-display-resolution)
 
 ## VMware Backdoor
 

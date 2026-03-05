@@ -20,13 +20,13 @@ date: "10 July 2023, at 20:37."
 
 ## Contents
 
-* [1 COM Files](COM.md)
-  + [1.1 Introduction](COM.md)
-  + [1.2 Loading](COM.md)
-* [2 See also](COM.md)
-  + [2.1 Executables](COM.md)
-    - [2.1.1 16 bit](COM.md)
-    - [2.1.2 32 bit](COM.md)
+* [1 COM Files](#com-files)
+  + [1.1 Introduction](#introduction)
+  + [1.2 Loading](#loading)
+* [2 See also](#see-also)
+  + [2.1 Executables](#executables)
+    - [2.1.1 16 bit](#16-bit)
+    - [2.1.2 32 bit](#32-bit)
 
 ## COM Files
 

@@ -7,10 +7,10 @@ This article will cover the theory over formatted printing (i.e. *printf()*).
 
 ## Contents
 
-* [1 How *printf()* Works?](Formatted_Printing.md)
-* [2 Decide on your format](Formatted_Printing.md)
-* [3 Implementation](Formatted_Printing.md)
-* [4 Example Implementation](Formatted_Printing.md)
+* [1 How *printf()* Works?](#how-printf-works)
+* [2 Decide on your format](#decide-on-your-format)
+* [3 Implementation](#implementation)
+* [4 Example Implementation](#example-implementation)
 
 ## How *printf()* Works?
 

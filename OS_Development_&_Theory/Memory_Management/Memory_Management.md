@@ -9,17 +9,17 @@ date: "26 December 2025, at 12:33."
 
 ## Contents
 
-* [1 Address Spaces](Memory_Management.md)
-  + [1.1 Physical Address Space](Memory_Management.md)
-  + [1.2 Virtual Address Space](Memory_Management.md)
-* [2 Memory Translation Systems](Memory_Management.md)
-  + [2.1 Segmentation](Memory_Management.md)
-  + [2.2 Paging](Memory_Management.md)
-* [3 Virtual Memory](Memory_Management.md)
-* [4 See Also](Memory_Management.md)
-  + [4.1 Articles](Memory_Management.md)
-  + [4.2 Threads](Memory_Management.md)
-  + [4.3 External Links](Memory_Management.md)
+* [1 Address Spaces](#address-spaces)
+  + [1.1 Physical Address Space](#physical-address-space)
+  + [1.2 Virtual Address Space](#virtual-address-space)
+* [2 Memory Translation Systems](#memory-translation-systems)
+  + [2.1 Segmentation](#segmentation)
+  + [2.2 Paging](#paging)
+* [3 Virtual Memory](#virtual-memory)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## Address Spaces
 

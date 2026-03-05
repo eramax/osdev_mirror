@@ -7,13 +7,13 @@ TASM,  [Borland's](https://wiki.osdev.org/index.php?title=Borland&action=edit&re
 
 ## Contents
 
-* [1 Advantages](TASM.md)
-* [2 Disadvantages](TASM.md)
-* [3 Demise](TASM.md)
-* [4 See Also](TASM.md)
-  + [4.1 Articles](TASM.md)
-  + [4.2 Threads](TASM.md)
-  + [4.3 External Links](TASM.md)
+* [1 Advantages](#advantages)
+* [2 Disadvantages](#disadvantages)
+* [3 Demise](#demise)
+* [4 See Also](#see-also)
+  + [4.1 Articles](#articles)
+  + [4.2 Threads](#threads)
+  + [4.3 External Links](#external-links)
 
 ## Advantages
 

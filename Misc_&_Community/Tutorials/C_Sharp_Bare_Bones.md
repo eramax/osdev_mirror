@@ -15,14 +15,14 @@ This tutorial is intended to help you write a simple 'Hello World' OS in  [C#](.
 
 ## Contents
 
-* [1 Prerequisites](C_Sharp_Bare_Bones.md)
-* [2 Building tysila](C_Sharp_Bare_Bones.md)
-* [3 Directory layout](C_Sharp_Bare_Bones.md)
-  + [3.1 loader.asm](C_Sharp_Bare_Bones.md)
-  + [3.2 kernel.cs](C_Sharp_Bare_Bones.md)
-  + [3.3 linker.ld](C_Sharp_Bare_Bones.md)
-  + [3.4 iso/boot/grub/grub.cfg](C_Sharp_Bare_Bones.md)
-* [4 Building it all](C_Sharp_Bare_Bones.md)
+* [1 Prerequisites](#prerequisites)
+* [2 Building tysila](#building-tysila)
+* [3 Directory layout](#directory-layout)
+  + [3.1 loader.asm](#loaderasm)
+  + [3.2 kernel.cs](#kernelcs)
+  + [3.3 linker.ld](#linkerld)
+  + [3.4 iso/boot/grub/grub.cfg](#isobootgrubgrubcfg)
+* [4 Building it all](#building-it-all)
 
 ## Prerequisites
 

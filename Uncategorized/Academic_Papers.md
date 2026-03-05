@@ -7,11 +7,11 @@ Note that most of these links are to PDF files, some of which can be downloaded 
 
 ## Contents
 
-* [1 Kernel Design](Academic_Papers.md)
-* [2 File System Design](Academic_Papers.md)
-* [3 Security](Academic_Papers.md)
-* [4 Distributed Systems](Academic_Papers.md)
-* [5 Specific Implementation Techniques](Academic_Papers.md)
+* [1 Kernel Design](#kernel-design)
+* [2 File System Design](#file-system-design)
+* [3 Security](#security)
+* [4 Distributed Systems](#distributed-systems)
+* [5 Specific Implementation Techniques](#specific-implementation-techniques)
 
 ## Kernel Design
 

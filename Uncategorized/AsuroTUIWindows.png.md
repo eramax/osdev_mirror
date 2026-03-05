@@ -4,8 +4,8 @@ date: "13 March 2019, at 14:51."
 ---
 
 * [File](AsuroTUIWindows.png.md)
-* [File history](AsuroTUIWindows.png.md)
-* [File usage](AsuroTUIWindows.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:AsuroTUIWindows.png](../assets/images/800px-AsuroTUIWindows.png)](../images/b/ba/AsuroTUIWindows.png)
 

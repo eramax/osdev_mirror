@@ -4,9 +4,9 @@ date: "4 December 2019, at 21:44."
 ---
 
 * [File](Klika_os.png.md)
-* [File history](Klika_os.png.md)
-* [File usage](Klika_os.png.md)
-* [Metadata](Klika_os.png.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
+* [Metadata](#metadata)
 
 [![File:Klika os.png](../assets/images/776px-Klika_os.png)](../images/0/04/Klika_os.png)
 

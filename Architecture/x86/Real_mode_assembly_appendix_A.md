@@ -11,10 +11,10 @@ date: "9 July 2023, at 05:05."
 
 ## Contents
 
-* [1 Links to other articles with code](Real_mode_assembly_appendix_A.md)
-* [2 Code](Real_mode_assembly_appendix_A.md)
-  + [2.1 Text in 640x480 16-colour graphics mode](Real_mode_assembly_appendix_A.md)
-  + [2.2 80x60 text mode](Real_mode_assembly_appendix_A.md)
+* [1 Links to other articles with code](#links-to-other-articles-with-code)
+* [2 Code](#code)
+  + [2.1 Text in 640x480 16-colour graphics mode](#text-in-640x480-16-colour-graphics-mode)
+  + [2.2 80x60 text mode](#80x60-text-mode)
 
 ## Links to other articles with code
 

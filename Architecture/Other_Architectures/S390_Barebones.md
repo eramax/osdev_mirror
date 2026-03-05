@@ -7,14 +7,14 @@ The S/390 architecture is one of the most interesting ones for kernels, since it
 
 ## Contents
 
-* [1 Pre-requisites](S390_Barebones.md)
-* [2 Sources](S390_Barebones.md)
-  + [2.1 kernel.c](S390_Barebones.md)
-  + [2.2 linker.ld](S390_Barebones.md)
-  + [2.3 hercules.cnf](S390_Barebones.md)
-  + [2.4 dasd.txt](S390_Barebones.md)
-* [3 Running the mainframe](S390_Barebones.md)
-* [4 What's next?](S390_Barebones.md)
+* [1 Pre-requisites](#pre-requisites)
+* [2 Sources](#sources)
+  + [2.1 kernel.c](#kernelc)
+  + [2.2 linker.ld](#linkerld)
+  + [2.3 hercules.cnf](#herculescnf)
+  + [2.4 dasd.txt](#dasdtxt)
+* [3 Running the mainframe](#running-the-mainframe)
+* [4 What's next?](#whats-next)
 
 ## Pre-requisites
 

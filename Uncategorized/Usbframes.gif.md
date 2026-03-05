@@ -4,8 +4,8 @@ date: "25 June 2009, at 02:43."
 ---
 
 * [File](Usbframes.gif.md)
-* [File history](Usbframes.gif.md)
-* [File usage](Usbframes.gif.md)
+* [File history](#file-history)
+* [File usage](#file-usage)
 
 [![File:Usbframes.gif](../assets/images/Usbframes.gif)](../images/1/1c/Usbframes.gif)
 

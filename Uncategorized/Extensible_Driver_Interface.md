@@ -11,10 +11,10 @@ The Extensible Driver Interface (EDI) is a driver interface that is intended to 
 
 ## Contents
 
-* [1 Introduction](Extensible_Driver_Interface.md)
-* [2 See Also](Extensible_Driver_Interface.md)
-  + [2.1 External Links](Extensible_Driver_Interface.md)
-  + [2.2 Threads](Extensible_Driver_Interface.md)
+* [1 Introduction](#introduction)
+* [2 See Also](#see-also)
+  + [2.1 External Links](#external-links)
+  + [2.2 Threads](#threads)
 
 ## Introduction
 

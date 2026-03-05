@@ -11,17 +11,17 @@ In this tutorial we create a cross-compiler that provides a hosted environment (
 
 ## Contents
 
-* [1 Introduction](Hosted_GCC_Cross-Compiler.md)
-* [2 Prerequisites](Hosted_GCC_Cross-Compiler.md)
-* [3 Sysroot Headers](Hosted_GCC_Cross-Compiler.md)
-* [4 Binutils](Hosted_GCC_Cross-Compiler.md)
-* [5 GCC](Hosted_GCC_Cross-Compiler.md)
-* [6 libc](Hosted_GCC_Cross-Compiler.md)
-* [7 libstdc++](Hosted_GCC_Cross-Compiler.md)
-  + [7.1 Troubleshooting](Hosted_GCC_Cross-Compiler.md)
-* [8 Conclusion](Hosted_GCC_Cross-Compiler.md)
-* [9 See Also](Hosted_GCC_Cross-Compiler.md)
-  + [9.1 Articles](Hosted_GCC_Cross-Compiler.md)
+* [1 Introduction](#introduction)
+* [2 Prerequisites](#prerequisites)
+* [3 Sysroot Headers](#sysroot-headers)
+* [4 Binutils](#binutils)
+* [5 GCC](#gcc)
+* [6 libc](#libc)
+* [7 libstdc++](#libstdc)
+  + [7.1 Troubleshooting](#troubleshooting)
+* [8 Conclusion](#conclusion)
+* [9 See Also](#see-also)
+  + [9.1 Articles](#articles)
 
 ## Introduction
 

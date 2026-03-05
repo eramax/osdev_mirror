@@ -9,11 +9,11 @@ Object files basically consist of compiled and assembled code, data, and all the
 
 ## Contents
 
-* [1 Core Concepts](Object_File.md)
-* [2 Object files, executable files and library files](Object_File.md)
-* [3 Relocations](Object_File.md)
-  + [3.1 Relocating code](Object_File.md)
-* [4 Common errors](Object_File.md)
+* [1 Core Concepts](#core-concepts)
+* [2 Object files, executable files and library files](#object-files-executable-files-and-library-files)
+* [3 Relocations](#relocations)
+  + [3.1 Relocating code](#relocating-code)
+* [4 Common errors](#common-errors)
 
 ## Core Concepts
 

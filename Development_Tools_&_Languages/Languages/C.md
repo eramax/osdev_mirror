@@ -7,11 +7,11 @@ C is a minimalistic programming language which is platform independent and requi
 
 ## Contents
 
-* [1 Compilers](C.md)
-* [2 Libraries](C.md)
-* [3 Things C can't do](C.md)
-* [4 Things you should know about optimizations](C.md)
-* [5 See also](C.md)
+* [1 Compilers](#compilers)
+* [2 Libraries](#libraries)
+* [3 Things C can't do](#things-c-cant-do)
+* [4 Things you should know about optimizations](#things-you-should-know-about-optimizations)
+* [5 See also](#see-also)
 
 ## Compilers
 

@@ -5,11 +5,11 @@ date: "3 June 2022, at 10:32."
 
 ## Contents
 
-* [1 Historical note](Pascal.md)
-  + [1.1 Past uses in OS development](Pascal.md)
-* [2 Commonly used tools](Pascal.md)
-* [3 Interfacing Pascal with Assembler](Pascal.md)
-* [4 See Also](Pascal.md)
+* [1 Historical note](#historical-note)
+  + [1.1 Past uses in OS development](#past-uses-in-os-development)
+* [2 Commonly used tools](#commonly-used-tools)
+* [3 Interfacing Pascal with Assembler](#interfacing-pascal-with-assembler)
+* [4 See Also](#see-also)
 
 ## Historical note
 

@@ -5,8 +5,8 @@ date: "28 August 2017, at 21:15."
 
 ## Contents
 
-* [1 Where can this be used?](ISO_1.md)
-* [2 What do I need to do?](ISO_1.md)
+* [1 Where can this be used?](#where-can-this-be-used)
+* [2 What do I need to do?](#what-do-i-need-to-do)
   + [2.1 Example from Demo/Demo](ISO_1.md)
 * [3 Demo/Pad/ISO/ISO.inc](ISO_1.md)
 
